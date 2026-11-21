@@ -1,0 +1,7 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: square_peg_round390_393_degree_checks.csv>
+index,case,left_x,right_x,K_left,K_right,degree_from_endpoints,winding_numerical,winding_unrounded,sample_min_abs_map
+0,periodic_sine,1.5707963267948966,7.853981633974483,1.0,1.0,0,0,4.947529504498804e-16,0.070622663730706
+1,monotone,-1.0,1.0,-1.0,1.0,-1,-1,-1.0,0.0672673144200716
+2,two_crossings,-1.0,1.0,0.75,0.75,0,0,1.4135798584282295e-16,0.0481016394309836
+3,reverse_monotone,-1.0,1.0,1.0,-1.0,1,1,1.0000000000000004,0.0743295272345691
