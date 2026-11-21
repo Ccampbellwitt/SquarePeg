@@ -1,0 +1,15 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: square_peg_round370_373_exact_winding.csv>
+index,curve,delta,winding,exact_piecewise_segments,oriented_ray_crossings,chosen_ray_slope,boundary_zero_excluded
+0,moderately_sharp_triangle,1/20,0,26,2,0,YES
+1,moderately_sharp_triangle,1/200,0,26,2,0,YES
+2,moderately_sharp_triangle,1/1000,0,26,2,0,YES
+3,moderately_sharp_triangle,1/2000,0,26,2,0,YES
+4,moderately_sharp_triangle,1/3000,0,26,2,0,YES
+5,moderately_sharp_triangle,1/10000,0,26,2,0,YES
+6,very_thin_triangle,1/20,2,26,2,1/11,YES
+7,very_thin_triangle,1/200,2,26,2,1/11,YES
+8,very_thin_triangle,1/1000,2,26,2,1/11,YES
+9,very_thin_triangle,1/2000,1,25,3,1/11,YES
+10,very_thin_triangle,1/3000,0,26,2,1/11,YES
+11,very_thin_triangle,1/10000,0,26,2,1/11,YES
