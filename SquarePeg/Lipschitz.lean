@@ -30,6 +30,7 @@ theorem perpendicular_bounds_force_zero (u v L : ℝ)
       mul_lt_mul_of_pos_right hL hpos
     nlinarith
   have hu0 : |u| = 0 := by
+    have hunonneg : 0 ≤ |u| := abs_nonneg u
     have hvnonneg : 0 ≤ |v| := abs_nonneg v
     linarith
   have hv0 : |v| = 0 := by
