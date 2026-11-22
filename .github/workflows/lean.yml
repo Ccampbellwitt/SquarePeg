@@ -1,0 +1,26 @@
+name: Lean formalization
+
+on:
+  push:
+    paths:
+      - 'SquarePeg/**'
+      - 'SquarePeg.lean'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'SquarePeg/**'
+      - 'SquarePeg.lean'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: true
