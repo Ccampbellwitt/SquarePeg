@@ -14,6 +14,7 @@ Research archive on the **Square Peg (Toeplitz) conjecture**: does every planar 
 6. [Computational investigations and cautions](docs/05-computational-investigations.md)
 7. [Open problems and next proof steps](docs/06-open-problems.md)
 8. [Research chronology and provenance](docs/07-research-log.md)
+9. [Rounds 18–28: convex bounds, counterexamples, and multiscale collapse](docs/08-rounds-18-28-research-update.md)
 
 ## Central challenge
 
