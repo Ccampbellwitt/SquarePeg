@@ -29,8 +29,12 @@ theorem perpendicular_bounds_force_zero (u v L : ℝ)
     have hstrict : L * (|u| + |v|) < 1 * (|u| + |v|) :=
       mul_lt_mul_of_pos_right hL hpos
     nlinarith
-  have hu0 : |u| = 0 := by nlinarith [abs_nonneg v]
-  have hv0 : |v| = 0 := by nlinarith [abs_nonneg u]
+  have hu0 : |u| = 0 := by
+    have hvnonneg : 0 ≤ |v| := abs_nonneg v
+    linarith
+  have hv0 : |v| = 0 := by
+    have hunonneg : 0 ≤ |u| := abs_nonneg u
+    linarith
   exact ⟨abs_eq_zero.mp hu0, abs_eq_zero.mp hv0⟩
 
 /-- No nondegenerate square has even these three vertices on a graph of slope < 1. -/
