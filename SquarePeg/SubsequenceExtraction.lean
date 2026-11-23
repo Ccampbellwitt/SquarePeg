@@ -19,7 +19,7 @@ theorem parameterBox_subsequence
     ∃ p ∈ parameterBox A B U V,
       ∃ k : ℕ → ℕ, StrictMono k ∧
         Filter.Tendsto (s ∘ k) Filter.atTop (nhds p) := by
-  exact (isCompact_parameterBox A B U V).isSeqCompact s hs
+  exact (isCompact_parameterBox A B U V).isSeqCompact hs
 
 /-- Coordinate bounds give a convergent subsequence of square parameters. -/
 theorem bounded_parameters_subsequence
