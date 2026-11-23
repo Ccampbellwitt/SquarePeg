@@ -31,7 +31,7 @@ theorem square_collapse_limit_mem_exceptional
     (h3C : ∀ᶠ n in Filter.atTop,
       vertex3 (a n) (b n) (u n) (v n) ∈ C n)
     (ht0 : Filter.Tendsto
-      (fun n => vertex0 (a n) (b n) (u n))
+      (fun n => vertex0 (a n) (b n) (u n) (v n))
       Filter.atTop (nhds p))
     (ht1 : Filter.Tendsto
       (fun n => vertex1 (a n) (b n) (u n) (v n))
