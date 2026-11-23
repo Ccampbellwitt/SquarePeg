@@ -14,17 +14,17 @@ coordinates B,D,E give an orthogonal decomposition of the variance.
 namespace SquarePeg
 
 /-- Mean of four real values. -/
-def distanceMean (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
+noncomputable def distanceMean (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
   (g₀ + g₁ + g₂ + g₃) / 4
 
 /-- Difference between the first pair of opposite vertices. -/
-def oppositeImbalance₀ (g₀ g₂ : ℝ) : ℝ := (g₀ - g₂) / 2
+noncomputable def oppositeImbalance₀ (g₀ g₂ : ℝ) : ℝ := (g₀ - g₂) / 2
 
 /-- Difference between the second pair of opposite vertices. -/
-def oppositeImbalance₁ (g₁ g₃ : ℝ) : ℝ := (g₁ - g₃) / 2
+noncomputable def oppositeImbalance₁ (g₁ g₃ : ℝ) : ℝ := (g₁ - g₃) / 2
 
 /-- Alternating imbalance between the two opposite pairs. -/
-def alternatingImbalance (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
+noncomputable def alternatingImbalance (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
   (g₀ - g₁ + g₂ - g₃) / 4
 
 /-- The sum of squared deviations from the mean decomposes exactly
