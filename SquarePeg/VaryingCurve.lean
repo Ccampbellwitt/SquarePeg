@@ -19,17 +19,6 @@ No uniform noncollapse bound is asserted for arbitrary Jordan curves.
 
 namespace SquarePeg
 
-/-- Moving-parameter evaluations converge to the limiting curve's value.
-The hypothesis is explicit, so no uniform-convergence theorem is hidden. -/
-theorem varying_curve_vertex_limit
-    {T : Type*} [TopologicalSpace T]
-    (γ : T → ℝ × ℝ) (γn : ℕ → T → ℝ × ℝ)
-    (t : ℕ → T) (tlim : T)
-    (h : Filter.Tendsto (fun n => γn n (t n))
-      Filter.atTop (nhds (γ tlim))) :
-    Filter.Tendsto (fun n => γn n (t n))
-      Filter.atTop (nhds (γ tlim)) := h
-
 /-- Four limiting vertices on a varying family of curves remain on the
 limit parametrization when the vertex evaluations converge to those
 limiting values and the square parameters converge. -/
