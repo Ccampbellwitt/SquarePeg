@@ -13,3 +13,4 @@ import SquarePeg.LocalGraph
 import SquarePeg.BundledBridge
 import SquarePeg.CollapseDiagnostics
 import SquarePeg.ParameterBox
+import SquarePeg.SubsequenceExtraction
