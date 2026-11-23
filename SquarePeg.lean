@@ -19,3 +19,4 @@ import SquarePeg.ClosedCurveLimit
 import SquarePeg.MovingCurveExtraction
 import SquarePeg.EventualChartObstruction
 import SquarePeg.LocalCollapseLocation
+import SquarePeg.CollapseExceptional
