@@ -22,3 +22,4 @@ import SquarePeg.LocalCollapseLocation
 import SquarePeg.CollapseExceptional
 import SquarePeg.ExceptionalTopology
 import SquarePeg.SurvivalDichotomy
+import SquarePeg.BlowupNormalization
