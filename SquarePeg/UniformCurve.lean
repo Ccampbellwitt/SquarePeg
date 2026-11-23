@@ -23,13 +23,13 @@ theorem tendsto_moving_evaluation
       ∀ᶠ n in Filter.atTop, ∀ x : T, dist (γn n x) (γ x) < ε) :
     Filter.Tendsto (fun n => γn n (t n))
       Filter.atTop (nhds (γ tlim)) := by
-  apply Metric.tendsto_atTop.2
+  apply Metric.tendsto_nhds.2
   intro ε hε
   have hhalf : 0 < ε / 2 := by positivity
   have hclose := hunif (ε / 2) hhalf
   have hmove : Filter.Tendsto (fun n => γ (t n))
       Filter.atTop (nhds (γ tlim)) := hγ.tendsto.comp ht
-  have hnear := (Metric.tendsto_atTop.1 hmove) (ε / 2) hhalf
+  have hnear := (Metric.tendsto_nhds.1 hmove) (ε / 2) hhalf
   filter_upwards [hclose, hnear] with n hn hn'
   calc
     dist (γn n (t n)) (γ tlim) ≤
