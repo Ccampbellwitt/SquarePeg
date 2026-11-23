@@ -13,6 +13,9 @@ This is conditional and does not cover all Jordan-curve points.
 
 namespace SquarePeg
 
+instance : TopologicalSpace Point :=
+  TopologicalSpace.induced (fun p : Point => (p.x, p.y)) inferInstance
+
 theorem no_square_collapse_at_uniform_chart_point
     (C : ℕ → Set Point) (region : Set Point) (p : Point)
     (a b u v : ℕ → ℝ) (L : ℝ)
