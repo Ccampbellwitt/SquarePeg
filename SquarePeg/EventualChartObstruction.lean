@@ -28,7 +28,7 @@ theorem no_eventual_squares_in_uniform_graph_chart
       vertex3 (a n) (b n) (u n) (v n) ∈ C n ∩ region)
     (hnonzero : ∀ᶠ n in Filter.atTop,
       u n ≠ 0 ∨ v n ≠ 0) : False := by
-  have hall : ∀ᶠ n in Filter.atTop, False := by
+  have hall : ∀ᶠ (_n : ℕ) in Filter.atTop, False := by
     filter_upwards [hgraph, h0, h1, h3, hnonzero]
       with n hg hzero hone hthree hnz
     exact no_square_on_small_lipschitz_graph
