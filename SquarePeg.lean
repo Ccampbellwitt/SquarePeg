@@ -15,3 +15,4 @@ import SquarePeg.CollapseDiagnostics
 import SquarePeg.ParameterBox
 import SquarePeg.SubsequenceExtraction
 import SquarePeg.ConditionalExtraction
+import SquarePeg.ClosedCurveLimit
