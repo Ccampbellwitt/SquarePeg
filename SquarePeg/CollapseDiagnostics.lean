@@ -40,19 +40,19 @@ theorem all_corners_coalesce_at_zero_side
     omega
   rcases hi with h | h | h | h
   · simp [h, hzero.1] at *
-    exact hc.1
+    simpa [corner0] using hc.1
   · have hne : i.val ≠ 0 := by omega
     simp [hne, h, hzero.2.1]
-    exact hc.2.1
+    simpa [corner1] using hc.2.1
   · have hne0 : i.val ≠ 0 := by omega
     have hne1 : i.val ≠ 1 := by omega
     simp [hne0, hne1, h, hzero.2.2.1]
-    exact hc.2.2.1
+    simpa [corner2] using hc.2.2.1
   · have hne0 : i.val ≠ 0 := by omega
     have hne1 : i.val ≠ 1 := by omega
     have hne2 : i.val ≠ 2 := by omega
     simp [hne0, hne1, hne2, hzero.2.2.2]
-    exact hc.2.2.2
+    simpa [corner3] using hc.2.2.2
 
 /-- A subsequence preserves exact square-vertex incidence. -/
 theorem subsequence_preserves_corner_incidence
