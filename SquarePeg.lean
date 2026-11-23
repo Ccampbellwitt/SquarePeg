@@ -7,3 +7,5 @@ import SquarePeg.Compactness
 import SquarePeg.Limits
 import SquarePeg.LimitBridge
 import SquarePeg.VaryingCurve
+import SquarePeg.UniformCurve
+import SquarePeg.Approximation
