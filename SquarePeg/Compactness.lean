@@ -23,8 +23,7 @@ theorem continuous_sideSq_pair :
 /-- Side vectors with a fixed squared-length lower bound form a closed set. -/
 theorem isClosed_sideSq_ge (δ : ℝ) :
     IsClosed {p : ℝ × ℝ | δ ≤ sideSq p.1 p.2} := by
-  have h := isClosed_Ici.preimage continuous_sideSq_pair
-  exact h
+  exact (isClosed_Ici : IsClosed (Set.Ici δ)).preimage continuous_sideSq_pair
 
 /-- A fixed positive squared-length lower bound excludes the zero side vector. -/
 theorem zero_not_mem_sideSq_ge (δ : ℝ) (hδ : 0 < δ) :
