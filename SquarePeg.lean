@@ -25,3 +25,5 @@ import SquarePeg.SurvivalDichotomy
 import SquarePeg.BlowupNormalization
 
 import SquarePeg.ResidualSymmetry
+
+import SquarePeg.EllipseAlgebra
