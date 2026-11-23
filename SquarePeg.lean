@@ -18,3 +18,4 @@ import SquarePeg.ConditionalExtraction
 import SquarePeg.ClosedCurveLimit
 import SquarePeg.MovingCurveExtraction
 import SquarePeg.EventualChartObstruction
+import SquarePeg.LocalCollapseLocation
