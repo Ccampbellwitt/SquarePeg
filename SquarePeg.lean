@@ -17,3 +17,4 @@ import SquarePeg.SubsequenceExtraction
 import SquarePeg.ConditionalExtraction
 import SquarePeg.ClosedCurveLimit
 import SquarePeg.MovingCurveExtraction
+import SquarePeg.EventualChartObstruction
