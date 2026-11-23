@@ -13,30 +13,32 @@ not assert compactness or regularity of the rescaled curves.
 namespace SquarePeg
 
 /-- Translate by the base vertex and divide by a positive scale. -/
-def normalizePoint (a b scale : ℝ) (p : Point) : Point :=
+noncomputable def normalizePoint (a b scale : ℝ) (p : Point) : Point :=
   ⟨(p.x - a) / scale, (p.y - b) / scale⟩
 
 theorem normalize_vertex0 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex0 a b u v) =
       vertex0 0 0 (u / scale) (v / scale) := by
-  ext <;> simp [normalizePoint, vertex0]
+  apply Point.mk.injEq.mpr
+  constructor <;> simp [normalizePoint, vertex0]
 
 theorem normalize_vertex1 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex1 a b u v) =
       vertex1 0 0 (u / scale) (v / scale) := by
-  ext <;> simp [normalizePoint, vertex1]
+  apply Point.mk.injEq.mpr
+  constructor <;> simp [normalizePoint, vertex1]
 
 theorem normalize_vertex2 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex2 a b u v) =
       vertex2 0 0 (u / scale) (v / scale) := by
-  ext <;> simp [normalizePoint, vertex2]
-  <;> ring
+  apply Point.mk.injEq.mpr
+  constructor <;> simp [normalizePoint, vertex2] <;> ring
 
 theorem normalize_vertex3 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex3 a b u v) =
       vertex3 0 0 (u / scale) (v / scale) := by
-  ext <;> simp [normalizePoint, vertex3]
-  <;> ring
+  apply Point.mk.injEq.mpr
+  constructor <;> simp [normalizePoint, vertex3] <;> ring
 
 theorem normalized_sideSq_one (u v scale : ℝ)
     (hs : scale ≠ 0) (hscale : scale ^ 2 = sideSq u v) :
