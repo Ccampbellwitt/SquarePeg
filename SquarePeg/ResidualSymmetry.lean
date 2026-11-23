@@ -12,16 +12,16 @@ for an inscribed square.
 
 namespace SquarePeg
 
-def residualAverage (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
+noncomputable def residualAverage (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
   (g₀ + g₁ + g₂ + g₃) / 4
 
-def residualOpposite₀ (g₀ g₂ : ℝ) : ℝ :=
+noncomputable def residualOpposite₀ (g₀ g₂ : ℝ) : ℝ :=
   (g₀ - g₂) / 2
 
-def residualOpposite₁ (g₁ g₃ : ℝ) : ℝ :=
+noncomputable def residualOpposite₁ (g₁ g₃ : ℝ) : ℝ :=
   (g₁ - g₃) / 2
 
-def residualAlternating (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
+noncomputable def residualAlternating (g₀ g₁ g₂ g₃ : ℝ) : ℝ :=
   (g₀ - g₁ + g₂ - g₃) / 4
 
 theorem residualAverage_rotate (g₀ g₁ g₂ g₃ : ℝ) :
