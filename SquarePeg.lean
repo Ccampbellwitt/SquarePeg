@@ -27,3 +27,5 @@ import SquarePeg.BlowupNormalization
 import SquarePeg.ResidualSymmetry
 
 import SquarePeg.EllipseAlgebra
+
+import SquarePeg.ConfigurationDefects
