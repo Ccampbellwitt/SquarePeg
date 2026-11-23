@@ -34,6 +34,7 @@ theorem no_eventual_squares_in_uniform_graph_chart
     exact no_square_on_small_lipschitz_graph
       (C n ∩ region) (a n) (b n) (u n) (v n) L
       hg hL hzero hone hthree hnz
-  exact Filter.Eventually.false_elim hall
+  obtain ⟨n, hn⟩ := hall.exists
+  exact hn
 
 end SquarePeg
