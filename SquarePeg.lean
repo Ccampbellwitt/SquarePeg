@@ -10,3 +10,4 @@ import SquarePeg.VaryingCurve
 import SquarePeg.UniformCurve
 import SquarePeg.Approximation
 import SquarePeg.LocalGraph
+import SquarePeg.BundledBridge
