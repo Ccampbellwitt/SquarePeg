@@ -11,3 +11,4 @@ import SquarePeg.UniformCurve
 import SquarePeg.Approximation
 import SquarePeg.LocalGraph
 import SquarePeg.BundledBridge
+import SquarePeg.CollapseDiagnostics
