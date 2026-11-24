@@ -27,3 +27,5 @@ import SquarePeg.BlowupNormalization
 import SquarePeg.QuantitativeStability
 
 import SquarePeg.RhombusMonodromy
+
+import SquarePeg.SignedDistanceBalance
