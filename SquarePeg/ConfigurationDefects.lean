@@ -50,22 +50,22 @@ theorem diagonalNormDiff_cyclic (x₀ y₀ x₁ y₁ x₂ y₂ x₃ y₃ : ℝ) 
 
 /-- Squared-norm identity for the perpendicular diagonal relation. -/
 theorem perpendicular_diagonals_equal_norm
-    (ax ay bx by : ℝ) (hbx : bx = -ay) (hby : by = ax) :
-    ax ^ 2 + ay ^ 2 = bx ^ 2 + by ^ 2 := by
+    (ax ay bx byCoord : ℝ) (hbx : bx = -ay) (hby : byCoord = ax) :
+    ax ^ 2 + ay ^ 2 = bx ^ 2 + byCoord ^ 2 := by
   rw [hbx, hby]
   ring
 
 /-- The perpendicular diagonal relation forces zero dot product. -/
 theorem perpendicular_diagonals_zero_dot
-    (ax ay bx by : ℝ) (hbx : bx = -ay) (hby : by = ax) :
-    ax * bx + ay * by = 0 := by
+    (ax ay bx byCoord : ℝ) (hbx : bx = -ay) (hby : byCoord = ax) :
+    ax * bx + ay * byCoord = 0 := by
   rw [hbx, hby]
   ring
 
 /-- Complex diagonal defect factorization, expressed in real coordinates. -/
-theorem diagonal_defect_factor_real (ax ay bx by : ℝ) :
-    (ax ^ 2 + ay ^ 2 - (bx ^ 2 + by ^ 2)) =
-      (ax - by) * (ax + by) + (ay + bx) * (ay - bx) := by
+theorem diagonal_defect_factor_real (ax ay bx byCoord : ℝ) :
+    (ax ^ 2 + ay ^ 2 - (bx ^ 2 + byCoord ^ 2)) =
+      (ax - byCoord) * (ax + byCoord) + (ay + bx) * (ay - bx) := by
   ring
 
 /-- A quantitative relation between an edge and the next edge's defect. -/
