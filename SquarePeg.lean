@@ -25,3 +25,5 @@ import SquarePeg.SurvivalDichotomy
 import SquarePeg.BlowupNormalization
 
 import SquarePeg.QuantitativeStability
+
+import SquarePeg.RhombusMonodromy
