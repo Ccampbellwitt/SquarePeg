@@ -29,3 +29,6 @@ import SquarePeg.QuantitativeStability
 import SquarePeg.RhombusMonodromy
 
 import SquarePeg.SignedDistanceBalance
+
+import SquarePeg.ResidualSymmetry
+import SquarePeg.EllipseAlgebra
