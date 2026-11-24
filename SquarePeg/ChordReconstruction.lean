@@ -25,20 +25,16 @@ theorem chord_angular_length_bound (r s q E : ℝ)
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr) hs) (sq_nonneg q)
   linarith
 
-theorem chord_reconstruction_scalar (a b : ℝ) :
-    (a+Real.sqrt 2*b)^2 ≤ 3*(a^2+b^2) := by
-  have hs : (Real.sqrt (2 : ℝ))^2 = 2 := Real.sq_sqrt (by norm_num)
-  calc
-    (a+Real.sqrt 2*b)^2 = 3*(a^2+b^2)-(Real.sqrt 2*a-b)^2 := by
-      ring_nf
-      rw [hs]
-      ring
-    _ ≤ _ := sub_le_self _ (sq_nonneg _)
-
 theorem chord_reconstruction_coordinate
     (a b c d : ℝ) :
     (a+c)^2+(b+d)^2 ≤ 3*(a^2+b^2+(c^2+d^2)/2) := by
   nlinarith [sq_nonneg (2*a-c), sq_nonneg (2*b-d)]
+
+theorem chord_reconstruction_from_bound
+    (a b c d E : ℝ) (h : c^2+d^2 ≤ 2*E) :
+    (a+c)^2+(b+d)^2 ≤ 3*(a^2+b^2+E) := by
+  have h' := chord_reconstruction_coordinate a b c d
+  linarith
 
 theorem chord_rectangle_side_energy (a b c d : ℝ) :
     (a-c)^2+(b-d)^2+((a+c)^2+(b+d)^2) =
