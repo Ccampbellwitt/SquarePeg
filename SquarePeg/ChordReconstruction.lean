@@ -23,18 +23,23 @@ theorem chord_angular_length_bound (r s q E : ℝ)
     (r-s)^2 ≤ 2*E := by
   have hn : 0 ≤ 2*r*s*q^2 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr) hs) (sq_nonneg q)
-  linarith
+  linarith only [h, hn]
 
 theorem chord_reconstruction_coordinate
     (a b c d : ℝ) :
     (a+c)^2+(b+d)^2 ≤ 3*(a^2+b^2+(c^2+d^2)/2) := by
-  nlinarith [sq_nonneg (2*a-c), sq_nonneg (2*b-d)]
+  calc
+    (a+c)^2+(b+d)^2 =
+        3*(a^2+b^2+(c^2+d^2)/2) -
+          ((2*a-c)^2+(2*b-d)^2)/2 := by ring
+    _ ≤ _ := sub_le_self _ (div_nonneg
+      (add_nonneg (sq_nonneg _) (sq_nonneg _)) (by norm_num))
 
 theorem chord_reconstruction_from_bound
     (a b c d E : ℝ) (h : c^2+d^2 ≤ 2*E) :
     (a+c)^2+(b+d)^2 ≤ 3*(a^2+b^2+E) := by
   have h' := chord_reconstruction_coordinate a b c d
-  linarith
+  linarith only [h, h']
 
 theorem chord_rectangle_side_energy (a b c d : ℝ) :
     (a-c)^2+(b-d)^2+((a+c)^2+(b+d)^2) =
@@ -52,6 +57,6 @@ theorem chord_rectangle_equal_sides_dot (a b c d : ℝ)
     (h : (a-c)^2+(b-d)^2=(a+c)^2+(b+d)^2) :
     a*c+b*d=0 := by
   have h' := chord_rectangle_side_difference a b c d
-  linarith
+  linarith only [h, h']
 
 end SquarePeg
