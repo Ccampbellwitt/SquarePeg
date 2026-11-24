@@ -19,22 +19,26 @@ noncomputable def normalizePoint (a b scale : ℝ) (p : Point) : Point :=
 theorem normalize_vertex0 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex0 a b u v) =
       vertex0 0 0 (u / scale) (v / scale) := by
-  congr 1 <;> simp [normalizePoint, vertex0]
+  unfold normalizePoint vertex0
+  apply congrArg₂ Point.mk <;> dsimp <;> ring
 
 theorem normalize_vertex1 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex1 a b u v) =
       vertex1 0 0 (u / scale) (v / scale) := by
-  congr 1 <;> simp [normalizePoint, vertex1] <;> ring
+  unfold normalizePoint vertex1
+  apply congrArg₂ Point.mk <;> dsimp <;> ring
 
 theorem normalize_vertex2 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex2 a b u v) =
       vertex2 0 0 (u / scale) (v / scale) := by
-  congr 1 <;> dsimp [normalizePoint, vertex2] <;> ring
+  unfold normalizePoint vertex2
+  apply congrArg₂ Point.mk <;> dsimp <;> ring
 
 theorem normalize_vertex3 (a b u v scale : ℝ) (hs : scale ≠ 0) :
     normalizePoint a b scale (vertex3 a b u v) =
       vertex3 0 0 (u / scale) (v / scale) := by
-  congr 1 <;> dsimp [normalizePoint, vertex3] <;> ring
+  unfold normalizePoint vertex3
+  apply congrArg₂ Point.mk <;> dsimp <;> ring
 
 theorem normalized_sideSq_one (u v scale : ℝ)
     (hs : scale ≠ 0) (hscale : scale ^ 2 = sideSq u v) :
