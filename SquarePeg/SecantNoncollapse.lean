@@ -2,7 +2,7 @@ import SquarePeg.DefectBridge
 
 namespace SquarePeg
 
-def secantSlope (f : ℝ → ℝ) (a b : ℝ) : ℝ :=
+noncomputable def secantSlope (f : ℝ → ℝ) (a b : ℝ) : ℝ :=
   (f b-f a)/(b-a)
 
 theorem secant_sub (F G : ℝ → ℝ) (a b : ℝ) :
