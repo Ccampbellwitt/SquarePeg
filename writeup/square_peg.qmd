@@ -28,8 +28,11 @@ format:
     number-sections: true
     number-depth: 3
     embed-resources: true
+    format-links: false
     html-math-method: mathjax
   pdf:
+    pdf-engine: xelatex
+    monofont: "DejaVu Sans Mono"
     toc: true
     number-sections: true
     toc-depth: 2

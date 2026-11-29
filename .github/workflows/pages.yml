@@ -36,6 +36,11 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
       - name: Render Quarto website
         run: quarto render website
+      - name: Render the writeup into the site
+        run: |
+          quarto render writeup/square_peg.qmd --to html
+          mkdir -p _site/writeup
+          cp writeup/square_peg.html _site/writeup/index.html
       - name: Check rendered links stay inside the published site
         run: python scripts/check_site_links.py _site
       - name: Upload Pages artifact
