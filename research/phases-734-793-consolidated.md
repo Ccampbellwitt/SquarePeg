@@ -25,3 +25,5 @@ Configuration X=S¹×int simplex³ with free cyclic relabeling; defect (P+R−Q�
 
 ## Formalization scope
 CuspIndex.lean contains nine elementary algebraic lemmas: ray contact rearrangement and positivity, defect and contact inequalities, balanced arms, middle-length lower bound, cutoff stability, and mod-2 addition. These do not formalize limits, Hardy theory, geometry, or topological degree. CI pending. No sorry or custom axioms.
+
+HairpinCusp.lean (from PR #42) adds nine further elementary algebraic lemmas for the hairpin and cusp-ray step: balance, remaining turn, contact stability, ray contact and defect, positivity, cutoff stability, defect increment and the cutoff numerator. They are algebra only, with no sorry or custom axioms.

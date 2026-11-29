@@ -50,3 +50,17 @@ import SquarePeg.ConformalNoncollapse
 import SquarePeg.TurningMeasure
 import SquarePeg.CuspIndex
 import SquarePeg.PolygonParity
+
+import SquarePeg.SignedContact
+
+import SquarePeg.ContactExistence
+
+import SquarePeg.Predecessor
+
+import SquarePeg.PredecessorConvergence
+
+import SquarePeg.HairpinCusp
+
+import SquarePeg.WidthBounds
+import SquarePeg.TwoRays
+import SquarePeg.HugelmeyerHypothesis

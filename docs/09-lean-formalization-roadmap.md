@@ -11,8 +11,13 @@
 1. Prove the square's horizontal and vertical spans are equal, including degenerate orientation cases.
 2. Define Lipschitz graphs as subsets of ℝ² and derive the width hypotheses from membership.
 3. Prove the square minimum strip width equals its side length. Then derive the beta-number lower bound.
+   - Done for the width part in `SquarePeg/WidthBounds.lean`: `square_width_ge` (width ≥ side in every direction), `side_lt_of_square_in_strip`, and the right-isosceles bounds `right_isosceles_width_ge` (side ≤ √2 · width) and `right_isosceles_far_from_level`. The beta-number corollary is still to do.
 4. Prove the two-ray exclusion with explicit case splitting and handle escape-to-infinity in normalized sequences.
+   - Two-ray exclusion done in `SquarePeg/TwoRays.lean` (`not_square_on_two_rays`, `not_three_vertices_on_line`). Escape to infinity is still to do.
 5. Audit the Round 23 centered-square argument: first verify the polar-area calculation, then the uniform noncollapsing and collapsing cases.
+
+## Named literature hypotheses
+- `SquarePeg/HugelmeyerHypothesis.lean` records Hugelmeyer's odd bad-wrapping lemma (arXiv:2301.01340, Lemma 1) as the `Prop` `HugelmeyerOddWrapping`, in fixed-gap form. It is a hypothesis, not an axiom. The nonvanishing half (`hugelmeyerLoop_ne_zero`) is proved.
 
 ## Phase 3: unresolved global proof
 - Define ordered cyclic four-point configuration space for Jordan embeddings.
