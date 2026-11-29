@@ -58,3 +58,5 @@ import SquarePeg.ContactExistence
 import SquarePeg.Predecessor
 
 import SquarePeg.PredecessorConvergence
+
+import SquarePeg.BVPotential
