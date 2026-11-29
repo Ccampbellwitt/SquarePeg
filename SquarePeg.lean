@@ -62,3 +62,5 @@ import SquarePeg.PredecessorConvergence
 import SquarePeg.BVPotential
 
 import SquarePeg.GeometricContact
+
+import SquarePeg.DefectBridge
