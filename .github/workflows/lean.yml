@@ -2,30 +2,46 @@ name: Lean formalization
 
 on:
   push:
+    branches: [main]
+    tags: ['v*']
     paths:
       - 'SquarePeg/**'
       - 'SquarePeg.lean'
       - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'lean-toolchain'
+      - 'scripts/lean/**'
       - '.github/workflows/lean.yml'
   pull_request:
     paths:
       - 'SquarePeg/**'
       - 'SquarePeg.lean'
       - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'lean-toolchain'
+      - 'scripts/lean/**'
       - '.github/workflows/lean.yml'
+  workflow_dispatch:
 
 jobs:
   lean:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Lake dependency manifest
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/lake" update
+      # lake-manifest.json is committed, so the Mathlib revision is pinned and no
+      # `lake update` runs here.
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: true
+      - name: Axiom audit and review checks
+        run: lake env lean scripts/lean/ReviewChecks.lean
+      - name: Replay SquarePeg declarations with lean4checker
+        run: |
+          git clone --depth 1 --branch v4.20.0 https://github.com/leanprover/lean4checker "$RUNNER_TEMP/lean4checker"
+          (cd "$RUNNER_TEMP/lean4checker" && lake build)
+          for f in SquarePeg/*.lean; do
+            m="SquarePeg.$(basename "$f" .lean)"
+            echo "::group::$m"
+            lake env "$RUNNER_TEMP/lean4checker/.lake/build/bin/lean4checker" "$m"
+            echo "::endgroup::"
+          done

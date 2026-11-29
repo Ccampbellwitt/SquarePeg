@@ -14,3 +14,8 @@ __pycache__/
 
 # Manim renders
 /slides/media/
+
+# Writeup renders (built in CI and attached to releases)
+/writeup/*.html
+/writeup/*.pdf
+/writeup/*_files/

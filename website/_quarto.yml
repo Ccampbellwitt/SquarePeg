@@ -37,6 +37,8 @@ website:
         text: Explorer
       - href: slides.qmd
         text: Slides
+      - href: https://jkylearmstrong.github.io/SquarePeg/writeup/
+        text: Writeup
     right:
       - icon: github
         href: https://github.com/jkylearmstrong/SquarePeg

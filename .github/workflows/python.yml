@@ -25,6 +25,9 @@ jobs:
           python -m pip install -e ".[dev,archive]"
       - name: Run pytest
         run: python -m pytest -v
+      - name: Independent review checks (docs/review-v0.0.1.md)
+        if: matrix.python-version == '3.13'
+        run: python scripts/review_checks.py
 
   slides:
     runs-on: ubuntu-latest

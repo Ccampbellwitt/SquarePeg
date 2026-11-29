@@ -1,6 +1,6 @@
 # Lean 4 formalization: phases 1–3
 
-**Status:** Candidate formalization committed for CI review; not yet independently compiled in this session. No completed proof of the general Square Peg conjecture.
+**Status:** The library compiles in CI (`.github/workflows/lean.yml`: `lake build`, an axiom audit of every `SquarePeg.*` declaration, and a `lean4checker` replay of every module); see `docs/review-v0.0.1.md`. No completed proof of the general Square Peg conjecture.
 
 ## Phase 1: foundation
 - `SquarePeg/Geometry.lean`: coordinate parametrization of oriented squares and four algebraic detector-zero identities. Each theorem contains an explicit proof script and no `sorry`.
