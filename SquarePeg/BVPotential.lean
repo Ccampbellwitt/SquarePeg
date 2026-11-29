@@ -14,7 +14,7 @@ theorem signed_contact_ratio_bound (x y m s t e : ℝ)
   have hden : 1-e^2 ≤ 1+m*s := by linarith [(abs_le.mp hms).1]
   have hnum : m*(t-s) ≤ e*|t-s| := calc
     _ ≤ |m*(t-s)| := le_abs_self _
-    _ = |m|*|t-s| := abs_mul _ _
+    _ = |m| * |t-s| := abs_mul _ _
     _ ≤ _ := mul_le_mul_of_nonneg_right hm (abs_nonneg _)
   by_cases hxy : x ≤ y
   · have hh : 0 ≤ (e/(1-e^2))*|t-s| := by positivity
