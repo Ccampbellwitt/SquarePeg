@@ -1,0 +1,9 @@
+.status-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.6rem; font-size: 0.8rem; font-weight: 600; color: #fff; }
+.status-lean { background: #1E6BD6; }
+.status-computational { background: #2e7d32; }
+.status-numerical { background: #6d4c41; }
+.status-conditional { background: #b26a00; }
+.status-open { background: #b00020; }
+.result-card { border: 1px solid rgba(128,128,128,0.35); border-radius: 0.5rem; padding: 0.8rem 1rem; margin-bottom: 1rem; }
+.result-card h4 { margin-top: 0; }
+.slide-thumb { width: 100%; border: 1px solid rgba(128,128,128,0.35); border-radius: 0.3rem; }

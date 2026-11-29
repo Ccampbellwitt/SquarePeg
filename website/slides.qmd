@@ -1,0 +1,37 @@
+---
+title: "Slides"
+subtitle: "A Manim deck computed live from the package"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+exec(open("_common.py").read())
+import re
+from pathlib import Path
+from IPython.display import Markdown
+
+script = (ROOT / "slides" / "SCRIPT.md").read_text(encoding="utf-8")
+scenes = re.findall(r"^\d+\. `(\w+Scene)`: (.*)$", script, re.M)
+```
+
+The deck lives in [`slides/`](https://github.com/jkylearmstrong/SquarePeg/tree/main/slides):
+`square_peg_deck.py` draws the scenes, `deck_content.py` computes every number from
+`square_peg`, and [`SCRIPT.md`](https://github.com/jkylearmstrong/SquarePeg/blob/main/slides/SCRIPT.md)
+is the speaker script. `tests/test_slides.py` checks the numbers and the scene order, and
+builds every scene when Manim is installed.
+
+```bash
+pip install -e ".[manim]"
+manim -qh slides/square_peg_deck.py -a
+```
+
+```{python}
+#| echo: false
+parts = []
+for i, (name, desc) in enumerate(scenes, 1):
+    still = Path("assets/slides") / f"{name}.png"
+    img = f"\n\n![]({still.as_posix()}){{.slide-thumb fig-alt=\"{name}\"}}" if still.exists() else ""
+    parts.append(f"### {i}. {name}\n\n{desc}{img}\n")
+Markdown("\n".join(parts))
+```

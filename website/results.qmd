@@ -1,0 +1,44 @@
+---
+title: "Results"
+subtitle: "Every tracked result, its status, and where it is checked"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+exec(open("_common.py").read())
+from collections import Counter
+from IPython.display import HTML, Markdown
+from square_peg import registry
+
+data = registry.load()
+results = data["results"]
+counts = Counter(e["status"] for e in results)
+```
+
+The registry is [`data/results.yml`](https://github.com/jkylearmstrong/SquarePeg/blob/main/data/results.yml).
+`tests/test_registry.py` checks that every Lean declaration, Python object and file it
+names exists, and the links below point at the current line of each declaration.
+
+```{python}
+#| echo: false
+Markdown(" · ".join(f'<span class="status-badge status-{k}">{v}</span> {counts.get(k, 0)}' for k, v in registry.STATUSES.items() if counts.get(k)))
+```
+
+```{python}
+#| echo: false
+import html
+cards = []
+order = list(registry.STATUSES)
+for e in sorted(results, key=lambda e: order.index(e["status"])):
+    links = registry.links(e, data)
+    def fmt(kind):
+        return ", ".join(f'<a href="{l.url}"><code>{html.escape(l.label)}</code></a>' for l in links[kind]) or "—"
+    cards.append(f"""
+<div class="result-card">
+<h4>{html.escape(e['title'])} <span class="status-badge status-{e['status']}">{registry.STATUSES[e['status']]}</span></h4>
+<p>{html.escape(e['statement'])}</p>
+<p><b>Lean:</b> {fmt('lean')}<br><b>Python:</b> {fmt('python')}<br><b>Source:</b> {fmt('source')}</p>
+</div>""")
+HTML("\n".join(cards))
+```

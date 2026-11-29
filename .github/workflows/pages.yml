@@ -1,0 +1,57 @@
+name: Deploy Quarto site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Manim system libraries
+        run: sudo apt-get update && sudo apt-get install -y libpango1.0-dev ffmpeg
+      - name: Install package, site and Manim dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,site,manim]"
+      - name: Render slide stills
+        run: manim -s -ql --media_dir slides/media slides/square_peg_deck.py -a
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render Quarto website
+        run: quarto render website
+      - name: Check rendered links stay inside the published site
+        run: python scripts/check_site_links.py _site
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

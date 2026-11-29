@@ -1,0 +1,82 @@
+---
+title: "Verifiers"
+subtitle: "Exact computations with the square_peg package, executed when the site is built"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+exec(open("_common.py").read())
+```
+
+All numbers on this page are recomputed from the package each time the site builds. The
+same checks run in `pytest`.
+
+## Inscribed squares of triangles
+
+```{python}
+from square_peg import P, enumerate_squares
+
+for name, tri in [("acute", [P(0, 0), P(4, 0), P(2, 3)]), ("obtuse", [P(0, 0), P(6, 0), P(1, 1)])]:
+    s = enumerate_squares(tri)
+    print(f"{name}: {len(s.squares)} squares, side^2 =", sorted(str(q.side_sq) for q in s.squares))
+```
+
+```{python}
+#| echo: false
+#| fig-cap: "Every inscribed square of an acute and an obtuse triangle, found exactly."
+import matplotlib.pyplot as plt
+import deck_content as dc
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.2))
+for ax, t in zip(axes, dc.triangle_data()):
+    xs, ys = zip(*(t.polygon + t.polygon[:1]))
+    ax.plot(xs, ys, color="#1E6BD6", lw=2)
+    for sq, c in zip(t.squares, ("#e0a800", "#2e7d32", "#c62828")):
+        qx, qy = zip(*(sq + sq[:1]))
+        ax.plot(qx, qy, color=c)
+    ax.set_aspect("equal"); ax.axis("off"); ax.set_title(f"{t.name}: {len(t.squares)}")
+plt.show()
+```
+
+## Long-arc cancellation
+
+Recovered certificate: [`square_peg_long_arc_certificate.py`](https://github.com/jkylearmstrong/SquarePeg/blob/main/archive/recovered/square_peg_long_arc_certificate.py).
+
+```{python}
+from square_peg import certificates as cert
+
+for case in cert.long_arc_cases():
+    s = cert.long_arc_search(case.vertices)
+    print(f"{case.title:34s} squares={len(s.squares)} indices={s.indices} total={s.signed_total}")
+```
+
+## Two-point winding on the needle triangle
+
+Recovered notes: [Rounds 370–373](https://github.com/jkylearmstrong/SquarePeg/blob/main/archive/recovered/square_peg_round370_373_relative_defects.md).
+
+```{python}
+for delta, w, knots in cert.needle_transition():
+    print(f"delta={str(delta):7s} winding={w} exact knots={knots}")
+for lo, hi, deg in cert.certified_degree_changes():
+    print(f"certified 2D degree on {lo} < delta < {hi}: {deg}")
+```
+
+```{python}
+for d in cert.corner_degrees():
+    print(f"{d['name']:18s} delta={str(d['delta']):9s} local={[x['local_degree'] for x in d['local']]} total={d['global_degree']}")
+```
+
+## The recovered scripts
+
+```{python}
+#| echo: false
+from IPython.display import Markdown
+from square_peg.archive import SCRIPTS
+rows = [f"| [`{s.name}`]({REPO}/blob/main/archive/recovered/{s.name}) | {s.rounds} | {s.summary} | {s.kind} | "
+        + (f"needs unrecovered `{s.missing}`" if s.missing else "runs in CI") + " |" for s in SCRIPTS]
+Markdown("| Script | Rounds | What it checks | Kind | Status |\n|:--|:--|:--|:--|:--|\n" + "\n".join(rows))
+```
+
+`tests/test_archive_scripts.py` runs every script that can run, unmodified, with outputs
+redirected away from the original `/mnt/data` sandbox path.
