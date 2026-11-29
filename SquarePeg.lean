@@ -34,3 +34,5 @@ import SquarePeg.ResidualSymmetry
 import SquarePeg.EllipseAlgebra
 
 import SquarePeg.ConfigurationDefects
+
+import SquarePeg.ChordReconstruction
