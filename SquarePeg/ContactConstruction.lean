@@ -1,0 +1,65 @@
+import SquarePeg.ContactContinuity
+import SquarePeg.LocalCutoff
+
+namespace SquarePeg
+
+theorem contact_fixed_point_all (T : ℝ → ℝ) (c : ℝ)
+    (hc : 0 ≤ c) (hc1 : c < 1) (hcont : Continuous T)
+    (hLip : ∀ x y, |T x-T y| ≤ c*|x-y|) :
+    ∃ l, T l=l := by
+  rcases lt_trichotomy (T 0) 0 with h | h | h
+  · let S : ℝ → ℝ := fun x => -T (-x)
+    have hs : Continuous S := (hcont.comp continuous_neg).neg
+    have hs0 : 0 < S 0 := by simpa [S] using neg_pos.mpr h
+    have hsl : ∀ x y, |S x-S y| ≤ c*|x-y| := by
+      intro x y
+      have hh := hLip (-x) (-y)
+      rw [show -x - -y = -(x-y) by ring, abs_neg] at hh
+      dsimp [S]
+      rw [show -T (-x) - -T (-y) = -(T (-x)-T (-y)) by ring, abs_neg]
+      exact hh
+    obtain ⟨l,hl,_⟩ := contact_positive_fixed_point S c hc hc1 hs0 hs hsl
+    refine ⟨-l,?_⟩
+    change -T (-l)=l at hl
+    linarith
+  · exact ⟨0,h⟩
+  · obtain ⟨l,hl,_⟩ := contact_positive_fixed_point T c hc hc1 h hcont hLip
+    exact ⟨l,hl⟩
+
+theorem contact_function_exists (f g : ℝ → ℝ) (e : ℝ)
+    (he : 0 ≤ e) (he1 : e < 1)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hfg : f 0=g 0) (hsep : ∀ x, 0 < x → g x < f x) :
+    ∃ L : ℝ → ℝ, Continuous L ∧ L 0=0 ∧
+      (∀ x, 0 < x → 0 < L x) ∧
+      (∀ x, contactOperator f g x (L x)=L x) := by
+  have he2 : e*e < 1 := by
+    nlinarith [mul_pos (sub_pos.mpr he1) (show 0 < 1+e by linarith)]
+  have hLip : ∀ a l k, |contactOperator f g a l-contactOperator f g a k| ≤
+      (e*e)*|l-k| := fun a l k => contactOperator_bound f g a l k e e he hf hg
+  have ht : ∀ a, Continuous (contactOperator f g a) := by
+    intro a
+    exact (show LipschitzWith ⟨e*e,mul_nonneg he he⟩ (contactOperator f g a) from by
+      apply LipschitzWith.of_dist_le_mul
+      intro l k
+      simpa [Real.dist_eq] using hLip a l k).continuous
+  have hex : ∀ a, ∃ l, contactOperator f g a l=l := fun a =>
+    contact_fixed_point_all _ _ (mul_nonneg he he) he2 (ht a) (hLip a)
+  choose L hL using hex
+  refine ⟨L,contact_continuous f g L e he he1 hf hg hL,?_,?_,hL⟩
+  · have hz : contactOperator f g 0 0=0 := by simp [contactOperator,hfg]
+    have hh := hLip 0 (L 0) 0
+    rw [hL 0,hz,sub_zero,sub_zero] at hh
+    have hnon := abs_nonneg (L 0)
+    have hprod := mul_nonneg (sub_nonneg.mpr he2.le) hnon
+    by_contra hn
+    have hstrict := mul_pos (sub_pos.mpr he2) (abs_pos.mpr hn)
+    nlinarith only [hh,hstrict]
+  · intro a ha
+    have hz : 0 < contactOperator f g a 0 := by
+      simpa [contactOperator] using sub_pos.mpr (hsep a ha)
+    exact (contact_fixed_point_bounds _ _ _ (mul_nonneg he he) he2 hz
+      (hLip a) (hL a)).1
+
+end SquarePeg
