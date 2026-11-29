@@ -42,3 +42,5 @@ import SquarePeg.BoundedTurning
 import SquarePeg.ArcDistortion
 
 import SquarePeg.CuspCancellation
+
+import SquarePeg.CuspAlignment
