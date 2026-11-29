@@ -66,3 +66,7 @@ import SquarePeg.GeometricContact
 import SquarePeg.DefectBridge
 
 import SquarePeg.PositiveCutoff
+
+import SquarePeg.SecantNoncollapse
+
+import SquarePeg.LocalCutoff
