@@ -52,3 +52,5 @@ import SquarePeg.CuspIndex
 import SquarePeg.PolygonParity
 
 import SquarePeg.SignedContact
+
+import SquarePeg.ContactExistence
