@@ -31,10 +31,17 @@ theorem cusp_square_components (l d k h : ℝ)
       _ = (d*h)^2 := by rw [hp]
       _ = _ := by ring
   have h2 := congrArg (fun x : ℝ => l^2*x) he
-  have h3 : (l^2+d^2)*(l^2-h^2)=0 := by nlinarith only [h1,h2]
+  change l^2*(l^2+d^2) = l^2*(k^2+h^2) at h2
+  have h3 : (l^2+d^2)*(l^2-h^2)=0 := by
+    calc
+      _ = l^2*(l^2+d^2) - l^2*(k^2+h^2) + (l^2*k^2-d^2*h^2) := by ring
+      _ = 0 := by rw [h2, h1]; ring
   have h4 : 0 < l^2+d^2 := by positivity
   have h5 := (mul_eq_zero.mp h3).resolve_left (ne_of_gt h4)
-  have h6 : h = l := by nlinarith only [h5,hl,hh]
+  have hf : (l-h)*(l+h)=0 := by nlinarith only [h5]
+  have hs : l+h ≠ 0 := ne_of_gt (add_pos hl hh)
+  have hz := (mul_eq_zero.mp hf).resolve_right hs
+  linarith only [hz]
   subst h
   constructor
   · rfl
@@ -60,7 +67,7 @@ theorem cusp_relative_growth (H l e M D : ℝ)
     (hM : 0 ≤ M) (hk : 0 < 1-e^2)
     (hw : (1-e^2)*l ≤ H)
     (hd : |D| ≤ M*e*l^2) :
-    |D|*(1-e^2) ≤ M*e*l*H := by
+    |D| * (1-e^2) ≤ M*e*l*H := by
   have h1 := mul_le_mul_of_nonneg_right hd (le_of_lt hk)
   have h2 := mul_le_mul_of_nonneg_left hw (show 0 ≤ M*e*l by positivity)
   nlinarith only [h1,h2]
