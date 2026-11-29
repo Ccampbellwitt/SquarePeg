@@ -1,0 +1,193 @@
+# Traceability registry for the SquarePeg project.
+#
+#   research result -> Lean 4 declaration -> Python implementation / check -> slide
+#
+# status is one of:
+#   lean          proved in Lean 4 (sorry-free; see tests/test_lean_sources.py)
+#   computational exact rational check of specific examples (not a general proof)
+#   numerical     floating-point / mpmath experiment in archive/recovered
+#   conditional   argument that depends on a stated hypothesis
+#   open          a proof obligation that is not established
+#
+# Used by website/results.qmd, slides/deck_content.py and tests/test_registry.py.
+# Run `python scripts/sync_results.py` after editing Lean or Python sources; it
+# checks every symbol exists and rewrites line anchors in the source URLs.
+
+repo: https://github.com/jkylearmstrong/SquarePeg
+branch: main
+
+results:
+  - id: square_detector
+    title: "Algebraic square detector"
+    statement: "The four corners vertex0..vertex3 of a parametrized square (a, b, u, v) satisfy the four linear detector equations Ax = Ay = Bx = By = 0."
+    status: lean
+    lean:
+      - {file: SquarePeg/Geometry.lean, symbol: square_detector_Ax_zero}
+      - {file: SquarePeg/Geometry.lean, symbol: square_detector_Ay_zero}
+      - {file: SquarePeg/Geometry.lean, symbol: square_detector_Bx_zero}
+      - {file: SquarePeg/Geometry.lean, symbol: square_detector_By_zero}
+    python:
+      - square_peg.detector.detector
+      - square_peg.detector.corners
+    tests: [tests/test_detector.py]
+    source: docs/01-square-detectors.md
+    slide: DetectorScene
+
+  - id: side_length_nondegeneracy
+    title: "Side length controls degeneracy"
+    statement: "Every side of a parametrized square has squared length sideSq u v = u^2 + v^2, both diagonals have 2 sideSq, and sideSq = 0 exactly when the side vector is zero, i.e. all four corners coincide."
+    status: lean
+    lean:
+      - {file: SquarePeg/SideLength.lean, symbol: side01_sq}
+      - {file: SquarePeg/SideLength.lean, symbol: diagonal02_sq}
+      - {file: SquarePeg/SideLength.lean, symbol: sideSq_eq_zero_iff}
+    python:
+      - square_peg.detector.side_sq
+      - square_peg.detector.dist_sq
+    tests: [tests/test_detector.py]
+    source: docs/02-local-geometry-and-compactness.md
+    slide: DetectorScene
+
+  - id: survival_or_collapse
+    title: "Survival-or-collapse dichotomy"
+    statement: "A bounded sequence of square parameters has a convergent subsequence whose limit is either a nondegenerate square or a total collapse with all four corners at one point."
+    status: lean
+    lean:
+      - {file: SquarePeg/SurvivalDichotomy.lean, symbol: parameterBox_survival_or_collapse}
+      - {file: SquarePeg/SurvivalDichotomy.lean, symbol: parameterBox_survival_or_coalescence}
+    python: []
+    tests: []
+    source: docs/02-local-geometry-and-compactness.md
+    slide: ZeroSizeCollapseScene
+
+  - id: noncollapsed_limit
+    title: "A uniform size bound gives a square in the limit"
+    statement: "Convergent squares on a fixed closed curve with side^2 bounded below by delta > 0 converge to a nondegenerate square on that curve."
+    status: lean
+    lean:
+      - {file: SquarePeg/LimitBridge.lean, symbol: noncollapsed_square_limit}
+      - {file: SquarePeg/Limits.lean, symbol: sideSq_pos_of_tendsto_lower_bound}
+    python: []
+    tests: []
+    source: docs/02-local-geometry-and-compactness.md
+    slide: ZeroSizeCollapseScene
+
+  - id: polygon_squares
+    title: "Exact inscribed squares of rational polygons"
+    statement: "For a rational polygon, every inscribed square with corners met in counterclockwise order is a rational solution of a 4x4 linear system on some cell of four edges; solving every cell finds them all exactly. An acute triangle has 3, an obtuse triangle 1."
+    status: computational
+    lean: []
+    python:
+      - square_peg.squares.enumerate_squares
+      - square_peg.squares.inscribed_squares
+    tests: [tests/test_squares.py]
+    source: docs/05-computational-investigations.md
+    slide: TriangleSquaresScene
+
+  - id: long_arc_cancellation
+    title: "Long-arc index cancellation"
+    statement: "On straight-ended polygonal detours of a vertical line, the transverse inscribed squares carry local indices that cancel exactly (2 squares with indices +1, -1; or 4 with +1, -1, +1, -1)."
+    status: computational
+    lean: []
+    python:
+      - square_peg.certificates.long_arc_cases
+      - square_peg.certificates.long_arc_search
+    tests: [tests/test_certificates.py]
+    source: archive/recovered/square_peg_long_arc_certificate.py
+    slide: LongArcCancellationScene
+
+  - id: corner_local_degrees
+    title: "Local corner degrees of the two-point map"
+    statement: "For a convex rational triangle and small chord scale delta, the exact winding of G(t, delta) splits into local degrees at the three corners that sum to the global winding (all zero for the ordinary and needle triangles)."
+    status: computational
+    lean: []
+    python:
+      - square_peg.winding.corner_decomposition
+      - square_peg.certificates.corner_degrees
+    tests: [tests/test_certificates.py]
+    source: archive/recovered/square_peg_round370_372_local_charge.md
+    slide: NeedleTransitionScene
+
+  - id: needle_scale_transition
+    title: "Exact degree change on a needle triangle"
+    statement: "For the needle triangle (0,0),(2,0),(1999/1000,1/1000) the two-point winding is 2 at delta=1/1000, 1 at 1/2000 and 0 at 1/3000, certifying a 2D degree of -1 on each strip between those scales."
+    status: computational
+    lean: []
+    python:
+      - square_peg.winding.two_point_winding
+      - square_peg.certificates.relative_winding_rows
+      - square_peg.certificates.certified_degree_changes
+    tests: [tests/test_certificates.py]
+    source: archive/recovered/square_peg_round370_373_relative_defects.md
+    slide: NeedleTransitionScene
+
+  - id: hugelmeyer_odd_wrapping
+    title: "Localized defect theorem (conditional)"
+    statement: "If the curve is square-free, the local collar windings are independent of delta and sum to an odd integer. Oddness is Hugelmeyer's bad-wrapping lemma (arXiv:2301.01340, Lemma 1). Lean records it as the Prop HugelmeyerOddWrapping (a hypothesis, not an axiom) and proves only that the fixed-gap loop never vanishes."
+    status: conditional
+    lean:
+      - {file: SquarePeg/HugelmeyerHypothesis.lean, symbol: HugelmeyerOddWrapping}
+      - {file: SquarePeg/HugelmeyerHypothesis.lean, symbol: hugelmeyerLoop_ne_zero}
+    python:
+      - square_peg.winding.corner_decomposition
+    tests: []
+    source: archive/recovered/square_peg_round370_373_relative_defects.md
+    slide: ZeroSizeCollapseScene
+
+  - id: width_bounds
+    title: "Square and right-isosceles width bounds"
+    statement: "In every unit direction a square's vertices spread at least its side length, so a square inside an open strip of width w has side < w; three vertices of a right isosceles triangle with legs s spread at least s/sqrt(2)."
+    status: lean
+    lean:
+      - {file: SquarePeg/WidthBounds.lean, symbol: square_width_ge}
+      - {file: SquarePeg/WidthBounds.lean, symbol: side_lt_of_square_in_strip}
+      - {file: SquarePeg/WidthBounds.lean, symbol: right_isosceles_width_ge}
+      - {file: SquarePeg/WidthBounds.lean, symbol: right_isosceles_far_from_level}
+    python: []
+    tests: []
+    source: docs/02-local-geometry-and-compactness.md
+    slide: DetectorScene
+
+  - id: two_rays
+    title: "Two-ray lemma"
+    statement: "No nondegenerate square has all four vertices on the union of two closed rays from one point in non-parallel directions, and no line contains three vertices of a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/TwoRays.lean, symbol: not_square_on_two_rays}
+      - {file: SquarePeg/TwoRays.lean, symbol: not_three_vertices_on_line}
+    python: []
+    tests: []
+    source: docs/03-singular-models.md
+    slide: ZeroSizeCollapseScene
+
+  - id: bv_potential
+    title: "Bounded-variation potential obstruction"
+    statement: "If positive widths w_n satisfy w_n <= w_(n+1) (1 + C |Delta(u_n - v_n)|) for bounded monotone u, v, then w_n cannot tend to 0 (the abstract step of the FTC cusp cutoff argument)."
+    status: lean
+    lean:
+      - {file: SquarePeg/BVPotential.lean, symbol: signed_contact_ratio_bound}
+      - {file: SquarePeg/BVPotential.lean, symbol: bv_potential_noncollapse}
+    python: []
+    tests: []
+    source: research/final-ftc-manuscript.md
+    slide: ZeroSizeCollapseScene
+
+  - id: ftc_with_cusps
+    title: "Finite total curvature with cusps (candidate, unreviewed)"
+    statement: "Candidate paper proof that every Jordan curve of finite total curvature, cusps allowed, inscribes a square. Without cusps this is Theorem 32 of Cantarella-Denne-McCleary (arXiv:1402.6174, Appendix A); the new part is the cusp analysis (manuscript Sections 2, 4 and 5), which has not been refereed. Lean covers its algebra only."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/final-ftc-manuscript.md
+    slide: ZeroSizeCollapseScene
+
+  - id: zero_size_collapse
+    title: "Zero-size collapse (open)"
+    statement: "No universal positive lower bound on square size is known along approximations of an arbitrary Jordan curve; ruling out total collapse is the main open obligation."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: docs/06-open-problems.md
+    slide: ZeroSizeCollapseScene

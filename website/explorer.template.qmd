@@ -1,0 +1,249 @@
+---
+title: "Interactive Explorer"
+subtitle: "Draw a polygon and see every inscribed square, computed exactly in your browser"
+filters:
+  - shinylive
+---
+
+This page runs **Shinylive for Python** in your browser (Pyodide/WebAssembly). The app
+imports the same `square_peg` modules as the Python package; they are embedded when the
+site is built, so the Explorer and the tests always agree. Coordinates are exact
+fractions, so `1/3` means one third.
+
+- **Squares** tab: click the plot to add vertices, or pick a preset. Each inscribed square
+  is drawn green (index +1), red (index −1) or grey (a corner sits on a polygon vertex).
+- **Two-point winding** tab: for a convex polygon, the loop $t \mapsto G(t,\delta)$ and
+  its exact winding number about the origin.
+
+```{shinylive-python}
+#| standalone: true
+#| viewerHeight: 860
+
+from fractions import Fraction
+
+import matplotlib.pyplot as plt
+from shiny import App, reactive, render, ui
+
+from square_peg import enumerate_squares, is_simple_polygon, two_point_winding
+from square_peg.geometry import ensure_ccw, orient
+from square_peg.winding import knotted_loop
+
+PRESETS = {
+    "acute": ("Acute triangle (3 squares)", "0,0; 4,0; 2,3"),
+    "obtuse": ("Obtuse triangle (1 square)", "0,0; 6,0; 1,1"),
+    "right": ("Right isosceles triangle", "0,0; 4,0; 0,4"),
+    "needle": ("Needle triangle (Round 370)", "0,0; 2,0; 1999/1000,1/1000"),
+    "pentagon": ("Irregular pentagon", "0,0; 5,0; 6,3; 2,5; -1,2"),
+    "chevron": ("Non-convex chevron", "0,0; 6,0; 6,4; 3,2; 0,4"),
+    "kite": ("Kite", "0,0; 3,-1; 7,0; 3,1"),
+}
+
+GREEN, RED, GREY, BLUE = "#2e7d32", "#c62828", "#757575", "#1E6BD6"
+
+
+def parse(text):
+    pts = []
+    for chunk in text.replace("\n", ";").split(";"):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        x, y = chunk.split(",")
+        pts.append((Fraction(x.strip()), Fraction(y.strip())))
+    return pts
+
+
+def fmt(q):
+    return str(q.numerator) if q.denominator == 1 else f"{q.numerator}/{q.denominator}"
+
+
+def fmt_pts(pts):
+    return "; ".join(f"{fmt(x)},{fmt(y)}" for x, y in pts)
+
+
+def is_convex(poly):
+    n = len(poly)
+    return all(orient(poly[i], poly[(i + 1) % n], poly[(i + 2) % n]) > 0 for i in range(n))
+
+
+app_ui = ui.page_sidebar(
+    ui.sidebar(
+        ui.input_select("preset", "Preset", {k: v[0] for k, v in PRESETS.items()}, selected="acute"),
+        ui.input_text_area("verts", "Vertices (x,y; x,y; ...)", value=PRESETS["acute"][1], rows=4),
+        ui.input_action_button("clear", "Clear (then click the plot)"),
+        ui.input_checkbox("snap", "Snap clicks to a 1/2 grid", value=True),
+        ui.hr(),
+        ui.input_numeric("delta_den", "Two-point winding: delta = 1/N, N =", value=20, min=2, max=100000),
+        width=330,
+    ),
+    ui.navset_tab(
+        ui.nav_panel(
+            "Squares",
+            ui.output_ui("square_summary"),
+            ui.output_plot("square_plot", click=True, height="480px"),
+            ui.output_ui("square_table"),
+        ),
+        ui.nav_panel(
+            "Two-point winding",
+            ui.output_ui("winding_summary"),
+            ui.output_plot("winding_plot", height="480px"),
+        ),
+    ),
+    title="Square Peg Explorer",
+)
+
+
+def server(input, output, session):
+    @reactive.effect
+    @reactive.event(input.preset)
+    def _load_preset():
+        ui.update_text_area("verts", value=PRESETS[input.preset()][1])
+
+    @reactive.effect
+    @reactive.event(input.clear)
+    def _clear():
+        ui.update_text_area("verts", value="")
+
+    @reactive.effect
+    @reactive.event(input.square_plot_click)
+    def _add_point():
+        click = input.square_plot_click()
+        if not click:
+            return
+        x, y = click["x"], click["y"]
+        if input.snap():
+            p = (Fraction(round(2 * x), 2), Fraction(round(2 * y), 2))
+        else:
+            p = (Fraction(x).limit_denominator(100), Fraction(y).limit_denominator(100))
+        try:
+            pts = parse(input.verts())
+        except Exception:
+            pts = []
+        if p not in pts:
+            pts.append(p)
+        ui.update_text_area("verts", value=fmt_pts(pts))
+
+    @reactive.calc
+    def polygon():
+        try:
+            return parse(input.verts())
+        except Exception:
+            return None
+
+    @reactive.calc
+    def search():
+        poly = polygon()
+        if not poly or len(poly) < 3 or not is_simple_polygon(poly):
+            return None
+        return enumerate_squares(poly)
+
+    @render.ui
+    def square_summary():
+        poly = polygon()
+        if poly is None:
+            return ui.p("Could not read the vertices. Use x,y pairs separated by semicolons.")
+        if len(poly) < 3:
+            return ui.p(f"{len(poly)} vertices so far: click the plot to add more.")
+        if not is_simple_polygon(poly):
+            return ui.p("The polygon crosses itself, so it is not a Jordan curve.", style="color:#c62828")
+        s = search()
+        idx = [i for i in s.indices if i is not None]
+        msg = f"{len(s.squares)} inscribed square(s) from {s.cells} edge cells"
+        if idx:
+            msg += f"; transverse indices sum to {sum(idx)}"
+        if s.degenerate_cells:
+            msg += f"; {s.degenerate_cells} degenerate cell(s) may hold a sliding family"
+        return ui.p(msg + ".")
+
+    @render.plot
+    def square_plot():
+        fig, ax = plt.subplots(figsize=(7, 5))
+        poly = polygon() or []
+        ax.set_aspect("equal")
+        ax.grid(alpha=0.25)
+        if poly:
+            xs = [float(p[0]) for p in poly]
+            ys = [float(p[1]) for p in poly]
+            closed = len(poly) >= 3
+            ax.plot(xs + ([xs[0]] if closed else []), ys + ([ys[0]] if closed else []), "-o", color=BLUE, lw=2, ms=4)
+        s = search()
+        if s:
+            for sq in s.squares:
+                color = GREY if sq.index is None else (GREEN if sq.index > 0 else RED)
+                qx = [float(p[0]) for p in sq.points] + [float(sq.points[0][0])]
+                qy = [float(p[1]) for p in sq.points] + [float(sq.points[0][1])]
+                ax.plot(qx, qy, color=color, lw=1.6)
+                ax.fill(qx, qy, color=color, alpha=0.08)
+        if not poly:
+            ax.set_xlim(-1, 7)
+            ax.set_ylim(-1, 5)
+        return fig
+
+    @render.ui
+    def square_table():
+        s = search()
+        if not s or not s.squares:
+            return None
+        head = ui.tags.tr(*[ui.tags.th(h) for h in ("side²", "side ≈", "index", "corners")])
+        body = []
+        for sq in sorted(s.squares, key=lambda q: -q.side_sq):
+            body.append(ui.tags.tr(
+                ui.tags.td(fmt(sq.side_sq)),
+                ui.tags.td(f"{float(sq.side_sq) ** 0.5:.5f}"),
+                ui.tags.td("vertex" if sq.index is None else f"{sq.index:+d}"),
+                ui.tags.td("  ".join(f"({fmt(x)}, {fmt(y)})" for x, y in sq.points)),
+            ))
+        return ui.tags.table(ui.tags.thead(head), ui.tags.tbody(*body), class_="table table-sm")
+
+    @reactive.calc
+    def winding():
+        poly = polygon()
+        if not poly or len(poly) < 3 or not is_simple_polygon(poly):
+            return None, "Enter a simple polygon first."
+        poly = ensure_ccw(poly)
+        if not is_convex(poly):
+            return None, "The exact two-point winding here needs a strictly convex polygon."
+        n = input.delta_den() or 20
+        delta = Fraction(1, max(2, int(n)))
+        try:
+            w = two_point_winding(poly, delta)
+        except ValueError as exc:
+            return None, f"G passes through the origin at delta = {fmt(delta)} (a square on this chord scale): {exc}"
+        return (poly, delta, w), None
+
+    @render.ui
+    def winding_summary():
+        data, err = winding()
+        if err:
+            return ui.p(err)
+        _, delta, w = data
+        return ui.p(f"delta = {fmt(delta)}: winding {w.degree}, {w.segments} exact affine pieces, ray slope {fmt(w.ray_slope)}.")
+
+    @render.plot
+    def winding_plot():
+        fig, ax = plt.subplots(figsize=(7, 5))
+        data, err = winding()
+        if data:
+            poly, delta, _ = data
+            _, pts = knotted_loop(poly, delta)
+            ax.plot([float(p[0]) for p in pts], [float(p[1]) for p in pts], color=GREEN, lw=1.5)
+            ax.plot([0], [0], "o", color=RED)
+            ax.axhline(0, color=GREY, lw=0.6)
+            ax.axvline(0, color=GREY, lw=0.6)
+            ax.set_xlabel("f(c)")
+            ax.set_ylabel("f(d)")
+            ax.set_title("t ↦ G(t, δ)")
+        return fig
+
+
+app = App(app_ui, server)
+
+## @@SQUARE_PEG_MODULES@@
+```
+
+The full local package also runs from the command line:
+
+```bash
+pip install -e .
+square-peg squares 0,0 4,0 2,3
+square-peg winding 1/1000 0,0 2,0 1999/1000,1/1000
+```

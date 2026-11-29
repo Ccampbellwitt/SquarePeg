@@ -1,0 +1,359 @@
+---
+title: "Square Pegs, Zero-Size Collapse, and What Survives the Limit"
+subtitle: "Lean 4 Formalizations, Exact Computations, and an Audit of the SquarePeg Research Archive (v0.0.1)"
+author:
+  - name: J Kyle Armstrong, PhD
+    orcid: 0000-0002-4269-0121
+    affiliation: Lewis Katz School of Medicine at Temple University Center for Biostatistics & Epidemiology
+    roles: [methodology, software, visualization]
+date: today
+date-format: medium
+fontsize: 10pt
+bibliography: bib.bib
+abstract: |
+  The Square Peg (Toeplitz) problem asks whether every Jordan curve in the plane contains the four vertices of a nondegenerate square. It is open in general. This writeup accompanies release v0.0.1 of the SquarePeg repository, a fork of Ccampbellwitt/SquarePeg, and describes what the repository does and does not establish. A Lean 4 library (v4.20.0, Mathlib v4.20.0; 51 modules, sorry-free, with every declaration checked to depend only on the three standard axioms) proves the algebraic and compactness layer of the limit argument: the square detector, side-length nondegeneracy, the survival-or-collapse dichotomy for bounded square parameters, local graph obstructions, width bounds and the two-ray lemma, together with the algebra of a candidate proof for curves of finite total curvature with cusps. A Python package (`square_peg`) computes inscribed squares of rational polygons and two-point-map windings exactly. The central obstruction, zero-size collapse of squares along approximations, is stated precisely and remains open. The candidate finite-total-curvature argument reduces, away from cusps, to Theorem 32 of Cantarella, Denne and McCleary; its cusp analysis is new to this archive and has not been refereed. Source: <https://github.com/jkylearmstrong/SquarePeg>.
+execute:
+  echo: true
+format:
+  html:
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Show code"
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    toc-location: left
+    toc-expand: true
+    number-sections: true
+    number-depth: 3
+    embed-resources: true
+    format-links: false
+    html-math-method: mathjax
+  pdf:
+    pdf-engine: xelatex
+    monofont: "DejaVu Sans Mono"
+    toc: true
+    number-sections: true
+    toc-depth: 2
+    geometry: margin=1.2in
+    code-fold: true
+    echo: false
+jupyter: python3
+---
+
+## Overview
+
+> **Reading guide.** Section 2 states the problem and the precise obstruction. Section 3 walks through the results that are proved in Lean, each with its Lean statement and, where there is one, a Python check. Section 4 covers exact computations, Section 5 the conditional and candidate arguments, and Section 6 the open questions and next steps. The independent review of this release is in [`docs/review-v0.0.1.md`](https://github.com/jkylearmstrong/SquarePeg/blob/main/docs/review-v0.0.1.md).
+
+Toeplitz posed the problem in 1911 [@toeplitz1911]. It is known for convex curves and piecewise analytic curves [@emch1916], for curves of class $C^2$ [@schnirelman1944], for locally monotone curves, a class that contains all convex curves and all regular $C^1$ curves [@stromquist1989], for curves of finite total curvature without cusps [@cdm2014, Theorem 32], and for several other classes; @matschke2014 surveys them. Related recent progress includes Tao's integration approach [@tao2017], the rectangular peg theorem for smooth curves [@greenelobb2021], and Hugelmeyer's parity lemma for curves with no inscribed square [@hugelmeyer2023]. The general case, an arbitrary continuous Jordan curve, is open.
+
+This repository works on the limiting step that every approximation proof needs. The library has three layers.
+
+1. **Lean 4 (`SquarePeg/`).** Sorry-free proofs, built against Mathlib [@moura2021; @mathlib2020], of the algebraic, compactness and local-geometry statements the limit argument uses. CI builds the library, audits the axioms of every declaration, and replays every module with `lean4checker`.
+2. **Python (`square_peg`).** Exact rational computations: inscribed squares of polygons, local indices, and the winding of Hugelmeyer's two-point map on convex polygons.
+3. **Research notes (`docs/`, `research/`, `archive/`).** The reasoning behind both, with each claim labelled as proved, computed, conditional or open, and a registry, [`data/results.yml`](https://github.com/jkylearmstrong/SquarePeg/blob/main/data/results.yml), that links each result to its Lean and Python code.
+
+```{python}
+#| label: setup
+#| echo: false
+import sys
+from fractions import Fraction as Q
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import sympy as sp
+
+repo_root = Path.cwd()
+if not (repo_root / "src").exists():
+    repo_root = repo_root.parent
+sys.path.insert(0, str(repo_root / "src"))
+
+from square_peg import certificates as cert
+from square_peg import registry
+from square_peg.squares import inscribed_squares
+from square_peg.winding import two_point_winding
+
+plt.rcParams.update({"font.size": 10, "axes.titlesize": 11, "pdf.fonttype": 42})
+REPO = "https://github.com/jkylearmstrong/SquarePeg/blob/main/"
+
+
+def draw_polygon_with_squares(ax, poly, squares, title):
+    P = np.array([[float(x), float(y)] for x, y in poly] + [[float(poly[0][0]), float(poly[0][1])]])
+    ax.plot(P[:, 0], P[:, 1], color="#333333", lw=1.8)
+    colors = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd"]
+    for k, sq in enumerate(squares):
+        S = np.array([[float(x), float(y)] for x, y in sq.points] + [[float(sq.points[0][0]), float(sq.points[0][1])]])
+        ax.fill(S[:, 0], S[:, 1], alpha=0.18, color=colors[k % 4])
+        ax.plot(S[:, 0], S[:, 1], color=colors[k % 4], lw=1.4)
+    ax.set_aspect("equal")
+    ax.set_title(title)
+    ax.axis("off")
+```
+
+## The problem and the zero-size collapse obstruction
+
+A **Jordan curve** is a continuous injective map $\gamma : \mathbb{R}/\mathbb{Z} \to \mathbb{R}^2$. It **inscribes a square** if four distinct points of its image are the vertices of a square. The Lean library parametrizes a square by a base vertex $(a, b)$ and a side vector $(u, v)$:
+$$p_0 = (a, b),\quad p_1 = (a+u,\ b+v),\quad p_2 = (a+u-v,\ b+v+u),\quad p_3 = (a-v,\ b+u),$$
+so the square is nondegenerate exactly when $(u, v) \neq (0, 0)$.
+
+The standard approach is by approximation. Choose curves $\gamma_n \to \gamma$ (polygons, or smooth curves) on which squares are known to exist, pick a square $(a_n, b_n, u_n, v_n)$ on each, and pass to the limit. Compactness gives a convergent subsequence, and closedness of $\gamma$ puts the four limit vertices on $\gamma$. What can go wrong is that $(u_n, v_n) \to (0, 0)$: the four vertices converge to one point, and the limit is not a square. This is **zero-size collapse**, and it is the obstruction the whole project is about. Every known special case rules it out with a hypothesis on $\gamma$ (smoothness, local monotonicity, finite total curvature without cusps). For an arbitrary Jordan curve no such bound is known.
+
+::: {.callout-note}
+## The precise gap
+
+If there is $\delta > 0$ with $u_n^2 + v_n^2 \geq \delta$ for all $n$, the limit is a square on $\gamma$; this is proved in Lean (Section 3.3). The open question is whether, for every Jordan curve, some sequence of approximations admits squares with such a uniform lower bound.
+:::
+
+## Proved in Lean
+
+All statements in this section are theorems of the library. The Lean code shown is the exact statement; proofs are in the linked files.
+
+### The square detector
+
+Four points $p_0, \ldots, p_3$ form a square in counterclockwise order exactly when the four linear **detector** expressions vanish:
+$$A_x = p_{0x} + p_{2x} - p_{1x} - p_{3x},\quad A_y = p_{0y} + p_{2y} - p_{1y} - p_{3y},$$
+$$B_x = p_{2x} - p_{0x} - (p_{3y} - p_{1y}),\quad B_y = p_{2y} - p_{0y} + (p_{3x} - p_{1x}).$$
+$A = 0$ says the diagonals bisect each other; $B = 0$ says one diagonal is the other turned by a quarter turn. [`Geometry.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/Geometry.lean) proves the direction "parametrized square $\Rightarrow$ detector zero":
+
+```lean
+theorem square_detector_Ax_zero (a b u v : ℝ) :
+    detectorAx (vertex0 a b u v) (vertex1 a b u v)
+      (vertex2 a b u v) (vertex3 a b u v) = 0
+```
+
+and likewise for $A_y, B_x, B_y$. The converse (four points with vanishing detector are a parametrized square, possibly degenerate) is a linear solve; it is checked symbolically below and is not yet stated in Lean.
+
+```{python}
+#| label: detector-converse
+x = sp.symbols("x0:4"); y = sp.symbols("y0:4")
+eqs = [x[0] + x[2] - x[1] - x[3], y[0] + y[2] - y[1] - y[3],
+       x[2] - x[0] - (y[3] - y[1]), y[2] - y[0] + (x[3] - x[1])]
+sol = sp.solve(eqs, [x[2], y[2], x[3], y[3]], dict=True)[0]
+u, v = x[1] - x[0], y[1] - y[0]
+print("p2 =", (sp.simplify(sol[x[2]] - (x[0] + u - v)), sp.simplify(sol[y[2]] - (y[0] + v + u))), "(differences from the parametrization)")
+print("p3 =", (sp.simplify(sol[x[3]] - (x[0] - v)), sp.simplify(sol[y[3]] - (y[0] + u))))
+```
+
+### Side length controls degeneracy
+
+[`SideLength.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/SideLength.lean) proves that all four sides have squared length $u^2 + v^2$, both diagonals $2(u^2 + v^2)$, and
+
+```lean
+theorem sideSq_eq_zero_iff (u v : ℝ) :
+    sideSq u v = 0 ↔ u = 0 ∧ v = 0
+```
+
+so "the square collapses" and "the side vector tends to zero" are the same event.
+
+### Survival or collapse, and the limit bridge
+
+[`SurvivalDichotomy.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/SurvivalDichotomy.lean) is the compactness step: a sequence of square parameters in a bounded box has a convergent subsequence whose limit is either nondegenerate or has all four corners at one point.
+
+```lean
+theorem parameterBox_survival_or_collapse
+    (s : ℕ → Parameters) (A B U V : ℝ)
+    (hbox : ∀ n, s n ∈ parameterBox A B U V) :
+    ∃ p ∈ parameterBox A B U V,
+      ∃ k : ℕ → ℕ, StrictMono k ∧
+        Filter.Tendsto (s ∘ k) Filter.atTop (nhds p) ∧
+        ((p.2.1 ≠ 0 ∨ p.2.2 ≠ 0) ∨
+          (p.2.1 = 0 ∧ p.2.2 = 0 ∧
+            corner0 p = p.1 ∧ corner1 p = p.1 ∧
+            corner2 p = p.1 ∧ corner3 p = p.1))
+```
+
+[`LimitBridge.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/LimitBridge.lean) closes the argument when the first branch is forced by a uniform bound:
+
+```lean
+theorem noncollapsed_square_limit
+    (C : Set (ℝ × ℝ)) (hC : IsClosed C)
+    (s : ℕ → Parameters) (p : Parameters)
+    (hs : Filter.Tendsto s Filter.atTop (nhds p))
+    (hmem : ∀ n, corner0 (s n) ∈ C ∧ corner1 (s n) ∈ C ∧
+      corner2 (s n) ∈ C ∧ corner3 (s n) ∈ C)
+    (δ : ℝ) (hδ : 0 < δ)
+    (hbound : ∀ n, δ ≤ sideSq (s n).2.1 (s n).2.2) :
+    corner0 p ∈ C ∧ corner1 p ∈ C ∧
+    corner2 p ∈ C ∧ corner3 p ∈ C ∧
+    (p.2.1 ≠ 0 ∨ p.2.2 ≠ 0)
+```
+
+Together these say precisely: *a square on the limit curve follows from any uniform positive lower bound on the side length of approximating squares.* Modules such as `VaryingCurve`, `UniformCurve`, `MovingCurveExtraction` and `ClosedCurveLimit` give the same conclusion when the curve moves with $n$.
+
+### Local obstructions: graphs, strips, and two rays
+
+**Lipschitz graphs.** If a set satisfies $|p_y - q_y| \le L\,|p_x - q_x|$ with $L < 1$, no nondegenerate square has three of its vertices on it, because two perpendicular sides cannot both have slope below one ([`Lipschitz.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/Lipschitz.lean), `no_square_on_small_lipschitz_graph`). [`CollapseExceptional.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/CollapseExceptional.lean) turns this into a pointwise statement: a collapse point of nondegenerate squares cannot be `UniformChartRegularAt`, that is, it lies in the `UniformChartExceptional` set.
+
+::: {.callout-warning}
+## The exceptional set depends on coordinates
+
+`UniformChartRegularAt` measures slopes against the $x$-axis only. A diagonal line is exceptional at every point and the same line turned horizontal at none; both facts are proved in `scripts/lean/ReviewChecks.lean` (`diagonal_line_exceptional`, `horizontal_line_regular`). A rotation-invariant version (some direction in which the curve is locally a graph of slope below one) is the natural fix.
+:::
+
+**Width.** [`WidthBounds.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/WidthBounds.lean) proves that in every unit direction the vertices of a square spread at least its side length (`square_width_ge`), so a square inside an open strip of width $w$ has side less than $w$ (`side_lt_of_square_in_strip`), and that three vertices of a right isosceles triangle with legs $s$ spread at least $s/\sqrt 2$ (`right_isosceles_width_ge`).
+
+**Two rays.** [`TwoRays.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/TwoRays.lean) proves that no nondegenerate square has all four vertices on two closed rays from one point in non-parallel directions, and no line contains three vertices of a square:
+
+```lean
+theorem not_square_on_two_rays (O : Point) (e₁ e₂ f₁ f₂ : ℝ) (hef : e₁ * f₂ - e₂ * f₁ ≠ 0)
+    (a b u v : ℝ) (hnz : u ≠ 0 ∨ v ≠ 0)
+    (h0 : OnRay O e₁ e₂ (vertex0 a b u v) ∨ OnRay O f₁ f₂ (vertex0 a b u v))
+    (h1 : OnRay O e₁ e₂ (vertex1 a b u v) ∨ OnRay O f₁ f₂ (vertex1 a b u v))
+    (h2 : OnRay O e₁ e₂ (vertex2 a b u v) ∨ OnRay O f₁ f₂ (vertex2 a b u v))
+    (h3 : OnRay O e₁ e₂ (vertex3 a b u v) ∨ OnRay O f₁ f₂ (vertex3 a b u v)) : False
+```
+
+This is the blow-up model of a corner: squares that collapse at a corner of a polygon would, after rescaling, become squares on two rays, which this rules out.
+
+```{python}
+#| label: width-check
+#| echo: false
+phi = np.linspace(0, np.pi, 100001)
+dirs = np.stack([np.cos(phi), np.sin(phi)], 1)
+square = np.array([[0, 0], [1, 0], [1, 1], [0, 1]])
+tri = np.array([[0, 0], [1, 0], [0, 1]])
+print(f"min over directions of the spread: unit square {np.ptp(square @ dirs.T, axis=0).min():.6f}, "
+      f"right isosceles triangle {np.ptp(tri @ dirs.T, axis=0).min():.6f} (1/sqrt2 = {1/np.sqrt(2):.6f})")
+```
+
+### Hugelmeyer's two-point map, nonvanishing half
+
+For a Jordan curve with interior $U$ and a continuous $f$ that is negative on $U$, zero on the curve and positive outside, Hugelmeyer considers
+$$G(t) = \Big(f\big(\gamma(t) + J(\gamma(t+\delta) - \gamma(t))\big),\ f\big(\gamma(t+\delta) + J(\gamma(t+\delta) - \gamma(t))\big)\Big),$$
+with $J$ the counterclockwise quarter turn. $G(t) = 0$ exactly when $\gamma(t), \gamma(t+\delta)$ and the two completed corners form an inscribed square. [`HugelmeyerHypothesis.lean`](https://github.com/jkylearmstrong/SquarePeg/blob/main/SquarePeg/HugelmeyerHypothesis.lean) proves that $G$ never vanishes on a curve with no square (`hugelmeyerLoop_ne_zero`) and records Hugelmeyer's Lemma 1, that the winding of $G$ is then odd, as the `Prop` `HugelmeyerOddWrapping`. It is a hypothesis that theorems must take explicitly, not an axiom (Section 5.1).
+
+### Algebra of the finite-total-curvature argument
+
+`TurningMeasure`, `CuspIndex`, `PolygonParity`, `SignedContact`, `ContactExistence`, `Predecessor`, `PredecessorConvergence`, `HairpinCusp` and `BVPotential` prove the algebraic and analytic steps of the candidate argument in Section 5.2: contact-operator existence by the intermediate value theorem, contraction and fixed-point bounds, the ray-model formulas, and the abstract noncollapse step
+
+```lean
+theorem bv_potential_noncollapse (w u v : ℕ → ℝ) (C A B : ℝ)
+    (hC : 0 ≤ C) (hw : ∀ n, 0 < w n)
+    (hu : ∀ n, u (n+1) ≤ u n) (hv : ∀ n, v (n+1) ≤ v n)
+    (hA : ∀ n, A ≤ u n) (hB : ∀ n, B ≤ v n)
+    (hstep : ∀ n, w n ≤ w (n+1)*(1+C*|(u (n+1)-v (n+1))-(u n-v n)|))
+    (hlim : Filter.Tendsto w Filter.atTop (nhds 0)) : False
+```
+
+which says that widths controlled by a bounded-variation potential cannot shrink to zero. These lemmas are ingredients; the geometric theorem they serve is not stated in Lean.
+
+## Exact computations
+
+### Inscribed squares of polygons
+
+For a rational polygon every inscribed square with its corners on four given edges solves a $4 \times 4$ linear system, so solving every cell of four edges finds all squares exactly. An acute triangle has three inscribed squares, an obtuse triangle one.
+
+```{python}
+#| label: fig-triangles
+#| fig-cap: "Exact inscribed squares of an acute triangle (three) and an obtuse triangle (one), computed by square_peg.squares.inscribed_squares."
+acute = [(Q(0), Q(0)), (Q(4), Q(0)), (Q(2), Q(3))]
+obtuse = [(Q(0), Q(0)), (Q(6), Q(0)), (Q(1), Q(1))]
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.2))
+for ax, poly, name in zip(axes, (acute, obtuse), ("acute", "obtuse")):
+    sq = inscribed_squares(poly)
+    draw_polygon_with_squares(ax, poly, sq, f"{name}: {len(sq)} square(s)")
+plt.tight_layout()
+plt.show()
+```
+
+The equilateral triangle with unit side has three squares, each with a side on one edge, of side $2\sqrt 3 - 3$; the candidate proof in Section 5.2 uses this as its base case, with local Jacobian determinant $-(1 + 2/\sqrt 3)$.
+
+```{python}
+#| label: equilateral
+k = 1 / sp.sqrt(3)
+s = sp.symbols("s", positive=True)
+print("side:", sp.nsimplify(sp.solve(sp.Eq(s, 1 - 2 * s / sp.sqrt(3)), s)[0]))
+Jac = sp.Matrix([[-1, 0, k, 0], [1, -1, 1, 0], [0, -1, 0, -k], [1, -1, 0, 1]])
+print("Jacobian determinant:", sp.simplify(Jac.det()), "= -(1 + 2k):", sp.simplify(Jac.det() + 1 + 2 * k) == 0)
+```
+
+### A degree change on a needle triangle
+
+For the needle triangle $(0,0), (2,0), (1.999, 0.001)$ the winding of the two-point map $t \mapsto G(t, \delta)$ is computed exactly: the map is piecewise affine for convex polygons, and its winding is counted by crossings of a rational ray, with no sampling.
+
+```{python}
+#| label: needle
+rows = cert.needle_transition()
+for delta, w, knots in rows:
+    print(f"delta = {str(delta):>7}: winding {w}  ({knots} exact knots)")
+```
+
+The winding drops by one between consecutive scales, so the two-dimensional degree of $(t, \delta) \mapsto G$ is $-1$ on each strip between them: squares are born or die there. The review re-derived these three numbers with an independent floating-point computation using a different defining function (Euclidean signed distance); a uniform sampling grid gave wrong answers, and only a grid refined to $10^{-9}$ near the corners reproduced $2, 1, 0$. That is why exact certificates matter here.
+
+### Long-arc cancellation
+
+On straight-ended polygonal detours of a vertical line, the transverse inscribed squares come with local indices that cancel exactly.
+
+```{python}
+#| label: long-arc
+for case in cert.long_arc_cases():
+    search = cert.long_arc_search(case.vertices)
+    print(f"{case.title:36s} squares {len(search.squares)}  indices {search.indices}  sum {search.signed_total}")
+```
+
+Local index cancellation is one reason the parity approach is delicate: squares can appear and disappear in pairs as the curve is deformed, so only a parity or degree invariant survives.
+
+## Conditional and candidate arguments
+
+### Hugelmeyer's odd bad-wrapping lemma
+
+Hugelmeyer proves that for a Jordan curve with no inscribed square the degree $b_\gamma$ of $G$ on the off-diagonal cylinder is odd [@hugelmeyer2023, Lemma 1]. The Lean formulation takes the fixed-gap loop $t \mapsto (\gamma(t), \gamma(t+\delta))$, which projects to a generator under the first-coordinate homotopy equivalence the paper uses, and drops the counterclockwise orientation hypothesis by a reflection argument of our own. The archive's localized-defect theorem (Rounds 370 to 373) assumes this lemma; it is labelled **conditional** in the registry. Formalizing Lemma 1 needs degree theory on the cylinder that Mathlib does not yet provide.
+
+### Curves of finite total curvature with cusps
+
+[`research/final-ftc-manuscript.md`](https://github.com/jkylearmstrong/SquarePeg/blob/main/research/final-ftc-manuscript.md) proposes a proof for Jordan curves of finite total curvature (FTC), **cusps allowed**. A cusp is a corner whose turning angle is $\pi$ [@cdm2014; @sullivan2008; @milnor1950]. Its structure:
+
+1. *Polygons have odd square parity.* A mod-2 Euler index of the square section on cyclic four-point configurations is invariant under deformation of simple polygons; ear flattening [@meisters1975] reduces to the equilateral triangle, which has three transverse squares.
+2. *Away from cusps, squares cannot collapse.* An arc through four cyclically ordered vertices of a square turns by at least $\pi$, while a short arc around a non-cusp point turns by less.
+3. *At a cusp, squares have local index zero* (two vertices per branch), and positive cutoffs that exclude collapse into the cusp exist by the bounded-variation argument of Section 2 of the manuscript.
+
+Steps 1 and 2 are essentially the argument of Cantarella, Denne and McCleary, whose Theorem 32 states that "any closed curve in $\mathbb{R}^n$ of finite total curvature with no cusps has at least one inscribed square-like quadrilateral" [@cdm2014, Appendix A]; their Lemma 35 is the turning bound of step 2 and their Lemmas 37 and 38 give the positive lower bound on side length. The FTC-without-cusps case should therefore be cited, not presented as new. What is new to this archive is step 3, the cusp analysis, together with polygonal approximants that respect it. Stromquist's locally monotone class [@stromquist1989] contains some cusps (the symmetric cusp $y = \pm x^2$ is monotone in the $y$-direction) but not a cusp whose two branches lie on the same side of their common tangent, such as $y = x^2$ and $y = 2x^2$, so the cusp case is not covered by it in general; whether it is covered elsewhere in the literature (for example in the piecewise-analytic case [@emch1916]) needs a literature check before any claim of novelty. The argument has not been refereed. Its algebra is checked in Lean and by `scripts/review_checks.py`; the topological steps (the mod-2 index on the non-compact quotient, ear deformation, excision) are not.
+
+## What is open, and next steps
+
+```{python}
+#| label: tbl-results
+#| tbl-cap: "Every tracked result and its status (from data/results.yml)."
+#| output: asis
+data = registry.load()
+print("| Result | Status | Lean |")
+print("|:--|:--|:--|")
+for e in data["results"]:
+    lean = ", ".join(f"`{d['symbol']}`" for d in e.get("lean", [])[:2]) or "none"
+    print(f"| {e['title']} | {e['status']} | {lean} |")
+```
+
+**Open.**
+
+1. *Zero-size collapse for arbitrary Jordan curves.* No uniform lower bound on square size along approximations is known. Ruling out total collapse is the main obligation.
+2. *Rotation-invariant regularity.* Replace `UniformChartRegularAt` by a direction-free notion, and characterize the exceptional set of a curve intrinsically.
+3. *Hugelmeyer's Lemma 1 in Lean.* Needs a degree for maps from the cylinder to $\mathbb{R}^2 \setminus \{0\}$.
+4. *FTC with cusps.* A referee-level check of the cusp analysis, and a literature search for prior results on FTC curves with cusps.
+
+**Next steps, in order of value.**
+
+1. State the converse of the square detector in Lean, and connect the two point types the library uses (`Point` and `ℝ × ℝ`) with one bridging lemma, so the limit theorems and the local obstructions compose.
+2. State the FTC theorem itself in Lean as a `Prop` with its hypotheses, so the parts already formalized are visibly ingredients of a named target.
+3. Submit the cusp argument for outside review, citing @cdm2014 for the cusp-free case.
+4. Keep growing the exact certificate suite: more polygons, more degree changes, and checks that run in CI.
+
+## Reproducing
+
+```bash
+lake exe cache get && lake build              # Lean library
+lake env lean scripts/lean/ReviewChecks.lean   # axiom audit + review lemmas
+pip install -e ".[dev,archive]" && pytest      # Python package
+python scripts/review_checks.py                # independent re-checks
+quarto render writeup/square_peg.qmd           # this document
+```
+
+## Acknowledgements {.unnumbered}
+
+The Lean library and research notes build on the upstream repository [Ccampbellwitt/SquarePeg](https://github.com/Ccampbellwitt/SquarePeg), from which this repository is forked. Code, proofs and text were developed with the assistance of Claude (Anthropic); every Lean statement is machine-checked and every computation is reproducible from the repository.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

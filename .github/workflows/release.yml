@@ -1,0 +1,54 @@
+name: Release
+
+# Pushing a tag v* renders the writeup (HTML and PDF) and publishes a GitHub release
+# whose notes are docs/release-notes/<tag>.md. Running it by hand (workflow_dispatch)
+# with a tag name that does not exist yet creates that tag on the commit it runs from.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to publish (created on the selected branch's head if it does not exist)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && env.TAG || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package and site dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,site]"
+      - name: Set up Quarto with TinyTeX
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+      - name: Render the writeup
+        run: |
+          quarto render writeup/square_peg.qmd --to html
+          quarto render writeup/square_peg.qmd --to pdf
+          mkdir -p dist
+          cp writeup/square_peg.html "dist/square_peg-$TAG.html"
+          cp writeup/square_peg.pdf "dist/square_peg-$TAG.pdf"
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: SquarePeg ${{ env.TAG }}
+          body_path: docs/release-notes/${{ env.TAG }}.md
+          files: dist/*

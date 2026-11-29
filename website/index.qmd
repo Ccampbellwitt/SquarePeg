@@ -1,0 +1,112 @@
+---
+title: "Square Peg"
+subtitle: "Can every closed, non-self-intersecting loop hold the four corners of a square?"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+exec(open("_common.py").read())
+from collections import Counter
+from square_peg import registry
+lean_files = sorted((ROOT / "SquarePeg").glob("**/*.lean"))
+results = registry.load()["results"]
+counts = Counter(e["status"] for e in results)
+toolchain = (ROOT / "lean-toolchain").read_text().strip().split(":")[-1]
+```
+
+Otto Toeplitz asked in 1911 whether every Jordan curve contains four points forming a square.
+The answer is yes for convex curves, smooth curves and many other classes, and the general
+problem is still open. This project combines a **Lean 4 formalization**, an **exact Python
+package**, and a **research archive** to study the main obstacle a limiting proof must
+overcome: *zero-size collapse*, where squares on better and better approximations shrink to
+a single point.
+
+::: {.callout-warning appearance="simple"}
+**Research status.** This project does not contain a proof of the conjecture for arbitrary
+Jordan curves. Results are labeled as proved in Lean, exact computations on examples,
+conditional, or open.
+:::
+
+[GitHub repository](https://github.com/jkylearmstrong/SquarePeg){.btn .btn-primary .btn-sm}
+[Lean sources](https://github.com/jkylearmstrong/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
+[Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
+
+## Explore
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 📖 Research
+Strategy, square detectors, compactness, singular models, degree and parity, and the open problems.
+
+[Read the research notes →](research.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### ✅ Lean Proofs
+`{python} len(lean_files)` `sorry`-free Lean 4 (`{python} toolchain` + Mathlib) modules, with every module and its theorem count.
+
+[Open the Lean dashboard →](lean.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 🧭 Results
+`{python} len(results)` tracked results: `{python} counts.get("lean", 0)` proved in Lean, `{python} counts.get("computational", 0)` exact computations, `{python} counts.get("conditional", 0)` conditional, `{python} counts.get("open", 0)` open.
+
+[See the registry →](results.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 🐍 Verifiers
+The `square_peg` package finds inscribed squares and two-point winding numbers exactly, and reruns the recovered certificates.
+
+[Executable verifiers →](verifiers.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 🖱️ Explorer
+Click to draw a polygon and see every inscribed square, in your browser.
+
+[Launch the Explorer →](explorer.qmd)
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100}
+::: {.card-body}
+### 🎞️ Slides
+A Manim deck whose every number is computed from the package and checked by the tests.
+
+[See the slides →](slides.qmd)
+:::
+:::
+:::
+
+:::
+
+## The obstacle in one picture
+
+Every approximating polygon may contain a square, yet the squares can shrink as the
+approximation improves. Lean proves the limiting step: bounded squares have a limit that
+either **survives** or **collapses** to a point, and a uniform lower bound on size forces
+survival. What is missing is that lower bound for approximations of an arbitrary Jordan curve.
