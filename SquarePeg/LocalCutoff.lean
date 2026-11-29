@@ -48,7 +48,10 @@ theorem local_positive_cutoff (F G g L : ℝ → ℝ) (e K J A : ℝ)
     intro n
     unfold secantSlope
     rw [abs_div, abs_of_pos (sub_pos.mpr (hdec n))]
-    exact (div_le_iff₀ (sub_pos.mpr (hdec n))).2 (hf _ _)
+    apply (div_le_iff₀ (sub_pos.mpr (hdec n))).2
+    have hh := hf (a n) (a (n+1))
+    rw [abs_of_pos (sub_pos.mpr (hdec n))] at hh
+    exact hh
   have hmul : ∀ n, secantSlope f (a (n+1)) (a n)*w n =
       f (a n)-f (a (n+1)) := by
     intro n
