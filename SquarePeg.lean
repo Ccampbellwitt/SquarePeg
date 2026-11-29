@@ -60,3 +60,7 @@ import SquarePeg.Predecessor
 import SquarePeg.PredecessorConvergence
 
 import SquarePeg.HairpinCusp
+
+import SquarePeg.WidthBounds
+import SquarePeg.TwoRays
+import SquarePeg.HugelmeyerHypothesis
