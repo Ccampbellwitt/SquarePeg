@@ -59,6 +59,8 @@ import SquarePeg.Predecessor
 
 import SquarePeg.PredecessorConvergence
 
+import SquarePeg.BVPotential
+
 import SquarePeg.HairpinCusp
 
 import SquarePeg.WidthBounds
