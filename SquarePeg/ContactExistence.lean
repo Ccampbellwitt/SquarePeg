@@ -74,7 +74,9 @@ theorem contact_fixed_point_stability (T S : ℝ → ℝ) (l k c E : ℝ)
     (hparam : |T k-S k| ≤ E) :
     (1-c)*|l-k| ≤ E := by
   have h := abs_add (T l-T k) (T k-S k)
-  rw [show T l-T k+(T k-S k)=l-k by rw [← hT, ← hS]; ring] at h
+  rw [show T l-T k+(T k-S k)=l-k by calc
+    T l-T k+(T k-S k) = T l-S k := by ring
+    _ = l-k := by rw [hT,hS]] at h
   nlinarith only [h,hLip,hparam]
 
 end SquarePeg
