@@ -56,3 +56,5 @@ import SquarePeg.SignedContact
 import SquarePeg.ContactExistence
 
 import SquarePeg.Predecessor
+
+import SquarePeg.PredecessorConvergence
