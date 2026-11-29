@@ -11,7 +11,7 @@ theorem bounded_secant (g : ℝ → ℝ) (x y e : ℝ)
   · subst y
     exact ⟨0, by simpa using he, by simp⟩
   · have hd : x-y ≠ 0 := sub_ne_zero.mpr h
-    refine ⟨(g x-g y)/(x-y), ?_, div_mul_cancel₀ _ hd⟩
+    refine ⟨(g x-g y)/(x-y), ?_, (div_mul_cancel₀ _ hd).symm⟩
     rw [abs_div]
     exact (div_le_iff₀ (abs_pos.mpr hd)).2 (hg x y)
 
