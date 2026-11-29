@@ -62,4 +62,29 @@ theorem contact_function_exists (f g : ℝ → ℝ) (e : ℝ)
     exact (contact_fixed_point_bounds _ _ _ (mul_nonneg he he) he2 hz
       (hLip a) (hL a)).1
 
+
+theorem graph_positive_cutoff (F G g : ℝ → ℝ) (e K J : ℝ)
+    (he : 0 ≤ e) (he1 : e < 1)
+    (hf : ∀ x y, |(F x-G x)-(F y-G y)| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hF : ∀ x y, |F x-F y| ≤ K*|x-y|)
+    (hG : ∀ x y, |G x-G y| ≤ J*|x-y|)
+    (hmonoF : ∀ x y z, x < y → y < z →
+      secantSlope F x y ≤ secantSlope F y z)
+    (hmonoG : ∀ x y z, x < y → y < z →
+      secantSlope G x y ≤ secantSlope G y z)
+    (hfg : F 0-G 0=g 0)
+    (hsep : ∀ x, 0 < x → g x < F x-G x) :
+    ∃ L : ℝ → ℝ, Continuous L ∧ L 0=0 ∧
+      (∀ x, 0 < x → 0 < L x) ∧
+      (∀ x, contactOperator (fun y => F y-G y) g x (L x)=L x) ∧
+      (∀ A, 0 < A → ∃ x, 0 < x ∧ x < A ∧
+        0 < cutoffDefect (fun y => F y-G y) g L x) := by
+  obtain ⟨L,hc,h0,hpos,hcontact⟩ :=
+    contact_function_exists (fun y => F y-G y) g e he he1 hf hg hfg hsep
+  refine ⟨L,hc,h0,hpos,hcontact,?_⟩
+  intro A hA
+  exact local_positive_cutoff F G g L e K J A he he1 hA hf hg hF hG
+    hmonoF hmonoG h0 hc hpos (fun x _ => hcontact x)
+
 end SquarePeg
