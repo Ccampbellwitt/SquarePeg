@@ -4,7 +4,7 @@
 the merge of [PR #3](https://github.com/jkylearmstrong/SquarePeg/pull/3) into `main`.
 **Date:** 2026-11-29. **Toolchain:** Lean 4.20.0, Mathlib `v4.20.0` (commit `c211948`,
 now pinned in `lake-manifest.json`). **Machines:** Lean checks on GitHub's `ubuntu-latest`
-runners (`.github/workflows/lean.yml`, run [__LEAN_RUN__](__LEAN_RUN_URL__)); Python and
+runners (`.github/workflows/lean.yml`, run [46294744598](https://github.com/jkylearmstrong/SquarePeg/actions/runs/46294744598) on the PR, repeated on the `v0.0.1` tag); Python and
 symbolic checks on a Linux x86-64 cloud machine with 4 cores and 15 GiB RAM (Python 3.13,
 sympy, numpy) and in CI on Python 3.10, 3.12 and 3.13. The cloud machine could not fetch
 the Mathlib cache (its network policy blocks `lakecache.blob.core.windows.net`), so every
@@ -21,10 +21,10 @@ row of §3 says what was recomputed and how.
 
 | Check | Target | Result |
 |---|---|---|
-| Clean build (`lake build`) | v0.0.1 | **PASS** in CI; 51 `SquarePeg.*` modules plus the root |
+| Clean build (`lake build`) | v0.0.1 | **PASS** in CI; 51 `SquarePeg.*` modules plus the root, 0 errors, about 40 linter warnings (unused variables, `<;>` where `;` would do, no-op `congr 1`) |
 | `sorry` / `admit` / `axiom` in source | v0.0.1 | **PASS**: none (`tests/test_lean_sources.py`, comment-aware scan) |
-| Axiom audit of the compiled environment | every non-internal declaration of every `SquarePeg.*` module | **PASS**: __AUDIT__; each depends only on `propext`, `Classical.choice`, `Quot.sound` |
-| `lean4checker` replay (v4.20.0) | each `SquarePeg.*` module | **PASS**: every module's declarations re-checked by the kernel from the `.olean` files |
+| Axiom audit of the compiled environment | every non-internal declaration of every `SquarePeg.*` module | **PASS**: 338 declarations (284 theorems) in 52 modules (the 51 plus the root); each depends only on `propext`, `Classical.choice`, `Quot.sound` |
+| `lean4checker` replay (v4.20.0) | each of the 51 `SquarePeg.*` modules | **PASS**: every module's declarations re-checked by the kernel from the `.olean` files, about 3.5 s per module |
 | Review lemmas (`scripts/lean/ReviewChecks.lean`) | finding #3 | **PASS**: `diagonal_line_exceptional`, `horizontal_line_regular` compile |
 | `pytest` | v0.0.1 | **PASS**: 111 passed, 10 skipped (8 need `manim`, 2 archive scripts import files that were never recovered) |
 | `scripts/review_checks.py` (independent re-checks, §2.3) | v0.0.1 | **PASS**: 22 of 22 |
