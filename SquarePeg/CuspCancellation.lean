@@ -41,7 +41,7 @@ theorem cusp_square_components (l d k h : ℝ)
   have hf : (l-h)*(l+h)=0 := by nlinarith only [h5]
   have hs : l+h ≠ 0 := ne_of_gt (add_pos hl hh)
   have hz := (mul_eq_zero.mp hf).resolve_right hs
-  linarith only [hz]
+  have h6 : h = l := (sub_eq_zero.mp hz).symm
   subst h
   constructor
   · rfl
