@@ -44,3 +44,5 @@ import SquarePeg.ArcDistortion
 import SquarePeg.CuspCancellation
 
 import SquarePeg.CuspAlignment
+
+import SquarePeg.RadialBalance
