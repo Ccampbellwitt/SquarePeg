@@ -40,3 +40,5 @@ import SquarePeg.ChordReconstruction
 import SquarePeg.RhombusFlatness
 import SquarePeg.BoundedTurning
 import SquarePeg.ArcDistortion
+
+import SquarePeg.CuspCancellation
