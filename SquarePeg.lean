@@ -77,3 +77,5 @@ import SquarePeg.SecantNoncollapse
 import SquarePeg.LocalCutoff
 
 import SquarePeg.ContactContinuity
+
+import SquarePeg.GlobalContact
