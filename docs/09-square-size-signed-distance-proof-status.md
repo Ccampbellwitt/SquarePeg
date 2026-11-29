@@ -1,6 +1,6 @@
 # Square-size compactness and signed-distance research: proof-status ledger
 
-> **Status:** Research note plus a standalone algebraic Lean lemma. **Not a proof of the Square Peg conjecture.** No degree, inradius, or square-existence claim is formalized by this PR.
+> **Status:** Research note referencing existing Lean algebraic lemmas. **Not a proof of the Square Peg conjecture.** No degree, inradius, or square-existence claim is formalized by this PR.
 
 ## A. Established mathematics (mathematical arguments, not all Lean-formalized)
 
@@ -35,7 +35,7 @@ Then
 [
 \sum_{j=0}^3(g_j-A)^2=2B^2+2D^2+4E^2.
 ]
-Consequently (B=D=E=0\) iff all four numbers are equal. The identity is the **only new Lean theorem** added in this PR. Its proof is algebraic, independent of Jordan curves.
+Consequently (B=D=E=0\) iff all four numbers are equal. The equivalent identity is already formalized as `SquarePeg.balance_variance` in `SquarePeg/SignedDistanceBalance.lean`; no duplicate theorem is added. Its proof is algebraic, independent of Jordan curves.
 
 ### A5. Quarter-turn symmetry
 For a square with center (x), radius (t>0), orientation (\theta), and signed-distance samples (g_j=d(x+t e^{i(\theta+j\pi/2)})), the quarter-turn relabels ((g_0,g_1,g_2,g_3)\mapsto(g_1,g_2,g_3,g_0)). Hence (A\mapsto A), ((B,D)\mapsto(D,-B)), (E\mapsto-E). This is a direct algebraic observation, **not** a zero theorem.
@@ -47,7 +47,7 @@ For each fixed (t>0) and orientation (u\in S^1), consider
 [
 V(x)=\big(d(x+tu)-d(x-tu),\ d(x+tJu)-d(x-tJu)\big).
 ]
-For a bounded Jordan domain, signed distance agrees with distance to the boundary far outside. The expected uniform far-field asymptotic is
+For a bounded Jordan domain, signed distance agrees with distance to the boundary far outside if the exterior-positive convention is used; with exterior-negative convention the displayed asymptotic changes sign, without changing the planar degree. The expected uniform far-field asymptotic is
 [
 V(Rv)\to 2t(v\cdot u,v\cdot Ju),\qquad R\to\infty.
 ]
@@ -75,6 +75,10 @@ A degree-weighted sign argument was proposed to obtain (B=D=E=0) at every (t>0).
 
 ## Relationship to existing formal work
 
-`SquarePeg/SurvivalDichotomy.lean` handles subsequential survival **or** collapse. `SquarePeg/BlowupNormalization.lean` normalizes a nonzero side vector. Neither establishes noncollapse on arbitrary Jordan curves. This PR deliberately keeps its new algebraic lemma independent of those modules.
+`SquarePeg/SurvivalDichotomy.lean` handles subsequential survival **or** collapse. `SquarePeg/BlowupNormalization.lean` normalizes a nonzero side vector. Neither establishes noncollapse on arbitrary Jordan curves. This documentation-only PR references the existing algebraic module instead of duplicating it.
 
-**Verification status:** A GitHub Actions Lean build is required before describing the new Lean lemma as compiler-verified.
+**Verification status:** No Lean source changes are introduced by this revised PR. The existing `balance_variance` and `balance_cyclic` lemmas are in main.
+
+## Subsequent research status
+
+The consolidated phases 72–195 research ledger records later signed-distance, chord-lift, and rectangle approaches. These include paper-level fixed-scale balancing arguments and conditional continuation results; they are not Lean-certified existence or noncollapse theorems. The arbitrary Jordan curve conjecture remains open in this project.

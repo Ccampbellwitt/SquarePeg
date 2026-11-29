@@ -23,4 +23,14 @@ import SquarePeg.CollapseExceptional
 import SquarePeg.ExceptionalTopology
 import SquarePeg.SurvivalDichotomy
 import SquarePeg.BlowupNormalization
-import SquarePeg.SignedDistanceVariance
+
+import SquarePeg.QuantitativeStability
+
+import SquarePeg.RhombusMonodromy
+
+import SquarePeg.SignedDistanceBalance
+
+import SquarePeg.ResidualSymmetry
+import SquarePeg.EllipseAlgebra
+
+import SquarePeg.ConfigurationDefects
