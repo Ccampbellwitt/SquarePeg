@@ -36,3 +36,7 @@ import SquarePeg.EllipseAlgebra
 import SquarePeg.ConfigurationDefects
 
 import SquarePeg.ChordReconstruction
+
+import SquarePeg.RhombusFlatness
+import SquarePeg.BoundedTurning
+import SquarePeg.ArcDistortion
