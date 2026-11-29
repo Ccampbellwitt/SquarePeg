@@ -52,15 +52,21 @@ theorem predecessor_limit_zero (a : ℕ → ℝ) (L : ℝ → ℝ) (z : ℝ)
     (hc : Continuous L) (hz : 0 ≤ z)
     (hpos : ∀ x, 0 < x → 0 < L x) : z=0 := by
   have hs : Filter.Tendsto (fun n : ℕ => a (n+1)) Filter.atTop (nhds z) :=
-    ha.comp (tendsto_add_atTop_nat 1)
+    ha.comp (by
+      apply Filter.tendsto_atTop.2
+      intro b
+      filter_upwards [Filter.eventually_ge_atTop b] with n hn
+      omega)
   have hl : Filter.Tendsto (fun n : ℕ => L (a (n+1))) Filter.atTop (nhds (L z)) :=
     hc.continuousAt.tendsto.comp hs
   have ht := hs.add hl
   have he : (fun n : ℕ => a (n+1)+L (a (n+1))) = a := funext h
   rw [he] at ht
   have hh := tendsto_nhds_unique ht ha
-  by_contra hn
-  have hp := hpos z (lt_of_le_of_ne hz (Ne.symm hn))
-  linarith
+  have hzero : L z = 0 := by linarith only [hh]
+  by_cases heq : z = 0
+  · exact heq
+  · have hp := hpos z (lt_of_le_of_ne hz (Ne.symm heq))
+    linarith only [hp,hzero]
 
 end SquarePeg
