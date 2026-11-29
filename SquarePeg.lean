@@ -48,3 +48,4 @@ import SquarePeg.CuspAlignment
 import SquarePeg.RadialBalance
 import SquarePeg.ConformalNoncollapse
 import SquarePeg.TurningMeasure
+import SquarePeg.CuspIndex
