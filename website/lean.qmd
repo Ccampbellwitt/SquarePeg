@@ -1,0 +1,48 @@
+---
+title: "Lean Proofs"
+subtitle: "Every module of the Lean 4 library, its theorems, and the soundness checks"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+exec(open("_common.py").read())
+import re
+from IPython.display import Markdown
+
+FORBIDDEN = re.compile(r"(?<![\w.'])(sorry|admit|native_decide)(?![\w'])|^\s*(?:private\s+)?axiom\s", re.M)
+THM = re.compile(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+(\S+)", re.M)
+DOC = re.compile(r"/-!\s*(.*?)-/", re.S)
+sys.path.insert(0, str(ROOT / "tests"))
+from test_lean_sources import strip_comments_and_strings
+
+files = sorted((ROOT / "SquarePeg").glob("**/*.lean"))
+rows, total, bad = [], 0, []
+for p in files:
+    text = p.read_text(encoding="utf-8")
+    names = THM.findall(text)
+    total += len(names)
+    if FORBIDDEN.search(strip_comments_and_strings(text)):
+        bad.append(p.name)
+    doc = DOC.search(text)
+    title = doc.group(1).strip().splitlines()[0].lstrip("# ").strip() if doc else ""
+    rel = p.relative_to(ROOT).as_posix()
+    rows.append(f"| [{p.stem}]({REPO}/blob/main/{rel}) | {len(names)} | {title} |")
+toolchain = (ROOT / "lean-toolchain").read_text().strip()
+```
+
+The library builds with `{python} toolchain` and Mathlib in CI on every pull request that
+touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_sources.py`
+also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
+or a new `axiom`.
+
+```{python}
+#| echo: false
+status = "**No `sorry`, `admit`, `native_decide` or `axiom` found.**" if not bad else "**Found forbidden tokens in:** " + ", ".join(bad)
+Markdown(f"**{len(files)} modules, {total} theorems.** {status}")
+```
+
+```{python}
+#| echo: false
+Markdown("| Module | Theorems | Summary |\n| :--- | ---: | :--- |\n" + "\n".join(rows))
+```

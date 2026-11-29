@@ -24,6 +24,30 @@ Smooth approximations of a Jordan curve may each contain squares while their squ
 
 These documents are a **curated reconstruction** of earlier Square Peg research conversations, primarily from October 2026, rather than a verbatim chat export or a complete copy of previously generated files. Reported computational certificates have not been independently rerun here. Statements requiring exact model hypotheses are labeled accordingly.
 
+## Python package, website, and slides
+
+Alongside the Lean library (`SquarePeg/`), this repository has an exact computational
+companion and a research portal:
+
+| Path | Contents |
+| :--- | :--- |
+| `src/square_peg/` | Python package: the Lean square detector mirrored in Python (`detector.py`), exact inscribed squares of rational polygons (`squares.py`), exact two-point winding for convex polygons (`winding.py`), the recovered certificates rebuilt on the package (`certificates.py`), and a runner for the scripts in `archive/recovered/` (`archive.py`) |
+| `data/results.yml` | Traceability registry: each result, its status (Lean, computational, conditional, open), its Lean declarations, its Python code, and its slide |
+| `website/` | Quarto site (Home, Research, Lean Proofs, Results, Verifiers, in-browser Shinylive Explorer, Slides), deployed to GitHub Pages by `.github/workflows/pages.yml` |
+| `slides/` | Manim deck (`square_peg_deck.py`) whose numbers come from `deck_content.py`, plus the speaker script `SCRIPT.md` |
+| `tests/` | `pytest` suite: package, certificates, archive scripts, registry links, Lean `sorry`/`axiom` scan, slides, and site checks |
+
+```bash
+pip install -e ".[dev,archive]"
+pytest -v
+square-peg squares 0,0 4,0 2,3      # the three inscribed squares of an acute triangle
+square-peg verify                   # recompute the archived exact certificates
+```
+
+Build the site locally with `pip install -e ".[site]"` and `quarto render website`
+(output in `_site/`). Render the slides with `pip install -e ".[manim]"` and
+`manim -qh slides/square_peg_deck.py -a`. See `AGENTS.md` for what to keep in sync.
+
 ## Collaboration
 
 Please keep rigorous proofs, computational evidence, speculative ideas, and discredited approaches clearly distinguished. New results should include exact hypotheses, derivations, and reproducible supporting material.

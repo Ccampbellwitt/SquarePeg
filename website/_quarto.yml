@@ -1,0 +1,54 @@
+project:
+  type: website
+  output-dir: ../_site
+  pre-render: _sync_sources.py
+  render:
+    - index.qmd
+    - research.qmd
+    - research/*.md
+    - lean.qmd
+    - results.qmd
+    - verifiers.qmd
+    - explorer.qmd
+    - slides.qmd
+
+execute:
+  freeze: false
+
+website:
+  title: "Square Peg"
+  site-url: https://jkylearmstrong.github.io/SquarePeg/
+  repo-url: https://github.com/jkylearmstrong/SquarePeg
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: research.qmd
+        text: Research
+      - href: lean.qmd
+        text: Lean Proofs
+      - href: results.qmd
+        text: Results
+      - href: verifiers.qmd
+        text: Verifiers
+      - href: explorer.qmd
+        text: Explorer
+      - href: slides.qmd
+        text: Slides
+    right:
+      - icon: github
+        href: https://github.com/jkylearmstrong/SquarePeg
+        aria-label: GitHub
+  page-footer:
+    center: "Research in progress. This site does not claim a proof of the Square Peg conjecture."
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    html-math-method: mathjax
