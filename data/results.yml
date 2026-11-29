@@ -123,13 +123,63 @@ results:
 
   - id: hugelmeyer_odd_wrapping
     title: "Localized defect theorem (conditional)"
-    statement: "If the curve is square-free, the local collar windings are independent of delta and sum to an odd integer. Oddness is Hugelmeyer's bad-wrapping lemma (arXiv:2301.01340), which is assumed, not formalized here."
+    statement: "If the curve is square-free, the local collar windings are independent of delta and sum to an odd integer. Oddness is Hugelmeyer's bad-wrapping lemma (arXiv:2301.01340, Lemma 1). Lean records it as the Prop HugelmeyerOddWrapping (a hypothesis, not an axiom) and proves only that the fixed-gap loop never vanishes."
     status: conditional
-    lean: []
+    lean:
+      - {file: SquarePeg/HugelmeyerHypothesis.lean, symbol: HugelmeyerOddWrapping}
+      - {file: SquarePeg/HugelmeyerHypothesis.lean, symbol: hugelmeyerLoop_ne_zero}
     python:
       - square_peg.winding.corner_decomposition
     tests: []
     source: archive/recovered/square_peg_round370_373_relative_defects.md
+    slide: ZeroSizeCollapseScene
+
+  - id: width_bounds
+    title: "Square and right-isosceles width bounds"
+    statement: "In every unit direction a square's vertices spread at least its side length, so a square inside an open strip of width w has side < w; three vertices of a right isosceles triangle with legs s spread at least s/sqrt(2)."
+    status: lean
+    lean:
+      - {file: SquarePeg/WidthBounds.lean, symbol: square_width_ge}
+      - {file: SquarePeg/WidthBounds.lean, symbol: side_lt_of_square_in_strip}
+      - {file: SquarePeg/WidthBounds.lean, symbol: right_isosceles_width_ge}
+      - {file: SquarePeg/WidthBounds.lean, symbol: right_isosceles_far_from_level}
+    python: []
+    tests: []
+    source: docs/02-local-geometry-and-compactness.md
+    slide: DetectorScene
+
+  - id: two_rays
+    title: "Two-ray lemma"
+    statement: "No nondegenerate square has all four vertices on the union of two closed rays from one point in non-parallel directions, and no line contains three vertices of a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/TwoRays.lean, symbol: not_square_on_two_rays}
+      - {file: SquarePeg/TwoRays.lean, symbol: not_three_vertices_on_line}
+    python: []
+    tests: []
+    source: docs/03-singular-models.md
+    slide: ZeroSizeCollapseScene
+
+  - id: bv_potential
+    title: "Bounded-variation potential obstruction"
+    statement: "If positive widths w_n satisfy w_n <= w_(n+1) (1 + C |Delta(u_n - v_n)|) for bounded monotone u, v, then w_n cannot tend to 0 (the abstract step of the FTC cusp cutoff argument)."
+    status: lean
+    lean:
+      - {file: SquarePeg/BVPotential.lean, symbol: signed_contact_ratio_bound}
+      - {file: SquarePeg/BVPotential.lean, symbol: bv_potential_noncollapse}
+    python: []
+    tests: []
+    source: research/final-ftc-manuscript.md
+    slide: ZeroSizeCollapseScene
+
+  - id: ftc_with_cusps
+    title: "Finite total curvature with cusps (candidate, unreviewed)"
+    statement: "Candidate paper proof that every Jordan curve of finite total curvature, cusps allowed, inscribes a square. Without cusps this is Theorem 32 of Cantarella-Denne-McCleary (arXiv:1402.6174, Appendix A); the new part is the cusp analysis (manuscript Sections 2, 4 and 5), which has not been refereed. Lean covers its algebra only."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/final-ftc-manuscript.md
     slide: ZeroSizeCollapseScene
 
   - id: zero_size_collapse

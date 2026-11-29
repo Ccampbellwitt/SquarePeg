@@ -6,7 +6,8 @@ import SquarePeg
 Not part of the library: CI runs this file with `lake env lean scripts/lean/ReviewChecks.lean`
 after `lake build`. It does two things.
 
-1. `#audit_squarepeg_axioms` walks every declaration of every `SquarePeg.*` module in the
+1. `#audit_squarepeg_axioms` walks every user-facing declaration (compiler auxiliaries
+   such as `_cstage2` are skipped) of every `SquarePeg.*` module in the
    compiled environment and fails if any is an `axiom` or depends on an axiom other than
    `propext`, `Classical.choice` and `Quot.sound` (so in particular on `sorryAx`).
 2. Two small theorems that make a finding of `docs/review-v0.0.1.md` precise:
@@ -30,6 +31,8 @@ elab "#audit_squarepeg_axioms" : command => do
     unless (`SquarePeg).isPrefixOf mod do continue
     nMods := nMods + 1
     for c in env.header.moduleData[i]!.constNames do
+      -- skip compiler auxiliaries such as `_cstage2`, `_closed_1`, `_spec_2`
+      if c.isInternal then continue
       let some ci := env.find? c | continue
       nDecls := nDecls + 1
       if ci matches .thmInfo _ then nThms := nThms + 1
