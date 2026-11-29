@@ -46,3 +46,5 @@ import SquarePeg.CuspCancellation
 import SquarePeg.CuspAlignment
 
 import SquarePeg.RadialBalance
+
+import SquarePeg.ConformalCollapse
