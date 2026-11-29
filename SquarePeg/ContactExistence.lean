@@ -29,7 +29,7 @@ theorem contact_positive_fixed_point (T : ℝ → ℝ) (c : ℝ)
   have hb : 0 < b := div_pos h0 (sub_pos.mpr hc1)
   have hbe : b*(1-c)=T 0 := by
     dsimp [b]
-    field_simp
+    exact div_mul_cancel₀ _ (ne_of_gt (sub_pos.mpr hc1))
   have hTb : T b ≤ b := by
     have h := hLip b 0
     rw [sub_zero, abs_of_pos hb] at h
@@ -66,5 +66,15 @@ theorem contact_fixed_point_bounds (T : ℝ → ℝ) (c l : ℝ)
     nlinarith only [hh,hm,h0]
   rw [abs_of_pos hp] at h
   exact ⟨hp, by nlinarith only [(abs_le.mp h).1], by nlinarith only [(abs_le.mp h).2]⟩
+
+theorem contact_fixed_point_stability (T S : ℝ → ℝ) (l k c E : ℝ)
+    (hc : c < 1)
+    (hT : T l = l) (hS : S k = k)
+    (hLip : |T l-T k| ≤ c*|l-k|)
+    (hparam : |T k-S k| ≤ E) :
+    (1-c)*|l-k| ≤ E := by
+  have h := abs_add (T l-T k) (T k-S k)
+  rw [show T l-T k+(T k-S k)=l-k by rw [← hT, ← hS]; ring] at h
+  nlinarith only [h,hLip,hparam]
 
 end SquarePeg
