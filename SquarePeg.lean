@@ -66,3 +66,8 @@ import SquarePeg.HairpinCusp
 import SquarePeg.WidthBounds
 import SquarePeg.TwoRays
 import SquarePeg.HugelmeyerHypothesis
+import SquarePeg.GeometricContact
+
+import SquarePeg.DefectBridge
+
+import SquarePeg.PositiveCutoff
