@@ -21,6 +21,7 @@ theorem contact_continuous (f g L : ℝ → ℝ) (e : ℝ)
       simpa [mul_comm] using h
     simpa [C, div_mul_eq_mul_div] using hh
   exact (show LipschitzWith ⟨C,hC⟩ L from by
+    apply LipschitzWith.of_dist_le_mul
     intro a b
     simpa [Real.dist_eq] using hb a b).continuous
 
