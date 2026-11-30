@@ -79,3 +79,5 @@ import SquarePeg.LocalCutoff
 import SquarePeg.ContactContinuity
 
 import SquarePeg.ContactConstruction
+
+import SquarePeg.TurnaroundBarrier
