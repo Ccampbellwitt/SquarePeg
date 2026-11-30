@@ -91,3 +91,41 @@ theorem conformal_sector_primitive_error (err area l1 l2 M eps : ℝ)
   linarith only [h,harea,hl1,hl2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Area comparison on consecutive collar sectors telescopes.
+The middle bridge terms disappear, irrespective of their size. -/
+theorem mixed_collar_two_sector_telescope
+    (a1 a2 b1 b2 j0 j1 j2 e1 e2 : ℝ)
+    (h1 : a1-b1+j1-j0=e1)
+    (h2 : a2-b2+j2-j1=e2) :
+    (a1+a2)-(b1+b2)+j2-j0=e1+e2 := by
+  linarith only [h1,h2]
+
+/-- A disjoint-area budget and only the two endpoint bridge
+terms control the resulting signed integral discrepancy. -/
+theorem mixed_collar_endpoint_budget (a b j0 j1 e area eps : ℝ)
+    (he : |e| ≤ area)
+    (h0 : |j0| ≤ eps) (h1 : |j1| ≤ eps)
+    (h : a-b+j1-j0=e) :
+    |a-b| ≤ area+2*eps := by
+  obtain ⟨hel,heu⟩ := abs_le.mp he
+  obtain ⟨h0l,h0u⟩ := abs_le.mp h0
+  obtain ⟨h1l,h1u⟩ := abs_le.mp h1
+  exact abs_le.mpr ⟨by linarith only [h,hel,h0l,h1u],
+    by linarith only [h,heu,h0u,h1l]⟩
+
+/-- Removing at most two end pieces of a concatenation preserves
+a small total increment if the middle portion is controlled. -/
+theorem mixed_collar_partial_piece_budget (a b c E h : ℝ)
+    (ha : |a| ≤ h) (hb : |b| ≤ E) (hc : |c| ≤ h) :
+    |a+b+c| ≤ E+2*h := by
+  obtain ⟨hal,hau⟩ := abs_le.mp ha
+  obtain ⟨hbl,hbu⟩ := abs_le.mp hb
+  obtain ⟨hcl,hcu⟩ := abs_le.mp hc
+  exact abs_le.mpr ⟨by linarith only [hal,hbl,hcl],
+    by linarith only [hau,hbu,hcu]⟩
+
+end SquarePeg
