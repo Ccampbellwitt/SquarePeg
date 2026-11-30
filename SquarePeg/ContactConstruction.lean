@@ -203,10 +203,10 @@ theorem cusp_tube_admissible (f g : ℝ → ℝ) (a L w u v eta R : ℝ)
     simpa only [contactOperator,b0] using hfix
   have hy : |g b-f a+l| ≤ 2*eta := by
     rw [show g b-f a+l=(g b-g b0)+w by dsimp [l]; linarith only [hfix']]
-    linarith only [abs_add (g b-g b0) w,hgd',hw]
-  have hu2 : |u|*|u| ≤ eta*eta :=
+    linarith only [abs_add (g b-g b0) w,hgd',hw,heta]
+  have hu2 : |u| * |u| ≤ eta*eta :=
     mul_le_mul hu hu (abs_nonneg u) heta.le
-  have hy2 : |g b-f a+l|*|g b-f a+l| ≤ (2*eta)*(2*eta) :=
+  have hy2 : |g b-f a+l| * |g b-f a+l| ≤ (2*eta)*(2*eta) :=
     mul_le_mul hy hy (abs_nonneg _) (by linarith)
   have hu2' : u^2 ≤ eta^2 := by nlinarith only [hu2,sq_abs u]
   have hy2' : (g b-f a+l)^2 ≤ 4*eta^2 := by
@@ -220,9 +220,9 @@ theorem cusp_tube_admissible (f g : ℝ → ℝ) (a L w u v eta R : ℝ)
     linarith only [hb.1,hfl,hul,heta]
   · dsimp [b]
     linarith only [hb.2,hfu,huu,heta]
-  · dsimp [c,l] at *
+  · dsimp [c,l]
     linarith only [hc.1,hfl,hwl,hvl,heta]
-  · dsimp [c,l] at *
+  · dsimp [c,l]
     linarith only [hc.2,hfu,hwu,hvu,heta]
   · dsimp [b,c]
     linarith only [hl,huu,hvl,heta]
