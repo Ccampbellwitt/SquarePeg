@@ -226,3 +226,87 @@ theorem canonical_reference_even_flips (s : ℕ → ZMod 2) (n : ℕ)
   rw [htel,hclosed,hadd]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Opposite squared radii agree for a parallelogram with equal diagonals,
+independently of the chosen polar center. -/
+theorem square_radial_balance
+    (px py qx qy rx ry sx sy zx zy : ℝ)
+    (hx : px+rx=qx+sx) (hy : py+ry=qy+sy)
+    (he : (rx-px)^2+(ry-py)^2=(sx-qx)^2+(sy-qy)^2) :
+    (px-zx)^2+(py-zy)^2+(rx-zx)^2+(ry-zy)^2 =
+      (qx-zx)^2+(qy-zy)^2+(sx-zx)^2+(sy-zy)^2 := by
+  have hr : rx=qx+sx-px := by linarith
+  have hy' : ry=qy+sy-py := by linarith
+  rw [hr,hy'] at he ⊢
+  nlinarith only [he]
+
+/-- Four bands with center coefficients 0,1,2,4 cannot balance
+under any opposite-pair partition. -/
+theorem separated_radial_bands_no_balance (a b c d e : ℝ)
+    (he : 0 < e)
+    (ha : |a-1| ≤ e/16)
+    (hb : |b-(1+e)| ≤ e/16)
+    (hc : |c-(1+2*e)| ≤ e/16)
+    (hd : |d-(1+4*e)| ≤ e/16) :
+    a+b ≠ c+d ∧ a+c ≠ b+d ∧ a+d ≠ b+c := by
+  obtain ⟨ha1,ha2⟩ := abs_le.mp ha
+  obtain ⟨hb1,hb2⟩ := abs_le.mp hb
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hd1,hd2⟩ := abs_le.mp hd
+  refine ⟨?_,?_,?_⟩ <;> intro h <;> linarith
+
+/-- A boundary face sign survives an additive error smaller than the
+half-width of the parameter box. -/
+theorem transfer_box_face_sign (h x err : ℝ)
+    (hh : 0 < h) (he : |err| < h) :
+    (x=h → 0 < x+err) ∧ (x= -h → x+err<0) := by
+  obtain ⟨hl,hu⟩ := abs_lt.mp he
+  constructor <;> intro hx <;> linarith
+
+/-- In a linear square detector, the transverse-error contribution
+to each coordinate is bounded by four pointwise error budgets.
+The two components of the quarter-turn of the side error are
+already included in these scalar inequalities. -/
+theorem transfer_residual_coordinate_bound (a b c d e : ℝ)
+    (ha : |a| ≤ e) (hb : |b| ≤ e)
+    (hc : |c| ≤ e) (hd : |d| ≤ e) :
+    |a-b-c+d| ≤ 4*e := by
+  have h1 := abs_sub a b
+  have h2 := abs_sub (a-b) c
+  have h3 := abs_add (a-b-c) d
+  linarith only [ha,hb,hc,hd,h1,h2,h3]
+
+end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Example transverse model: the first three model directions are
+horizontal, the fourth is vertical.  The inverse has row-sum norm 3. -/
+theorem transfer_example_inverse (p q r s : ℝ) :
+    let a := -p
+    let b := s-q+p
+    let c := r-q
+    let d := p-q
+    (-a,-a-d,c-a-d,b-d)=(p,q,r,s) := by
+  dsimp
+  congr 1 <;> ring_nf
+
+theorem transfer_example_inverse_bound (a b c d e : ℝ)
+    (ha : |a| ≤ e) (hb : |b| ≤ e)
+    (hc : |c| ≤ e) (hd : |d| ≤ e) :
+    |-a| ≤ 3*e ∧ |-a-d| ≤ 3*e ∧
+      |c-a-d| ≤ 3*e ∧ |b-d| ≤ 3*e := by
+  have he : 0 ≤ e := (abs_nonneg a).trans ha
+  rw [abs_neg]
+  have h1 : |-a-d| ≤ |a|+|d| := by
+    simpa only [abs_neg] using abs_sub (-a) d
+  have h2 := abs_sub c a
+  have h3 := abs_sub (c-a) d
+  have h4 := abs_sub b d
+  refine ⟨?_,?_,?_,?_⟩ <;> linarith only [he,ha,hb,hc,hd,h1,h2,h3,h4]
+
+end SquarePeg
