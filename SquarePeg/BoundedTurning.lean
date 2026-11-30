@@ -227,10 +227,10 @@ theorem annular_radial_norm_error (p q r : ℝ)
   exact ⟨sub_nonneg.mpr hpr,by nlinarith only [hmul,hn,hq2]⟩
 
 /-- The mean and first angular harmonics of four samples. -/
-def annularMean (a b c d : ℝ) : ℝ := (a+b+c+d)/4
-def annularX (a c : ℝ) : ℝ := (a-c)/2
-def annularY (b d : ℝ) : ℝ := (b-d)/2
-def annularAlternating (a b c d : ℝ) : ℝ := (a-b+c-d)/4
+noncomputable def annularMean (a b c d : ℝ) : ℝ := (a+b+c+d)/4
+noncomputable def annularX (a c : ℝ) : ℝ := (a-c)/2
+noncomputable def annularY (b d : ℝ) : ℝ := (b-d)/2
+noncomputable def annularAlternating (a b c d : ℝ) : ℝ := (a-b+c-d)/4
 
 /-- Under a cyclic quarter turn the first harmonics rotate but the
 remaining alternating harmonic changes sign. -/
