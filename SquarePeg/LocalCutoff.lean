@@ -89,3 +89,71 @@ theorem local_positive_cutoff (F G g L : ℝ → ℝ) (e K J A : ℝ)
     he he1 (hw _) hm (hs n) hr
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- If successive level widths shrink by a factor four, their
+dyadically weighted values shrink by a factor two. -/
+theorem spiral_level_weight_decay (l : ℕ → ℝ)
+    (h : ∀ n, l (n+1) ≤ l n / 4) (n : ℕ) :
+    (2:ℝ)^n * l n ≤ (1/2:ℝ)^n * l 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, pow_succ]
+    have hp : 0 ≤ (2:ℝ)^n := by positivity
+    have h1 := mul_le_mul_of_nonneg_left (h n) hp
+    nlinarith only [h1,ih]
+
+/-- Consequently the finite partial weighted-width budgets
+remain bounded under uniform quarter decay. -/
+theorem spiral_level_weight_budget (l : ℕ → ℝ)
+    (h0 : 0 ≤ l 0) (h : ∀ n, l (n+1) ≤ l n / 4) (N : ℕ) :
+    (∑ n ∈ Finset.range N, (2:ℝ)^n*l n) ≤ 2*l 0 := by
+  have hs : ∀ k : ℕ, (∑ n ∈ Finset.range k, (1/2:ℝ)^n*l 0) =
+      2*l 0*(1-(1/2:ℝ)^k) := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ,ih,pow_succ]
+      ring
+  calc
+    _ ≤ ∑ n ∈ Finset.range N, (1/2:ℝ)^n*l 0 :=
+      Finset.sum_le_sum (fun n _ => spiral_level_weight_decay l h n)
+    _ = 2*l 0*(1-(1/2:ℝ)^N) := hs N
+    _ ≤ 2*l 0 := by
+      have hp := mul_nonneg h0 (pow_nonneg (show 0 ≤ (1/2:ℝ) by norm_num) N)
+      nlinarith only [hp]
+
+/-- A plateau on one endpoint makes the mean-offset vary
+with the middle sample, even at fixed opposite difference. -/
+theorem spiral_plateau_balance (left mid flat a : ℝ)
+    (h : (left-flat)/2=a) :
+    (left+flat)/2-mid=a+flat-mid := by linarith only [h]
+
+theorem spiral_plateau_balance_strict (a flat x y : ℝ) (h : y<x) :
+    a+flat-x < a+flat-y := by linarith
+
+/-- Positive margin from the inner level gives room for
+the local square offsets. -/
+theorem spiral_level_window_margin (e l t u v : ℝ)
+    (hl : 0 < l) (he : l/4 ≤ e)
+    (ht : -1/4 < t)
+    (hoff : |u|+|v| < t+1/4) :
+    0 < e+l*t ∧ l^2*(u^2+v^2)<(e+l*t)^2 := by
+  have hp : 0 < l*(t+1/4) := mul_pos hl (by linarith)
+  have hm : l*(t+1/4) ≤ e+l*t := by linarith only [he]
+  have hu : 0 ≤ |u|+|v| := add_nonneg (abs_nonneg _) (abs_nonneg _)
+  have hlt := mul_lt_mul_of_pos_left hoff hl
+  have hsq := mul_pos (sub_pos.mpr (show l*(|u|+|v|)<e+l*t by linarith only [hlt,hm]))
+    (show 0 < e+l*t+l*(|u|+|v|) by nlinarith [mul_nonneg hl.le hu])
+  have hcross := mul_nonneg (sq_nonneg l) (mul_nonneg (abs_nonneg u) (abs_nonneg v))
+  constructor
+  · linarith only [hp,hm]
+  · nlinarith only [hsq,hcross,sq_abs u,sq_abs v,
+      congrArg (fun x : ℝ => l^2*x) (sq_abs u),
+      congrArg (fun x : ℝ => l^2*x) (sq_abs v)]
+
+end SquarePeg
