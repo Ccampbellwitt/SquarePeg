@@ -94,3 +94,43 @@ theorem adaptive_scale_reciprocal_error (v d : ℝ)
     linarith only [h']
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Full rank for the centered square of a centrally symmetric
+phase profile, conditional on the two scalar rank factors. -/
+theorem symmetric_phase_rank_kernel (p b c q x y t : ℝ)
+    (hp : 0 < p) (hbc : b ≠ c) (hdet : 4*p^2+b*c ≠ 0)
+    (h0 : -2*p*q-2*p*x+b*y+b*t=0)
+    (h1 : -2*p*q-c*x-2*p*y+c*t=0)
+    (h2 : -2*p*q+2*p*x-b*y+b*t=0)
+    (h3 : -2*p*q+c*x+2*p*y+c*t=0) :
+    q=0 ∧ x=0 ∧ y=0 ∧ t=0 := by
+  have htprod : (b-c)*t=0 := by linarith only [h0,h1,h2,h3]
+  have ht : t=0 := (mul_eq_zero.mp htprod).resolve_left (sub_ne_zero.mpr hbc)
+  have hqprod : p*q=0 := by
+    rw [ht] at h0 h2
+    linarith only [h0,h2]
+  have hq : q=0 := (mul_eq_zero.mp hqprod).resolve_left (ne_of_gt hp)
+  have hx : -2*p*x+b*y=0 := by linarith only [h0,h2]
+  have hy : -c*x-2*p*y=0 := by linarith only [h1,h3]
+  have hxp : (4*p^2+b*c)*x=0 := by
+    calc
+      (4*p^2+b*c)*x = (-2*p)*(-2*p*x+b*y)-b*(-c*x-2*p*y) := by ring
+      _ = 0 := by rw [hx,hy]; ring
+  have hx0 : x=0 := (mul_eq_zero.mp hxp).resolve_left hdet
+  have hyp : p*y=0 := by rw [hx0] at hy; linarith only [hy]
+  have hy0 : y=0 := (mul_eq_zero.mp hyp).resolve_left (ne_of_gt hp)
+  exact ⟨hq,hx0,hy0,ht⟩
+
+/-- Interpolated turn values stay between the two adjacent
+integer-level values, independently of the spacing of the radii. -/
+theorem nested_turn_interp_bounds (l h u : ℝ)
+    (hl : l ≤ h) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
+    l ≤ (1-u)*l+u*h ∧ (1-u)*l+u*h ≤ h := by
+  have h1 := mul_nonneg hu0 (sub_nonneg.mpr hl)
+  have h2 := mul_nonneg (sub_nonneg.mpr hu1) (sub_nonneg.mpr hl)
+  constructor <;> nlinarith only [h1,h2]
+
+end SquarePeg
