@@ -150,3 +150,83 @@ theorem cutoff_defect_increment (f g L : ℝ → ℝ) (a : ℝ)
   linarith only [hfix]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A quantitative admissible tube about the exact first-contact width.
+All four horizontal coordinates stay in the chart, both same-branch
+pairs retain their ordering, and the clockwise residual is small relative
+to the side. The positive margins may be chosen uniformly on a compact
+cutoff interval by the extreme value theorem (separate from this lemma). -/
+theorem cusp_tube_admissible (f g : ℝ → ℝ) (a L w u v eta R : ℝ)
+    (heta : 0 < eta) (ha : a ∈ Set.Ioo 0 R)
+    (hL : 4*eta < L) (htop : a+L < R-3*eta)
+    (hb : 3*eta < a+f (a+L)-f a ∧
+      a+f (a+L)-f a < R-3*eta)
+    (hc : 3*eta < a+L+f (a+L)-f a ∧
+      a+L+f (a+L)-f a < R-3*eta)
+    (hw : |w| ≤ eta) (hu : |u| ≤ eta) (hv : |v| ≤ eta)
+    (hf : ∀ x y, |f x-f y| ≤ |x-y|/2)
+    (hg : ∀ x y, |g x-g y| ≤ |x-y|/2)
+    (hfix : contactOperator f g a L=L) :
+    let l := L+w
+    let b := a+f (a+l)-f a+u
+    let c := a+l+f (a+l)-f a+v
+    0 < l ∧ a+l ∈ Set.Ioo 0 R ∧ b ∈ Set.Ioo 0 R ∧
+      c ∈ Set.Ioo 0 R ∧ b < c ∧
+      u^2+(g b-f a+l)^2 < l^2+(f (a+l)-f a)^2 := by
+  dsimp
+  let l := L+w
+  let b0 := a+f (a+L)-f a
+  let b := a+f (a+l)-f a+u
+  let c := a+l+f (a+l)-f a+v
+  change 0 < l ∧ a+l ∈ Set.Ioo 0 R ∧ b ∈ Set.Ioo 0 R ∧
+    c ∈ Set.Ioo 0 R ∧ b < c ∧
+    u^2+(g b-f a+l)^2 < l^2+(f (a+l)-f a)^2
+  obtain ⟨hwl,hwu⟩ := abs_le.mp hw
+  obtain ⟨hul,huu⟩ := abs_le.mp hu
+  obtain ⟨hvl,hvu⟩ := abs_le.mp hv
+  have hl : 3*eta < l := by dsimp [l]; linarith only [hL,hwl]
+  have hfd := hf (a+l) (a+L)
+  rw [show a+l-(a+L)=w by dsimp [l]; ring] at hfd
+  have hfd' : |f (a+l)-f (a+L)| ≤ eta/2 := by linarith only [hfd,hw]
+  obtain ⟨hfl,hfu⟩ := abs_le.mp hfd'
+  have hbd : |b-b0| ≤ 3*eta/2 := by
+    dsimp [b,b0]
+    rw [show a+f (a+l)-f a+u-(a+f (a+L)-f a)=
+      (f (a+l)-f (a+L))+u by ring]
+    linarith only [abs_add (f (a+l)-f (a+L)) u,hfd',hu]
+  have hgd := hg b b0
+  have hgd' : |g b-g b0| ≤ 3*eta/4 := by linarith only [hgd,hbd]
+  have hfix' : f a-g b0=L := by
+    simpa only [contactOperator,b0] using hfix
+  have hy : |g b-f a+l| ≤ 2*eta := by
+    rw [show g b-f a+l=(g b-g b0)+w by dsimp [l]; linarith only [hfix']]
+    linarith only [abs_add (g b-g b0) w,hgd',hw]
+  have hu2 : |u|*|u| ≤ eta*eta :=
+    mul_le_mul hu hu (abs_nonneg u) heta.le
+  have hy2 : |g b-f a+l|*|g b-f a+l| ≤ (2*eta)*(2*eta) :=
+    mul_le_mul hy hy (abs_nonneg _) (by linarith)
+  have hu2' : u^2 ≤ eta^2 := by nlinarith only [hu2,sq_abs u]
+  have hy2' : (g b-f a+l)^2 ≤ 4*eta^2 := by
+    nlinarith only [hy2,sq_abs (g b-f a+l)]
+  have hlsq := mul_pos (sub_pos.mpr hl) (show 0 < l+3*eta by linarith)
+  refine ⟨by linarith,⟨?_,?_⟩,⟨?_,?_⟩,⟨?_,?_⟩,?_,?_⟩
+  · linarith only [ha.1,hl,heta]
+  · dsimp [l]
+    linarith only [htop,hwu,heta]
+  · dsimp [b]
+    linarith only [hb.1,hfl,hul,heta]
+  · dsimp [b]
+    linarith only [hb.2,hfu,huu,heta]
+  · dsimp [c,l] at *
+    linarith only [hc.1,hfl,hwl,hvl,heta]
+  · dsimp [c,l] at *
+    linarith only [hc.2,hfu,hwu,hvu,heta]
+  · dsimp [b,c]
+    linarith only [hl,huu,hvl,heta]
+  · nlinarith only [hu2',hy2',hlsq,sq_nonneg eta,
+      sq_nonneg (f (a+l)-f a)]
+
+end SquarePeg
