@@ -91,3 +91,47 @@ theorem conformal_sector_primitive_error (err area l1 l2 M eps : ℝ)
   linarith only [h,harea,hl1,hl2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- If both discrete endpoints are uniformly matched, their
+increments differ by at most twice the matching error. -/
+theorem synchronized_collar_increment_bound (a b c d eps : ℝ)
+    (ha : |a-c| ≤ eps) (hb : |b-d| ≤ eps) :
+    |(b-a)-(d-c)| ≤ 2 * eps := by
+  obtain ⟨hal,hau⟩ := abs_le.mp ha
+  obtain ⟨hbl,hbu⟩ := abs_le.mp hb
+  exact abs_le.mpr ⟨by linarith only [hal,hau,hbl,hbu],
+    by linarith only [hal,hau,hbl,hbu]⟩
+
+/-- A matched signed concentration cannot reverse sign if
+the increment discrepancy is less than half its magnitude. -/
+theorem synchronized_collar_positive_transfer (a b eps c : ℝ)
+    (hc : 0 < c) (ha : c ≤ a)
+    (he : |a-b| ≤ eps) (hm : eps < c/2) :
+    c/2 < b := by
+  have h := (abs_le.mp he).2
+  linarith only [ha,h,hm]
+
+/-- The corresponding negative signed concentration transfers
+with the same strict margin. -/
+theorem synchronized_collar_negative_transfer (a b eps c : ℝ)
+    (hc : 0 < c) (ha : a ≤ -c)
+    (he : |a-b| ≤ eps) (hm : eps < c/2) :
+    b < -c/2 := by
+  have h := (abs_le.mp he).1
+  linarith only [ha,h,hm]
+
+/-- Selecting a side of smallest oscillation controls the
+chosen horizontal increment without summing over pieces. -/
+theorem synchronized_collar_min_choice (a b e : ℝ)
+    (h : min a b ≤ e) : a ≤ e ∨ b ≤ e := by
+  by_cases hab : a ≤ b
+  · left
+    simpa [min_eq_left hab] using h
+  · right
+    have hba : b ≤ a := le_of_lt (lt_of_not_ge hab)
+    simpa [min_eq_right hba] using h
+
+end SquarePeg
