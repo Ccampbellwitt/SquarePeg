@@ -275,3 +275,41 @@ theorem quarter_phase_imaginary_coefficient (p R I x y z : ℝ)
   exact ⟨hI,by rw [hI] at h3; linarith only [h3]⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Three squared-radius samples determine the fourth via opposite
+balance, and determine the model mean and independent offsets. -/
+theorem plateau_phase_radius_coordinates (a b c : ℝ) :
+    let m := (a+c)/2
+    let u := (a-c)/2
+    let v := b-m
+    m+u=a ∧ m+v=b ∧ m-u=c ∧ m-v=a+c-b := by
+  dsimp
+  refine ⟨?_,?_,?_,?_⟩ <;> ring
+
+/-- The two affine squared-radius spiral tracks differ by a
+half-turn, so equality of radii is impossible at an integer
+turn separation. -/
+theorem paired_coil_half_turn_separation (a b x y : ℝ) (n : ℤ)
+    (hb : b ≠ 0)
+    (hr : a-b*x=a-b*y-b*Real.pi)
+    (ha : x-y=2*Real.pi*(n:ℝ)) : False := by
+  have hz : b*(x-y-Real.pi)=0 := by linarith only [hr]
+  have h := (mul_eq_zero.mp hz).resolve_left hb
+  have hp : Real.pi*(2*(n:ℝ)-1)=0 := by nlinarith only [h,ha]
+  have hn := (mul_eq_zero.mp hp).resolve_left Real.pi_ne_zero
+  have hi : (2*n:ℤ)=1 := by exact_mod_cast (show 2*(n:ℝ)=1 by linarith only [hn])
+  omega
+
+/-- Signed swept area of an affine squared-radius inward track:
+a winding budget N*R²=1 leaves a fixed positive area. -/
+theorem paired_coil_area_budget (N R : ℝ)
+    (h : N*R^2=1) :
+    (2*Real.pi*N)*(R^2+R^2/4)/4=5*Real.pi/8 := by
+  calc
+    (2*Real.pi*N)*(R^2+R^2/4)/4 = (5*Real.pi/8)*(N*R^2) := by ring
+    _ = 5*Real.pi/8 := by rw [h]; ring
+
+end SquarePeg
