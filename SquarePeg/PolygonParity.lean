@@ -210,3 +210,79 @@ theorem cusp_scalar_final_nonzero (D : ℝ → ℝ) (a w u v : ℝ) :
   simp [cuspScalarDeformation]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Second-contact defect for a horizontal upper branch and positive gap h. -/
+theorem horizontal_gap_contact (h : ℝ → ℝ) (a : ℝ) :
+    contactOperator (fun _ => 0) (fun x => -h x) a (h a)=h a ∧
+      localContactDefect (fun _ => 0) (fun x => -h x) a (h a)=
+        h (a+h a)-h a := by
+  simp [contactOperator,localContactDefect]
+  <;> ring
+
+/-- For two e-Lipschitz graphs the gap increment controls the defect
+up to the second-order horizontal shift error. -/
+theorem contact_defect_gap_error (f g : ℝ → ℝ) (a l e : ℝ)
+    (he : 0 ≤ e) (hl : 0 ≤ l)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hfix : contactOperator f g a l=l) :
+    |localContactDefect f g a l -
+      ((f (a+l)-g (a+l))-(f a-g a))| ≤ 2*e^2*l := by
+  let q := f (a+l)-f a
+  have hq : |q| ≤ e*l := by
+    dsimp [q]
+    simpa only [show a+l-a=l by ring,abs_of_nonneg hl] using hf (a+l) a
+  have h1 : |g (a+l)-g (a+l+q)| ≤ e*|q| := by
+    simpa only [show a+l-(a+l+q) = -q by ring,abs_neg] using hg (a+l) (a+l+q)
+  have h2 : |g (a+q)-g a| ≤ e*|q| := by
+    simpa only [show a+q-a=q by ring] using hg (a+q) a
+  have h3 := mul_le_mul_of_nonneg_left hq he
+  have hfix' : f a-g (a+q)=l := hfix
+  have hEq : localContactDefect f g a l-
+      ((f (a+l)-g (a+l))-(f a-g a)) =
+        (g (a+l)-g (a+l+q))+(g (a+q)-g a) := by
+    change f (a+l)-l-g (a+l+q)-((f (a+l)-g (a+l))-(f a-g a))=_
+    linarith only [hfix']
+  rw [hEq]
+  nlinarith only [abs_add (g (a+l)-g (a+l+q)) (g (a+q)-g a),h1,h2,h3]
+
+/-- A parabolic gap can carry a single crossing even at arbitrarily
+small positive curvature. -/
+theorem parabolic_gap_defect (e a : ℝ) :
+    localContactDefect (fun _ => 0) (fun x => -(1+e*x^2)) a (1+e*a^2)=
+      e*(1+e*a^2)*(2*a+1+e*a^2) := by
+  unfold localContactDefect
+  simp <;> ring
+
+theorem parabolic_gap_endpoint_signs (e : ℝ) (he : 0 < e) (he1 : e < 1) :
+    localContactDefect (fun _ => 0) (fun x => -(1+e*x^2)) (-1) (1+e*(-1)^2)<0 ∧
+    0<localContactDefect (fun _ => 0) (fun x => -(1+e*x^2)) 0 (1+e*0^2) := by
+  rw [parabolic_gap_defect,parabolic_gap_defect]
+  constructor
+  · have hp : 0 < e*(1+e*(-1)^2) := by positivity
+    exact mul_neg_of_pos_of_neg hp (by nlinarith)
+  · simpa using he
+
+theorem parabolic_gap_unique_crossing (e : ℝ) (he : 0 < e) (he1 : e < 1) :
+    ∃! a : ℝ, a ∈ Set.Icc (-1) 0 ∧ 2*a+1+e*a^2=0 := by
+  let F : ℝ → ℝ := fun a => 2*a+1+e*a^2
+  have hF : Continuous F := by unfold F; fun_prop
+  have hz : (0:ℝ) ∈ Set.Icc (F (-1)) (F 0) := by
+    constructor <;> dsimp [F] <;> nlinarith
+  obtain ⟨a,ha,haz⟩ := intermediate_value_Icc (show (-1:ℝ) ≤ 0 by norm_num)
+    hF.continuousOn hz
+  refine ⟨a,⟨ha,haz⟩,?_⟩
+  intro b hb
+  have hf : (b-a)*(2+e*(a+b))=0 := by
+    have h1 := hb.2
+    change 2*a+1+e*a^2=0 at haz
+    linear_combination h1-haz
+  have hpos : 0 < 2+e*(a+b) := by
+    have hm := mul_nonneg he.le (show 0 ≤ a+b+2 by linarith [ha.1,hb.1.1])
+    nlinarith only [hm,he1]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hf).resolve_right (ne_of_gt hpos))
+
+end SquarePeg
