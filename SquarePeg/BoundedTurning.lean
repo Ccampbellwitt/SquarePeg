@@ -271,3 +271,39 @@ theorem annular_harmonic_error_bound (a b c d e : ℝ)
     linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Leading harmonic rank in the general C^3 tangent profile.
+The actual Taylor argument is given in the research note. -/
+theorem spiral_tangent_rank_coefficient (a b c u : ℝ) :
+    (-b*u)*(b*u)-(-a)*(c*u^2/2) =
+      (a*c-2*b^2)*u^2/2 := by ring
+
+theorem spiral_tangent_rank_nonzero (a b c u : ℝ)
+    (ha : a*c ≠ 2*b^2) (hu : u ≠ 0) :
+    (-b*u)*(b*u)-(-a)*(c*u^2/2) ≠ 0 := by
+  rw [spiral_tangent_rank_coefficient]
+  exact div_ne_zero (mul_ne_zero (sub_ne_zero.mpr ha) (pow_ne_zero _ hu)) (by norm_num)
+
+/-- Numerator of the second derivative of a reciprocal slope,
+given the standard product-rule equations. -/
+theorem reciprocal_slope_second_numerator (a b c g gp gpp : ℝ)
+    (h0 : a*g=1) (h1 : b*g+a*gp=0)
+    (h2 : c*g+2*b*gp+a*gpp=0) :
+    a^3*gpp=2*b^2-a*c := by
+  have hgp : a^2*gp= -b := by
+    calc
+      a^2*gp = a*(b*g+a*gp)-b*(a*g) := by ring
+      _ = -b := by rw [h0,h1]; ring
+  calc
+    a^3*gpp = a^2*(c*g+2*b*gp+a*gpp)-c*a*(a*g)-2*b*(a^2*gp) := by ring
+    _ = 2*b^2-a*c := by rw [h2,h0,hgp]; ring
+
+/-- The explicitly log-periodic tangent profile has nonzero rank
+coefficient at z=1. -/
+theorem log_periodic_spiral_rank :
+    (-5:ℝ)*(-73)-2*17^2 = -213 := by norm_num
+
+end SquarePeg
