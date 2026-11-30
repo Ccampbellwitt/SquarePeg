@@ -307,3 +307,47 @@ theorem log_periodic_spiral_rank :
     (-5:ℝ)*(-73)-2*17^2 = -213 := by norm_num
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The envelope ratio three cannot be reconciled with a common
+relative approximation of both angular samples by one positive value. -/
+theorem spiral_envelope_gap (l h a e : ℝ)
+    (ha : 0 < a) (he : 0 ≤ e)
+    (hl : |l-a| ≤ e*a) (hh : |h-a| ≤ e*a)
+    (hr : 3*l ≤ h) :
+    1/2 ≤ e := by
+  obtain ⟨hl1,hl2⟩ := abs_le.mp hl
+  obtain ⟨hh1,hh2⟩ := abs_le.mp hh
+  by_contra! hn
+  have hp := mul_pos (sub_pos.mpr hn) ha
+  nlinarith only [hl1,hh2,hr,hp]
+
+/-- Opposite-pair sums and differences of the four linearized
+phase-modulated angular constraints have trivial common kernel.
+The parameter p is the inverse radial power. -/
+theorem phase_modulated_spiral_rank (p q x y t : ℝ)
+    (hp : 1 ≤ p)
+    (h0 : -4*p*q-4*p*x-2*y-2*t=0)
+    (h1 : -4*p*q-2*x-4*p*y+2*t=0)
+    (h2 : -4*p*q+4*p*x+2*y-2*t=0)
+    (h3 : -4*p*q+2*x+4*p*y+2*t=0) :
+    q=0 ∧ x=0 ∧ y=0 ∧ t=0 := by
+  have hq : p*q=0 := by linarith only [h0,h1,h2,h3]
+  have hpn : p ≠ 0 := by linarith
+  have hq0 : q=0 := (mul_eq_zero.mp hq).resolve_left hpn
+  have ht : t=0 := by linarith only [h0,h2,hq]
+  have hx : y= -2*p*x := by linarith only [h0,h2]
+  have hy : x= -2*p*y := by linarith only [h1,h3]
+  have hxy : (4*p^2-1)*x=0 := by
+    calc
+      (4*p^2-1)*x = -2*p*(-2*p*x)-x := by ring
+      _ = -2*p*y-x := by rw [← hx]
+      _ = 0 := by linarith only [hy]
+  have hp2 : 0 < 4*p^2-1 := by nlinarith [sq_nonneg (p-1)]
+  have hx0 : x=0 := (mul_eq_zero.mp hxy).resolve_left (ne_of_gt hp2)
+  have hy0 : y=0 := by rw [hx,hx0]; ring
+  exact ⟨hq0,hx0,hy0,ht⟩
+
+end SquarePeg
