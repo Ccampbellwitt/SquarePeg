@@ -286,7 +286,7 @@ theorem branch_exchange_relative_error (D E w e : ℝ)
   have hn := mul_le_mul_of_nonneg_left hwidth (show 0≤2*e by linarith)
   have hbound : (1-e)*|E-D| ≤ 2*e*|D| := by
     nlinarith only [hm,hn]
-  have hsmall (hD : D≠0) : |E-D|<|D| := by
+  have hsmall (hD : D≠0) : |E-D| < |D| := by
     by_contra! h
     have hmul := mul_le_mul_of_nonneg_left h hp.le
     have hstrict := mul_pos (show 0<1-3*e by linarith) (abs_pos.mpr hD)
