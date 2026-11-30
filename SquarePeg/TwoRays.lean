@@ -229,3 +229,93 @@ theorem not_three_vertices_on_line (O : Point) (e₁ e₂ : ℝ) (he : e₁ ≠ 
   exact hw (TwoRays.line_no_perp_chords he' (by ring) (by ring) h1 h0 h2 h1)
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Opposite diagonal pairs cannot simultaneously have near-collinear
+apex vectors and nonnegative ray dot products, even with error 1/8. -/
+theorem approx_ray_opposite_exclusion (x y : ℝ)
+    (h02 : |y-x| ≤ 1/8) (h13 : |1-x-y| ≤ 1/8)
+    (hdot : -(1/8:ℝ) ≤ x^2+y^2-x-y) : False := by
+  obtain ⟨ha,hb⟩ := abs_le.mp h02
+  obtain ⟨hc,hd⟩ := abs_le.mp h13
+  have hx1 : 0 ≤ x-1/2+1/8 := by linarith
+  have hx2 : 0 ≤ 1/8-(x-1/2) := by linarith
+  have hy1 : 0 ≤ y-1/2+1/8 := by linarith
+  have hy2 : 0 ≤ 1/8-(y-1/2) := by linarith
+  have hx : (x-1/2)^2 ≤ 1/64 := by nlinarith only [mul_nonneg hx1 hx2]
+  have hy : (y-1/2)^2 ≤ 1/64 := by nlinarith only [mul_nonneg hy1 hy2]
+  nlinarith only [hx,hy,hdot]
+
+/-- A unit square cannot be assigned to two rays with determinant
+errors at most 1/8 and the indicated dot-product error. The six
+determinants are those of the square's corner vectors relative to
+the apex (x,y). The Bool labels encode the two ray assignments. -/
+theorem approx_two_ray_coloring_impossible (x y : ℝ)
+    (c0 c1 c2 c3 : Bool)
+    (h01 : c0=c1 → |y| ≤ 1/8)
+    (h02 : c0=c2 → |y-x| ≤ 1/8)
+    (h03 : c0=c3 → |-x| ≤ 1/8)
+    (h12 : c1=c2 → |1-x| ≤ 1/8)
+    (h13 : c1=c3 → |1-x-y| ≤ 1/8)
+    (h23 : c2=c3 → |1-y| ≤ 1/8)
+    (hdot : c0=c2 → -(1/8:ℝ) ≤ x^2+y^2-x-y) : False := by
+  cases c0 <;> cases c1 <;> cases c2 <;> cases c3 <;>
+    first
+    | linarith only [(abs_le.mp (h01 rfl)).2,(abs_le.mp (h23 rfl)).2]
+    | linarith only [(abs_le.mp (h03 rfl)).1,(abs_le.mp (h12 rfl)).2]
+    | linarith only [(abs_le.mp (h01 rfl)).2,(abs_le.mp (h12 rfl)).2,
+        (abs_le.mp (h02 rfl)).1]
+    | linarith only [(abs_le.mp (h01 rfl)).2,(abs_le.mp (h03 rfl)).1,
+        (abs_le.mp (h13 rfl)).2]
+    | linarith only [(abs_le.mp (h03 rfl)).1,(abs_le.mp (h23 rfl)).2,
+        (abs_le.mp (h02 rfl)).2]
+    | linarith only [(abs_le.mp (h12 rfl)).2,(abs_le.mp (h23 rfl)).2,
+        (abs_le.mp (h13 rfl)).1]
+    | exact approx_ray_opposite_exclusion x y (h02 rfl) (h13 rfl) (hdot rfl)
+
+/-- Product perturbation in bounded coordinates. -/
+theorem ray_product_error (a b c d B e : ℝ)
+    (hB : 0 ≤ B) (he : 0 ≤ e)
+    (ha : |a| ≤ B) (hd : |d| ≤ B)
+    (hac : |a-c| ≤ e) (hbd : |b-d| ≤ e) :
+    |a*b-c*d| ≤ 2*B*e := by
+  have h1 : |a*(b-d)| ≤ B*e := by
+    rw [abs_mul]
+    exact mul_le_mul ha hbd (abs_nonneg _) hB
+  have h2 : |(a-c)*d| ≤ e*B := by
+    rw [abs_mul]
+    exact mul_le_mul hac hd (abs_nonneg _) he
+  rw [show a*b-c*d=a*(b-d)+(a-c)*d by ring]
+  linarith only [abs_add (a*(b-d)) ((a-c)*d),h1,h2]
+
+/-- Determinant and dot product error for a pair of approximated vectors. -/
+theorem ray_pair_error (a b c d A C D E B e : ℝ)
+    (hB : 0 ≤ B) (he : 0 ≤ e)
+    (ha : |a| ≤ B) (hb : |b| ≤ B)
+    (hD : |D| ≤ B) (hE : |E| ≤ B)
+    (haA : |a-A| ≤ e) (hbC : |b-C| ≤ e)
+    (hcD : |c-D| ≤ e) (hdE : |d-E| ≤ e) :
+    |(a*d-b*c)-(A*E-C*D)| ≤ 4*B*e ∧
+    |(a*c+b*d)-(A*D+C*E)| ≤ 4*B*e := by
+  have h1 := ray_product_error a d A E B e hB he ha hE haA hdE
+  have h2 := ray_product_error b c C D B e hB he hb hD hbC hcD
+  have h3 := ray_product_error a c A D B e hB he ha hD haA hcD
+  have h4 := ray_product_error b d C E B e hB he hb hE hbC hdE
+  constructor
+  · rw [show (a*d-b*c)-(A*E-C*D)=(a*d-A*E)-(b*c-C*D) by ring]
+    linarith only [abs_sub (a*d-A*E) (b*c-C*D),h1,h2]
+  · rw [show (a*c+b*d)-(A*D+C*E)=(a*c-A*D)+(b*d-C*E) by ring]
+    linarith only [abs_add (a*c-A*D) (b*d-C*E),h3,h4]
+
+/-- On the same ray, determinant is zero and dot product is nonnegative. -/
+theorem ray_same_direction_pair (a b t s : ℝ) (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    (t*a)*(s*b)-(t*b)*(s*a)=0 ∧
+    0 ≤ (t*a)*(s*a)+(t*b)*(s*b) := by
+  constructor
+  · ring
+  · have hh := mul_nonneg (mul_nonneg ht hs) (show 0 ≤ a^2+b^2 by positivity)
+    nlinarith only [hh]
+
+end SquarePeg
