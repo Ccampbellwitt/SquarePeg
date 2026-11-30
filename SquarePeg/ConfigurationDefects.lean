@@ -310,3 +310,60 @@ theorem transfer_example_inverse_bound (a b c d e : ℝ)
   refine ⟨?_,?_,?_,?_⟩ <;> linarith only [he,ha,hb,hc,hd,h1,h2,h3,h4]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The determinant of the complex opposite-vertex products factors
+as the product of the center-diagonal dot and cross products. -/
+theorem spiral_opposite_product_factor (x y a b : ℝ) :
+    ((x^2-y^2)-(a^2-b^2))*(2*x*y+2*a*b) -
+    (2*x*y-2*a*b)*((x^2-y^2)+(a^2-b^2)) =
+    4*(x*a+y*b)*(x*b-y*a) := by
+  ring
+
+/-- If the opposite-vertex products have the same phase, at least
+one pair of opposite vertices has equal squared radii. -/
+theorem spiral_equal_phase_equal_radius (x y a b : ℝ)
+    (hphase : ((x^2-y^2)-(a^2-b^2))*(2*x*y+2*a*b) -
+      (2*x*y-2*a*b)*((x^2-y^2)+(a^2-b^2))=0) :
+    (x+a)^2+(y+b)^2=(x-a)^2+(y-b)^2 ∨
+    (x-b)^2+(y+a)^2=(x+b)^2+(y-a)^2 := by
+  rw [spiral_opposite_product_factor] at hphase
+  have hz : (x*a+y*b)*(x*b-y*a)=0 := by linarith only [hphase]
+  rcases mul_eq_zero.mp hz with h | h
+  · left
+    nlinarith only [h]
+  · right
+    nlinarith only [h]
+
+/-- Strict radial injectivity of both opposite vertex pairs
+contradicts the phase constraint. -/
+theorem spiral_phase_obstruction (x y a b : ℝ)
+    (hphase : ((x^2-y^2)-(a^2-b^2))*(2*x*y+2*a*b) -
+      (2*x*y-2*a*b)*((x^2-y^2)+(a^2-b^2))=0)
+    (h1 : (x+a)^2+(y+b)^2 ≠ (x-a)^2+(y-b)^2)
+    (h2 : (x-b)^2+(y+a)^2 ≠ (x+b)^2+(y-a)^2) : False := by
+  rcases spiral_equal_phase_equal_radius x y a b hphase with h | h
+  · exact h1 h
+  · exact h2 h
+
+/-- The affine squared-radius relation turns opposite radial balance
+into exact equality of the corresponding unwrapped angle sums. -/
+theorem affine_radius_angle_balance (a b p q r s : ℝ)
+    (hb : b ≠ 0)
+    (h : (a+b*p)+(a+b*r)=(a+b*q)+(a+b*s)) :
+    p+r=q+s := by
+  have hz : b*(p+r-q-s)=0 := by linarith only [h]
+  rcases mul_eq_zero.mp hz with hh | hh
+  · exact (hb hh).elim
+  · linarith only [hh]
+
+/-- The winding area of a linear squared-radius profile from
+1/N to 4/N over N turns is independent of N. -/
+theorem affine_spiral_fixed_area (N : ℝ) (hN : 0 < N) :
+    (2*Real.pi*N)/4*(1/N+4/N)=5*Real.pi/2 := by
+  field_simp [ne_of_gt hN]
+  <;> ring
+
+end SquarePeg
