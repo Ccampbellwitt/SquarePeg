@@ -380,3 +380,37 @@ theorem anchored_degree_radial_faces (a gap e : ℝ)
   constructor <;> linarith only [hl,hu]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A normalized square with mean squared radius above one has
+half-diagonal bounded below if its positive-root model is used. -/
+theorem continuous_coil_square_radius_lower (t d q : ℝ)
+    (ht : 1 < t) (hd : 0 ≤ d)
+    (hq : q ^ 2 = (t+d)/2) :
+    1/2 < q ^ 2 := by
+  linarith only [ht,hd,hq]
+
+/-- Opposite samples determine the three relative harmonic
+coordinates by an invertible linear output change. -/
+theorem continuous_coil_harmonic_coordinates (a b c d : ℝ) :
+    let d1 := b-a
+    let d2 := c-a
+    let d3 := d-a
+    d2/2=(c-a)/2 ∧
+      (d3-d1)/2=(d-b)/2 ∧
+      (d2-d1-d3)/2=(a+c)/2-(b+d)/2 := by
+  dsimp
+  refine ⟨?_,?_,?_⟩ <;> ring
+
+/-- A common angular adjustment of all four fields preserves
+the three relative congruences. -/
+theorem continuous_coil_common_shift (a b C mesh shift : ℝ) (m n : ℤ)
+    (ha : a+shift=C+mesh*(m:ℝ))
+    (hb : b-a=mesh*(n:ℝ)) :
+    b+shift=C+mesh*((m+n:ℤ):ℝ) := by
+  push_cast
+  linarith only [ha,hb]
+
+end SquarePeg
