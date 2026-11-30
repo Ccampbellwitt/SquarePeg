@@ -199,3 +199,44 @@ theorem spiral_scale_shape_wronskian (a da b db u : ℝ)
   nlinarith only [sq_pos_of_ne_zero ha]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Monotone samples bound the mean offset by the half difference.
+This needs neither strict monotonicity nor continuity. -/
+theorem spiral_monotone_mean_offset (l m r : ℝ)
+    (hl : m ≤ l) (hr : r ≤ m) :
+    |(l+r)/2-m| ≤ (l-r)/2 := by
+  apply abs_le.mpr
+  constructor <;> linarith only [hl,hr]
+
+/-- On opposite sides of a limiting jump the same fixed half
+difference yields opposite signs, allowing an additional small
+mean-offset contribution from the second opposite pair. -/
+theorem spiral_jump_opposing_faces (l m r L M R a e b1 b2 : ℝ)
+    (he : 0 < e) (ha : 3*e ≤ a)
+    (h1 : (l-r)/2=a) (h2 : (L-R)/2=a)
+    (hleft : l-m ≤ e) (hright : M-R ≤ e)
+    (hb1 : |b1| ≤ e) (hb2 : |b2| ≤ e) :
+    (l+r)/2-m-b1 ≤ -e ∧ e ≤ (L+R)/2-M-b2 := by
+  obtain ⟨hb1l,hb1u⟩ := abs_le.mp hb1
+  obtain ⟨hb2l,hb2u⟩ := abs_le.mp hb2
+  constructor <;> linarith only [ha,h1,h2,hleft,hright,hb1l,hb1u,hb2l,hb2u]
+
+/-- Near a plateau the mean offset is controlled by the midpoint
+sample even if the offset realizing the half difference is not unique
+in the limiting monotone profile. -/
+theorem spiral_plateau_mean_offset_error (l m r a c e : ℝ)
+    (ha : (l-r)/2=a) (hr : |r-c| ≤ e) :
+    |((l+r)/2-m)-(a+c-m)| ≤ e := by
+  rw [show ((l+r)/2-m)-(a+c-m)=r-c by linarith only [ha]]
+  exact hr
+
+theorem spiral_left_plateau_mean_offset_error (l m r a c e : ℝ)
+    (ha : (l-r)/2=a) (hl : |l-c| ≤ e) :
+    |((l+r)/2-m)-(-a+c-m)| ≤ e := by
+  rw [show ((l+r)/2-m)-(-a+c-m)=l-c by linarith only [ha]]
+  exact hl
+
+end SquarePeg
