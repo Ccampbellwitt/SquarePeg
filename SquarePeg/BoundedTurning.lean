@@ -106,3 +106,53 @@ theorem small_strip_square_excludes (d x y w : ℝ)
   nlinarith only [hx',hy',hw',hsquare,sq_pos_of_pos hd]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A bounded-turning obstruction stable under spatial perturbation.
+Here d is the square diameter, s its side, and r the pointwise error
+of the four vertices. -/
+theorem approximate_square_turning_budget (d s K r : ℝ)
+    (hK : 0 ≤ K)
+    (hdiam : d-2*r ≤ K*(s+2*r)) :
+    d-K*s ≤ 2*r*(K+1) := by
+  linarith only [hdiam]
+
+theorem approximate_square_turning_scale (d s K r : ℝ)
+    (hK : 0 ≤ K) (hK2 : K < Real.sqrt 2)
+    (hside : s=d/Real.sqrt 2)
+    (hdiam : d-2*r ≤ K*(s+2*r)) :
+    d ≤ 2*r*(K+1)/(1-K/Real.sqrt 2) := by
+  have hs : 0 < Real.sqrt (2:ℝ) := Real.sqrt_pos.2 (by norm_num)
+  have hk : 0 < 1-K/Real.sqrt 2 := by
+    have h := (div_lt_iff₀ hs).2 (show K<1*Real.sqrt 2 by simpa using hK2)
+    linarith
+  apply (le_div_iff₀ hk).2
+  have hb := approximate_square_turning_budget d s K r hK hdiam
+  rw [hside] at hb
+  calc
+    d*(1-K/Real.sqrt 2)=d-K*(d/Real.sqrt 2) := by ring
+    _ ≤ _ := hb
+
+/-- Choosing r<=3m gives an upper diameter bound proportional
+to the spatial mesh. The coefficient is independent of m. -/
+theorem turning_square_mesh_bound (d K r m : ℝ)
+    (hK : 1 ≤ K) (hK2 : K < Real.sqrt 2)
+    (hr : r ≤ 3*m)
+    (hdiam : d-2*r ≤ K*(d/Real.sqrt 2+2*r)) :
+    d ≤ (6*(K+1)/(1-K/Real.sqrt 2))*m := by
+  have hs : 0 < Real.sqrt (2:ℝ) := Real.sqrt_pos.2 (by norm_num)
+  have hk : 0 < 1-K/Real.sqrt 2 := by
+    have h := (div_lt_iff₀ hs).2 (show K<1*Real.sqrt 2 by simpa using hK2)
+    linarith
+  have hb := approximate_square_turning_scale d (d/Real.sqrt 2) K r
+    (by linarith) hK2 rfl hdiam
+  have he : 2*r*(K+1) ≤ 6*m*(K+1) := by
+    nlinarith only [mul_le_mul_of_nonneg_right hr (show 0 ≤ K+1 by linarith)]
+  calc
+    d ≤ 2*r*(K+1)/(1-K/Real.sqrt 2) := hb
+    _ ≤ 6*m*(K+1)/(1-K/Real.sqrt 2) := div_le_div_of_nonneg_right he hk.le
+    _ = _ := by ring
+
+end SquarePeg
