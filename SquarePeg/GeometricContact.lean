@@ -294,3 +294,165 @@ theorem contact_chain_parity (L R T : ℕ → ZMod 2)
       _ = _ := by ring
 
 end SquarePeg
+
+namespace SquarePeg
+
+/-- A residual measured along one chart's vertical direction keeps its
+sign in another chart if its vertical projection dominates the error
+from horizontal displacement. -/
+theorem rotated_graph_residual_sign (G : ℝ → ℝ) (x D c s e : ℝ)
+    (he : 0 ≤ e) (hc : e*|s| < c)
+    (hG : ∀ a b, |G a-G b| ≤ e*|a-b|) :
+    let E := c*D+G x-G (x+s*D)
+    (0<D ↔ 0<E) ∧ (D<0 ↔ E<0) ∧ (D=0 ↔ E=0) := by
+  dsimp
+  have h := hG x (x+s*D)
+  rw [show x-(x+s*D)=-(s*D) by ring,abs_neg,abs_mul] at h
+  have hp (hd : 0<D) : 0<c*D+G x-G (x+s*D) := by
+    have hh := (abs_le.mp h).1
+    rw [abs_of_pos hd] at hh
+    have hm := mul_pos (sub_pos.mpr hc) hd
+    linarith only [hh,hm]
+  have hn (hd : D<0) : c*D+G x-G (x+s*D)<0 := by
+    have hh := (abs_le.mp h).2
+    rw [abs_of_neg hd] at hh
+    have hm := mul_pos (sub_pos.mpr hc) (neg_pos.mpr hd)
+    linarith only [hh,hm]
+  rcases lt_trichotomy D 0 with hd | hd | hd
+  · have hh := hn hd
+    simp [hd,not_lt_of_gt hd,ne_of_lt hd,hh,not_lt_of_gt hh,ne_of_lt hh]
+  · simp [hd]
+  · have hh := hp hd
+    simp [hd,not_lt_of_gt hd,ne_of_gt hd,hh,not_lt_of_gt hh,ne_of_gt hh]
+
+/-- The upper/lower branch exchange, retaining the positive horizontal
+direction and reversing the quarter turn. -/
+def lowerContactOperator (f g : ℝ → ℝ) (b k : ℝ) : ℝ :=
+  f (b-(g (b+k)-g b))-g b
+
+theorem lower_contact_contraction (f g : ℝ → ℝ) (b k l e : ℝ)
+    (he : 0 ≤ e)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|) :
+    |lowerContactOperator f g b k-lowerContactOperator f g b l|
+      ≤ (e*e)*|k-l| := by
+  let F : ℝ → ℝ := fun x => -g x
+  let G : ℝ → ℝ := fun x => -f x
+  have hF : ∀ x y, |F x-F y| ≤ e*|x-y| := by
+    intro x y
+    dsimp [F]
+    rw [show -g x- -g y=-(g x-g y) by ring,abs_neg]
+    exact hg x y
+  have hG : ∀ x y, |G x-G y| ≤ e*|x-y| := by
+    intro x y
+    dsimp [G]
+    rw [show -f x- -f y=-(f x-f y) by ring,abs_neg]
+    exact hf x y
+  have h := contactOperator_bound F G b k l e e he hF hG
+  have heq (v : ℝ) : contactOperator F G b v=lowerContactOperator f g b v := by
+    unfold contactOperator lowerContactOperator F G
+    rw [show b+ -g (b+v)- -g b=b-(g (b+v)-g b) by ring]
+    ring
+  rwa [heq k,heq l] at h
+
+/-- Matched lower anchor b=a+q. Its contact width differs from the
+upper contact width by at most the upper defect times e/(1-e²). -/
+theorem branch_exchange_width_bound (f g : ℝ → ℝ)
+    (a b l k q D e : ℝ) (he : 0 ≤ e) (he1 : e<1)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hq : q=f (a+l)-f a) (hb : b=a+q)
+    (hfirst : f a-g b=l)
+    (hD : D=q-(g (b+l)-g b))
+    (hk : lowerContactOperator f g b k=k) :
+    (1-e*e)*|k-l| ≤ e*|D| := by
+  have hc : e*e<1 := by
+    nlinarith [mul_pos (sub_pos.mpr he1) (show 0<1+e by linarith)]
+  have hres : |lowerContactOperator f g b l-l| ≤ e*|D| := by
+    unfold lowerContactOperator
+    rw [show b-(g (b+l)-g b)=a+D by linarith only [hb,hD]]
+    rw [show f (a+D)-g b-l=f (a+D)-f a by linarith only [hfirst]]
+    simpa only [show a+D-a=D by ring] using hf (a+D) a
+  have hLip := lower_contact_contraction f g b k l e he hf hg
+  have htri := abs_add (lowerContactOperator f g b k-lowerContactOperator f g b l)
+    (lowerContactOperator f g b l-l)
+  rw [show lowerContactOperator f g b k-lowerContactOperator f g b l+
+      (lowerContactOperator f g b l-l)=k-l by rw [hk]; ring] at htri
+  nlinarith only [htri,hLip,hres]
+
+/-- The branch-exchange defect differs by at most the horizontal
+displacement error accumulated at its two endpoints. -/
+theorem branch_exchange_defect_bound (f g : ℝ → ℝ)
+    (a b l k q D E e : ℝ) (he : 0 ≤ e)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hq : q=f (a+l)-f a) (hb : b=a+q)
+    (hD : D=q-(g (b+l)-g b))
+    (hE : E=f (b+k-(g (b+k)-g b))-f (b-(g (b+k)-g b))-(g (b+k)-g b)) :
+    |E-D| ≤ 2*e*|D|+(2*e+2*e*e)*|k-l| := by
+  let r := g (b+k)-g b
+  let r0 := g (b+l)-g b
+  have hr : |r-r0| ≤ e*|k-l| := by
+    dsimp [r,r0]
+    rw [show g (b+k)-g b-(g (b+l)-g b)=g (b+k)-g (b+l) by ring]
+    simpa only [show b+k-(b+l)=k-l by ring] using hg (b+k) (b+l)
+  have hqr : |q-r| ≤ |D|+e*|k-l| := by
+    have hh := abs_add D (r0-r)
+    rw [show D+(r0-r)=q-r by dsimp [r0]; linarith only [hD],abs_sub_comm r0 r] at hh
+    linarith only [hh,hr]
+  have hleft : |b-r-a| ≤ |D|+e*|k-l| := by
+    rw [show b-r-a=q-r by linarith only [hb]]
+    exact hqr
+  have hright : |b+k-r-(a+l)| ≤ |D|+(1+e)*|k-l| := by
+    rw [show b+k-r-(a+l)=(q-r)+(k-l) by linarith only [hb]]
+    nlinarith only [abs_add (q-r) (k-l),hqr]
+  have h1 := hf (b+k-r) (a+l)
+  have h2 := hf (b-r) a
+  have h3 := mul_le_mul_of_nonneg_left hright he
+  have h4 := mul_le_mul_of_nonneg_left hleft he
+  have hEq : E-D=(f (b+k-r)-f (a+l))-(f (b-r)-f a)-(r-r0) := by
+    dsimp [r,r0] at *
+    linarith only [hE,hD,hq]
+  rw [hEq]
+  have ht := abs_sub (f (b+k-r)-f (a+l)-(f (b-r)-f a)) (r-r0)
+  have ht2 := abs_sub (f (b+k-r)-f (a+l)) (f (b-r)-f a)
+  nlinarith only [ht,ht2,h1,h2,h3,h4,hr]
+
+/-- The width estimate and error estimate yield strict relative
+defect control for e<1/3. This is a purely numerical combination. -/
+theorem branch_exchange_relative_error (D E w e : ℝ)
+    (he : 0 ≤ e) (he3 : e<1/3) (hw : 0 ≤ w)
+    (hwidth : (1-e*e)*w ≤ e*|D|)
+    (herr : |E-D| ≤ 2*e*|D|+(2*e+2*e*e)*w) :
+    (0<D ↔ 0<E) ∧ (D<0 ↔ E<0) ∧ (D=0 ↔ E=0) := by
+  have hp : 0<1-e := by linarith
+  have hq : 0≤1+e := by linarith
+  have hm := mul_le_mul_of_nonneg_left herr hp.le
+  have hn := mul_le_mul_of_nonneg_left hwidth (show 0≤2*e by linarith)
+  have hbound : (1-e)*|E-D| ≤ 2*e*|D| := by
+    nlinarith only [hm,hn]
+  have hsmall (hD : D≠0) : |E-D| < |D| := by
+    by_contra! h
+    have hmul := mul_le_mul_of_nonneg_left h hp.le
+    have hstrict := mul_pos (show 0<1-3*e by linarith) (abs_pos.mpr hD)
+    nlinarith only [hmul,hbound,hstrict]
+  rcases lt_trichotomy D 0 with h | h | h
+  · have hh := hsmall (ne_of_lt h)
+    rw [abs_of_neg h] at hh
+    have hE' : E<0 := by
+      have hh' := (abs_lt.mp hh).2
+      linarith
+    simp [h,not_lt_of_gt h,ne_of_lt h,hE',not_lt_of_gt hE',ne_of_lt hE']
+  · have hh : (1-e)*|E|≤0 := by simpa [h] using hbound
+    have hE' : E=0 := by
+      by_contra hn
+      exact (not_lt_of_ge hh) (mul_pos hp (abs_pos.mpr hn))
+    simp [h,hE']
+  · have hh := hsmall (ne_of_gt h)
+    rw [abs_of_pos h] at hh
+    have hE' : 0<E := by
+      have hh' := (abs_lt.mp hh).1
+      linarith
+    simp [h,not_lt_of_gt h,ne_of_gt h,hE',not_lt_of_gt hE',ne_of_gt hE']
+
+end SquarePeg
