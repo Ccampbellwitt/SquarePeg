@@ -456,3 +456,42 @@ theorem branch_exchange_relative_error (D E w e : ℝ)
     simp [h,not_lt_of_gt h,ne_of_gt h,hE',not_lt_of_gt hE',ne_of_gt hE']
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A connector interval amplified by a slope ratio strictly
+greater than one has room for a full lattice step with margin. -/
+theorem nonlinear_coil_amplified_margin (r mesh err : ℝ)
+    (hr : 1 < r) (hm : 0 < mesh)
+    (he : |err| < (r-1)*mesh/2) :
+    mesh < r*mesh+err := by
+  have hp := mul_pos (sub_pos.mpr hr) hm
+  obtain ⟨hel,heu⟩ := abs_lt.mp he
+  nlinarith only [hp,hel]
+
+/-- A lattice target within half a step of the midpoint has a
+positive margin on both ends of a longer interval. -/
+theorem nonlinear_coil_midpoint_margin (lo hi target mesh : ℝ)
+    (hm : 0 < mesh) (hgap : mesh < hi-lo)
+    (ht : |target-(lo+hi)/2| ≤ mesh/2) :
+    (hi-lo-mesh)/2 ≤ target-lo ∧
+    (hi-lo-mesh)/2 ≤ hi-target := by
+  obtain ⟨htl,htu⟩ := abs_le.mp ht
+  constructor <;> linarith only [htl,htu]
+
+/-- Perturbing both adjacent squared radii changes the opposite
+squared radius by their sum minus the anchor's change. -/
+theorem nonlinear_coil_radius_increment (p q s r P Q S R : ℝ)
+    (h1 : q+s-r=p) (h2 : Q+S-R=P) :
+    R-r=(Q-q)+(S-s)-(P-p) := by linarith only [h1,h2]
+
+/-- Positive inner slope and a larger outer slope give an
+amplification ratio strictly greater than one. -/
+theorem nonlinear_coil_slope_ratio (inner outer : ℝ)
+    (hi : 0 < inner) (ho : inner < outer) :
+    1 < outer/inner := by
+  apply (lt_div_iff₀ hi).2
+  simpa using ho
+
+end SquarePeg
