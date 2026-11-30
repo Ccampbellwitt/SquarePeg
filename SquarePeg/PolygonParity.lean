@@ -240,11 +240,15 @@ theorem contact_defect_gap_error (f g : ℝ → ℝ) (a l e : ℝ)
   have h2 : |g (a+q)-g a| ≤ e*|q| := by
     simpa only [show a+q-a=q by ring] using hg (a+q) a
   have h3 := mul_le_mul_of_nonneg_left hq he
-  have hfix' : f a-g (a+q)=l := hfix
+  have hfix' : f a-g (a+q)=l := by
+    unfold contactOperator at hfix
+    dsimp [q]
+    convert hfix using 2 <;> ring
   have hEq : localContactDefect f g a l-
       ((f (a+l)-g (a+l))-(f a-g a)) =
         (g (a+l)-g (a+l+q))+(g (a+q)-g a) := by
-    change f (a+l)-l-g (a+l+q)-((f (a+l)-g (a+l))-(f a-g a))=_
+    unfold localContactDefect
+    rw [show a+l+f (a+l)-f a=a+l+q by dsimp [q]; ring]
     linarith only [hfix']
   rw [hEq]
   nlinarith only [abs_add (g (a+l)-g (a+l+q)) (g (a+q)-g a),h1,h2,h3]
