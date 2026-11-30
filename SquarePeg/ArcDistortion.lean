@@ -283,3 +283,54 @@ theorem anchored_phase_kernel_displacement (k b c q t : ℝ)
   exact ⟨(mul_eq_zero.mp hq).resolve_left (ne_of_gt hk),ht0⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Exact opposite-radius balance for a square anchored on the real axis. -/
+theorem coil_macro_anchored_radius_balance (X u w : ℝ) :
+    ((X+u)^2+w^2)+((X-w)^2+u^2)-
+      ((X+u-w)^2+(u+w)^2)=X^2 := by ring
+
+/-- The two adjacent squared-radius constraints have this Jacobian determinant. -/
+theorem coil_macro_radius_jacobian (X u w : ℝ) :
+    (2*(X+u))*(2*(w-X))-(2*w)*(2*u)=4*X*(w-X-u) := by ring
+
+theorem coil_macro_radius_jacobian_nonzero :
+    (4:ℝ)*1*((-1/8)-1-1/4) ≠ 0 := by norm_num
+
+/-- All three non-connector reference vertices lie strictly inside the annulus. -/
+theorem coil_macro_reference_radii :
+    (1:ℝ)<(1+1/4)^2+(-1/8)^2 ∧
+    ((1:ℝ)+1/4)^2+(-1/8)^2<4 ∧
+    (1:ℝ)<(1+1/8)^2+(1/4)^2 ∧
+    ((1:ℝ)+1/8)^2+(1/4)^2<4 ∧
+    (1:ℝ)<(1+1/4+1/8)^2+(1/4-1/8)^2 ∧
+    ((1:ℝ)+1/4+1/8)^2+(1/4-1/8)^2<4 := by norm_num
+
+/-- Real and imaginary numerators of Q*S*conj(R), after scaling
+each complex coordinate by eight. Both are positive. -/
+theorem coil_macro_reference_angular_quadrant :
+    ((10*9-(-1)*2)*11+(10*2+(-1)*9)*1:ℝ)=1023 ∧
+    ((10*2+(-1)*9)*11-(10*9-(-1)*2)*1:ℝ)=29 := by norm_num
+
+/-- Positive angular defect strictly smaller than pi places
+the anchor in the interior of the radial connector. -/
+theorem coil_macro_connector_interior (tau beta : ℝ)
+    (ht : 0<tau) (hb : 0<beta) (hbp : beta<Real.pi) :
+    1-Real.pi*tau < 1-tau*beta ∧ 1-tau*beta < 1 := by
+  have h1 := mul_lt_mul_of_pos_left hbp ht
+  have h2 := mul_pos ht hb
+  constructor <;> nlinarith only [h1,h2]
+
+/-- Two exact adjacent lattice constraints and an integer balance
+produce the remaining track constraint. -/
+theorem coil_macro_lattice_balance (Q S R base mesh : ℝ)
+    (m n j : ℤ)
+    (hq : Q=base+mesh*(m:ℝ)) (hs : S=base+mesh*(n:ℝ))
+    (hbal : Q+S-R=base+mesh*(j:ℝ)) :
+    R=base+mesh*((m+n-j:ℤ):ℝ) := by
+  push_cast
+  linarith only [hq,hs,hbal]
+
+end SquarePeg
