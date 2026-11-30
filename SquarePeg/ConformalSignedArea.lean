@@ -109,3 +109,53 @@ theorem crosscut_excursion_from_oscillation (a b c : ℝ)
   linarith only [h,htri,hn.1,hn.2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Two hereditary finite-union ideals describe the exceptional
+sets in two different coordinates. If the interval cannot be split
+into one small set of each kind, their common good set is not small
+for either ideal. This is the set-theoretic content of the
+non-log-singular welding gate argument. -/
+theorem common_gate_non_small_of_no_split {α : Type*}
+    (Small₁ Small₂ : Set α → Prop)
+    (hmono₁ : ∀ {A B : Set α}, A ⊆ B → Small₁ B → Small₁ A)
+    (hmono₂ : ∀ {A B : Set α}, A ⊆ B → Small₂ B → Small₂ A)
+    (hunion₁ : ∀ {A B : Set α}, Small₁ A → Small₁ B → Small₁ (A ∪ B))
+    (hunion₂ : ∀ {A B : Set α}, Small₂ A → Small₂ B → Small₂ (A ∪ B))
+    (hno : ∀ A : Set α, ¬ (Small₁ A ∧ Small₂ Aᶜ))
+    (E F : Set α) (hE : Small₁ E) (hF : Small₂ F) :
+    ¬ Small₁ (E ∪ F)ᶜ ∧ ¬ Small₂ (E ∪ F)ᶜ := by
+  classical
+  constructor
+  · intro hG
+    have hs : (E ∪ (E ∪ F)ᶜ)ᶜ ⊆ F := by
+      intro x hx
+      simp only [Set.mem_compl_iff, Set.mem_union] at hx
+      by_contra hn
+      exact hx (Or.inr (by
+        intro hh
+        exact hh.elim (fun he => hx (Or.inl he)) hn))
+    exact hno (E ∪ (E ∪ F)ᶜ)
+      ⟨hunion₁ hE hG, hmono₂ hs hF⟩
+  · intro hG
+    have hs : Eᶜ ⊆ F ∪ (E ∪ F)ᶜ := by
+      intro x hx
+      simp only [Set.mem_compl_iff, Set.mem_union] at hx ⊢
+      by_cases hf : x ∈ F
+      · exact Or.inl hf
+      · exact Or.inr (fun hh => hh.elim hx hf)
+    exact hno E ⟨hE, hmono₂ hs (hunion₂ hF hG)⟩
+
+/-- A one-way preservation of small sets makes the complement
+of the common good set small in the target coordinate. -/
+theorem common_gate_target_exception_small {α : Type*}
+    (Small₁ Small₂ : Set α → Prop)
+    (hpres : ∀ A : Set α, Small₁ A → Small₂ A)
+    (hunion : ∀ {A B : Set α}, Small₂ A → Small₂ B → Small₂ (A ∪ B))
+    (E F : Set α) (hE : Small₁ E) (hF : Small₂ F) :
+    Small₂ (E ∪ F) :=
+  hunion (hpres E hE) hF
+
+end SquarePeg
