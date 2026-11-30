@@ -127,3 +127,48 @@ theorem normalized_diagonal_norm_lower (a b e : ℝ)
     exact ⟨by linarith only [hmax,he8],aux a b ha hb hmax hhi⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A finite family of disjoint corridors with total area at most A
+has a member of area at most 2A divided by the family size.
+The factor two avoids using an exact minimizer. -/
+theorem winding_corridor_area_pigeonhole (n : ℕ) (A : ℝ) (w : ℕ → ℝ)
+    (hn : 0 < n) (hA : 0 < A)
+    (hs : (∑ i ∈ Finset.range n, w i) ≤ A) :
+    ∃ i < n, w i ≤ 2*A/(n:ℝ) := by
+  by_contra! h
+  have hn' : 0 < (n:ℝ) := by exact_mod_cast hn
+  have hb : (∑ i ∈ Finset.range n, 2*A/(n:ℝ)) ≤
+      ∑ i ∈ Finset.range n, w i := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact (h i (Finset.mem_range.mp hi)).le
+  have he : (∑ i ∈ Finset.range n, 2*A/(n:ℝ)) = 2*A := by
+    simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+    field_simp [ne_of_gt hn']
+  rw [he] at hb
+  linarith only [hb,hs,hA]
+
+/-- The weighted radial measure controls the squared width of any
+radial interval, even when the interval approaches the center. -/
+theorem winding_corridor_radial_width (u v W : ℝ)
+    (hu : 0 ≤ u) (huv : u ≤ v)
+    (hW : v^2-u^2 ≤ 2*W) :
+    (v-u)^2 ≤ 2*W := by
+  have h := mul_nonneg hu (sub_nonneg.mpr huv)
+  nlinarith only [h,hW]
+
+/-- Away from the polar center the weighted measure gives a linear
+rather than square-root bound on the radial interval width. -/
+theorem winding_corridor_radial_width_away (u v r W : ℝ)
+    (hr : 0 < r) (hru : r ≤ u) (huv : u ≤ v)
+    (hW : v^2-u^2 ≤ 2*W) :
+    v-u ≤ W/r := by
+  apply (le_div_iff₀ hr).2
+  have h := mul_nonneg (sub_nonneg.mpr huv)
+    (show 0 ≤ v+u-2*r by linarith)
+  nlinarith only [h,hW]
+
+end SquarePeg
