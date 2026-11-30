@@ -230,6 +230,6 @@ theorem synchronized_collar_block_absolute_transfer
     rw [abs_of_neg hn] at ha
     have han : a ≤ -c := by linarith only [ha]
     exact Or.inr ⟨by linarith only [han,hc],
-      synchronized_collar_negative_transfer a b eps c hc han he hm⟩
+      by linarith only [synchronized_collar_negative_transfer a b eps c hc han he hm]⟩
 
 end SquarePeg
