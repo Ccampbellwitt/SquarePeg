@@ -204,3 +204,70 @@ theorem obtuse_corner_distance_mono (a b u v c : ℝ)
   nlinarith only [h1,h2,h4]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Norm linearization in a positive radial direction, with the
+constants used in the annular degree argument. -/
+theorem annular_radial_norm_error (p q r : ℝ)
+    (hp : 3/4 ≤ p) (hr : 0 ≤ r)
+    (hq : |q| ≤ 1/8) (hn : r^2=p^2+q^2) :
+    0 ≤ r-p ∧ r-p ≤ 1/96 := by
+  have hpr : p ≤ r := by
+    by_contra! h
+    have hm := mul_pos (sub_pos.mpr h) (show 0 < p+r by linarith)
+    nlinarith only [hm,hn,sq_nonneg q]
+  have hq2 : q^2 ≤ (1:ℝ)/64 := by
+    have h := mul_nonneg (sub_nonneg.mpr hq)
+      (show 0 ≤ 1/8+|q| by positivity)
+    nlinarith only [h,sq_abs q]
+  have hmul := mul_nonneg (sub_nonneg.mpr hpr)
+    (show 0 ≤ r+p-3/2 by linarith)
+  exact ⟨sub_nonneg.mpr hpr,by nlinarith only [hmul,hn,hq2]⟩
+
+/-- The mean and first angular harmonics of four samples. -/
+noncomputable def annularMean (a b c d : ℝ) : ℝ := (a+b+c+d)/4
+noncomputable def annularX (a c : ℝ) : ℝ := (a-c)/2
+noncomputable def annularY (b d : ℝ) : ℝ := (b-d)/2
+noncomputable def annularAlternating (a b c d : ℝ) : ℝ := (a-b+c-d)/4
+
+/-- Under a cyclic quarter turn the first harmonics rotate but the
+remaining alternating harmonic changes sign. -/
+theorem annular_quarter_turn (a b c d : ℝ) :
+    annularMean b c d a=annularMean a b c d ∧
+    annularX b d=annularY b d ∧
+    annularY c a= -annularX a c ∧
+    annularAlternating b c d a= -annularAlternating a b c d := by
+  unfold annularMean annularX annularY annularAlternating
+  refine ⟨?_,?_,?_,?_⟩ <;> ring
+
+/-- All four harmonics zero implies that all four original samples
+vanish; no residual equation is lost. -/
+theorem annular_harmonics_detect_zero (a b c d : ℝ)
+    (hm : annularMean a b c d=0)
+    (hx : annularX a c=0) (hy : annularY b d=0)
+    (ha : annularAlternating a b c d=0) :
+    a=0 ∧ b=0 ∧ c=0 ∧ d=0 := by
+  unfold annularMean at hm
+  unfold annularX at hx
+  unfold annularY at hy
+  unfold annularAlternating at ha
+  refine ⟨?_,?_,?_,?_⟩ <;> linarith only [hm,hx,hy,ha]
+
+/-- The perturbation of each of the first three harmonics is
+at most the maximum individual sample error. -/
+theorem annular_harmonic_error_bound (a b c d e : ℝ)
+    (ha : |a| ≤ e) (hb : |b| ≤ e)
+    (hc : |c| ≤ e) (hd : |d| ≤ e) :
+    |annularMean a b c d| ≤ e ∧
+    |annularX a c| ≤ e ∧ |annularY b d| ≤ e := by
+  obtain ⟨ha1,ha2⟩ := abs_le.mp ha
+  obtain ⟨hb1,hb2⟩ := abs_le.mp hb
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hd1,hd2⟩ := abs_le.mp hd
+  unfold annularMean annularX annularY
+  refine ⟨abs_le.mpr ⟨?_,?_⟩,abs_le.mpr ⟨?_,?_⟩,abs_le.mpr ⟨?_,?_⟩⟩ <;>
+    linarith
+
+end SquarePeg
