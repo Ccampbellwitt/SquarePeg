@@ -112,3 +112,48 @@ theorem radial_return_gap_bound (c R r N g : ℝ)
   nlinarith only [hmul,hscale]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Bootstrap the size of the center and radius corrections at
+a zero of the first three harmonic equations. -/
+theorem spiral_harmonic_bootstrap (m d : ℝ)
+    (hm : 0 ≤ m) (hm8 : m ≤ 1/8) (hd : 0 ≤ d)
+    (h : m ≤ d + m^2/(2*(1-2*m))) :
+    m ≤ 2*d := by
+  have hp : 0 < 2*(1-2*m) := by linarith
+  have hquad : m^2/(2*(1-2*m)) ≤ m/12 := by
+    apply (div_le_iff₀ hp).2
+    have hh := mul_nonneg hm (show 0 ≤ 1/8-m by linarith)
+    nlinarith only [hh]
+  linarith only [h,hquad,hd]
+
+/-- Small center displacement bounds the angular and radial errors. -/
+theorem spiral_harmonic_error (m d : ℝ)
+    (hm : 0 ≤ m) (hd : 0 ≤ d) (hd32 : d ≤ 1/32)
+    (hb : m ≤ 2*d) :
+    m/(1-2*m) ≤ 3*d ∧ m^2/(2*(1-2*m)) ≤ 3*d^2 := by
+  have hp : 0 < 1-2*m := by linarith
+  have h1 : m^2 ≤ 4*d^2 := by
+    have hh := mul_nonneg (sub_nonneg.mpr hb)
+      (show 0 ≤ 2*d+m by linarith)
+    nlinarith only [hh]
+  constructor
+  · apply (div_le_iff₀ hp).2
+    have hh := mul_nonneg hd (show 0 ≤ 1/8-2*m by linarith)
+    nlinarith only [hh,hb,hd]
+  · apply (div_le_iff₀ (show 0 < 2*(1-2*m) by linarith)).2
+    have hh := mul_nonneg (sq_nonneg d)
+      (show 0 ≤ 1/8-2*m by linarith)
+    nlinarith only [hh,h1,sq_nonneg d]
+
+/-- Alternating-sign separation survives the quantified angular
+modulus and radial error. -/
+theorem spiral_alternating_sign (B H E : ℝ)
+    (h : |H+B| ≤ E) :
+    (E < B → H < 0) ∧ (B < -E → 0 < H) := by
+  obtain ⟨hl,hu⟩ := abs_le.mp h
+  constructor <;> intro hb <;> linarith
+
+end SquarePeg
