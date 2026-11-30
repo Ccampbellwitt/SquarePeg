@@ -56,3 +56,59 @@ theorem winding_multiplicity_lower (c M d : ℝ)
   simpa only [mul_assoc] using h
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A finite dyadic radial crossing budget: if the kth shell of
+radius R*(1/2)^k has count bounded by C*2^k, its weighted energy
+is bounded by a summable geometric series. -/
+theorem dyadic_radial_crossing_budget (R C : ℝ) (N : ℕ → ℝ)
+    (hC : 0 ≤ C) (hN : ∀ k, N k ≤ C*2^k) (n : ℕ) :
+    (∑ k ∈ Finset.range n, N k*(R*(1/2:ℝ)^k)^2) ≤ 2*C*R^2 := by
+  have hstep (k : ℕ) :
+      N k*(R*(1/2:ℝ)^k)^2 ≤ (C*R^2)*(1/2:ℝ)^k := by
+    calc
+      _ ≤ (C*2^k)*(R*(1/2:ℝ)^k)^2 :=
+        mul_le_mul_of_nonneg_right (hN k) (sq_nonneg _)
+      _ = (C*R^2)*(1/2:ℝ)^k := by
+        have hpow : (2:ℝ)^k*(1/2:ℝ)^k=1 := by
+          rw [← mul_pow]
+          norm_num
+        calc
+          _ = C*R^2*((2:ℝ)^k*(1/2:ℝ)^k)*(1/2:ℝ)^k := by ring
+          _ = _ := by rw [hpow,mul_one]
+  have hsum : ∀ m : ℕ, (∑ k ∈ Finset.range m, (C*R^2)*(1/2:ℝ)^k) =
+      2*C*R^2*(1-(1/2:ℝ)^m) := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ,ih,pow_succ]
+      ring
+  calc
+    _ ≤ ∑ k ∈ Finset.range n, (C*R^2)*(1/2:ℝ)^k :=
+      Finset.sum_le_sum (fun k _ => hstep k)
+    _ = 2*C*R^2*(1-(1/2:ℝ)^n) := hsum n
+    _ ≤ _ := by
+      have h := mul_nonneg (show 0 ≤ 2*C*R^2 by positivity)
+        (pow_nonneg (show 0 ≤ (1/2:ℝ) by norm_num) n)
+      nlinarith only [h]
+
+/-- Dense same-ray returns: a gap budget together with a count
+bound yields the quadratic radial spacing estimate. -/
+theorem radial_return_gap_bound (c R r N g : ℝ)
+    (hc : 0 < c) (hR : 0 < R) (hr : 0 < r)
+    (hN : 2 ≤ N) (hcount : c < 16*Real.pi*R*r*N)
+    (hgap : 0 ≤ g) (hspan : (N-1)*g ≤ r) :
+    g ≤ 32*Real.pi*R*r^2/c := by
+  have hn : N*g ≤ 2*r := by
+    have h := mul_nonneg (show 0 ≤ N-2 by linarith) hgap
+    nlinarith only [h,hspan]
+  have hmul := mul_le_mul_of_nonneg_right (le_of_lt hcount) hgap
+  have hscale := mul_le_mul_of_nonneg_left hn
+    (show 0 ≤ 16*Real.pi*R*r by positivity)
+  apply (le_div_iff₀ hc).2
+  nlinarith only [hmul,hscale]
+
+end SquarePeg
