@@ -164,3 +164,65 @@ theorem global_local_linearization_zero (u v x y z w t : ℝ)
     simp
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- At most one of the circular gaps can exceed half the total length. -/
+theorem unique_large_circular_gap (g : Fin 4 → ℝ)
+    (hn : ∀ i, 0 ≤ g i) (hs : ∑ i, g i = 1)
+    (i j : Fin 4) (hi : 1/2 < g i) (hj : 1/2 < g j) : i=j := by
+  classical
+  by_contra hij
+  have hsub : ({i,j} : Finset (Fin 4)) ⊆ Finset.univ := Finset.subset_univ _
+  have hle := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun k _ _ => hn k)
+  rw [Finset.sum_insert (by simpa using hij),Finset.sum_singleton,hs] at hle
+  linarith
+
+/-- A choice of the omitted large gap is locally constant: each
+individual label is selected on an open subset. -/
+theorem large_gap_label_open {X : Type*} [TopologicalSpace X]
+    (g : X → Fin 4 → ℝ) (i : Fin 4)
+    (hc : Continuous (fun x => g x i)) :
+    IsOpen {x : X | 1/2 < g x i} :=
+  isOpen_lt continuous_const hc
+
+/-- The square section cannot vanish at an adjacent collision unless
+all four points coincide. This is the face exclusion needed when
+compactifying the shape simplex at a strictly positive span. -/
+theorem adjacent_collision_defect_excludes
+    (x y a b c d : ℝ)
+    (hx : midpointX x x a c=0) (hy : midpointY y y b d=0)
+    (ho : diagonalDot x y x y a b c d=0) :
+    a=x ∧ b=y ∧ c=x ∧ d=y := by
+  have hac : a=c := by unfold midpointX at hx; linarith
+  have hbd : b=d := by unfold midpointY at hy; linarith
+  subst c
+  subst d
+  unfold diagonalDot at ho
+  have hs : (a-x)^2+(b-y)^2=0 := by nlinarith only [ho]
+  have ha : a=x := by
+    nlinarith only [hs,sq_nonneg (b-y)]
+  have hb : b=y := by
+    nlinarith only [hs,sq_nonneg (a-x)]
+  exact ⟨ha,hb,ha,hb⟩
+
+/-- Seam flips that arise from changing a globally chosen sign
+reference have even parity on a closed chain. -/
+theorem canonical_reference_even_flips (s : ℕ → ZMod 2) (n : ℕ)
+    (hclosed : s n=s 0) :
+    (∑ i ∈ Finset.range n, (s i+s (i+1)))=0 := by
+  have htwo : (2 : ZMod 2)=0 := by decide
+  have hadd (x : ZMod 2) : x+x=0 := by rw [← two_mul,htwo,zero_mul]
+  have htel (k : ℕ) :
+      (∑ i ∈ Finset.range k, (s i+s (i+1)))=s 0+s k := by
+    induction k with
+    | zero => simp [hadd]
+    | succ k ih =>
+      rw [Finset.sum_range_succ,ih]
+      calc
+        _ = s 0+s (k+1)+(s k+s k) := by ring
+        _ = _ := by rw [hadd,add_zero]
+  rw [htel,hclosed,hadd]
+
+end SquarePeg
