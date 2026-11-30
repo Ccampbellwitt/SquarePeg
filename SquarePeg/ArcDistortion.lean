@@ -302,11 +302,11 @@ theorem coil_macro_radius_jacobian_nonzero :
 /-- All three non-connector reference vertices lie strictly inside the annulus. -/
 theorem coil_macro_reference_radii :
     (1:ℝ)<(1+1/4)^2+(-1/8)^2 ∧
-    (1+1/4)^2+(-1/8)^2<4 ∧
-    1<(1+1/8)^2+(1/4)^2 ∧
-    (1+1/8)^2+(1/4)^2<4 ∧
-    1<(1+1/4+1/8)^2+(1/4-1/8)^2 ∧
-    (1+1/4+1/8)^2+(1/4-1/8)^2<4 := by norm_num
+    ((1:ℝ)+1/4)^2+(-1/8)^2<4 ∧
+    (1:ℝ)<(1+1/8)^2+(1/4)^2 ∧
+    ((1:ℝ)+1/8)^2+(1/4)^2<4 ∧
+    (1:ℝ)<(1+1/4+1/8)^2+(1/4-1/8)^2 ∧
+    ((1:ℝ)+1/4+1/8)^2+(1/4-1/8)^2<4 := by norm_num
 
 /-- Real and imaginary numerators of Q*S*conj(R), after scaling
 each complex coordinate by eight. Both are positive. -/
