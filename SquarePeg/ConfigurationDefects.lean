@@ -476,3 +476,42 @@ theorem modulated_spiral_ray_order (a x y : ℝ)
   exact mul_lt_mul_of_pos_left hxy ha
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Equal opposite squared radii in a square are exactly the
+vanishing of one of the two center projections. -/
+theorem paired_coil_opposite_radius (x y u v : ℝ)
+    (h : (x*u+y*v)*(y*u-x*v)=0) :
+    (x+u)^2+(y+v)^2=(x-u)^2+(y-v)^2 ∨
+    (x-v)^2+(y+u)^2=(x+v)^2+(y-u)^2 := by
+  rcases mul_eq_zero.mp h with h1 | h2
+  · left
+    nlinarith only [h1]
+  · right
+    nlinarith only [h2]
+
+/-- An antipodal opposite pair in a square forces its center
+to coincide with the polar origin. -/
+theorem paired_coil_antipodal_center (x y u v : ℝ)
+    (hx : x+u= -(x-u)) (hy : y+v= -(y-v)) :
+    x=0 ∧ y=0 := by
+  constructor <;> linarith only [hx,hy]
+
+/-- The cubic coefficient placing the constructed vertex inside
+the radial connector is positive. This identity is after the
+implicit solution's lower-order cancellation. -/
+theorem paired_coil_connector_cubic (a : ℝ) (ha : 0<a) :
+    a^2-a^3/2+a*((a^2-a)/2)=a^2/2 ∧
+    0<a^2/2 := by
+  constructor
+  · ring
+  · positivity
+
+theorem paired_coil_connector_vertical_coefficient (a : ℝ)
+    (ha : 1<a) : 0<(a^2-a)/2 := by
+  have h := mul_pos (show 0<a by linarith) (show 0<a-1 by linarith)
+  nlinarith only [h]
+
+end SquarePeg
