@@ -172,3 +172,56 @@ theorem winding_corridor_radial_width_away (u v r W : ℝ)
   nlinarith only [h,hW]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A two-sided bound on a normalized family follows by iterating
+a dyadic upper doubling inequality in both directions. -/
+theorem spiral_doubling_iterate (v : ℕ → ℝ) (C : ℝ)
+    (hC : 1 ≤ C) (h : ∀ n, v (n+1) ≤ C*v n) (n : ℕ) :
+    v n ≤ C^n*v 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      v (n+1) ≤ C*v n := h n
+      _ ≤ C*(C^n*v 0) := mul_le_mul_of_nonneg_left ih (by linarith)
+      _ = C^(n+1)*v 0 := by rw [pow_succ]; ring
+
+theorem spiral_doubling_lower_iterate (v : ℕ → ℝ) (C : ℝ)
+    (hC : 1 ≤ C) (h : ∀ n, v n ≤ C*v (n+1)) (n : ℕ) :
+    v 0 ≤ C^n*v n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      v 0 ≤ C^n*v n := ih
+      _ ≤ C^n*(C*v (n+1)) :=
+        mul_le_mul_of_nonneg_left (h n) (pow_nonneg (by linarith) _)
+      _ = C^(n+1)*v (n+1) := by rw [pow_succ]; ring
+
+/-- The elementary normalized record inequality. The exponents
+are supplied as positive weights by the geometric argument. -/
+theorem spiral_record_ratio (a b p q : ℝ)
+    (hb : 0 < b) (hp : 0 < p)
+    (h : p*a ≤ q*b) :
+    a/b ≤ q/p := by
+  apply (div_le_div_iff₀ hb hp).2
+  nlinarith only [h]
+
+/-- A positive, decreasing convex profile with two equal samples
+must be constant to their right if the three-point secant inequality
+and monotonicity hold. -/
+theorem spiral_convex_plateau (x y z a b c : ℝ)
+    (hxy : x < y) (hyz : y < z)
+    (hab : a=b) (hbc : c ≤ b)
+    (hconv : (b-a)*(z-y) ≤ (c-b)*(y-x)) :
+    c=b := by
+  by_contra hn
+  have hc : c < b := lt_of_le_of_ne hbc hn
+  have hneg := mul_neg_of_neg_of_pos (sub_neg.mpr hc) (sub_pos.mpr hxy)
+  rw [hab,sub_self,zero_mul] at hconv
+  linarith only [hconv,hneg]
+
+end SquarePeg
