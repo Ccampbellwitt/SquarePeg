@@ -115,3 +115,98 @@ theorem cusp_residual_homotopy_zero (f g : ℝ → ℝ) (a L l u v t e : ℝ)
       linarith only [hd]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Scalar second-contact defect at the prescribed first-contact width. -/
+def localContactDefect (f g : ℝ → ℝ) (a L : ℝ) : ℝ :=
+  f (a+L)-L-g (a+L+f (a+L)-f a)
+
+/-- Centered coordinates put the variable-width tube into a fixed box. -/
+def centeredCuspResidual (f g L : ℝ → ℝ)
+    (z : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ × ℝ :=
+  cuspResidualHomotopy f g z.1 (L z.1) (L z.1+z.2.1)
+    z.2.2.1 z.2.2.2.1 z.2.2.2.2
+
+theorem centered_cusp_residual_continuous (f g L : ℝ → ℝ)
+    (hf : Continuous f) (hg : Continuous g) (hL : Continuous L) :
+    Continuous (centeredCuspResidual f g L) := by
+  unfold centeredCuspResidual cuspResidualHomotopy
+  fun_prop
+
+/-- No zeros on any of the eight faces of the centered configuration box. -/
+theorem cusp_homotopy_boundary_nonzero (f g L : ℝ → ℝ)
+    (A B a w u v t e eta : ℝ)
+    (he : 0 ≤ e) (he1 : e < 1) (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hfix : contactOperator f g a (L a)=L a)
+    (hA : 0 < localContactDefect f g A (L A))
+    (hB : 0 < localContactDefect f g B (L B))
+    (heta : 0 < eta)
+    (hb : a=A ∨ a=B ∨ |w|=eta ∨ |u|=eta ∨ |v|=eta) :
+    centeredCuspResidual f g L (a,w,u,v,t) ≠ (0,0,0,0) := by
+  intro hz
+  change cuspResidualHomotopy f g a (L a) (L a+w) u v t = (0,0,0,0) at hz
+  obtain ⟨hu,hv,hw,hd⟩ :=
+    (cusp_residual_homotopy_zero f g a (L a) (L a+w) u v t e
+      he he1 ht ht1 hf hg hfix).mp hz
+  have hw0 : w=0 := by linarith only [hw]
+  change localContactDefect f g a (L a)=0 at hd
+  rcases hb with h | h | h | h | h
+  · rw [h] at hd
+    linarith only [hA,hd]
+  · rw [h] at hd
+    linarith only [hB,hd]
+  · rw [hw0,abs_zero] at h
+    linarith only [h,heta]
+  · rw [hu,abs_zero] at h
+    linarith only [h,heta]
+  · rw [hv,abs_zero] at h
+    linarith only [h,heta]
+
+/-- Second leg: interpolate the reduced scalar defect to the negative constant. -/
+def cuspScalarDeformation (D : ℝ → ℝ)
+    (z : ℝ × ℝ × ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ × ℝ :=
+  (z.2.2.1,z.2.2.2.1,z.2.1,-((1-z.2.2.2.2)*D z.1+z.2.2.2.2))
+
+theorem cusp_scalar_deformation_continuous (D : ℝ → ℝ) (hD : Continuous D) :
+    Continuous (cuspScalarDeformation D) := by
+  unfold cuspScalarDeformation
+  fun_prop
+
+theorem cusp_homotopy_endpoint (f g L : ℝ → ℝ) (a w u v : ℝ) :
+    centeredCuspResidual f g L (a,w,u,v,1) =
+      cuspScalarDeformation (fun x => localContactDefect f g x (L x)) (a,w,u,v,0) := by
+  simp [centeredCuspResidual,cuspResidualHomotopy,cuspScalarDeformation,
+    localContactDefect]
+  <;> ring
+
+theorem cusp_scalar_boundary_nonzero (D : ℝ → ℝ) (A B a w u v t eta : ℝ)
+    (hA : 0 < D A) (hB : 0 < D B) (heta : 0 < eta)
+    (ht : 0 ≤ t) (ht1 : t ≤ 1)
+    (hb : a=A ∨ a=B ∨ |w|=eta ∨ |u|=eta ∨ |v|=eta) :
+    cuspScalarDeformation D (a,w,u,v,t) ≠ (0,0,0,0) := by
+  intro hz
+  simp only [cuspScalarDeformation, Prod.mk.injEq] at hz
+  obtain ⟨hu,hv,hw,hd⟩ := hz
+  rcases hb with h | h | h | h | h
+  · rw [h] at hd
+    have hh := polygon_parity_interp_positive (D A) 1 t hA (by norm_num) ht ht1
+    linarith only [hh,hd]
+  · rw [h] at hd
+    have hh := polygon_parity_interp_positive (D B) 1 t hB (by norm_num) ht ht1
+    linarith only [hh,hd]
+  · rw [hw,abs_zero] at h
+    linarith only [h,heta]
+  · rw [hu,abs_zero] at h
+    linarith only [h,heta]
+  · rw [hv,abs_zero] at h
+    linarith only [h,heta]
+
+theorem cusp_scalar_final_nonzero (D : ℝ → ℝ) (a w u v : ℝ) :
+    cuspScalarDeformation D (a,w,u,v,1) ≠ (0,0,0,0) := by
+  simp [cuspScalarDeformation]
+
+end SquarePeg
