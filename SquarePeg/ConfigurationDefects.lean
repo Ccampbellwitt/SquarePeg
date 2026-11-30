@@ -401,3 +401,44 @@ theorem spiral_finite_difference_face_sign (lo hi target err margin : ℝ)
   constructor <;> linarith only [hl,hh,he1,he2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A relative angular error on a bounded normalized radial window
+becomes a uniform absolute error after normalization. -/
+theorem radial_crossing_relative_error (a f A eta : ℝ)
+    (hA : 0 < A) (heta : 0 ≤ eta)
+    (hf : 0 ≤ f) (hbound : f ≤ 2*A)
+    (he : |a-f| ≤ eta*f) :
+    |(a-f)/A| ≤ 2*eta := by
+  rw [abs_div, abs_of_pos hA]
+  apply (div_le_iff₀ hA).2
+  calc
+    |a-f| ≤ eta*f := he
+    _ ≤ eta*(2*A) := mul_le_mul_of_nonneg_left hbound heta
+    _ = 2*eta*A := by ring
+
+/-- A pairwise angular difference costs at most twice the individual
+angular error; the harmonic change of variables costs no more. -/
+theorem radial_crossing_harmonic_error (a b c d E : ℝ)
+    (ha : |a| ≤ E) (hb : |b| ≤ E)
+    (hc : |c| ≤ E) (hd : |d| ≤ E) :
+    |(c-a)/2| ≤ E ∧ |(d-b)/2| ≤ E ∧
+    |(a-b+c-d)/2| ≤ 2*E := by
+  obtain ⟨ha1,ha2⟩ := abs_le.mp ha
+  obtain ⟨hb1,hb2⟩ := abs_le.mp hb
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hd1,hd2⟩ := abs_le.mp hd
+  refine ⟨abs_le.mpr ⟨?_,?_⟩,abs_le.mpr ⟨?_,?_⟩,
+    abs_le.mpr ⟨?_,?_⟩⟩ <;> linarith
+
+/-- Radial constraints have strict opposite face signs for any
+interior target, regardless of backtracking in between. -/
+theorem radial_crossing_endpoint_signs (lo hi target margin : ℝ)
+    (hm : 0 < margin) (hl : lo+margin ≤ target)
+    (hh : target+margin ≤ hi) :
+    lo-target < 0 ∧ 0 < hi-target := by
+  constructor <;> linarith
+
+end SquarePeg
