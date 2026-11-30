@@ -157,3 +157,47 @@ theorem spiral_level_window_margin (e l t u v : ℝ)
       congrArg (fun x : ℝ => l^2*x) (sq_abs v)]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- On small square-center boxes the radial first-harmonic margin
+dominates a Lipschitz angular perturbation when L < 2p. This is
+the denominator-cleared scalar inequality used in the paper. -/
+theorem nonsmooth_phase_face_margin (p L h : ℝ)
+    (hp : 0 < p) (hL : 0 ≤ L) (hh : 0 < h) (hh1 : h < 1)
+    (hsmall : (2*p+2*L)*h < 2*p-L) :
+    L*h/(1-h) < 2*p*h/(1+2*h^2) := by
+  have hd1 : 0 < 1-h := by linarith
+  have hd2 : 0 < 1+2*h^2 := by positivity
+  have hh2 : h^2 ≤ h := by
+    nlinarith only [mul_nonneg hh.le (sub_nonneg.mpr hh1.le)]
+  have hmul := mul_le_mul_of_nonneg_left hh2 hL
+  have hc : L*(1+2*h^2) < 2*p*(1-h) := by
+    nlinarith only [hsmall,hmul]
+  apply (div_lt_div_iff₀ hd1 hd2).2
+  have hm := mul_lt_mul_of_pos_right hc hh
+  nlinarith only [hm]
+
+/-- The sign gap of a centered alternating harmonic is robust
+against a bounded perturbation of all four samples. -/
+theorem nonsmooth_phase_alternating_error (a b c d E : ℝ)
+    (ha : |a| ≤ E) (hb : |b| ≤ E)
+    (hc : |c| ≤ E) (hd : |d| ≤ E) :
+    |(a-b+c-d)/4| ≤ E := by
+  obtain ⟨ha1,ha2⟩ := abs_le.mp ha
+  obtain ⟨hb1,hb2⟩ := abs_le.mp hb
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hd1,hd2⟩ := abs_le.mp hd
+  apply abs_le.mpr
+  constructor <;> linarith
+
+/-- Perturbing a strict residual by less than its face margin
+cannot reverse its sign. -/
+theorem nonsmooth_phase_strict_margin (x e m : ℝ)
+    (hm : 0 < m) (he : |e| < m) :
+    (m ≤ x → 0 < x+e) ∧ (x ≤ -m → x+e < 0) := by
+  obtain ⟨hel,heu⟩ := abs_lt.mp he
+  constructor <;> intro hx <;> linarith
+
+end SquarePeg
