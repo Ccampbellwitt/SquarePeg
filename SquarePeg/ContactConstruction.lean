@@ -88,3 +88,65 @@ theorem graph_positive_cutoff (F G g : ℝ → ℝ) (e K J : ℝ)
     hmonoF hmonoG h0 hc hpos (fun x _ => hcontact x)
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A contact based at a positive cusp coordinate stays on its original
+graph chart whenever the chart extends beyond three times that coordinate.
+The assumptions are only Lipschitz bounds, a common cusp, and a positive
+branch gap. No bounded variation or topological conclusion is used. -/
+theorem contact_chart_confinement (f g : ℝ → ℝ) (e a l R : ℝ)
+    (he : 0 ≤ e) (hehalf : e ≤ 1/2)
+    (ha : 0 < a) (hR : 3*a < R)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hfg : f 0=g 0) (hsep : g a < f a)
+    (hfix : contactOperator f g a l=l) :
+    0 < l ∧ l ≤ 4*a/3 ∧
+      a ∈ Set.Ioo 0 R ∧ (a+l) ∈ Set.Ioo 0 R ∧
+      (a+f (a+l)-f a) ∈ Set.Ioo 0 R ∧
+      (a+l+f (a+l)-f a) ∈ Set.Ioo 0 R := by
+  have hs : e*e ≤ (1/2:ℝ)*(1/2:ℝ) :=
+    mul_le_mul hehalf hehalf he (by norm_num)
+  have hs1 : e*e < 1 := by linarith
+  have hz : 0 < contactOperator f g a 0 := by
+    simpa [contactOperator] using sub_pos.mpr hsep
+  obtain ⟨hl, _, hwidth⟩ :=
+    contact_fixed_point_bounds (contactOperator f g a) (e*e) l
+      (mul_nonneg he he) hs1 hz
+      (fun x y => contactOperator_bound f g a x y e e he hf hg) hfix
+  have hfa := hf a 0
+  have hga := hg a 0
+  rw [sub_zero, abs_of_pos ha] at hfa hga
+  have hgap : f a-g a ≤ a := by
+    have hm := mul_le_mul_of_nonneg_right hehalf ha.le
+    linarith only [(abs_le.mp hfa).2, (abs_le.mp hga).1, hfg, hm]
+  have hb : (1-e*e)*l ≤ a := by
+    have hh : contactOperator f g a 0 = f a-g a := by simp [contactOperator]
+    rw [hh] at hwidth
+    exact hwidth.trans hgap
+  have hm := mul_le_mul_of_nonneg_right hs hl.le
+  have hla : l ≤ 4*a/3 := by nlinarith only [hb, hm]
+  have hq := hf (a+l) a
+  rw [show a+l-a=l by ring, abs_of_pos hl] at hq
+  have hq2 : |f (a+l)-f a| ≤ l/2 := by
+    have hh := mul_le_mul_of_nonneg_right hehalf hl.le
+    linarith only [hq, hh]
+  obtain ⟨hql,hqu⟩ := abs_le.mp hq2
+  refine ⟨hl, hla, ⟨ha, by linarith⟩,
+    ⟨by linarith, by linarith⟩,
+    ⟨by linarith, by linarith⟩,
+    ⟨by linarith, by linarith⟩⟩
+
+/-- At an exact first contact the second-contact defect is the difference
+of the vertical increments on the two branches. -/
+theorem cutoff_defect_increment (f g L : ℝ → ℝ) (a : ℝ)
+    (hfix : contactOperator f g a (L a)=L a) :
+    cutoffDefect f g L a =
+      (f (a+L a)-f a) -
+      (g (a+L a+f (a+L a)-f a)-g (a+f (a+L a)-f a)) := by
+  unfold cutoffDefect contactOperator at *
+  linarith only [hfix]
+
+end SquarePeg
