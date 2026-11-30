@@ -202,8 +202,8 @@ theorem contraction_residual_sign (T : ℝ → ℝ) (l k c : ℝ)
   rcases lt_trichotomy l k with h | h | h
   · have hh := hp h
     simp [h,not_lt_of_gt h,ne_of_lt h,hh,not_lt_of_gt hh,ne_of_gt hh]
-  · have hh := hz h
-    simp [h,hh]
+  · subst k
+    simp [hfix]
   · have hh := hn h
     simp [h,not_lt_of_gt h,ne_of_gt h,hh,not_lt_of_gt hh,ne_of_lt hh]
 
@@ -248,6 +248,7 @@ theorem contact_forward_strict_mono (f g L : ℝ → ℝ) (e : ℝ)
     have hm := mul_le_mul_of_nonneg_left hn (show 0≤1-e*e by linarith)
     linarith only [hm,hh,hstrict]
   have hp := le_abs_self (L a-L b)
+  change a+L a < b+L b
   linarith only [hp,hsmall]
 
 end SquarePeg
@@ -279,16 +280,14 @@ theorem contact_chain_parity (L R T : ℕ → ZMod 2)
     (h : ∀ n, L (n+1)=R n+T n) (n : ℕ) :
     (∑ i ∈ Finset.range n, (L i+R i)) =
       L 0+L n+(∑ i ∈ Finset.range n,T i) := by
+  have htwo : (2 : ZMod 2)=0 := by decide
+  have hadd (x : ZMod 2) : x+x=0 := by rw [← two_mul,htwo,zero_mul]
   induction n with
-  | zero => simp
+  | zero => simp [hadd]
   | succ n ih =>
     rw [Finset.sum_range_succ,Finset.sum_range_succ,ih,h n]
-    have hz : L n+L n=0 := by
-      rw [← two_mul]
-      norm_num
-    have ht : T n+T n=0 := by
-      rw [← two_mul]
-      norm_num
+    have hz := hadd (L n)
+    have ht := hadd (T n)
     calc
       _ = L 0+R n+(∑ i ∈ Finset.range n,T i)+(L n+L n) := by ring
       _ = L 0+R n+(∑ i ∈ Finset.range n,T i)+(T n+T n) := by rw [hz,ht]
