@@ -251,3 +251,47 @@ theorem contact_forward_strict_mono (f g L : ℝ → ℝ) (e : ℝ)
   linarith only [hp,hsmall]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Reflecting a contact chart and matching cutoffs via F reverses the
+scalar defect sign, because F preserves strict order. -/
+theorem reverse_contact_transport_sign (F B : ℝ → ℝ)
+    (hF : StrictMono F) (a : ℝ) :
+    (0<a-B (F a) ↔ F (B (F a))-F a<0) ∧
+    (a-B (F a)<0 ↔ 0<F (B (F a))-F a) := by
+  constructor
+  · constructor
+    · intro h
+      exact sub_neg.mpr (hF (sub_pos.mp h))
+    · intro h
+      exact sub_pos.mpr (hF.lt_iff_lt.mp (sub_neg.mp h))
+  · constructor
+    · intro h
+      exact sub_pos.mpr (hF (sub_neg.mp h))
+    · intro h
+      exact sub_neg.mpr (hF.lt_iff_lt.mp (sub_pos.mp h))
+
+/-- Telescoping a chain of sign bits with explicit chart transition bits.
+The transition bit is one precisely when a seam reverses the sign. -/
+theorem contact_chain_parity (L R T : ℕ → ZMod 2)
+    (h : ∀ n, L (n+1)=R n+T n) (n : ℕ) :
+    (∑ i ∈ Finset.range n, (L i+R i)) =
+      L 0+L n+(∑ i ∈ Finset.range n,T i) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,Finset.sum_range_succ,ih,h n]
+    have hz : L n+L n=0 := by
+      rw [← two_mul]
+      norm_num
+    have ht : T n+T n=0 := by
+      rw [← two_mul]
+      norm_num
+    calc
+      _ = L 0+R n+(∑ i ∈ Finset.range n,T i)+(L n+L n) := by ring
+      _ = L 0+R n+(∑ i ∈ Finset.range n,T i)+(T n+T n) := by rw [hz,ht]
+      _ = _ := by ring
+
+end SquarePeg
