@@ -56,3 +56,38 @@ theorem ordered_secant_noncollapse (F G : ℝ → ℝ)
   · exact hlim
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The area bound for a chord-closed arc, after comparison
+with a simple crosscut in a disk of radius r. The crosscut
+term is bounded by r times its length divided by two. -/
+theorem crosscut_area_detour_bound (a r len : ℝ)
+    (hr : 0 < r)
+    (h : a ≤ Real.pi * r^2 + r * len / 2) :
+    2 * (a - Real.pi * r^2) / r ≤ len := by
+  apply (div_le_iff₀ hr).2
+  linarith only [h]
+
+/-- A concentration larger than twice the disk area forces
+a positive inverse-radius detour length. -/
+theorem crosscut_area_inverse_radius (a r len : ℝ)
+    (hr : 0 < r)
+    (ha : 2 * Real.pi * r^2 ≤ a)
+    (h : a ≤ Real.pi * r^2 + r * len / 2) :
+    a / r ≤ len := by
+  apply (div_le_iff₀ hr).2
+  linarith only [ha,h]
+
+/-- The error from two short transverse paths and a thin
+sector area can be made small independently of the arc length. -/
+theorem conformal_sector_primitive_error (err area l1 l2 M eps : ℝ)
+    (hM : 0 ≤ M) (heps : 0 ≤ eps)
+    (harea : area ≤ eps)
+    (hl1 : M * l1 ≤ eps) (hl2 : M * l2 ≤ eps)
+    (h : |err| ≤ area + M*l1 + M*l2) :
+    |err| ≤ 3*eps := by
+  linarith only [h,harea,hl1,hl2]
+
+end SquarePeg
