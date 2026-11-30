@@ -53,3 +53,72 @@ theorem cyclic_dot_sign (p q r z : ℝ) :
     (q-z)*(r-p) = -((p-r)*(q-z)) := by ring
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The complex diagonal factorization, written as a squared-distance
+identity. The two factors measure the two possible quarter turns. -/
+theorem diagonal_rotation_error_product (a b c d : ℝ) :
+    ((c+b)^2+(d-a)^2)*((c-b)^2+(d+a)^2) =
+      ((a^2+b^2)-(c^2+d^2))^2+4*(a*c+b*d)^2 := by
+  ring
+
+/-- If one diagonal has squared length at least 1/4, small normalized
+length and dot errors imply proximity to one of its quarter turns.
+The squared error bound is 20 times the squared residual tolerance. -/
+theorem normalized_diagonal_rotation_bound (a b c d e : ℝ)
+    (he : 0 ≤ e) (ha : 1/4 ≤ a^2+b^2)
+    (hE : |(a^2+b^2)-(c^2+d^2)| ≤ e)
+    (hO : |a*c+b*d| ≤ e) :
+    min ((c+b)^2+(d-a)^2) ((c-b)^2+(d+a)^2) ≤ 20*e^2 := by
+  let P := (c+b)^2+(d-a)^2
+  let Q := (c-b)^2+(d+a)^2
+  have hp : 0 ≤ P := by dsimp [P]; positivity
+  have hq : 0 ≤ Q := by dsimp [Q]; positivity
+  have hsum : P+Q=2*(a^2+b^2+c^2+d^2) := by dsimp [P,Q]; ring
+  obtain ⟨hEl,hEu⟩ := abs_le.mp hE
+  obtain ⟨hOl,hOu⟩ := abs_le.mp hO
+  have hEsq : ((a^2+b^2)-(c^2+d^2))^2 ≤ e^2 := by
+    nlinarith only [mul_nonneg (show 0 ≤ e+((a^2+b^2)-(c^2+d^2)) by linarith)
+      (show 0 ≤ e-((a^2+b^2)-(c^2+d^2)) by linarith)]
+  have hOsq : (a*c+b*d)^2 ≤ e^2 := by
+    nlinarith only [mul_nonneg (show 0 ≤ e+(a*c+b*d) by linarith)
+      (show 0 ≤ e-(a*c+b*d) by linarith)]
+  have hprod : P*Q ≤ 5*e^2 := by
+    dsimp [P,Q]
+    rw [diagonal_rotation_error_product]
+    linarith only [hEsq,hOsq]
+  change min P Q ≤ 20*e^2
+  rcases le_total P Q with h | h
+  · rw [min_eq_left h]
+    have hbig : 1/4 ≤ Q := by nlinarith only [h,hsum,ha,sq_nonneg c,sq_nonneg d]
+    have hm := mul_le_mul_of_nonneg_left hbig hp
+    nlinarith only [hm,hprod]
+  · rw [min_eq_right h]
+    have hbig : 1/4 ≤ P := by nlinarith only [h,hsum,ha,sq_nonneg c,sq_nonneg d]
+    have hm := mul_le_mul_of_nonneg_right hbig hq
+    nlinarith only [hm,hprod]
+
+/-- A unit diameter and a small midpoint and length residual force
+both diagonal norms away from zero. The diameter triangle inequality
+supplies the max-norm hypothesis in the geometric application. -/
+theorem normalized_diagonal_norm_lower (a b e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 0 ≤ e) (he8 : e ≤ 1/8)
+    (hmax : 1 ≤ max a b+e/2) (hE : |a^2-b^2| ≤ e) :
+    1/2 ≤ a ∧ 1/2 ≤ b := by
+  obtain ⟨hlo,hhi⟩ := abs_le.mp hE
+  have aux (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+      (hbig : 1 ≤ x+e/2) (hdiff : x^2-y^2 ≤ e) : 1/2 ≤ y := by
+    by_contra! h
+    have hx' : 3/4 ≤ x := by linarith only [hbig,he8]
+    have hs := mul_nonneg (sub_nonneg.mpr hx') (show 0 ≤ x+3/4 by linarith)
+    have ht := mul_nonneg (show 0 ≤ 1/2-y by linarith) (show 0 ≤ 1/2+y by linarith)
+    nlinarith only [hs,ht,hdiff,he8]
+  rcases le_total a b with h | h
+  · rw [max_eq_right h] at hmax
+    exact ⟨aux b a hb ha hmax (by linarith only [hlo]),by linarith only [hmax,he8]⟩
+  · rw [max_eq_left h] at hmax
+    exact ⟨by linarith only [hmax,he8],aux a b ha hb hmax hhi⟩
+
+end SquarePeg
