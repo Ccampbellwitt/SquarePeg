@@ -230,3 +230,43 @@ theorem nonsmooth_phase_strict_margin (x e m : ℝ)
   constructor <;> intro hx <;> linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Two translated connector intervals overlap whenever their
+starting points differ by less than both interval widths. -/
+theorem coil_sweep_intervals_overlap (a b u v d : ℝ)
+    (hd : 0 < d) (hu : d ≤ u-a) (hv : d ≤ v-b)
+    (hab : |a-b| < d) :
+    a < v ∧ b < u := by
+  obtain ⟨hl,hh⟩ := abs_lt.mp hab
+  constructor <;> linarith only [hu,hv,hl,hh]
+
+/-- A finite block of translated intervals with nonzero drift
+can exceed one lattice cell even if each interval is shorter. -/
+theorem coil_sweep_positive_span (mesh drift n : ℝ)
+    (hm : 0<mesh) (hd : 0<drift)
+    (hn : 2<n*drift) :
+    mesh < n*drift*mesh := by
+  have h := mul_pos (show 0<n*drift-1 by linarith only [hn]) hm
+  nlinarith only [h]
+
+/-- Removing an integer lattice step does not change membership. -/
+theorem coil_sweep_lattice_translation (base mesh y : ℝ) (m j : ℤ)
+    (hy : y-(m:ℝ)*mesh=base+(j:ℝ)*mesh) :
+    y=base+((j+m:ℤ):ℝ)*mesh := by
+  push_cast
+  linarith only [hy]
+
+/-- A small nonzero slope discrepancy provides a drift strictly
+shorter than the connector interval. -/
+theorem coil_sweep_small_slope_discrepancy (q r inner : ℝ)
+    (hq : 0<q) (hi : 0<inner) (hr : 0<r)
+    (h : |r-q|*inner < r*q) :
+    |r/q-1| < r/inner := by
+  have he : r/q-1=(r-q)/q := by field_simp [ne_of_gt hq]
+  rw [he,abs_div,abs_of_pos hq]
+  exact (div_lt_div_iff₀ hq hi).2 h
+
+end SquarePeg
