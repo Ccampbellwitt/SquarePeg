@@ -33,3 +33,26 @@ theorem rhombus_arc_variance (r L : ℝ)
   linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- If the signed area is bounded away from zero but low multiplicity
+occupies a shrinking support, the high-multiplicity signed area must
+retain mass. This is the scalar step, not a winding integral theorem. -/
+theorem signed_winding_tail_concentration (lo hi c M d : ℝ)
+    (htotal : c ≤ |lo+hi|)
+    (hlow : |lo| ≤ M*Real.pi*d^2) :
+    c-M*Real.pi*d^2 ≤ |hi| := by
+  have h := abs_add lo hi
+  linarith only [htotal,hlow,h]
+
+/-- A lower bound on signed winding area forces inverse-square
+multiplicity if the support is contained in a disk of radius d. -/
+theorem winding_multiplicity_lower (c M d : ℝ)
+    (hd : 0 < d) (h : c ≤ M*Real.pi*d^2) :
+    c/(Real.pi*d^2) ≤ M := by
+  apply (div_le_iff₀ (mul_pos Real.pi_pos (pow_pos hd 2))).2
+  simpa only [mul_assoc] using h
+
+end SquarePeg
