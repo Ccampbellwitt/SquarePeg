@@ -157,3 +157,45 @@ theorem spiral_alternating_sign (B H E : ℝ)
   constructor <;> intro hb <;> linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Three differences relative to the first sample are equivalent
+to the two opposite-pair differences and alternating pair sum. -/
+theorem spiral_lattice_harmonics (a b c : ℝ) :
+    let A := b/2
+    let B := (c-a)/2
+    let H := (b-a-c)/2
+    (A-B-H,2*A,A+B-H)=(a,b,c) := by
+  dsimp
+  congr 1 <;> ring_nf
+
+/-- In the reciprocal-power case p=1, the nonzero alternating
+harmonic divided by the opposite difference equals the asymmetry u. -/
+theorem reciprocal_spiral_harmonic_ratio (u : ℝ)
+    (hu : |u| < 1) :
+    ((1/(1+u)+1/(1-u))/2-1) =
+      u*((1/(1-u)-1/(1+u))/2) := by
+  obtain ⟨hl,hr⟩ := abs_lt.mp hu
+  have h1 : 1+u ≠ 0 := by linarith
+  have h2 : 1-u ≠ 0 := by linarith
+  field_simp [h1,h2] <;> ring
+
+/-- Normalized square model: the four squared radii are determined
+by their common mean and two independent opposite-pair offsets. -/
+theorem spiral_normalized_square_radii (x y q u v : ℝ)
+    (hm : x^2+y^2+q^2=1) (hu : 2*x*q=u) (hv : 2*y*q=v) :
+    (x+q)^2+y^2=1+u ∧ x^2+(y+q)^2=1+v ∧
+    (x-q)^2+y^2=1-u ∧ x^2+(y-q)^2=1-v := by
+  refine ⟨?_,?_,?_,?_⟩ <;> nlinarith only [hm,hu,hv]
+
+/-- Nonzero determinant for the leading harmonic scale-shape
+map in the reciprocal case, expressed using its exact ratio. -/
+theorem spiral_scale_shape_wronskian (a da b db u : ℝ)
+    (hb : b=u*a) (hdb : db=a+u*da) (ha : a≠0) :
+    0 < a*db-da*b := by
+  rw [hb,hdb]
+  nlinarith only [sq_pos_of_ne_zero ha]
+
+end SquarePeg
