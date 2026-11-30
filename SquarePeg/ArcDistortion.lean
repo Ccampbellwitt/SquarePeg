@@ -240,3 +240,46 @@ theorem spiral_left_plateau_mean_offset_error (l m r a c e : ℝ)
   exact hl
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The two anchored three-row minors, after removal of their
+common positive factor, cannot both vanish unless all three
+logarithmic slopes agree. -/
+theorem anchored_phase_minor_rigidity (k b c d : ℝ)
+    (hk : 0 < k)
+    (h1 : 2*b*c-b*d-c*d+k*(b+c-2*d)=0)
+    (h2 : 2*b*c-b*d-c*d-k*(b+c-2*d)=0) :
+    b=c ∧ c=d := by
+  have hp : k*(b+c-2*d)=0 := by linarith only [h1,h2]
+  have hs := (mul_eq_zero.mp hp).resolve_left (ne_of_gt hk)
+  have hsq : (b-c)^2=0 := by
+    have hm : (b+c)*(b+c-2*d)=0 := by rw [hs]; ring
+    nlinarith only [h1,h2,hs,hm]
+  have hbc : b=c := sub_eq_zero.mp ((pow_eq_zero hsq) : b-c=0)
+  exact ⟨hbc,by linarith only [hs,hbc]⟩
+
+/-- The two displayed minors are the determinants of the
+corresponding anchored three-by-three column selections. -/
+theorem anchored_phase_minor_formulas (k b c d : ℝ) :
+    b*((-k)*d-c*(-k))-(-k)*((-k)*d-c*((-k+d)/2))+
+      b*((-k)*(-k)-(-k)*((-k+d)/2)) =
+       k*(2*b*c-b*d-c*d+k*(b+c-2*d))/2 ∧
+    (-k)*((-k)*d-c*(-k))-(-k)*((-c)*d-c*((-k-d)/2))+
+      b*((-c)*(-k)-(-k)*((-k-d)/2)) =
+       k*(2*b*c-b*d-c*d-k*(b+c-2*d))/2 := by
+  constructor <;> ring
+
+/-- A kernel vector with no anchored-vertex displacement has
+zero remaining scale and angle coordinates when two slopes differ. -/
+theorem anchored_phase_kernel_displacement (k b c q t : ℝ)
+    (hk : 0 < k) (hbc : b ≠ c)
+    (h1 : -k*q+b*t=0) (h2 : -k*q+c*t=0) :
+    q=0 ∧ t=0 := by
+  have ht : (b-c)*t=0 := by linarith only [h1,h2]
+  have ht0 := (mul_eq_zero.mp ht).resolve_left (sub_ne_zero.mpr hbc)
+  have hq : k*q=0 := by rw [ht0] at h1; linarith only [h1]
+  exact ⟨(mul_eq_zero.mp hq).resolve_left (ne_of_gt hk),ht0⟩
+
+end SquarePeg
