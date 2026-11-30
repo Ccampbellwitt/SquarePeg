@@ -89,16 +89,21 @@ theorem normalized_diagonal_rotation_bound (a b c d e : ℝ)
     dsimp [P,Q]
     rw [diagonal_rotation_error_product]
     linarith only [hEsq,hOsq]
+  have hsum' : 1/2 ≤ P+Q := by
+    rw [hsum]
+    nlinarith only [ha,sq_nonneg c,sq_nonneg d]
+  have aux (p q : ℝ) (hp : 0 ≤ p) (h : p ≤ q)
+      (hs : 1/2 ≤ p+q) (hm : p*q ≤ 5*e^2) : p ≤ 20*e^2 := by
+    have hbig : 1/4 ≤ q := by linarith only [h,hs]
+    have hmul := mul_le_mul_of_nonneg_left hbig hp
+    nlinarith only [hmul,hm]
   change min P Q ≤ 20*e^2
   rcases le_total P Q with h | h
   · rw [min_eq_left h]
-    have hbig : 1/4 ≤ Q := by nlinarith only [h,hsum,ha,sq_nonneg c,sq_nonneg d]
-    have hm := mul_le_mul_of_nonneg_left hbig hp
-    nlinarith only [hm,hprod]
+    exact aux P Q hp h hsum' hprod
   · rw [min_eq_right h]
-    have hbig : 1/4 ≤ P := by nlinarith only [h,hsum,ha,sq_nonneg c,sq_nonneg d]
-    have hm := mul_le_mul_of_nonneg_right hbig hq
-    nlinarith only [hm,hprod]
+    exact aux Q P hq h (by simpa only [add_comm Q P] using hsum')
+      (by simpa only [mul_comm Q P] using hprod)
 
 /-- A unit diameter and a small midpoint and length residual force
 both diagonal norms away from zero. The diameter triangle inequality
