@@ -313,3 +313,41 @@ theorem paired_coil_area_budget (N R : ℝ)
     _ = 5*Real.pi/8 := by rw [h]; ring
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Real-coordinate identity underlying the radial flux formula
+for the signed-area form on a holomorphic level circle.
+The polar Cauchy--Riemann equations give the two angular derivatives. -/
+theorem conformal_action_radial_flux (x y xr yr xt yt r : ℝ)
+    (hx : xt = -r*yr) (hy : yt = r*xr) :
+    (x*yt-y*xt)/2 = r*(2*x*xr+2*y*yr)/4 := by
+  rw [hx,hy]
+  ring
+
+/-- Adding a uniformly small perturbation and an increment
+of a continuous area primitive preserves local action control. -/
+theorem conformal_action_decomposition_budget
+    (A H M E h m e : ℝ)
+    (hA : A=H/4+M+E)
+    (hH : |H| ≤ h) (hM : |M| ≤ m) (hE : |E| ≤ e) :
+    |A| ≤ h/4+m+e := by
+  obtain ⟨hl,hu⟩ := abs_le.mp hH
+  obtain ⟨ml,mu⟩ := abs_le.mp hM
+  obtain ⟨el,eu⟩ := abs_le.mp hE
+  exact abs_le.mpr ⟨by linarith only [hA,hl,ml,el],
+    by linarith only [hA,hu,mu,eu]⟩
+
+/-- Conversely, concentration not accounted for by the
+area distribution must occur in the harmonic term. -/
+theorem conformal_action_harmonic_concentration
+    (A H M E c : ℝ) (hc : 0 < c)
+    (hA : A=H/4+M+E)
+    (ha : c ≤ |A|) (hm : |M| ≤ c/8) (he : |E| ≤ c/8) :
+    3*c ≤ |H| := by
+  have hb := conformal_action_decomposition_budget A H M E
+    |H| (c/8) (c/8) hA (le_refl _) hm he
+  linarith only [ha,hb]
+
+end SquarePeg
