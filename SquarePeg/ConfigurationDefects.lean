@@ -442,3 +442,37 @@ theorem radial_crossing_endpoint_signs (lo hi target margin : ℝ)
   constructor <;> linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- At the centered modulated square, the two symmetric and
+antisymmetric blocks of the leading angular Jacobian are invertible.
+This explicit kernel computation avoids a matrix API dependency. -/
+theorem modulated_spiral_jacobian_injective (t u v phi : ℝ)
+    (h0 : -4*t-4*u+v/2+phi=0)
+    (h1 : -2*t-u/2-2*v+phi=0)
+    (h2 : -4*t+4*u-v/2+phi=0)
+    (h3 : -2*t+u/2+2*v+phi=0) :
+    t=0 ∧ u=0 ∧ v=0 ∧ phi=0 := by
+  refine ⟨?_,?_,?_,?_⟩ <;> linarith only [h0,h1,h2,h3]
+
+/-- The positive periodic modulation stays uniformly separated
+from zero using only the elementary sine and cosine bounds. -/
+theorem modulated_spiral_amplitude_bounds (c s : ℝ)
+    (hc : |c| ≤ 1) (hs : |s| ≤ 1) :
+    7/4 ≤ 3+c+s/4 ∧ 3+c+s/4 ≤ 17/4 := by
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hs1,hs2⟩ := abs_le.mp hs
+  constructor <;> linarith
+
+/-- Strictly different positive angular parameters on the same ray
+have distinct squared radii when their amplitude agrees. -/
+theorem modulated_spiral_ray_order (a x y : ℝ)
+    (ha : 0 < a) (hx : 0 < x) (hxy : x < y) :
+    a/y < a/x := by
+  have hy : 0 < y := lt_trans hx hxy
+  apply (div_lt_div_iff₀ hy hx).2
+  exact mul_lt_mul_of_pos_left hxy ha
+
+end SquarePeg
