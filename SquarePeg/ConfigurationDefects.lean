@@ -367,3 +367,37 @@ theorem affine_spiral_fixed_area (N : ℝ) (hN : 0 < N) :
   <;> ring
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The two endpoint sample values are recovered from their fixed
+half-difference and their mean-offset. -/
+theorem spiral_fixed_difference_samples (x y z a h : ℝ)
+    (ha : (x-y)/2=a) (hh : (x+y)/2-z=h) :
+    x=z+h+a ∧ y=z+h-a := by
+  constructor <;> linarith only [ha,hh]
+
+/-- Exact midpoint translation equation: subtracting an affine or
+exponential solution's two endpoint values gives the same
+translation multiplier. This scalar identity is used for the
+exceptional inverse profiles. -/
+theorem spiral_midpoint_affine (A B m a : ℝ) :
+    ((A*(m-a)+B)+(A*(m+a)+B))/2=A*m+B := by ring
+
+theorem spiral_midpoint_exponential (A B x u v w : ℝ)
+    (hw : w=(u+v)/2) :
+    ((A*x*u+B)+(A*x*v+B))/2=A*x*w+B := by
+  rw [hw]
+  ring
+
+/-- The robust third-coordinate face signs for a finite-difference
+degree box, even if the interior is not monotone. -/
+theorem spiral_finite_difference_face_sign (lo hi target err margin : ℝ)
+    (hm : 0 < margin) (hl : lo ≤ target-margin)
+    (hh : target+margin ≤ hi) (he : |err| < margin) :
+    lo+err-target<0 ∧ 0<hi+err-target := by
+  obtain ⟨he1,he2⟩ := abs_lt.mp he
+  constructor <;> linarith only [hl,hh,he1,he2]
+
+end SquarePeg
