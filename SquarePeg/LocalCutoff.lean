@@ -157,3 +157,32 @@ theorem spiral_level_window_margin (e l t u v : ℝ)
       congrArg (fun x : ℝ => l^2*x) (sq_abs v)]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Off-diagonal quadratic coefficient after the opposite-pair
+linear map is inverted; the positive denominator is suppressed. -/
+theorem quarter_phase_cross_coefficient (k b d : ℝ) :
+    (2*k-d)*(2*k*b)-2*b*(k^2-b^2) =
+      2*b*(k^2-k*d+b^2) := by ring
+
+/-- At a nonzero extremum of the periodic logarithmic slope,
+the cross coefficient cannot vanish. -/
+theorem quarter_phase_extremum_nonzero (k b : ℝ)
+    (hk : 0 < k) (hb : b ≠ 0) :
+    2*b*(k^2+b^2) ≠ 0 := by
+  have h : 0 < k^2+b^2 := by nlinarith [sq_pos_of_pos hk, sq_nonneg b]
+  exact mul_ne_zero (mul_ne_zero (by norm_num) hb) (ne_of_gt h)
+
+/-- Two symmetric test directions distinguish quadratic forms
+with different mixed coefficients. -/
+theorem quarter_phase_quadratic_distinguish (a b c d e f : ℝ)
+    (h : b ≠ e) :
+    a+2*b+c ≠ d+2*e+f ∨
+      a-2*b+c ≠ d-2*e+f := by
+  by_contra! hn
+  apply h
+  linarith only [hn.1,hn.2]
+
+end SquarePeg
