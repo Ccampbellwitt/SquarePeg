@@ -61,3 +61,51 @@ theorem signedArea_uniform_cauchy_budget (a b c eps : ℝ)
   linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A new crosscut joining equal primitive values has small net
+action, with only the original bridge and sector area as errors. -/
+theorem crosscut_equal_action_budget (U V J J0 E area eps : ℝ)
+    (h : J=V-U+J0+E) (hm : U=V)
+    (h0 : |J0| ≤ eps) (he : |E| ≤ area) :
+    |J| ≤ eps+area := by
+  obtain ⟨hl,hu⟩ := abs_le.mp h0
+  obtain ⟨el,eu⟩ := abs_le.mp he
+  exact abs_le.mpr ⟨by linarith only [h,hm,hl,el],
+    by linarith only [h,hm,hu,eu]⟩
+
+/-- A signed excursion missing from the other side forces
+a lower bound on every connecting crosscut's action. -/
+theorem crosscut_missing_action_budget (U V J J0 E c area eps : ℝ)
+    (h : J=V-U+J0+E) (hu : c/2 ≤ U) (hv : V ≤ c/4)
+    (h0 : |J0| ≤ eps) (he : |E| ≤ area)
+    (hsmall : eps+area ≤ c/8) (hc : 0 < c) :
+    c/8 ≤ |J| := by
+  have hj : J ≤ -(c/8) := by
+    linarith only [h,hu,hv,(abs_le.mp h0).2,(abs_le.mp he).2,hsmall]
+  have hn : J < 0 := by linarith only [hj,hc]
+  rw [abs_of_neg hn]
+  linarith only [hj]
+
+/-- A net signed-area lower bound in a small disk forces a
+reciprocal-radius lower bound on confined crosscut length. -/
+theorem crosscut_missing_action_length (r L J c : ℝ)
+    (hr : 0 < r) (hJ : c/8 ≤ |J|)
+    (h : |J| ≤ r*L/2) :
+    c/(4*r) ≤ L := by
+  apply (div_le_iff₀ (show 0 < 4*r by positivity)).2
+  linarith only [hJ,h]
+
+/-- If a primitive increment is large, at least one of its
+two endpoints has a large displacement from the base value. -/
+theorem crosscut_excursion_from_oscillation (a b c : ℝ)
+    (h : c ≤ |b-a|) :
+    c/2 ≤ |a| ∨ c/2 ≤ |b| := by
+  by_contra hn
+  push_neg at hn
+  have htri : |b-a| ≤ |b|+|a| := abs_sub _ _
+  linarith only [h,htri,hn.1,hn.2]
+
+end SquarePeg
