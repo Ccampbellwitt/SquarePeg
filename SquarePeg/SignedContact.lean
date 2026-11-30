@@ -134,3 +134,43 @@ theorem nested_turn_interp_bounds (l h u : ℝ)
   constructor <;> nlinarith only [h1,h2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Alternating quarter-turn samples change sign under cyclic shift. -/
+theorem continuous_phase_alternating_shift (a b c d : ℝ) :
+    (b-c+d-a)/4 = -(a-b+c-d)/4 := by ring
+
+/-- Alternating sample errors are bounded by the largest individual error. -/
+theorem continuous_phase_alternating_error (a b c d E : ℝ)
+    (ha : |a| ≤ E) (hb : |b| ≤ E)
+    (hc : |c| ≤ E) (hd : |d| ≤ E) :
+    |(a-b+c-d)/4| ≤ E := by
+  obtain ⟨ha1,ha2⟩ := abs_le.mp ha
+  obtain ⟨hb1,hb2⟩ := abs_le.mp hb
+  obtain ⟨hc1,hc2⟩ := abs_le.mp hc
+  obtain ⟨hd1,hd2⟩ := abs_le.mp hd
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+/-- The linear radial margin dominates the total phase oscillation
+when the box width is chosen proportional to that oscillation. -/
+theorem continuous_phase_radial_margin (k O eps h : ℝ)
+    (hk : 0<k) (hO : 0<O) (he : 0<eps)
+    (hh : k*h=eps*O) (hsmall : 2*h^2<1) :
+    eps*O/2 < k*h/(1+2*h^2) := by
+  have hp : 0<eps*O := mul_pos he hO
+  have hm := mul_pos hp (show 0<1-2*h^2 by linarith)
+  apply (lt_div_iff₀ (show 0<1+2*h^2 by positivity)).2
+  nlinarith only [hh,hm]
+
+/-- The orientation face signs persist under an error strictly
+smaller than the nonzero alternating component. -/
+theorem continuous_phase_orientation_margin (a e f : ℝ)
+    (ha : 0<a) (he : |e|<a) (hf : |f|<a) :
+    0<a+e ∧ -a+f<0 := by
+  obtain ⟨hel,heu⟩ := abs_lt.mp he
+  obtain ⟨hfl,hfu⟩ := abs_lt.mp hf
+  constructor <;> linarith
+
+end SquarePeg
