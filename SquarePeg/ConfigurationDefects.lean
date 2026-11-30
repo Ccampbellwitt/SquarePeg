@@ -515,3 +515,47 @@ theorem paired_coil_connector_vertical_coefficient (a : ℝ)
   nlinarith only [h]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Subtract the two conformal primitive decompositions and
+the common-sector Green identity. The remaining conjugate
+increment is determined by the two area terms and boundary area. -/
+theorem welding_common_gate_identity
+    (Ai Ao Ki Ko Mi Mo S : ℝ)
+    (hi : Ai = Ki/4 + Mi) (ho : Ao = Ko/4 + Mo)
+    (h : Ai-Ao = -S) :
+    Ki-Ko = 4*(Mo-Mi-S) := by
+  linarith only [hi,ho,h]
+
+/-- A continuous correction cannot generate a nonvanishing
+oscillation in one primitive if the other oscillation is small. -/
+theorem welding_commutator_oscillation
+    (u v U V b B eps eta : ℝ)
+    (h1 : u-U=b) (h2 : v-V=B)
+    (h : |v-u| ≤ eps) (hb : |B-b| ≤ eta) :
+    |V-U| ≤ eps+eta := by
+  obtain ⟨hl,hu⟩ := abs_le.mp h
+  obtain ⟨bl,bu⟩ := abs_le.mp hb
+  exact abs_le.mpr ⟨by linarith only [h1,h2,hl,bu],
+    by linarith only [h1,h2,hu,bl]⟩
+
+/-- A conjugate increment bounded below by c transfers to the
+other side with the same sign whenever the correction is small. -/
+theorem welding_commutator_positive_transfer
+    (u v U V b B c : ℝ)
+    (hc : 0 < c) (h1 : u-U=b) (h2 : v-V=B)
+    (h : c ≤ v-u) (hb : |B-b| ≤ c/2) :
+    c/2 ≤ V-U := by
+  linarith only [h1,h2,h,(abs_le.mp hb).2]
+
+/-- The analogous negative increment transfer. -/
+theorem welding_commutator_negative_transfer
+    (u v U V b B c : ℝ)
+    (hc : 0 < c) (h1 : u-U=b) (h2 : v-V=B)
+    (h : v-u ≤ -c) (hb : |B-b| ≤ c/2) :
+    V-U ≤ -(c/2) := by
+  linarith only [h1,h2,h,(abs_le.mp hb).1]
+
+end SquarePeg
