@@ -156,3 +156,51 @@ theorem turning_square_mesh_bound (d K r m : ℝ)
     _ = _ := by ring
 
 end SquarePeg
+
+namespace SquarePeg
+
+/-- A uniform packing count and a bound on each contribution give a
+finite scale-band budget. -/
+theorem scale_band_sum_bound {I : Type*} (s : Finset I)
+    (w : I → ℝ) (B N : ℝ)
+    (hB : 0 ≤ B) (hN : (s.card : ℝ) ≤ N)
+    (hw : ∀ i ∈ s, w i ≤ B) :
+    (∑ i ∈ s, w i) ≤ N*B := by
+  calc
+    _ ≤ ∑ i ∈ s, B := Finset.sum_le_sum hw
+    _ = (s.card : ℝ)*B := by simp
+    _ ≤ _ := mul_le_mul_of_nonneg_right hN hB
+
+/-- Geometric scale budgets are uniformly summable; this is the
+arithmetic input in the paper-level packing-to-variation argument. -/
+theorem geometric_scale_budget (A q : ℝ) (hA : 0 ≤ A)
+    (hq : 0 ≤ q) (hq1 : q < 1) (n : ℕ) :
+    (∑ i ∈ Finset.range n, A*q^i) ≤ A/(1-q) := by
+  have hp : 0 < 1-q := sub_pos.mpr hq1
+  have ht : ∀ k : ℕ, (1-q)*(∑ i ∈ Finset.range k, A*q^i) =
+      A*(1-q^k) := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, mul_add, ih, pow_succ]
+      ring
+  apply (le_div_iff₀ hp).2
+  have hpow : 0 ≤ q^n := pow_nonneg hq _
+  have hmul := mul_nonneg hA hpow
+  rw [mul_comm, ht]
+  nlinarith only [hmul]
+
+/-- An obtuse two-ray corner is diameter-monotone under truncation
+of both radii, so it need not be relatively flat despite turning one. -/
+theorem obtuse_corner_distance_mono (a b u v c : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hc : c ≤ 0) (hau : a ≤ u) (hbv : b ≤ v) :
+    a^2+b^2-2*c*a*b ≤ u^2+v^2-2*c*u*v := by
+  have h1 := mul_nonneg (sub_nonneg.mpr hau) (add_nonneg hu ha)
+  have h2 := mul_nonneg (sub_nonneg.mpr hbv) (add_nonneg hv hb)
+  have h3 : a*b ≤ u*v := mul_le_mul hau hbv hb hu
+  have h4 := mul_le_mul_of_nonneg_left h3 (show 0 ≤ -2*c by linarith)
+  nlinarith only [h1,h2,h4]
+
+end SquarePeg
