@@ -44,3 +44,65 @@ theorem rhombus_combined_obstruction (r b q K : ℝ)
   nlinarith only [h5,hs]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The short-arc flatness budget contradicts a projected reversal
+whose two matching projection points enclose a transverse excursion. -/
+theorem small_strip_turning_reversal_impossible (K h w diam chord : ℝ)
+    (hK : 1 ≤ K) (hh : 0 < h) (hw : 0 ≤ w)
+    (hbudget : K*w ≤ h/50)
+    (hdiam : h/4 ≤ diam) (hturn : diam ≤ K*chord)
+    (hchord : chord ≤ w) : False := by
+  have hmul := mul_le_mul_of_nonneg_left hchord (show 0 ≤ K by linarith)
+  linarith only [hbudget,hdiam,hturn,hmul,hh]
+
+/-- An edge of length at least the mesh minimum cannot have small
+projection onto the chord direction when its transverse displacement
+is at most one fiftieth of that mesh minimum. -/
+theorem small_strip_edge_projection (h x y : ℝ)
+    (hh : 0 < h)
+    (hlen : h^2 ≤ x^2+y^2)
+    (hy : |y| ≤ h/50) : h/2 ≤ |x| := by
+  by_contra! hx
+  have hx' : x^2 ≤ (h/2)^2 := by
+    calc
+      x^2 = |x|^2 := (sq_abs x).symm
+      _ ≤ (h/2)^2 := by
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hx.le)
+          (show 0 ≤ h/2+|x| by positivity)]
+  have hy' : y^2 ≤ (h/50)^2 := by
+    calc
+      y^2 = |y|^2 := (sq_abs y).symm
+      _ ≤ (h/50)^2 := by
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hy)
+          (show 0 ≤ h/50+|y| by positivity)]
+  nlinarith only [hlen,hx',hy',sq_pos_of_pos hh]
+
+/-- The above-mesh bound: a strip of width at most d/25 cannot
+contain the two orthogonal edge directions of a square of diameter d.
+Here x,y are projections of those two unit-direction edges, scaled
+to their common side length. -/
+theorem small_strip_square_excludes (d x y w : ℝ)
+    (hd : 0 < d) (hw : 0 ≤ w) (hwidth : w ≤ d/25)
+    (hx : |x| ≤ w) (hy : |y| ≤ w)
+    (hsquare : x^2+y^2=d^2/2) : False := by
+  have hx' : x^2 ≤ w^2 := by
+    calc
+      x^2 = |x|^2 := (sq_abs x).symm
+      _ ≤ w^2 := by
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hx)
+          (add_nonneg hw (abs_nonneg x))]
+  have hy' : y^2 ≤ w^2 := by
+    calc
+      y^2 = |y|^2 := (sq_abs y).symm
+      _ ≤ w^2 := by
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hy)
+          (add_nonneg hw (abs_nonneg y))]
+  have hw' : w^2 ≤ (d/25)^2 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hwidth)
+      (show 0 ≤ d/25+w by positivity)]
+  nlinarith only [hx',hy',hw',hsquare,sq_pos_of_pos hd]
+
+end SquarePeg
