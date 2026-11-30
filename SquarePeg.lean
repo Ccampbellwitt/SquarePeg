@@ -81,3 +81,5 @@ import SquarePeg.ContactContinuity
 import SquarePeg.ContactConstruction
 
 import SquarePeg.TurnaroundBarrier
+
+import SquarePeg.ConformalSignedArea
