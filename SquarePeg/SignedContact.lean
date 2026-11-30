@@ -174,3 +174,42 @@ theorem continuous_phase_orientation_margin (a e f : ℝ)
   constructor <;> linarith
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Connector endpoint lattice indices differ by an odd integer,
+regardless of the angular winding of the connecting path. -/
+theorem curved_connector_odd_index (m n : ℤ) :
+    2*m ≠ 2*n-1 := by omega
+
+/-- Subtracting the initial angle controls the lifted angular drift
+using only the radius collar and one lattice cell. -/
+theorem curved_connector_angle_drift (s s0 F F0 z delta mesh : ℝ)
+    (hs : |s-1| ≤ delta) (hs0 : |s0-1| ≤ delta)
+    (hF : |F-F0| ≤ mesh)
+    (h : z=(F-F0)-(s-s0)) :
+    |z| ≤ mesh+2*delta := by
+  rw [h,abs_sub_comm (F-F0) (s-s0)]
+  calc
+    |(s-s0)-(F-F0)| ≤ |s-s0|+|F-F0| := abs_sub _ _
+    _ ≤ 2*delta+mesh := by
+      have hss : |s-s0| ≤ |s-1|+|s0-1| := by
+        have he : s-s0=(s-1)-(s0-1) := by ring
+        rw [he]
+        exact abs_sub _ _
+      linarith
+    _ = mesh+2*delta := by ring
+
+/-- An angular defect strictly inside one lattice step makes the
+residual have opposite signs at the two endpoints of a cell. -/
+theorem curved_connector_crossing_faces (L mesh tau B0 B1 : ℝ)
+    (ht : 0<tau) (hm : mesh=Real.pi*tau)
+    (hb0 : B0<Real.pi) (hb1 : 0<B1) :
+    L+tau*B0-(L+mesh)<0 ∧
+    0<L+mesh+tau*B1-(L+mesh) := by
+  have h0 := mul_lt_mul_of_pos_left hb0 ht
+  have h1 := mul_pos ht hb1
+  constructor <;> nlinarith only [hm,h0,h1]
+
+end SquarePeg
