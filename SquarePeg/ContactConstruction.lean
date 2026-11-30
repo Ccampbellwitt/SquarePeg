@@ -50,7 +50,7 @@ theorem contact_function_exists (f g : ℝ → ℝ) (e : ℝ)
   refine ⟨L,contact_continuous f g L e he he1 hf hg hL,?_,?_,hL⟩
   · have hz : contactOperator f g 0 0=0 := by simp [contactOperator,hfg]
     have hh := hLip 0 (L 0) 0
-    rw [hL 0,hz,sub_zero,sub_zero] at hh
+    simp only [hL 0,hz,sub_zero] at hh
     have hnon := abs_nonneg (L 0)
     have hprod := mul_nonneg (sub_nonneg.mpr he2.le) hnon
     by_contra hn
