@@ -148,3 +148,106 @@ theorem positive_cutoff_survives (f g F G : ℝ → ℝ) (a l k d : ℝ)
   linarith only [(abs_le.mp h).2,hmargin]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- First-contact equation viewed from the other end of the upper edge. -/
+def backwardContactOperator (f g : ℝ → ℝ) (d l : ℝ) : ℝ :=
+  f d-g (d+f d-f (d-l))
+
+theorem backward_contact_bound (f g : ℝ → ℝ) (d l k e : ℝ)
+    (he : 0 ≤ e)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|) :
+    |backwardContactOperator f g d l-backwardContactOperator f g d k|
+      ≤ (e*e)*|l-k| := by
+  let F : ℝ → ℝ := fun x => f (-x)
+  let G : ℝ → ℝ := fun x => g (-x)
+  have hF : ∀ x y, |F x-F y| ≤ e*|x-y| := by
+    intro x y
+    dsimp [F]
+    simpa only [show -x- -y=-(x-y) by ring,abs_neg] using hf (-x) (-y)
+  have hG : ∀ x y, |G x-G y| ≤ e*|x-y| := by
+    intro x y
+    dsimp [G]
+    simpa only [show -x- -y=-(x-y) by ring,abs_neg] using hg (-x) (-y)
+  have h := contactOperator_bound F G (-d) l k e e he hF hG
+  have heq (v : ℝ) : contactOperator F G (-d) v =
+      backwardContactOperator f g d v := by
+    unfold contactOperator backwardContactOperator F G
+    simp only [neg_neg]
+    congr 2 <;> ring_nf
+  rw [heq l,heq k] at h
+  exact h
+
+/-- A contraction residual has exactly the sign of the displacement
+toward its fixed point, without any differentiability assumption. -/
+theorem contraction_residual_sign (T : ℝ → ℝ) (l k c : ℝ)
+    (hc : c < 1) (hfix : T k=k)
+    (hLip : |T l-T k| ≤ c*|l-k|) :
+    (0 < T l-l ↔ l<k) ∧ (T l-l<0 ↔ k<l) ∧
+      (T l-l=0 ↔ l=k) := by
+  have hp (h : l<k) : 0 < T l-l := by
+    have hL := hLip
+    rw [hfix,abs_of_neg (sub_neg.mpr h)] at hL
+    have hh := mul_pos (sub_pos.mpr hc) (sub_pos.mpr h)
+    linarith only [(abs_le.mp hL).1,hh]
+  have hn (h : k<l) : T l-l<0 := by
+    have hL := hLip
+    rw [hfix,abs_of_pos (sub_pos.mpr h)] at hL
+    have hh := mul_pos (sub_pos.mpr hc) (sub_pos.mpr h)
+    linarith only [(abs_le.mp hL).2,hh]
+  have hz (h : l=k) : T l-l=0 := by rw [h,hfix,sub_self]
+  rcases lt_trichotomy l k with h | h | h
+  · have hh := hp h
+    simp [h,not_lt_of_gt h,ne_of_lt h,hh,not_lt_of_gt hh,ne_of_gt hh]
+  · have hh := hz h
+    simp [h,hh]
+  · have hh := hn h
+    simp [h,not_lt_of_gt h,ne_of_gt h,hh,not_lt_of_gt hh,ne_of_lt hh]
+
+/-- The forward square defect is the backward contraction residual.
+Its sign therefore compares the two contact widths exactly. -/
+theorem two_sided_contact_sign (f g : ℝ → ℝ) (a l k e : ℝ)
+    (he : 0 ≤ e) (he1 : e<1)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hk : backwardContactOperator f g (a+l) k=k) :
+    let D := f (a+l)-l-g (a+l+f (a+l)-f a)
+    (0<D ↔ l<k) ∧ (D<0 ↔ k<l) ∧ (D=0 ↔ l=k) := by
+  have hc : e*e<1 := by
+    nlinarith [mul_pos (sub_pos.mpr he1) (show 0<1+e by linarith)]
+  have h := contraction_residual_sign (backwardContactOperator f g (a+l))
+    l k (e*e) hc hk (backward_contact_bound f g (a+l) l k e he hf hg)
+  have hEq : backwardContactOperator f g (a+l) l-l =
+      f (a+l)-l-g (a+l+f (a+l)-f a) := by
+    unfold backwardContactOperator
+    rw [show a+l-l=a by ring]
+    ring
+  simpa only [hEq] using h
+
+/-- In sufficiently flat graph charts the forward end coordinate is
+strictly increasing, not merely continuous. -/
+theorem contact_forward_strict_mono (f g L : ℝ → ℝ) (e : ℝ)
+    (he : 0 ≤ e) (he3 : e < 1/3)
+    (hf : ∀ x y, |f x-f y| ≤ e*|x-y|)
+    (hg : ∀ x y, |g x-g y| ≤ e*|x-y|)
+    (hL : ∀ a, contactOperator f g a (L a)=L a) :
+    StrictMono (fun a => a+L a) := by
+  have hc : e*e<1 := by
+    nlinarith [mul_pos (show 0<1-e by linarith) (show 0<1+e by linarith)]
+  have hcoef : e+e*(1+2*e)<1-e*e := by
+    nlinarith only [mul_pos (show 0<1-3*e by linarith) (show 0<1+e by linarith)]
+  intro a b hab
+  have hh := contact_parameter_stability f g L e e a b he he hc hf hg hL
+  rw [abs_of_neg (sub_neg.mpr hab)] at hh
+  have hstrict := mul_lt_mul_of_pos_right hcoef (sub_pos.mpr hab)
+  have hsmall : |L a-L b|<b-a := by
+    by_contra! hn
+    have hm := mul_le_mul_of_nonneg_left hn (show 0≤1-e*e by linarith)
+    linarith only [hm,hh,hstrict]
+  have hp := le_abs_self (L a-L b)
+  linarith only [hp,hsmall]
+
+end SquarePeg
