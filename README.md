@@ -5,6 +5,8 @@ contain the four vertices of a nondegenerate square? Toeplitz asked in 1911. The
 known for many classes of curves (convex, piecewise analytic, $C^2$, locally monotone,
 finite total curvature without cusps) and open in general.
 
+**Literature update (2026-11-29).** Asano–Ike's [rectifiable rectangular peg preprint](https://arxiv.org/abs/2412.21057) (v4, 2026-11-11) covers all rectifiable Jordan curves, hence ordinary square existence for FTC curves including cusps. Li–Pan's [finite p-variation preprint](https://arxiv.org/abs/2609.04918) extends existence to finite p-variation for p<2. Our FTC manuscript is an independent elementary, cyclic-order candidate, not a novelty claim for ordinary existence. See [literature correction and integrated cusp argument](research/2026-11-29-literature-and-cusp-integration.md).
+
 This repository studies the step every approximation proof needs: squares found on
 approximating curves may shrink to a point in the limit (**zero-size collapse**). It
 combines a Lean 4 library, an exact computational package, and the research notes behind
