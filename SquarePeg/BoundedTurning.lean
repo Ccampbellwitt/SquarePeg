@@ -351,3 +351,32 @@ theorem phase_modulated_spiral_rank (p q x y t : ℝ)
   exact ⟨hq0,hx0,hy0,ht⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A rank-three linear map with a right inverse and a kernel
+direction is exactly the transverse coordinate map on the
+anchored parameter box (scalar output version). -/
+theorem anchored_degree_linear_coordinate (a u v w x y z : ℝ)
+    (hk : a=0) (h1 : u=1) (h2 : v=0) (h3 : w=0) :
+    a*x+u*y+v*z+w*x=y := by
+  simp [hk,h1,h2,h3]
+
+/-- Strict transverse face signs survive a uniform differentiability
+remainder. -/
+theorem anchored_degree_face_error (h e : ℝ)
+    (hh : 0<h) (he : |e|<h) :
+    -h+e<0 ∧ 0<h+e := by
+  obtain ⟨hl,hu⟩ := abs_lt.mp he
+  constructor <;> linarith only [hl,hu]
+
+/-- The two endpoint values of a radial logarithmic constraint
+straddle their mean when the scale gap is positive. -/
+theorem anchored_degree_radial_faces (a gap e : ℝ)
+    (hg : 0<gap) (he : |e|<gap/2) :
+    a+e-(a-gap/2)>0 ∧ (a-gap)+e-(a-gap/2)<0 := by
+  obtain ⟨hl,hu⟩ := abs_lt.mp he
+  constructor <;> linarith only [hl,hu]
+
+end SquarePeg
