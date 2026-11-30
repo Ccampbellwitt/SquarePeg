@@ -129,3 +129,107 @@ theorem mixed_collar_partial_piece_budget (a b c E h : ℝ)
     by linarith only [hau,hbu,hcu]⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- If both discrete endpoints are uniformly matched, their
+increments differ by at most twice the matching error. -/
+theorem synchronized_collar_increment_bound (a b c d eps : ℝ)
+    (ha : |a-c| ≤ eps) (hb : |b-d| ≤ eps) :
+    |(b-a)-(d-c)| ≤ 2 * eps := by
+  obtain ⟨hal,hau⟩ := abs_le.mp ha
+  obtain ⟨hbl,hbu⟩ := abs_le.mp hb
+  exact abs_le.mpr ⟨by linarith only [hal,hau,hbl,hbu],
+    by linarith only [hal,hau,hbl,hbu]⟩
+
+/-- A matched signed concentration cannot reverse sign if
+the increment discrepancy is less than half its magnitude. -/
+theorem synchronized_collar_positive_transfer (a b eps c : ℝ)
+    (hc : 0 < c) (ha : c ≤ a)
+    (he : |a-b| ≤ eps) (hm : eps < c/2) :
+    c/2 < b := by
+  have h := (abs_le.mp he).2
+  linarith only [ha,h,hm]
+
+/-- The corresponding negative signed concentration transfers
+with the same strict margin. -/
+theorem synchronized_collar_negative_transfer (a b eps c : ℝ)
+    (hc : 0 < c) (ha : a ≤ -c)
+    (he : |a-b| ≤ eps) (hm : eps < c/2) :
+    b < -c/2 := by
+  have h := (abs_le.mp he).1
+  linarith only [ha,h,hm]
+
+/-- Selecting a side of smallest oscillation controls the
+chosen horizontal increment without summing over pieces. -/
+theorem synchronized_collar_min_choice (a b e : ℝ)
+    (h : min a b ≤ e) : a ≤ e ∨ b ≤ e := by
+  by_cases hab : a ≤ b
+  · left
+    simpa [min_eq_left hab] using h
+  · right
+    have hba : b ≤ a := le_of_lt (lt_of_not_ge hab)
+    simpa [min_eq_right hba] using h
+
+end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Finite-grid sector errors telescope over any block. The
+cumulative budget B records the sum of nonnegative area errors.
+No factor depending on the number of sectors is introduced. -/
+theorem synchronized_collar_block_budget
+    (S T J B : ℕ → ℝ)
+    (hstep : ∀ i : ℕ,
+      |(S (i+1)-S i)-(T (i+1)-T i)+J (i+1)-J i|
+        ≤ B (i+1)-B i)
+    (a n : ℕ) :
+    |(S (a+n)-S a)-(T (a+n)-T a)+J (a+n)-J a|
+      ≤ B (a+n)-B a := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [Nat.add_succ]
+    obtain ⟨hl,hu⟩ := abs_le.mp ih
+    obtain ⟨sl,su⟩ := abs_le.mp (hstep (a+n))
+    exact abs_le.mpr ⟨by linarith only [hl,sl], by linarith only [hu,su]⟩
+
+/-- Whole-block signed increments are matched up to the total
+area budget and the two endpoint bridge integrals. -/
+theorem synchronized_collar_block_matching
+    (S T J B : ℕ → ℝ)
+    (hstep : ∀ i : ℕ,
+      |(S (i+1)-S i)-(T (i+1)-T i)+J (i+1)-J i|
+        ≤ B (i+1)-B i)
+    (a n : ℕ) (area eps : ℝ)
+    (harea : B (a+n)-B a ≤ area)
+    (hstart : |J a| ≤ eps) (hend : |J (a+n)| ≤ eps) :
+    |(S (a+n)-S a)-(T (a+n)-T a)| ≤ area+2*eps := by
+  have h := synchronized_collar_block_budget S T J B hstep a n
+  obtain ⟨hl,hu⟩ := abs_le.mp h
+  obtain ⟨jl,ju⟩ := abs_le.mp hstart
+  obtain ⟨kl,ku⟩ := abs_le.mp hend
+  exact abs_le.mpr
+    ⟨by linarith only [hl, harea, jl, ku],
+      by linarith only [hu, harea, ju, kl]⟩
+
+/-- An explicit sign-preserving transfer for either direction of
+a nonvanishing block increment. -/
+theorem synchronized_collar_block_absolute_transfer
+    (a b eps c : ℝ)
+    (hc : 0 < c) (ha : c ≤ |a|)
+    (he : |a-b| ≤ eps) (hm : eps < c/2) :
+    (c/2 < a ∧ c/2 < b) ∨ (a < -(c/2) ∧ b < -(c/2)) := by
+  by_cases h : 0 ≤ a
+  · rw [abs_of_nonneg h] at ha
+    exact Or.inl ⟨by linarith only [ha,hc],
+      synchronized_collar_positive_transfer a b eps c hc ha he hm⟩
+  · have hn : a < 0 := lt_of_not_ge h
+    rw [abs_of_neg hn] at ha
+    have han : a ≤ -c := by linarith only [ha]
+    exact Or.inr ⟨by linarith only [han,hc],
+      synchronized_collar_negative_transfer a b eps c hc han he hm⟩
+
+end SquarePeg
