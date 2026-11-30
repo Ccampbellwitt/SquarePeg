@@ -280,3 +280,33 @@ theorem transfer_residual_coordinate_bound (a b c d e : ℝ)
   linarith only [ha,hb,hc,hd,h1,h2,h3]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Example transverse model: the first three model directions are
+horizontal, the fourth is vertical.  The inverse has row-sum norm 3. -/
+theorem transfer_example_inverse (p q r s : ℝ) :
+    let a := -p
+    let b := s-q+p
+    let c := r-q
+    let d := p-q
+    (-a,-a-d,c-a-d,b-d)=(p,q,r,s) := by
+  dsimp
+  congr 1 <;> ring_nf
+
+theorem transfer_example_inverse_bound (a b c d e : ℝ)
+    (ha : |a| ≤ e) (hb : |b| ≤ e)
+    (hc : |c| ≤ e) (hd : |d| ≤ e) :
+    |-a| ≤ 3*e ∧ |-a-d| ≤ 3*e ∧
+      |c-a-d| ≤ 3*e ∧ |b-d| ≤ 3*e := by
+  have he : 0 ≤ e := (abs_nonneg a).trans ha
+  rw [abs_neg]
+  have h1 : |-a-d| ≤ |a|+|d| := by
+    simpa only [abs_neg] using abs_sub (-a) d
+  have h2 := abs_sub c a
+  have h3 := abs_sub (c-a) d
+  have h4 := abs_sub b d
+  refine ⟨?_,?_,?_,?_⟩ <;> linarith only [he,ha,hb,hc,hd,h1,h2,h3,h4]
+
+end SquarePeg
