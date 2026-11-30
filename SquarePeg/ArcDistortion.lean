@@ -334,3 +334,52 @@ theorem coil_macro_lattice_balance (Q S R base mesh : ℝ)
   linarith only [hq,hs,hbal]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The two long tracks of a paired affine coil have almost
+canceling signed actions. Their difference is of order radius squared. -/
+theorem opposed_sector_coil_area_difference (R N b : ℝ)
+    (hb : 8 * Real.pi * N * b = 3 * R^2) :
+    (2*Real.pi*N+Real.pi)*(5*R^2/4-b*Real.pi)/4 -
+      (2*Real.pi*N)*(5*R^2/4)/4 =
+        Real.pi*R^2/8-b*Real.pi^2/4 := by
+  calc
+    _ = Real.pi*R^2/8-b*Real.pi^2/4 -
+          (Real.pi/16)*(8*Real.pi*N*b-3*R^2) := by ring
+    _ = _ := by rw [hb]; ring
+
+/-- An inverse-square turn count gives a nonvanishing inward
+track action despite its vanishing spatial radius. -/
+theorem opposed_sector_inward_action (R N : ℝ)
+    (h : N*R^2=1) :
+    (2*Real.pi*N)*(5*R^2/4)/4=5*Real.pi/8 := by
+  calc
+    _ = (5*Real.pi/8)*(N*R^2) := by ring
+    _ = _ := by rw [h]; ring
+
+/-- Positive and negative excursions remain incompatible under
+small endpoint-translation or centering errors. -/
+theorem opposed_sector_no_shared_excursion (u v c eps : ℝ)
+    (hc : 0 < c) (he : eps < c/4)
+    (hu : -eps ≤ u) (hv : v ≤ eps) :
+    ¬ (u=c/4 ∧ v=c/4) ∧ ¬ (u=-(c/4) ∧ v=-(c/4)) := by
+  constructor
+  · intro h
+    linarith only [h.2,hv,he]
+  · intro h
+    linarith only [h.1,hu,he]
+
+/-- Center translation changes a signed-area primitive only
+by an endpoint term. Here the displacement is vertical. -/
+theorem opposed_sector_centering_budget (R dx err : ℝ)
+    (hR : 0 ≤ R) (hdx : |dx| ≤ 4*R)
+    (he : err=3*R*dx/2) :
+    |err| ≤ 6*R^2 := by
+  rw [he,abs_div,abs_mul,abs_mul,abs_of_nonneg (show (0:ℝ) ≤ 3 by norm_num),
+    abs_of_nonneg hR,abs_of_nonneg (show (0:ℝ) ≤ 2 by norm_num)]
+  have h := mul_le_mul_of_nonneg_left hdx hR
+  nlinarith only [h]
+
+end SquarePeg
