@@ -225,3 +225,53 @@ theorem spiral_convex_plateau (x y z a b c : ℝ)
   linarith only [hconv,hneg]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- First harmonic is invertible for all positive radial powers. -/
+theorem quarter_phase_first_harmonic_kernel (p b x y : ℝ)
+    (hp : 0 < p)
+    (hx : -2*p*x+b*y=0) (hy : -b*x-2*p*y=0) :
+    x=0 ∧ y=0 := by
+  have hd : 0 < 4*p^2+b^2 := by
+    nlinarith only [sq_pos_of_pos hp,sq_nonneg b]
+  have hxp : (4*p^2+b^2)*x=0 := by
+    calc
+      (4*p^2+b^2)*x = (-2*p)*(-2*p*x+b*y)-b*(-b*x-2*p*y) := by ring
+      _ = 0 := by rw [hx,hy]; ring
+  have hx0 : x=0 := (mul_eq_zero.mp hxp).resolve_left (ne_of_gt hd)
+  have hyp : p*y=0 := by rw [hx0] at hy; linarith only [hy]
+  exact ⟨hx0,(mul_eq_zero.mp hyp).resolve_left (ne_of_gt hp)⟩
+
+/-- A constant quadratic coefficient would force positive
+logarithmic-slope derivative, impossible for a periodic slope. -/
+theorem quarter_phase_constant_coefficient (p b bp : ℝ)
+    (hp : 0 < p)
+    (h : p-bp/4=(4*p^2-b^2)/(8*p)) :
+    0<bp := by
+  have hh : (p-bp/4)*(8*p)=4*p^2-b^2 :=
+    (eq_div_iff (show 8*p ≠ 0 by positivity)).1 h
+  by_contra! hn
+  have hm := mul_nonpos_of_nonneg_of_nonpos hp.le hn
+  nlinarith only [hh,hm,sq_pos_of_pos hp,sq_nonneg b]
+
+/-- Three distinct slope samples exclude a nonzero quadratic
+polynomial vanishing throughout the slope range. -/
+theorem quarter_phase_imaginary_coefficient (p R I x y z : ℝ)
+    (hp : 0<p) (hxy : x≠y) (hyz : y≠z) (hxz : x≠z)
+    (hx : x/2=I*(4*p^2-x^2)+R*4*p*x)
+    (hy : y/2=I*(4*p^2-y^2)+R*4*p*y)
+    (hz : z/2=I*(4*p^2-z^2)+R*4*p*z) :
+    I=0 ∧ R*4*p=1/2 := by
+  have h1 : (x-y)*(1/2+I*(x+y)-R*4*p)=0 := by
+    linear_combination hx-hy
+  have h2 : (y-z)*(1/2+I*(y+z)-R*4*p)=0 := by
+    linear_combination hy-hz
+  have h3 := (mul_eq_zero.mp h1).resolve_left (sub_ne_zero.mpr hxy)
+  have h4 := (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hyz)
+  have h5 : I*(x-z)=0 := by linear_combination h3-h4
+  have hI : I=0 := (mul_eq_zero.mp h5).resolve_right (sub_ne_zero.mpr hxz)
+  exact ⟨hI,by rw [hI] at h3; linarith only [h3]⟩
+
+end SquarePeg
