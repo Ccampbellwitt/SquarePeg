@@ -109,3 +109,50 @@ theorem crosscut_excursion_from_oscillation (a b c : ℝ)
   linarith only [h,htri,hn.1,hn.2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A boundary excursion screened by a short crosscut has
+a point separated from the crosscut by nearly the excursion size. -/
+theorem narrow_crosscut_escape_distance (d L e dist : ℝ)
+    (hd : 0 < d) (hL : L ≤ d/4) (he : e ≤ d/4)
+    (h : d ≤ dist+L+e) :
+    d/2 ≤ dist := by linarith only [hL,he,h]
+
+/-- At the first crossing of a crosscut, a carrot-path bound
+forces the excursion to be no larger than a fixed multiple
+of the crosscut length. -/
+theorem narrow_crosscut_carrot_bound (d L travel clearance C : ℝ)
+    (hC : 0 ≤ C)
+    (htravel : travel ≤ C*clearance)
+    (hclear : clearance ≤ L/2)
+    (hgeom : d ≤ travel+L) :
+    d ≤ (C/2+1)*L := by
+  have h := mul_le_mul_of_nonneg_left hclear hC
+  nlinarith only [h,htravel,hgeom]
+
+/-- The product estimate for squared-chord imbalance becomes
+a squared crosscut-length estimate under a carrot bound. -/
+theorem narrow_crosscut_imbalance_bound (D d q L C : ℝ)
+    (hq : 0 ≤ q) (hL : 0 ≤ L) (hC : 0 ≤ C)
+    (hqd : q ≤ L) (hd : d ≤ (C/2+1)*L)
+    (hD : |D| ≤ 2*d*q) :
+    |D| ≤ (C+2)*L^2 := by
+  have h1 := mul_le_mul_of_nonneg_right hd hq
+  have hcoef : 0 ≤ (C/2+1)*L := by positivity
+  have h2 := mul_le_mul_of_nonneg_left hqd hcoef
+  nlinarith only [hD,h1,h2]
+
+/-- The exit-length to clearance ratio diverges if the
+crosscut length is negligible relative to the excursion. -/
+theorem narrow_crosscut_escape_ratio (d L travel clearance : ℝ)
+    (hd : 0 < d) (hL : 0 < L) (hc : 0 < clearance)
+    (ht : d/2 ≤ travel) (hclear : clearance ≤ L/2) :
+    d/L ≤ travel/clearance := by
+  apply (div_le_div_iff₀ hL hc).2
+  have h1 := mul_le_mul_of_nonneg_left hclear (le_of_lt hd)
+  have h2 := mul_le_mul_of_nonneg_right ht (le_of_lt hL)
+  nlinarith only [h1,h2]
+
+end SquarePeg
