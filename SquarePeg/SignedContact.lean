@@ -213,3 +213,49 @@ theorem curved_connector_crossing_faces (L mesh tau B0 B1 : ℝ)
   constructor <;> nlinarith only [hm,h0,h1]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Polar Cauchy--Riemann equations relate the angular
+derivative of squared distance to the radial signed action. -/
+theorem paired_winding_polar_action
+    (a b ax bx at' bt' x : ℝ)
+    (ha : at' = -x*bx) (hb : bt' = x*ax) :
+    2*a*at'+2*b*bt' = -4*x*((a*bx-b*ax)/2) := by
+  rw [ha,hb]
+  ring
+
+/-- A radial action survives transfer to a boundary flank
+when the area and endpoint corrections are small. -/
+theorem paired_winding_transfer (A W c e : ℝ)
+    (hA : c ≤ A) (he : |A-W| ≤ e) (hsmall : e ≤ c/2) :
+    c/2 ≤ W := by
+  linarith only [hA,(abs_le.mp he).2,hsmall]
+
+/-- Pointwise common positive winding is bounded below by
+one positive part minus the discrepancy of the winding values. -/
+theorem paired_winding_common_positive (a b : ℝ) :
+    max a 0 - |a-b| ≤ min (max a 0) (max b 0) := by
+  apply le_min
+  · have h := abs_nonneg (a-b)
+    linarith only [h]
+  · by_cases ha : 0 ≤ a
+    · rw [max_eq_left ha]
+      have h := (le_abs_self (a-b))
+      have hb := le_max_left b (0:ℝ)
+      linarith only [h,hb]
+    · rw [max_eq_right (le_of_not_ge ha)]
+      have h := abs_nonneg (a-b)
+      have hb := le_max_right b (0:ℝ)
+      linarith only [h,hb]
+
+/-- Nonzero common winding mass supported in a shrinking
+disk requires a large common winding multiplicity. -/
+theorem paired_winding_multiplicity (c rho N : ℝ)
+    (hr : 0 < rho) (h : c ≤ Real.pi*rho^2*N) :
+    c/(Real.pi*rho^2) ≤ N := by
+  apply (div_le_iff₀ (show 0 < Real.pi*rho^2 by positivity)).2
+  simpa [mul_comm] using h
+
+end SquarePeg
