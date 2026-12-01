@@ -451,3 +451,58 @@ theorem angular_chord_log_span (c d span : ℝ)
   nlinarith only [h1]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- For a square with center (x,y) and radius vector (a,b),
+the mean and alternating contrast of diagonal quadratic
+values decouple from the center. -/
+theorem anisotropic_square_mean_contrast
+    (l m x y a b : ℝ) :
+    let f₀ := l*(x+a)^2+m*(y+b)^2
+    let f₁ := l*(x-b)^2+m*(y+a)^2
+    let f₂ := l*(x-a)^2+m*(y-b)^2
+    let f₃ := l*(x+b)^2+m*(y-a)^2
+    (f₀+f₁+f₂+f₃)/4 =
+      l*x^2+m*y^2+(l+m)*(a^2+b^2)/2 ∧
+    (f₀-f₁+f₂-f₃)/4 = (l-m)*(a^2-b^2)/2 := by
+  dsimp
+  constructor <;> ring
+
+/-- The two opposite differences recover the center
+coordinates when the radius vector is nonzero. -/
+theorem anisotropic_square_opposite_differences
+    (l m x y a b : ℝ) :
+    ((l*(x+a)^2+m*(y+b)^2)-
+      (l*(x-a)^2+m*(y-b)^2))/2=2*(l*x*a+m*y*b) ∧
+    ((l*(x-b)^2+m*(y+a)^2)-
+      (l*(x+b)^2+m*(y-a)^2))/2=2*(-l*x*b+m*y*a) := by
+  constructor <;> ring
+
+/-- Determinant of the two center derivative rows. -/
+theorem anisotropic_square_center_det
+    (l m a b : ℝ) :
+    (2*l*a)*(2*m*a)-(-2*l*b)*(2*m*b)=
+      4*l*m*(a^2+b^2) := by ring
+
+/-- Determinant of the mean and contrast derivative rows
+at the equal-component reference radius vector. -/
+theorem anisotropic_square_radius_det
+    (l m t : ℝ) :
+    ((l+m)*t)*(-(l-m)*t)-((l+m)*t)*((l-m)*t)=
+      -2*(l+m)*(l-m)*t^2 := by ring
+
+/-- The two blocks of the transformed Jacobian are invertible
+for a positive noncircular quadratic form and positive radius. -/
+theorem anisotropic_square_jacobian_nonzero
+    (l m t : ℝ) (hl : 0 < l) (hm : 0 < m)
+    (ht : 0 < t) (hne : l ≠ m) :
+    (8*l*m*t^2)*(-2*(l+m)*(l-m)*t^2) ≠ 0 := by
+  have hsum : 0 < l+m := add_pos hl hm
+  have hdiff : l-m ≠ 0 := sub_ne_zero.mpr hne
+  exact mul_ne_zero (by positivity)
+    (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
+      (ne_of_gt hsum)) hdiff) (by positivity))
+
+end SquarePeg
