@@ -86,3 +86,4 @@ import SquarePeg.ConformalSignedArea
 import SquarePeg.ConformalEnergyLocalization
 import SquarePeg.EnvelopeAreaBudget
 import SquarePeg.EnvelopeLocalWinding
+import SquarePeg.EnvelopeCrosscuts
