@@ -351,3 +351,50 @@ theorem conformal_action_harmonic_concentration
   linarith only [ha,hb]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The approximate-endpoint loop bounds the excursion by the
+two crosscuts and the two connector diameters. If the connector
+diameter budget is small relative to the excursion, it is absorbed. -/
+theorem dyadic_crosscut_absorb_drift (d L T e : ℝ)
+    (h : d ≤ L+T+e) (he : e ≤ d/2) :
+    d ≤ 2*(L+T) := by
+  linarith only [h,he]
+
+/-- On stable blocks the imbalance is controlled by the two
+crosscut energies, with no derivative of the welding involved. -/
+theorem dyadic_crosscut_stable_imbalance (D d q L T e : ℝ)
+    (hL : 0 ≤ L) (hT : 0 ≤ T) (hq : 0 ≤ q)
+    (h : d ≤ L+T+e) (he : e ≤ d/2)
+    (hqL : q ≤ L) (hD : |D| ≤ 2*d*q) :
+    |D| ≤ 4*L^2+4*L*T := by
+  have hd := dyadic_crosscut_absorb_drift d L T e h he
+  have h1 := mul_le_mul_of_nonneg_right hd (show 0 ≤ 2*q by positivity)
+  have h2 := mul_le_mul_of_nonneg_left hqL
+    (show 0 ≤ 4*(L+T) by positivity)
+  nlinarith only [hD,h1,h2]
+
+/-- If both crosscuts are narrow, their two boundary connector
+diameters cannot both be small. -/
+theorem dyadic_crosscut_secondary_excursion (d L T e₁ e₂ eps : ℝ)
+    (h : d ≤ L+T+e₁+e₂) (hL : L ≤ eps*d) (hT : T ≤ eps*d) :
+    (1-2*eps)*d/2 ≤ e₁ ∨ (1-2*eps)*d/2 ≤ e₂ := by
+  by_contra hn
+  push_neg at hn
+  linarith only [h,hL,hT,hn.1,hn.2]
+
+/-- A crosscut whose length is not small relative to the
+excursion can be charged to the mixed crosscut energy product. -/
+theorem dyadic_crosscut_long_opposite_budget (D d q L T k : ℝ)
+    (hk : 0 < k) (hL : 0 ≤ L) (hT : 0 ≤ T) (hq : 0 ≤ q)
+    (hD : |D| ≤ 2*d*q) (hqL : q ≤ L) (hgap : k*d ≤ T) :
+    |D| ≤ 2*L*T/k := by
+  apply (le_div_iff₀ hk).2
+  have h1 := mul_le_mul_of_nonneg_right hD (le_of_lt hk)
+  have h2 := mul_le_mul_of_nonneg_right hgap (show 0 ≤ 2*q by positivity)
+  have h3 := mul_le_mul_of_nonneg_right hqL (show 0 ≤ 2*T by positivity)
+  nlinarith only [h1,h2,h3]
+
+end SquarePeg
