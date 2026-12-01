@@ -455,3 +455,64 @@ theorem annular_contact_contrast_faces (h₀ h₁ f₀ f₁ e : ℝ)
     by linarith only [(abs_le.mp hb).1,hneg]⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A local phase lift has integer offsets on the two sides.
+If their limiting principal phase values are in [0,1], the
+integer jump is at most one in magnitude. -/
+theorem local_phase_jump_bound (ni no : ℤ) (ti tout : ℝ)
+    (hti₀ : 0 ≤ ti) (hti₁ : ti ≤ 1)
+    (hto₀ : 0 ≤ tout) (hto₁ : tout ≤ 1)
+    (h : ti+(ni:ℝ)=tout+(no:ℝ)) :
+    -1 ≤ ni-no ∧ ni-no ≤ 1 := by
+  have hl : (-1:ℝ) ≤ (ni:ℝ)-(no:ℝ) := by
+    linarith only [h,hti₁,hto₀]
+  have hu : (ni:ℝ)-(no:ℝ) ≤ 1 := by
+    linarith only [h,hti₀,hto₁]
+  constructor
+  · exact_mod_cast hl
+  · exact_mod_cast hu
+
+/-- At a point where both sides have the same principal
+phase limit the integer jump vanishes. -/
+theorem local_phase_jump_zero (ni no : ℤ) (t : ℝ)
+    (h : t+(ni:ℝ)=t+(no:ℝ)) :
+    ni-no=0 := by
+  have he : (ni:ℝ)=(no:ℝ) := by linarith only [h]
+  have hi : ni=no := by exact_mod_cast he
+  omega
+
+/-- Weighted differences telescope on an oriented
+boundary arc with a constant integer phase jump. -/
+theorem local_phase_arc_telescope (j : ℤ) (a : ℕ → ℤ) (n : ℕ) :
+    (Finset.range n).sum (fun i => j*(a i-a (i+1))) =
+      j*(a 0-a n) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih]
+    ring
+
+/-- For a closed oriented component, its constant-jump
+crossing contributions cancel. -/
+theorem local_phase_closed_component_zero
+    (j : ℤ) (a : ℕ → ℤ) (n : ℕ) (h : a n=a 0) :
+    (Finset.range n).sum (fun i => j*(a i-a (i+1))) = 0 := by
+  rw [local_phase_arc_telescope, h]
+  simp
+
+/-- A nonzero total contribution cannot arise if every
+active arc has identical initial and terminal indices. -/
+theorem local_phase_endpoint_sum_zero
+    (j a b : ℕ → ℤ) (n : ℕ)
+    (h : ∀ i : ℕ, i < n → j i=0 ∨ a i=b i) :
+    (Finset.range n).sum (fun i => j i*(a i-b i))=0 := by
+  apply Finset.sum_eq_zero
+  intro i hi
+  rcases h i (Finset.mem_range.mp hi) with hz | he
+  · simp [hz]
+  · simp [he]
+
+end SquarePeg
