@@ -259,7 +259,12 @@ N repetitions accumulate at least N turns of lift. -/
 theorem opposite_index_integer_growth (m : ℤ) (N : ℝ)
     (hm : m ≠ 0) (hN : 0 ≤ N) :
     N ≤ |N*(m:ℝ)| := by
-  have hi : (1:ℤ) ≤ |m| := by omega
+  have hi : (1:ℤ) ≤ |m| := by
+    by_cases hs : 0 ≤ m
+    · rw [abs_of_nonneg hs]
+      omega
+    · rw [abs_of_neg (lt_of_not_ge hs)]
+      omega
   have hr : (1:ℝ) ≤ |(m:ℝ)| := by exact_mod_cast hi
   rw [abs_mul,abs_of_nonneg hN]
   nlinarith only [mul_le_mul_of_nonneg_left hr hN]
