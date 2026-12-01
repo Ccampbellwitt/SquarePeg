@@ -16,7 +16,7 @@ def envelopeDet (p q : ℝ × ℝ) : ℝ := p.1*q.2-p.2*q.1
 def envelopeNormSq (p : ℝ × ℝ) : ℝ := p.1^2+p.2^2
 
 /-- Signed area of the strip with ordered boundary a0,a1,b1,b0. -/
-def envelopeStripArea (a0 a1 b0 b1 : ℝ × ℝ) : ℝ :=
+noncomputable def envelopeStripArea (a0 a1 b0 b1 : ℝ × ℝ) : ℝ :=
   (envelopeDet a0 a1 + envelopeDet a1 b1 +
     envelopeDet b1 b0 + envelopeDet b0 a0)/2
 
