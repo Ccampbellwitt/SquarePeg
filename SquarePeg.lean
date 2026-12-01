@@ -84,3 +84,4 @@ import SquarePeg.TurnaroundBarrier
 
 import SquarePeg.ConformalSignedArea
 import SquarePeg.ConformalEnergyLocalization
+import SquarePeg.EnvelopeAreaBudget
