@@ -315,3 +315,52 @@ theorem semicircle_energy_log_span (c d E L : ℝ)
   simpa [mul_assoc, mul_left_comm, mul_comm] using h1
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Boundary connectors of small diameter can be absorbed
+into the geometric budget for a pair of crosscuts even if
+their lengths are not finite. -/
+theorem finite_band_crosscut_absorb (d L T B : ℝ)
+    (h : d ≤ L+T+2*B) (hB : B ≤ d/4) :
+    d ≤ 2*(L+T) := by
+  linarith only [h,hB]
+
+/-- On a band with small boundary connectors, the original
+crosscut and an independently chosen opposite crosscut control
+the squared chord imbalance. -/
+theorem finite_band_crosscut_product (D d q L T B : ℝ)
+    (hL : 0 ≤ L) (hT : 0 ≤ T) (hq : 0 ≤ q)
+    (hqL : q ≤ L) (hD : |D| ≤ 2*d*q)
+    (h : d ≤ L+T+2*B) (hB : B ≤ d/4) :
+    |D| ≤ 4*(L^2+L*T) := by
+  have hd := finite_band_crosscut_absorb d L T B h hB
+  have h1 := mul_le_mul_of_nonneg_right hd hq
+  have h2 := mul_le_mul_of_nonneg_left hqL (add_nonneg hL hT)
+  nlinarith only [hD,h1,h2]
+
+/-- The affine opposite semicircle family has a constant
+geometric-mean endpoint expansion, independently of the
+derivatives of the original welding. -/
+theorem finite_band_jacobian_algebra (A B : ℝ) :
+    ((A+B)/2)^2-((B-A)/2)^2=A*B := by ring
+
+/-- A strictly positive finite-band expansion lower bound
+allows a finite energy budget to bound a selected length. -/
+theorem finite_band_energy_budget (L E k : ℝ)
+    (hk : 0 < k) (h : k*L^2 ≤ 2*Real.pi*E) :
+    L^2 ≤ 2*Real.pi*E/k := by
+  apply (le_div_iff₀ hk).2
+  simpa [mul_comm] using h
+
+/-- With a narrow original crosscut and small boundary-band
+oscillation, the opposite cut cannot be short. -/
+theorem finite_band_opposite_lower (d L T B eps : ℝ)
+    (hd : 0 < d) (h : d ≤ L+T+2*B)
+    (hL : L ≤ eps*d) (hB : B ≤ d/4) :
+    1/2-eps ≤ T/d := by
+  apply (le_div_iff₀ hd).2
+  nlinarith only [h,hL,hB]
+
+end SquarePeg
