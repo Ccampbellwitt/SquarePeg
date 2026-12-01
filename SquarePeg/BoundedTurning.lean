@@ -414,3 +414,40 @@ theorem continuous_coil_common_shift (a b C mesh shift : ℝ) (m n : ℤ)
   linarith only [ha,hb]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The difference of two nonnegative squared chord lengths
+bounded by a common diameter square is bounded by that square,
+not twice the square. -/
+theorem angular_chord_imbalance_bound (a b d : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hau : a ≤ d^2) (hbu : b ≤ d^2) :
+    |a-b| ≤ d^2 := by
+  exact abs_le.mpr ⟨by linarith only [ha,hbu],
+    by linarith only [hb,hau]⟩
+
+/-- An action increment surviving a uniformly small correction
+forces a large value of at least one of the two local terms. -/
+theorem angular_chord_local_concentration (a b err c : ℝ)
+    (h : 3*c ≤ |b-a+err|) (he : |err| ≤ c) :
+    c ≤ |a| ∨ c ≤ |b| := by
+  by_contra hn
+  push_neg at hn
+  have h1 := abs_add (b-a) err
+  have h2 := abs_sub b a
+  linarith only [h,he,h1,h2,hn.1,hn.2]
+
+/-- The logarithmic angular span required for a nonvanishing
+local action grows at least as the inverse diameter square. -/
+theorem angular_chord_log_span (c d span : ℝ)
+    (hd : 0 < d)
+    (h : c ≤ d^2*span/(2*Real.pi)) :
+    2*Real.pi*c/d^2 ≤ span := by
+  have hp : 0 < 2*Real.pi := by positivity
+  have h1 := (le_div_iff₀ hp).1 h
+  apply (div_le_iff₀ (pow_pos hd 2)).2
+  nlinarith only [h1]
+
+end SquarePeg
