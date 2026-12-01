@@ -191,3 +191,29 @@ results:
     tests: []
     source: docs/06-open-problems.md
     slide: ZeroSizeCollapseScene
+
+  - id: conformal_energy_localization
+    title: "Conformal collar energy and signed-action localization (conditional bridge)"
+    statement: "Paper-level collar energy and dyadic chord estimates localize a retained action to a small exceptional angular set if a four-endpoint decomposition holds. Lean supporting lemmas establish only finite-scale inequalities and conditional endpoint localization; compilation must be checked in CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalEnergyLocalization.lean, symbol: chord_det_energy_bound}
+      - {file: SquarePeg/ConformalEnergyLocalization.lean, symbol: finite_chord_error_budget}
+      - {file: SquarePeg/ConformalEnergyLocalization.lean, symbol: area_young}
+      - {file: SquarePeg/ConformalEnergyLocalization.lean, symbol: four_endpoint_action_localization}
+      - {file: SquarePeg/ConformalEnergyLocalization.lean, symbol: singleton_selection_concentration}
+      - {file: SquarePeg/ConformalSignedArea.lean, symbol: signedArea_normalized_exception_bound}
+    python: []
+    tests: []
+    source: research/2026-12-01-conformal-energy-localization.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_exception_avoidance
+    title: "Exceptional-set avoidance for selected squares (open)"
+    statement: "Prove a retained spectral or topological square-selection family cannot concentrate all configurations on exceptional angular sets. Small Lebesgue measure alone does not imply this, and no capacity avoidance theorem is established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-01-conformal-energy-localization.md
+    slide: ZeroSizeCollapseScene
