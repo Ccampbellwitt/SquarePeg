@@ -113,9 +113,13 @@ theorem crosscut_narrow_log_budget (L ell x : ℝ)
     rw [div_mul_div_comm]
     apply (le_div_iff₀ hp).2
     rw [div_pow]
-    apply (div_le_iff₀ (sq_pos_of_pos he)).2
-    have hh := mul_le_mul_of_nonneg_left hprod (sq_nonneg (2*L))
-    nlinarith only [hh]
+    calc
+      (2*L)^2 / ell^2 * (x*(ell-x)) =
+          ((2*L)^2 * (x*(ell-x))) / ell^2 := by ring
+      _ ≤ L*L := by
+        apply (div_le_iff₀ (sq_pos_of_pos he)).2
+        have hh := mul_le_mul_of_nonneg_left hprod (sq_nonneg (2*L))
+        nlinarith only [hh]
   have hlog := Real.log_le_log (sq_pos_of_pos (div_pos (by positivity : 0 < 2*L) he)) hrat
   rw [Real.log_pow, Real.log_mul (ne_of_gt (div_pos hL hx))
     (ne_of_gt (div_pos hL hs))] at hlog
