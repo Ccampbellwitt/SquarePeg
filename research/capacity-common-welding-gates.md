@@ -1,0 +1,47 @@
+# Logarithmic capacity and common conformal gates
+
+## 1. External facts and scope
+
+Beurling's radial variation theorem states that an analytic function of finite Dirichlet integral has finite radial variation outside a set of logarithmic capacity zero. See the abstract of *Radial growth and variation of univalent functions and of Dirichlet finite holomorphic functions*, Colloquium Mathematicum 69 (https://www.impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/colloquium-mathematicum/all/69/1/109253/radial-growth-and-variation-of-univalent-functions-and-of-dirichlet-finite-holomorphic-functions). We use this classical theorem, not claim a new proof of it. For Borel subsets of the circle, capacity-zero sets form a hereditary countable-union ideal and have zero angular Lebesgue measure. Positive logarithmic capacity is stronger than merely being nonempty, but does not imply positive angular measure.
+
+Bishop's *Conformal welding and Koebe's theorem*, Annals of Mathematics 166 (2007), https://annals.math.princeton.edu/2007/166-3/p01, establishes log-singular conformal weldings: a Borel capacity-zero set can have a complement whose image also has capacity zero. Thus universal preservation of capacity-zero sets by conformal weldings cannot be assumed. Reflection of the exterior angular coordinate changes orientation but preserves capacity. The following is a paper-level deduction from classical facts and PR114/115, not a proof of Square Peg.
+
+## 2. Upgrade the gate exceptional sets to logarithmic capacity zero
+
+Use the interior chart F_i and exterior meromorphic chart F_o=c/z+G_0 of PR114. The bounded analytic functions F_i and G_0 on the disk have finite Dirichlet integral: for F_i this is the area identity for an injective map; for G_0 use the finite physical exterior collar area and subtract the pole on that collar, then use analyticity on a compact inner disk. Beurling's theorem supplies finite radial lengths for these analytic functions outside capacity-zero sets. Adding the pole back to G_0 has finite radial variation on any fixed outer collar, so the physical exterior tails have finite length at the same angles. Their lengths tend to zero as the radius tends to one.
+
+For any bounded analytic F continuous on the closed disk and with finite Dirichlet integral, let u=|F|² and g its boundary trace. The gradient satisfies
+ |grad u|² = 4 |F|² |F'|²,
+so u has finite Dirichlet energy. Let h=P[g] be its harmonic extension. For r<1 the harmonic extension h_r of u restricted to the radius-r circle minimizes the Dirichlet integral on that disk among functions with those boundary values. This follows by expanding the squared gradient of h_r+(u-h_r) and integrating the mixed term by parts, since h_r is harmonic and u-h_r vanishes on the boundary. Hence its energy is bounded above by the total energy of u. As r increases to one, h_r converges locally with its first derivatives to h (Poisson formula on rescaled disks, uniform convergence of boundary data and interior harmonic estimates). Taking limits on each compact subdisk shows h has finite Dirichlet energy. Its normalized harmonic conjugate has the same gradient norm by the Cauchy–Riemann equations. The analytic function h+i tilde h thus has finite Dirichlet integral. By Beurling, its radial limits exist and are finite outside a capacity-zero set, in fact the radial variation is finite there. In PR114's notation tilde h=P[H g]; the Hilbert-transform radial boundary representative therefore exists quasi-everywhere. It equals the ordinary L² representative almost everywhere by Poisson convergence.
+
+Apply this argument to F_i and G_0. The exterior boundary squared modulus differs from |G_0|² by |c|²+2 Re(conj(c) exp(i theta)G_0(exp(i theta))), whose conjugate has a continuous representative (PR114). Hence the radial Hilbert-transform limits for both charts exist off capacity-zero sets. The exterior pole does not affect this conclusion.
+
+On each circle let E_i,E_o be the Borel bad sets where either the physical radial collar length is infinite or the corresponding finite conjugate radial limit fails to exist. These are capacity zero by the preceding arguments. Borel measurability follows by writing the radial integral as an increasing limit of continuous integrals on compact radial subintervals, and writing existence of the finite radial limit as the Cauchy condition on countably many rational radii, using continuity in the open disk. At good angles use the actual radial limit as the representative, not a representative chosen only by Lebesgue differentiation.
+
+## 3. Gate identity without an angular-measure assumption
+
+Let I be a local interior angular interval and w its monotone exterior-angle welding lift. The common gate set is
+ G=I minus (E_i union w^{-1}(E_o)).
+At every point of G both radial tails have finite length and both conjugate radial limits exist. Hence the proof of PR115 comparing annular sectors at any two fixed gate endpoints applies verbatim: radial bridge integrals tend to zero, sector areas converge to the planar measure of the intervening boundary subarc, and the canonical primitive decompositions of PR114 converge at these endpoints. For an anchor a0 in G one obtains
+ k_i^*(t)-k_o^*(w(t))=B(t)   (t in G),
+with the continuous BV correction B of PR115, where stars denote the actual radial-limit values. No Lebesgue-point assumption is necessary.
+
+## 4. Local non-log-singularity gives abundant common gates
+
+On I call w log-singular if there is a Borel E contained in I of zero logarithmic capacity with w(I minus E) also of capacity zero. This local definition is independent of angular reflection and agrees with the analogous standard circle definition when applied globally.
+
+Suppose w is not log-singular on I. Then G has positive capacity in BOTH coordinates. Indeed if G had capacity zero, the Borel set E=(E_i intersect I) union G would have capacity zero, while w(I minus E) is contained in E_o and hence has capacity zero, contrary to the hypothesis. If w(G) had capacity zero, choose E=E_i intersect I; then w(I minus E) is contained in E_o union w(G), again a capacity-zero set. These implications use only the two hereditary finite-union ideals, one pulled back via w. In particular, if no nontrivial open subinterval has a log-singular welding restriction, the common gates are dense and meet every such interval in sets of positive capacity in both coordinates.
+
+Conversely absence of any common gate on I forces log-singularity there by the same set argument. Log-singularity does not by itself prove absence of all common gates: it allows capacity-zero exceptional parts in the different coordinates. Nor does dense or positive-capacity common-gate abundance alone imply control of all essential oscillations of the boundary Hilbert transforms.
+
+## 5. One-way capacity preservation gives continuity transport
+
+A different sufficient hypothesis is that w sends every Borel capacity-zero subset of I to a capacity-zero set. Then the complement of w(G) in w(I) is contained in E_o union w(E_i intersect I) and has capacity zero, hence angular measure zero. Suppose k_i has an essential continuous limit L at t0. By the elementary Poisson-localization estimate in PR114, P_r k_i is uniformly close to L on a smaller neighborhood of t0 for sufficiently large r. Therefore its actual radial-limit values at ALL good angles of this smaller neighborhood are close to L, including ones not assumed to be Lebesgue points. The continuous commutator correction B and continuity of w now imply that k_o has an essential continuous limit L-B(t0) at w(t0), since its radial representative agrees with its L² class almost everywhere and the common gates have full exterior angular measure. The analogous conclusion in the reverse direction holds if w inverse preserves capacity-zero sets.
+
+Under two-way capacity preservation, the good loci of PR114 are consequently identical. This is an alternative to the one-way or two-way absolute-continuity hypotheses of PR115; no claim is made that either condition implies the other in general. Non-log-singularity alone, which yields only positive-capacity gate sets, is insufficient for the preceding full-measure argument.
+
+## 6. What remains
+
+A completely general Jordan curve can have a log-singular welding. The known existence theorem for such weldings prevents a universal common-gate proof based solely on the separate quasi-everywhere estimates. Thus neither capacity upgrading nor ordinary angular measure alone closes the Square Peg gap. We also have not ruled out simultaneous essential discontinuities even when the good loci coincide. The useful consequence is that local failure of common-gate abundance can be attributed to a specific welding pathology; where the welding is not log-singular, the continuous BV commutator identity holds on a positive-capacity set in both coordinates. This distinction should guide the next investigation of localized signed action and whether the exceptional embedded geometry forces a square.
+
+The Lean declarations in ConformalSignedArea.lean formalize the general two-ideal argument and the one-way preservation of small sets. Beurling's theorem, Dirichlet minimization, boundary radial limits, capacity properties, and geometric/analytic welding comparison are paper-level or external results, not formalized in this PR. All geometric deductions require independent review. No general Square Peg proof or novelty claim is made.
