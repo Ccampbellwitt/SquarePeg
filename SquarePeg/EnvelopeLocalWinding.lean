@@ -9,9 +9,9 @@ are not asserted by these scalar theorems. -/
 
 /-- The two completed vertices have identical signed Jacobians
 when the original vertices are independently parametrized. -/
-theorem envelope_completion_jacobian (ax ay bx by : ℝ) :
-    (ax+ay)*bx-(ay-ax)*(-by) =
-      ay*(by+bx)-(-ax)*(bx-by) := by ring
+theorem envelope_completion_jacobian (ax ay bx bY : ℝ) :
+    (ax+ay)*bx-(ay-ax)*(-bY) =
+      ay*(bY+bx)-(-ax)*(bx-bY) := by ring
 
 /-- The difference of signed vertex area forms is conserved
 at a differentiable square motion, in coordinates. -/
