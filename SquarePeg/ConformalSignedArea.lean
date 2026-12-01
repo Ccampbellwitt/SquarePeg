@@ -206,3 +206,51 @@ theorem narrow_crosscut_escape_ratio (d L travel clearance : ℝ)
   nlinarith only [h1,h2]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Distance interpolation stays strictly between successive
+phase levels whenever both distances are positive. -/
+theorem ordered_phase_distance_ratio (a b : ℝ)
+    (ha : 0 < a) (hb : 0 < b) :
+    0 < a/(a+b) ∧ a/(a+b) < 1 := by
+  have h : 0 < a+b := add_pos ha hb
+  constructor
+  · exact div_pos ha h
+  · apply (div_lt_iff₀ h).2
+    linarith only [hb]
+
+/-- Two strip values differ by at most the index difference
+plus a single mesh interval. The indices here are real so
+the lemma also applies to scaled or nonintegral labels. -/
+theorem ordered_phase_strip_difference (x y i j h : ℝ)
+    (hh : 0 ≤ h) (hij : i ≤ j)
+    (hx₀ : i*h ≤ x) (hx₁ : x ≤ (i+1)*h)
+    (hy₀ : j*h ≤ y) (hy₁ : y ≤ (j+1)*h) :
+    |x-y| ≤ (j-i+1)*h := by
+  have hm := mul_le_mul_of_nonneg_right hij hh
+  apply abs_le.mpr
+  constructor <;> nlinarith only [hx₀,hx₁,hy₀,hy₁,hm]
+
+/-- The count of separating cuts controls phase oscillation,
+up to one mesh interval, after normalizing the labels. -/
+theorem ordered_phase_count_budget (d count N : ℝ)
+    (hN : 0 < N) (h : d ≤ (count+1)/N) :
+    d*N-1 ≤ count := by
+  have he := (le_div_iff₀ hN).1 h
+  linarith only [he]
+
+/-- If phase oscillation persists while the mesh tends to
+zero, a positive proportion of the cuts must meet a path. -/
+theorem ordered_phase_positive_fraction
+    (d c count N : ℝ) (hN : 0 < N)
+    (hd : c ≤ d) (h : d ≤ (count+1)/N)
+    (hsmall : 2 ≤ c*N) :
+    c/2 ≤ count/N := by
+  apply (le_div_iff₀ hN).2
+  have h₁ := (le_div_iff₀ hN).1 h
+  have h₂ := mul_le_mul_of_nonneg_right hd (le_of_lt hN)
+  nlinarith only [h₁,h₂,hsmall]
+
+end SquarePeg
