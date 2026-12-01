@@ -559,3 +559,75 @@ theorem welding_commutator_negative_transfer
   linarith only [h1,h2,h,(abs_le.mp hb).1]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Labels of spanning arcs of the Jordan sector. The first
+and second labels refer to original boundary flanks, while the
+third includes artificial connectors and seam-straddling arcs. -/
+inductive WindingSectorPiece where
+  | firstFlank
+  | secondFlank
+  | exceptional
+  deriving DecidableEq
+
+def windingSectorFirst : WindingSectorPiece → ℕ
+  | .firstFlank => 1
+  | _ => 0
+
+def windingSectorExceptional : WindingSectorPiece → ℕ
+  | .exceptional => 1
+  | _ => 0
+
+/-- A good pair has positive oriented crossing on the first
+flank and negative oriented crossing on the second flank. -/
+def windingSectorGoodPair : WindingSectorPiece → WindingSectorPiece → ℕ
+  | .firstFlank, .secondFlank => 1
+  | _, _ => 0
+
+/-- Charge a positive first-flank excess to a mixed pair or
+to an exceptional arc. Here a and b are the positive and
+negative members of an adjacent alternating pair. -/
+theorem winding_sector_pair_charge (a b : WindingSectorPiece) :
+    windingSectorFirst a ≤ windingSectorFirst b +
+      windingSectorGoodPair a b +
+      (windingSectorExceptional a + windingSectorExceptional b) := by
+  cases a <;> cases b <;> decide
+
+/-- Sum the charge over arbitrarily many adjacent pairs. -/
+theorem winding_sector_total_pair_charge
+    (a b : ℕ → WindingSectorPiece) (n : ℕ) :
+    (Finset.range n).sum (fun i => windingSectorFirst (a i)) ≤
+      (Finset.range n).sum (fun i => windingSectorFirst (b i)) +
+      (Finset.range n).sum (fun i => windingSectorGoodPair (a i) (b i)) +
+      (Finset.range n).sum (fun i =>
+        windingSectorExceptional (a i) + windingSectorExceptional (b i)) := by
+  classical
+  have h :
+      (Finset.range n).sum (fun i => windingSectorFirst (a i)) ≤
+        (Finset.range n).sum (fun i => windingSectorFirst (b i) +
+          windingSectorGoodPair (a i) (b i) +
+          (windingSectorExceptional (a i) + windingSectorExceptional (b i))) :=
+    Finset.sum_le_sum (fun i _ => winding_sector_pair_charge (a i) (b i))
+  simpa only [Finset.sum_add_distrib] using h
+
+/-- The signed first-flank excess forces many genuinely mixed
+pairs even when some crossings are from artificial connectors. -/
+theorem winding_sector_mixed_count (W S G X V beta eps : ℝ)
+    (hb : 0 < beta) (hW : 0 ≤ W)
+    (hs : W-6 ≤ S) (hcharge : S ≤ G+X)
+    (hx : X ≤ V/beta+4) (hv : V ≤ eps*W) :
+    W-10-eps*W/beta ≤ G := by
+  have h := div_le_div_of_nonneg_right hv (le_of_lt hb)
+  linarith only [hs,hcharge,hx,h]
+
+/-- Short artificial end crosscuts carry a negligible angular
+variation budget relative to the common winding at a chosen
+center; the mixed-pair lower bound then retains half the winding. -/
+theorem winding_sector_half_count (W G ratio : ℝ)
+    (hW : 40 ≤ W) (hr : ratio ≤ W/4)
+    (h : W-10-ratio ≤ G) :
+    W/2 ≤ G := by linarith only [hW,hr,h]
+
+end SquarePeg
