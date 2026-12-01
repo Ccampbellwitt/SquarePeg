@@ -472,3 +472,65 @@ theorem nested_crosscut_cluster_budget (dist endpoint len R eps : ℝ)
   linarith only [h,he,hl]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The traceless Hessian of a scalar composition vanishes
+if the outer scalar reparametrization cancels the same
+normalized traceless Hessian in the original field.
+The chain-rule expressions are given algebraically here. -/
+theorem phase_rigidity_reparametrize
+    (fx fy fxx fxy fyy h hp hpp : ℝ)
+    (h₁ : fxx-fyy=h*(fx^2-fy^2))
+    (h₂ : fxy=h*fx*fy)
+    (h₃ : hpp= -hp*h) :
+    (hpp*fx^2+hp*fxx)=(hpp*fy^2+hp*fyy) ∧
+      hpp*fx*fy+hp*fxy=0 := by
+  constructor
+  · calc
+      hpp*fx^2+hp*fxx =
+          hpp*fy^2+hp*fyy +
+          (hpp*(fx^2-fy^2)+hp*(fxx-fyy)) := by ring
+      _ = hpp*fy^2+hp*fyy := by rw [h₁,h₃]; ring
+  · rw [h₂,h₃]
+    ring
+
+/-- Two orientations detect the real and imaginary parts of a
+quadratic alternating contrast. No complex analysis is needed
+for this finite-dimensional implication. -/
+theorem phase_rigidity_two_orientation_detection
+    (a b : ℝ) (h₁ : a=0) (h₂ : -2*b=0) :
+    a=0 ∧ b=0 := by
+  exact ⟨h₁,by linarith only [h₂]⟩
+
+/-- A constant derivative integrated around a closed level
+must be zero, as long as that level has positive length.
+The integral identity is supplied as a scalar hypothesis. -/
+theorem phase_rigidity_closed_level_real
+    (k L : ℝ) (hL : 0 < L) (h : k*L=0) :
+    k=0 := by
+  exact (mul_eq_zero.mp h).resolve_right (ne_of_gt hL)
+
+/-- A nonzero isotropic quadratic is a radial quadratic
+about a fixed center, after completing the square. -/
+theorem phase_rigidity_complete_square
+    (A B C D x y : ℝ) (hA : A ≠ 0) :
+    A*(x^2+y^2)+B*x+C*y+D =
+      A*((x+B/(2*A))^2+(y+C/(2*A))^2) +
+      D-(B^2+C^2)/(4*A) := by
+  field_simp [hA] <;> ring
+
+/-- An integer-lattice target remains strictly bracketed by
+the output cube when the phase error and rounding error
+consume less than the half-width. -/
+theorem phase_rigidity_lattice_faces
+    (q d err shift : ℝ) (hd : 0 < d)
+    (he : |err| ≤ d/4) (hs : |shift| ≤ d/4) :
+    (q-d+err)-(q+shift)<0 ∧
+      0<(q+d+err)-(q+shift) := by
+  obtain ⟨el,eu⟩ := abs_le.mp he
+  obtain ⟨sl,su⟩ := abs_le.mp hs
+  constructor <;> linarith only [hd,el,eu,sl,su]
+
+end SquarePeg
