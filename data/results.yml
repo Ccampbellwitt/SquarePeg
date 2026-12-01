@@ -307,3 +307,45 @@ results:
     tests: []
     source: research/2026-12-01-envelope-local-winding-detours.md
     slide: ZeroSizeCollapseScene
+
+  - id: envelope_crosscut_packing
+    title: "Separating crosscut multiplicity and boundary distortion"
+    statement: "Conditional on the anchored envelope, a winding difference m requires at least m separating base crosscuts, giving m*mu_Gamma(L)<=L and, under local bounded turning K, m^2<K^2-1 for positive m. Lean supports finite counts, packing, and scalar shadow inequalities; the topological and geometric bridges are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_signed_count}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_exterior_balance}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_length_budget}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_short_member}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_shadow_sq}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_shadow_area}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_turning_multiplicity}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-crosscut-multiplicity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_crosscut_metric
+    title: "Integer-weighted intrinsic distance and corrected narrow-crosscut bound"
+    statement: "Under the crossing interpretation, the quasihyperbolic distance is at least 2*pi*m, and at least 2*log(2L/ell) for a separating base interval of length ell. The bounds combine by maximum. Lean supports scalar run counts, angular costs, radial logarithms, and metric transfer, not the analytic path integrals or conformal comparison."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_run_transitions}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_angular_budget}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_narrow_log_budget}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_exterior_detour}
+      - {file: SquarePeg/EnvelopeCrosscuts.lean, symbol: crosscut_hyperbolic_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-crosscut-multiplicity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_crosscut_evolution
+    title: "Global evolution of separating crosscuts (open)"
+    statement: "Exclude persistent broad or narrow separating crosscuts along an essential anchored path, and separately eliminate common winding. No continuous crosscut selection or universal conformal separation upper bound has been proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-crosscut-multiplicity.md
+    slide: ZeroSizeCollapseScene
