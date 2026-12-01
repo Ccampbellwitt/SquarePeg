@@ -383,3 +383,51 @@ theorem opposed_sector_centering_budget (R dx err : ℝ)
   nlinarith only [h]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- If the matched pair of crosscuts encloses the excursion,
+the chord imbalance is bounded by its own crosscut energy
+and the product of the two crosscut lengths. -/
+theorem matched_crosscut_product_budget (D d q L K : ℝ)
+    (hL : 0 ≤ L) (hK : 0 ≤ K) (hq : 0 ≤ q)
+    (hD : |D| ≤ 2*d*q) (hd : 2*d ≤ L+K) (hqL : q ≤ L) :
+    |D| ≤ L^2+L*K := by
+  have h1 := mul_le_mul_of_nonneg_right hd hq
+  have h2 := mul_le_mul_of_nonneg_left hqL (add_nonneg hL hK)
+  nlinarith only [hD,h1,h2]
+
+/-- Matched lengths cannot both be small relative to the
+same excursion. -/
+theorem matched_crosscut_opposite_lower (d L K eps : ℝ)
+    (hd : 0 < d) (h : 2*d ≤ L+K) (hL : L ≤ eps*d) :
+    2-eps ≤ K/d := by
+  apply (le_div_iff₀ hd).2
+  nlinarith only [h,hL]
+
+/-- A nondegenerate paired welding weight controls the
+unweighted opposite-side energy on that part of the scale set. -/
+theorem matched_crosscut_weight_budget (B E k : ℝ)
+    (hk : 0 < k) (h : k*B ≤ E) :
+    B ≤ E/k := by
+  apply (le_div_iff₀ hk).2
+  simpa [mul_comm] using h
+
+/-- Extract a lower bound on the contribution from degenerating
+welding scales after the nondegenerate contribution vanishes. -/
+theorem matched_crosscut_degenerate_contribution
+    (A good bad c : ℝ)
+    (hA : A=good+bad) (h : c ≤ |A|)
+    (hg : |good| ≤ c/2) :
+    c/2 ≤ |bad| := by
+  rw [hA] at h
+  have ht := abs_add good bad
+  linarith only [h,hg,ht]
+
+/-- In the nested semicircle foliation the two endpoint
+speeds give the exact square of the geometric-mean weight. -/
+theorem matched_crosscut_jacobian_identity (a b : ℝ) :
+    ((a+b)/2)^2-((b-a)/2)^2=a*b := by ring
+
+end SquarePeg
