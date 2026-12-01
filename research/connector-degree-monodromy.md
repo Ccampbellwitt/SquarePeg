@@ -1,0 +1,58 @@
+# Connected two-contact continuation and phase monodromy
+
+## 1. Scope
+
+This paper-level extension of PR132 upgrades the shared endpoint cell to a connected compact set spanning the time interval, and supplies a periodic monodromy obstruction using the integer Brouwer degrees carried by individual phase cells. Both arguments apply to continuous anchored square families with the exact lattice membership hypotheses of PR132. We have not established that the concentrating flanks of PR124–125 admit a periodic family with the required phase monodromy. No general Square Peg proof or novelty claim is made.
+
+## 2. Connected continuation under the two-contact face signs
+
+Let B=[-d,d]^2 x [0,1], d>0, and g=(g1,g2):B->R² continuous, with each component strictly negative on its corresponding lower spatial face and strictly positive on the opposite face, uniformly in the other variables. Let Z=g^(-1)(0), a compact subset of B, and Z_t its slice at time t. Each slice is nonempty by Poincare–Miranda, and no zero lies on a spatial face.
+
+Recall PR132's endpoint-sign lemma: every continuous H:B->R strictly negative on Z_0 and strictly positive on Z_1 has a zero on Z. For completeness, by compactness there is eps>0 such that on the lower time face H<0 whenever |g1|+|g2|<=eps, and the opposite holds on the upper face. Add K(2t-1)(|g1|+|g2|) to H with K>sup|H|/eps. The corrected function has the desired strict signs on the full time faces, and agrees with H on Z. Poincare–Miranda applied to the three components proves the lemma.
+
+For any eps>0 define a finite eps-chain in Z to be a list of points of Z with consecutive distances strictly less than eps. Let A_eps consist of all points reachable by such a chain starting in Z_0. Its complement in Z is B_eps. The two sets are relatively open: the entire eps-neighborhood in Z of any reachable point is reachable, and no point within eps of a nonreachable point can be reachable. Hence both are relatively closed and compact. If A_eps missed Z_1, the two compact disjoint sets would be nonempty and H=d(.,A_eps)-d(.,B_eps) would be negative on Z_0 and positive on Z_1, but never zero on Z. This contradicts the endpoint-sign lemma.
+
+Thus for every positive eps there is a finite eps-chain in Z joining its two end slices. Take eps_n->0 and view each finite chain as a nonempty compact subset of Z. The hyperspace of nonempty compact subsets of a compact metric space is compact in the Hausdorff metric (as used in PR130). Pass to a convergent subsequence with limit K contained in Z. The limit meets both end slices by compactness of those slices. It is connected: if K were partitioned into two disjoint nonempty relatively closed sets, they would be compact and at positive distance. For large n the finite chains would be contained in the union of their two disjoint small neighborhoods, meet both neighborhoods, and have steps smaller than the positive separation. That is impossible for a chain. Therefore K is a compact connected subset of Z meeting both time faces. Its time projection is the entire interval [0,1], because continuous images of connected sets are connected.
+
+We do not assert K is path connected, a graph, or the image of a continuous choice of one zero at each time. This conclusion is a standard form of topological continuation, with the above elementary proof included to fix its hypotheses.
+
+## 3. One persistent phase cell for the entire traversal
+
+Use PR132's anchored square family and exact phase-level membership, common lattice Lambda=b+h Z with h>0, and chosen adjacent phase targets in Lambda. At every point of Z the remaining phase combination C=Psi_Q+Psi_S-Psi_O belongs to Lambda precisely when the opposite phase Psi_O belongs to Lambda. If that happens the four actual vertices give a nondegenerate square, since the anchor is already on the original curve. Assume no such square occurs in the family.
+
+Then C(Z) avoids Lambda. In particular C(K) is a connected compact subset of R avoiding Lambda, hence contained in one open interval (b+kh,b+(k+1)h) for an integer k. This cell is fixed throughout the entire connected continuation set K. Write a(t)=Psi_P(t) for any continuous real anchor phase, and Delta=C-a(t). For all pairs of points z,z' in K with times t,t' one has
+ |(Delta(z')-Delta(z))+(a(t')-a(t))|<h.                        (1)
+The statement does not require a monotone anchor phase or endpoint lattice values. In particular every time admits a two-contact solution with Delta within h of the same constant minus a(t); it is not enough to choose a different phase cell at each time. If a(t_j)=b+m_j*h at several specified times, one can choose solutions on K at each time, and their floor(Delta/h) equals k-m_j. Thus all successive integer defect changes telescope exactly against the anchor cell changes on these selected solutions.
+
+If |Delta|<=M*h on K (or, more strongly, on all of Z), equation (1) gives |a(t')-a(t)|<(2M+1)*h for every pair of times. Bounds only at selected time slices can be used if they hold for all their two-contact solutions. This is an obstruction throughout a sweep, not merely its net endpoint difference. For a closed anchor traversal whose real lift returns to its starting value, it does not by itself yield a contradiction.
+
+## 4. Periodic two-contact family and degree carried by each cell
+
+Assume the anchored square family is periodic in time in physical geometry, the two adjacent targets and residuals g are periodic in the fixed spatial box X=[-d,d]^2, and all face signs remain strict. Suppose the continuous real combination C on B has a uniform nonzero integer phase shift on returning to the same spatial zero:
+ g(x,y,1)=g(x,y,0) throughout X,
+ C(x,y,1)=C(x,y,0)+m*h whenever g(x,y,0)=0,
+for one integer m!=0. This is a separate MONODROMY assumption. For example it may arise if phase evaluations are continuous real lifts of circle-valued phases on the closed parameter traversal, the adjacent lifts return to their initial values, and the opposite phase has nonzero winding in its circle of phase values. In that case C's shift is the negative of the opposite phase lift shift. If C is a globally single-valued real function of the periodic physical vertices with no lift shift, the assumption fails; a mere closed anchor path or winding number about a spatial center does not imply it.
+
+Suppose again there is no square in the family. For each integer k and time t set
+ U_k(t)={(x,y) in int X : b+k*h<C(x,y,t)<b+(k+1)*h}.
+The Brouwer degree
+ d_k(t)=deg(g(.,t),U_k(t),0)
+is well defined, with value zero on the empty set. The spatial face signs exclude boundary zeros on the outer box, and C avoiding the lattice on Z excludes zeros on the two phase boundaries of U_k(t). The sets of zeros in each cell are compact and lie in the open interior of X; although U_k(t) need not have a smooth boundary, Brouwer degree requires only bounded open domains and exclusion of the target from their boundaries.
+
+We show d_k(t) is constant. Fix t0. If there are no zeros in its cell at t0, there can be none in that cell for t sufficiently close to t0: a contradicting sequence of zeros would have a convergent spatial subsequence, with limit a zero at t0 in the closed cell, and lattice-boundary zeros are forbidden. If the cell contains zeros at t0, choose a bounded open isolating neighborhood V of its compact zero set with closure contained in U_k(t0). For example a sufficiently small open distance neighborhood of that zero set works. By continuity and compactness the closure of V remains in U_k(t) for all sufficiently close t. Moreover all zeros in the cell for such t remain in V, by the same compactness argument with a sequence of zeros outside V. There are consequently no zeros on the boundary of V for these times. Excision identifies d_k(t) with deg(g(.,t),V,0), and homotopy invariance makes that degree constant near t0. This proof avoids any choice of a regular value or differentiability of the residuals. Local constancy on the connected interval gives global constancy.
+
+There are only finitely many possibly nonzero d_k because C(B) is bounded. At each time their sum equals the degree on int X by additivity over the disjoint cells containing all the zeros. That full degree is +1: homotope g(.,t) to the identity spatial coordinates by the straight-line homotopy, whose spatial boundary is zero-free by the corresponding strict signs, and use the normalized degree of the identity. Hence the finite integer sequence (d_k) is not identically zero. Individual cell degrees may be negative or zero; no positivity assumption is necessary.
+
+## 5. A nonzero phase monodromy forces a square
+
+At the final time, the zeros in cell k are exactly the initial zeros in cell k-m by periodicity of g and the shift assumption on those zeros. The degrees d_k(1) and d_(k-m)(0) are equal: the maps g on the spatial box are identical, and excision to a common isolating neighborhood of their common compact cell zero set gives equality. If that set is empty both degrees are zero. Such a common neighborhood exists inside the intersection of the two respective open cell domains, since their shared zero set is compact and avoids their boundaries.
+
+By the constancy proved in Section 4 we have d_k=d_(k-m) for every integer k. But a finitely supported integer sequence invariant under a nonzero shift must vanish identically: take its greatest nonzero index, and apply the shift equality in the direction of increasing indices to force a nonzero index beyond it. This contradicts sum_k d_k=1. The square-free assumption is therefore impossible under the stated periodic residual and nonzero monodromy hypotheses.
+
+This is a conditional exact-square theorem for continuous lifted phase families. The resulting square is on the actual prescribed arcs by exact lattice membership, and is nondegenerate by the assumed geometric square family. No continuous solution branch is needed. The proof does not deduce nonzero monodromy from mere connectivity of a Jordan curve, and does not claim a nonzero shift is compatible with every possible choice of global phases. It identifies one precise obstruction that cannot persist around a genuinely periodic degree-carrying family.
+
+## 6. Relation to the global research frontier
+
+The phase construction in PR130 is local to an ordered sector; its real labels do not automatically yield circle-valued phases with a nonzero lift shift around a closed traversal. It remains to glue such local phases through the original connectors, preserving exact membership, the strict two-contact spatial signs, and nondegeneracy. A constant phase shift of all adjacent targets is not automatically permitted, since a continuous target in a discrete lattice must be constant on a connected parameter interval. Our monodromy theorem requires the periodicity of the two residuals and a nonzero shift of C on their actual zeros, rather than assuming those properties from arbitrary winding. The bottleneck example PR131 is still relevant: disconnected tracks can satisfy large winding constraints without any square, so global connectivity must enter a valid extraction argument.
+
+Supporting Lean declarations in SecantNoncollapse.lean verify the cell oscillation and defect identity inequalities and the obstruction to positive or negative shift invariance of a degree sequence with a greatest occupied index. The epsilon-chain compactness and connectedness proof, Brouwer-degree excision and conservation, and geometric application remain paper-level, dependent on earlier results and requiring independent review. No general Square Peg solution or full formalization is claimed.
