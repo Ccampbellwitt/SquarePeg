@@ -462,10 +462,10 @@ namespace SquarePeg
 /-- A local phase lift has integer offsets on the two sides.
 If their limiting principal phase values are in [0,1], the
 integer jump is at most one in magnitude. -/
-theorem local_phase_jump_bound (ni no : ℤ) (ti to : ℝ)
+theorem local_phase_jump_bound (ni no : ℤ) (ti tout : ℝ)
     (hti₀ : 0 ≤ ti) (hti₁ : ti ≤ 1)
-    (hto₀ : 0 ≤ to) (hto₁ : to ≤ 1)
-    (h : ti+(ni:ℝ)=to+(no:ℝ)) :
+    (hto₀ : 0 ≤ tout) (hto₁ : tout ≤ 1)
+    (h : ti+(ni:ℝ)=tout+(no:ℝ)) :
     -1 ≤ ni-no ∧ ni-no ≤ 1 := by
   have hl : (-1:ℝ) ≤ (ni:ℝ)-(no:ℝ) := by
     linarith only [h,hti₁,hto₀]
