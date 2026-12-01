@@ -364,3 +364,65 @@ theorem finite_band_opposite_lower (d L T B eps : ℝ)
   nlinarith only [h,hL,hB]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The imaginary part of the squared complex center-radius
+product factors through the two orthogonal projections. -/
+theorem thin_coil_center_projection_factor (x y a b : ℝ) :
+    (2*x*y)*(a^2-b^2)-(x^2-y^2)*(2*a*b) =
+      2*(x*a+y*b)*(y*a-x*b) := by ring
+
+/-- A vanishing imaginary product forces one opposite pair
+of square vertices to have equal squared distances to zero. -/
+theorem thin_coil_equal_radius_pair (x y a b : ℝ)
+    (h : (2*x*y)*(a^2-b^2)-(x^2-y^2)*(2*a*b)=0) :
+    (x+a)^2+(y+b)^2=(x-a)^2+(y-b)^2 ∨
+      (x-b)^2+(y+a)^2=(x+b)^2+(y-a)^2 := by
+  rw [thin_coil_center_projection_factor] at h
+  have hz : (x*a+y*b)*(y*a-x*b)=0 := by nlinarith only [h]
+  rcases mul_eq_zero.mp hz with h₁ | h₂
+  · left
+    nlinarith only [h₁]
+  · right
+    nlinarith only [h₂]
+
+/-- All three nonanchor reference vertices are strictly
+inside a thin quadratic annulus. -/
+theorem thin_coil_reference_band (d : ℝ)
+    (hd : 0 < d) (hu : d ≤ 1/16) :
+    (1 < 1+4*d+5*d^2 ∧ 1+4*d+5*d^2 < 1+16*d) ∧
+    (1 < 1+2*d+5*d^2 ∧ 1+2*d+5*d^2 < 1+16*d) ∧
+    (1 < 1+6*d+10*d^2 ∧ 1+6*d+10*d^2 < 1+16*d) := by
+  have hq : d^2 ≤ d/16 := by
+    have h := mul_le_mul_of_nonneg_right hu (le_of_lt hd)
+    nlinarith only [h]
+  have hn : 0 ≤ d^2 := sq_nonneg d
+  exact ⟨⟨by linarith only [hd,hn],by linarith only [hd,hq]⟩,
+    ⟨by linarith only [hd,hn],by linarith only [hd,hq]⟩,
+    ⟨by linarith only [hd,hn],by linarith only [hd,hq]⟩⟩
+
+/-- The imaginary part of Q*S*conj(O) at the thin-band
+reference square is nonzero, so its argument avoids pi Z. -/
+theorem thin_coil_reference_angular_defect (d : ℝ) (hd : 0 < d) :
+    (1+3*d+4*d^2)*(-d)+(-d-3*d^2)*(-1-3*d)
+      = 3*d^2+5*d^3 ∧
+    0 < 3*d^2+5*d^3 := by
+  constructor
+  · ring
+  · positivity
+
+/-- The inner connector lattice equation places the anchor
+strictly between the two actual track endpoints. -/
+theorem thin_coil_connector_interior (X tau B m mesh : ℝ)
+    (ht : 0 < tau) (hmesh : mesh=Real.pi*tau)
+    (hlo : -Real.pi < m*Real.pi-B)
+    (hhi : m*Real.pi-B < 0)
+    (h : X^2=1+tau*(m*Real.pi-B)) :
+    1-mesh < X^2 ∧ X^2 < 1 := by
+  have hl := mul_lt_mul_of_pos_left hlo ht
+  have hh := mul_lt_mul_of_pos_left hhi ht
+  constructor <;> nlinarith only [hl,hh,hmesh,h]
+
+end SquarePeg
