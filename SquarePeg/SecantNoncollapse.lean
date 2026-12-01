@@ -233,3 +233,43 @@ theorem synchronized_collar_block_absolute_transfer
       by linarith only [synchronized_collar_negative_transfer a b eps c hc han he hm]⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A bounded real lift cannot track a nonzero integer
+translation for arbitrarily many repetitions. The lift
+identities at two endpoint solutions are scalar hypotheses. -/
+theorem opposite_index_repetition_bound
+    (l₀ l₁ a₀ a₁ b₀ b₁ m N M A : ℝ)
+    (h₀ : l₀=a₀) (h₁ : l₁=a₁+N*m)
+    (hc : l₁-b₁=l₀-b₀)
+    (hb₀ : |b₀| ≤ M) (hb₁ : |b₁| ≤ M)
+    (ha₀ : |a₀| ≤ A) (ha₁ : |a₁| ≤ A) :
+    |N*m| ≤ 2*M+2*A := by
+  obtain ⟨bl₀,bu₀⟩ := abs_le.mp hb₀
+  obtain ⟨bl₁,bu₁⟩ := abs_le.mp hb₁
+  obtain ⟨al₀,au₀⟩ := abs_le.mp ha₀
+  obtain ⟨al₁,au₁⟩ := abs_le.mp ha₁
+  exact abs_le.mpr ⟨by linarith only [h₀,h₁,hc,bu₀,bl₁,al₀,au₁],
+    by linarith only [h₀,h₁,hc,bl₀,bu₁,au₀,al₁]⟩
+
+/-- If the winding-index difference is a nonzero integer,
+N repetitions accumulate at least N turns of lift. -/
+theorem opposite_index_integer_growth (m : ℤ) (N : ℝ)
+    (hm : m ≠ 0) (hN : 0 ≤ N) :
+    N ≤ |N*(m:ℝ)| := by
+  have hi : (1:ℤ) ≤ |m| := by omega
+  have hr : (1:ℝ) ≤ |(m:ℝ)| := by exact_mod_cast hi
+  rw [abs_mul,abs_of_nonneg hN]
+  nlinarith only [mul_le_mul_of_nonneg_left hr hN]
+
+/-- A finite repetition count larger than the two lift
+budgets already contradicts a nonzero index difference. -/
+theorem opposite_index_finite_contradiction (N M A : ℝ) (m : ℤ)
+    (hm : m ≠ 0) (hN : 0 ≤ N) (hlarge : 2*M+2*A < N)
+    (hbound : |N*(m:ℝ)| ≤ 2*M+2*A) : False := by
+  have h := opposite_index_integer_growth m N hm hN
+  linarith only [hlarge,hbound,h]
+
+end SquarePeg
