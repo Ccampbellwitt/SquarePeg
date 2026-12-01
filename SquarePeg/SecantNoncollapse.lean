@@ -233,3 +233,55 @@ theorem synchronized_collar_block_absolute_transfer
       by linarith only [synchronized_collar_negative_transfer a b eps c hc han he hm]⟩
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Two values confined to one open phase cell differ
+by strictly less than its width. -/
+theorem connector_continuation_cell_oscillation
+    (l h a b : ℝ)
+    (ha₁ : l < a) (ha₂ : a < l+h)
+    (hb₁ : l < b) (hb₂ : b < l+h) :
+    |a-b| < h := by
+  exact abs_lt.mpr ⟨by linarith only [ha₁,hb₂],
+    by linarith only [ha₂,hb₁]⟩
+
+/-- On a single cell, the defect plus the anchor phase
+has oscillation less than the mesh at every pair of times. -/
+theorem connector_continuation_defect_oscillation
+    (l h a₀ a₁ D₀ D₁ : ℝ)
+    (ha₁ : l < a₀+D₀) (ha₂ : a₀+D₀ < l+h)
+    (hb₁ : l < a₁+D₁) (hb₂ : a₁+D₁ < l+h) :
+    |(D₁-D₀)+(a₁-a₀)| < h := by
+  have he : (D₁-D₀)+(a₁-a₀)=(a₁+D₁)-(a₀+D₀) := by ring
+  rw [he]
+  exact connector_continuation_cell_oscillation l h _ _ hb₁ hb₂ ha₁ ha₂
+
+/-- A nonzero positive shift cannot preserve a cell-degree
+sequence that has a largest occupied index. The largest
+index is supplied as a hypothesis; degree is not formalized. -/
+theorem connector_monodromy_maximal_cell
+    (D : ℤ → ℤ) (k m : ℤ)
+    (hm : 0 < m) (hk : D k ≠ 0)
+    (hmax : ∀ j : ℤ, k < j → D j = 0)
+    (hshift : ∀ j : ℤ, D (j+m) = D j) :
+    False := by
+  have hj : k < k+m := by omega
+  exact hk ((hshift k).symm.trans (hmax (k+m) hj))
+
+/-- The phase-cell degree distribution cannot be invariant
+under a negative shift either, if it has a largest index. -/
+theorem connector_monodromy_negative_cell
+    (D : ℤ → ℤ) (k m : ℤ)
+    (hm : m < 0) (hk : D k ≠ 0)
+    (hmax : ∀ j : ℤ, k < j → D j = 0)
+    (hshift : ∀ j : ℤ, D (j+m) = D j) :
+    False := by
+  have hj : k < k-m := by omega
+  have he : k-m+m=k := by omega
+  have hs := hshift (k-m)
+  rw [he] at hs
+  exact hk (hs.trans (hmax (k-m) hj))
+
+end SquarePeg
