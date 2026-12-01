@@ -217,3 +217,40 @@ results:
     tests: []
     source: research/2026-12-01-conformal-energy-localization.md
     slide: ZeroSizeCollapseScene
+
+  - id: envelope_area_conservation
+    title: "Finite moving-square signed-area conservation"
+    statement: "The signed shoelace area difference of opposite swept sides equals half the difference of squared endpoint side lengths. The finite sum telescopes. Infinite-limit area convergence is not asserted; Lean compilation must be checked in CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_strip_area_difference}
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_sampled_area_conservation}
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_endpoint_area_budget}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-area-winding-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_winding_budget
+    title: "Conditional localized winding and missing-area budgets"
+    statement: "Scalar estimates bound exceptional angular variation when separation is positive, preserve complementary charge, and quantify the excess winding or leakage needed to compensate for omitted interior area under an integrated-area hypothesis."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_missing_area_budget}
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_exception_variation_sq}
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_normalized_variation}
+      - {file: SquarePeg/EnvelopeAreaBudget.lean, symbol: envelope_good_charge_lower}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-area-winding-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_multiplicity_control
+    title: "Square-envelope winding multiplicity and limiting area (open)"
+    statement: "Prove geometric restrictions on signed area and winding multiplicities for actual relation-avoiding envelopes, or find another contradiction. Pointwise eventual exterior winding does not guarantee signed-area convergence. No omitted region or vanishing leakage theorem is established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-area-winding-budget.md
+    slide: ZeroSizeCollapseScene
