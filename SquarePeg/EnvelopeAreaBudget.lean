@@ -1,4 +1,7 @@
 import SquarePeg.ConformalEnergyLocalization
+import SquarePeg.HugelmeyerHypothesis
+
+open scoped BigOperators
 
 namespace SquarePeg
 
