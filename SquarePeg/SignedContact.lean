@@ -259,3 +259,54 @@ theorem paired_winding_multiplicity (c rho N : ℝ)
   simpa [mul_comm] using h
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- For the three nonanchor square contacts, the chosen
+linear transform cancels the two free center coordinates. -/
+theorem anchored_connector_contact_transform
+    (f₁ f₂ f₃ : ℝ)
+    (h₁ : -(f₁+f₃)/2=0)
+    (h₂ : (f₁-f₃)/2=0)
+    (h₃ : f₁+f₃-f₂=0) :
+    f₁=0 ∧ f₂=0 ∧ f₃=0 := by
+  exact ⟨by linarith only [h₁,h₂,h₃],
+    by linarith only [h₁,h₂,h₃],
+    by linarith only [h₁,h₂,h₃]⟩
+
+/-- Uniform errors in the three radial contacts give the
+two center face estimates and the radial-anchor estimate. -/
+theorem anchored_connector_error_budget
+    (f₁ f₂ f₃ a u y E : ℝ)
+    (h₁ : |f₁-(-u+y)| ≤ E)
+    (h₂ : |f₂-(-a-2*u)| ≤ E)
+    (h₃ : |f₃-(-u-y)| ≤ E) :
+    |-(f₁+f₃)/2-u| ≤ E ∧
+    |(f₁-f₃)/2-y| ≤ E ∧
+    |(f₁+f₃-f₂)-a| ≤ 3*E := by
+  obtain ⟨l₁,r₁⟩ := abs_le.mp h₁
+  obtain ⟨l₂,r₂⟩ := abs_le.mp h₂
+  obtain ⟨l₃,r₃⟩ := abs_le.mp h₃
+  exact ⟨abs_le.mpr ⟨by linarith only [r₁,r₃],by linarith only [l₁,l₃]⟩,
+    abs_le.mpr ⟨by linarith only [l₁,r₃],by linarith only [r₁,l₃]⟩,
+    abs_le.mpr ⟨by linarith only [l₁,l₃,r₂],by linarith only [r₁,r₃,l₂]⟩⟩
+
+/-- A sufficiently thin annulus absorbs the quadratic radial
+error uniformly, leaving strict degree margins. -/
+theorem anchored_connector_thin_budget (R e : ℝ)
+    (hR : 0 < R) (he : 0 < e) (hthin : 200*e ≤ R) :
+    e+60*e^2/R < 2*e ∧ 3*(e+60*e^2/R) < 6*e := by
+  have hmul := mul_le_mul_of_nonneg_right hthin (le_of_lt he)
+  have hq : 60*e^2/R ≤ 3*e/10 := by
+    apply (div_le_iff₀ hR).2
+    nlinarith only [hmul]
+  exact ⟨by linarith only [hq,he],by linarith only [hq,he]⟩
+
+/-- The anchored square's radius cannot collapse even if the
+anchor traverses the band nonmonotonically. -/
+theorem anchored_connector_radius_lower (R e u radius : ℝ)
+    (hu : u ≤ 2*e) (h : R-u ≤ radius) :
+    R-2*e ≤ radius := by linarith only [hu,h]
+
+end SquarePeg
