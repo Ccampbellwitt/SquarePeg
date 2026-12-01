@@ -4,6 +4,8 @@ import SquarePeg.ConformalSignedArea
 The conformal change of variables, submean inequality, integration and
 spectral selection steps are not formalized here. -/
 
+open scoped BigOperators
+
 namespace SquarePeg
 
 /-- The determinant is bounded by half the sum of the squared norms. -/
@@ -57,6 +59,8 @@ theorem four_endpoint_action_localization (a b d e R c : ℝ)
 point in that set: even a singleton can be hit by every selection. -/
 theorem singleton_selection_concentration {α : Type*} (p : α) :
     ∃ f : ℕ → α, ∀ n, f n ∈ ({p} : Set α) := by
-  exact ⟨fun _ => p, fun _ => Set.mem_singleton p⟩
+  refine ⟨fun _ => p, ?_⟩
+  intro n
+  simp
 
 end SquarePeg
