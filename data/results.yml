@@ -254,3 +254,56 @@ results:
     tests: []
     source: research/2026-12-01-envelope-area-winding-budget.md
     slide: ZeroSizeCollapseScene
+
+  - id: anchored_envelope_local_winding
+    title: "Anchored-envelope arc winding and geometric separators"
+    statement: "Conditional on the published essential boundary-anchored path, complementary arc indices are conserved and a nonzero-index shrinking arc has strict normalized hull bounds. Scalar Lean support covers complementary indices, parity, opposite-ray radius, maximal side, and future chord clearance; topology and hull theorems are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_complement_nonzero}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_split_indices}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_common_odd}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_opposite_ray_radius}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_maximal_side_eq}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_future_chord_clearance}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-local-winding-detours.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_split_intrinsic_detours
+    title: "Unequal arc indices force intrinsic detours"
+    statement: "Under the anchored path hypotheses, unequal indices force every interior connection to cross the base, giving Euclidean and scale-independent quasihyperbolic lower bounds. Lean verifies only the supporting crossing inequalities, not winding, metric integrals or the conformal transfer."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_split_diameter_sq}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_detour_support}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_split_detour}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_split_crossing_product}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_split_log_budget}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-local-winding-detours.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_completion_transfer
+    title: "Equal completion Jacobians and signed vertex area forms"
+    statement: "The algebraic Jacobians of the independently anchored completion maps agree, as do signed differences of vertex area forms. Local winding redistribution is a conditional paper-level consequence for diffeomorphic disjoint images; global minimization is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_completion_jacobian}
+      - {file: SquarePeg/EnvelopeLocalWinding.lean, symbol: envelope_vertex_area_form}
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-local-winding-detours.md
+    slide: ZeroSizeCollapseScene
+
+  - id: envelope_universal_separator
+    title: "Universal anchored-envelope separator (open)"
+    statement: "Exclude both common-winding and unequal-index possibilities on an essential path for an arbitrary Jordan domain, or obtain a different contradiction. No universal conformal threshold crossing or multiscale noncollapse theorem is proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-01-envelope-local-winding-detours.md
+    slide: ZeroSizeCollapseScene
