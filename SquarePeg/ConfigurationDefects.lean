@@ -631,3 +631,57 @@ theorem winding_sector_half_count (W G ratio : ℝ)
     W/2 ≤ G := by linarith only [hW,hr,h]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The alternating squared-radius identity for an anchored
+Euclidean square. It holds at every center and orientation. -/
+theorem connector_phase_squared_radius_cancel (x y u v : ℝ) :
+    ((x+u)^2+(y+v)^2)+((x-v)^2+(y+u)^2) -
+      ((x+u-v)^2+(y+u+v)^2)-(x^2+y^2)=0 := by ring
+
+/-- Two adjacent phase contacts and the opposite combination
+on one lattice force the fourth nonanchor phase onto it. -/
+theorem connector_phase_lattice_closure
+    (b h q s o C : ℝ) (i j k : ℤ)
+    (hq : q=b+(i:ℝ)*h) (hs : s=b+(j:ℝ)*h)
+    (hC : C=b+(k:ℝ)*h) (ho : C=q+s-o) :
+    o=b+((i+j-k:ℤ):ℝ)*h := by
+  push_cast
+  linarith only [hq,hs,hC,ho]
+
+/-- The lower and upper face margins may be tested using
+only the defect values at the two adjacent-contact solutions. -/
+theorem connector_phase_endpoint_signs
+    (a₀ a₁ h k D₀ D₁ C₀ C₁ target : ℝ)
+    (ha : a₁=a₀+h) (ht : target=a₀+(k+1)*h)
+    (hc₀ : C₀=a₀+D₀) (hc₁ : C₁=a₁+D₁)
+    (hl : D₀<(k+1)*h) (hu : k*h<D₁) :
+    C₀-target<0 ∧ 0<C₁-target := by
+  constructor <;> nlinarith only [ha,ht,hc₀,hc₁,hl,hu]
+
+/-- A shared open lattice cell at the two endpoints forces
+a defect drop of more than the anchor sweep minus one cell. -/
+theorem connector_phase_cell_drop
+    (a₀ a₁ h m C₀ C₁ l D₀ D₁ : ℝ)
+    (ha : a₁=a₀+m*h)
+    (hc₀ : C₀=a₀+D₀) (hc₁ : C₁=a₁+D₁)
+    (hl : l<C₀) (hu : C₁<l+h) :
+    (m-1)*h < D₀-D₁ := by
+  nlinarith only [ha,hc₀,hc₁,hl,hu]
+
+/-- With uniformly bounded endpoint defects in mesh units,
+a square-free connector cannot sweep arbitrarily many cells. -/
+theorem connector_phase_sweep_budget
+    (h m D₀ D₁ B : ℝ) (hh : 0 < h)
+    (hd : (m-1)*h<D₀-D₁)
+    (h₀ : |D₀|≤B*h) (h₁ : |D₁|≤B*h) :
+    m<2*B+1 := by
+  have hu := (abs_le.mp h₀).2
+  have hl := (abs_le.mp h₁).1
+  have hmul : m*h < (2*B+1)*h := by
+    nlinarith only [hd,hu,hl]
+  exact (mul_lt_mul_right hh).mp hmul
+
+end SquarePeg
