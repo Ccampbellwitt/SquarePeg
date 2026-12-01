@@ -534,3 +534,46 @@ theorem phase_rigidity_lattice_faces
   constructor <;> linarith only [hd,el,eu,sl,su]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- Weighted winding differences commute with finite sums.
+The integers stand for indices on oriented regularized
+contact loops; their geometric construction is paper-level. -/
+theorem moving_contact_index_difference
+    (a b : ℕ → ℤ) (n : ℕ) :
+    (Finset.range n).sum (fun i => a i-b i) =
+      (Finset.range n).sum a-(Finset.range n).sum b := by
+  exact Finset.sum_sub_distrib
+
+/-- If every regularized opposite loop avoids a connected
+boundary, its indices at the two boundary points agree;
+the scalar total difference then vanishes. -/
+theorem moving_contact_index_cancel
+    (a b : ℕ → ℤ) (n : ℕ)
+    (h : ∀ i, i < n → a i=b i) :
+    (Finset.range n).sum (fun i => a i-b i)=0 := by
+  apply Finset.sum_eq_zero
+  intro i hi
+  rw [h i (Finset.mem_range.mp hi), sub_self]
+
+/-- A common reference winding times the time-degree
+contribution factors out of the oriented loop sum. -/
+theorem moving_contact_reference_factor
+    (w : ℕ → ℤ) (m : ℤ) (n : ℕ) :
+    (Finset.range n).sum (fun i => m*w i) =
+      m*((Finset.range n).sum w) := by
+  rw [Finset.mul_sum]
+
+/-- Nonzero time degree and nonzero reference index
+difference give a nonzero total obstruction. -/
+theorem moving_contact_nonzero_obstruction
+    (w : ℕ → ℤ) (m d : ℤ) (n : ℕ)
+    (hm : m ≠ 0) (hd : d ≠ 0)
+    (hs : (Finset.range n).sum w=d) :
+    (Finset.range n).sum (fun i => m*w i) ≠ 0 := by
+  rw [moving_contact_reference_factor, hs]
+  exact mul_ne_zero hm hd
+
+end SquarePeg
