@@ -431,3 +431,44 @@ theorem matched_crosscut_jacobian_identity (a b : ℝ) :
     ((a+b)/2)^2-((b-a)/2)^2=a*b := by ring
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- A dyadic physical-radius budget bounds the energy-weighted
+signed mass if every radius band has bounded logarithmic occupancy.
+The constant 4/3 is the sum of squared dyadic radii. -/
+theorem nested_crosscut_occupancy_bound
+    (c E D M : ℝ) (hE : 0 < E) (hD : 0 < D)
+    (h : Real.pi*c^2 ≤ 4*E*((4/3)*D^2*M)) :
+    3*Real.pi*c^2/(16*E*D^2) ≤ M := by
+  apply (div_le_iff₀ (show 0 < 16*E*D^2 by positivity)).2
+  nlinarith only [h]
+
+/-- Each angular dyadic block contributes at most log 2 to
+the occupancy. A finite block count bounds its total mass. -/
+theorem nested_crosscut_block_count
+    (M cap N : ℝ) (hc : 0 < cap) (h : M ≤ N*cap) :
+    M/cap ≤ N := by
+  apply (div_le_iff₀ hc).2
+  simpa [mul_comm] using h
+
+/-- Two crosscuts meeting the same dyadic physical-radius
+band have mutually comparable excursion sizes. -/
+theorem nested_crosscut_comparable_radius
+    (a b R : ℝ)
+    (ha : R/2 < a) (ha' : a ≤ R)
+    (hb : R/2 < b) (hb' : b ≤ R) :
+    a < 2*b ∧ b < 2*a := by
+  constructor <;> linarith only [ha,ha',hb,hb']
+
+/-- If the far endpoint of a neck is near a common reference,
+the whole neck is near it by the length bound. -/
+theorem nested_crosscut_cluster_budget (dist endpoint len R eps : ℝ)
+    (h : dist ≤ endpoint+len)
+    (he : endpoint ≤ eps*R)
+    (hl : len ≤ eps*R) :
+    dist ≤ 2*eps*R := by
+  linarith only [h,he,hl]
+
+end SquarePeg
