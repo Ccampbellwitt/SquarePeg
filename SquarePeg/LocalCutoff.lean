@@ -270,3 +270,48 @@ theorem coil_sweep_small_slope_discrepancy (q r inner : ℝ)
   exact (div_lt_div_iff₀ hq hi).2 h
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The reverse triangle inequality for two distances, supplied
+as a scalar hypothesis, controls their squared imbalance by
+the connecting chord times the maximum distance to the pivot. -/
+theorem semicircle_squared_chord_product (a b d q : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : 0 ≤ q)
+    (had : a ≤ d) (hbd : b ≤ d) (hab : |a-b| ≤ q) :
+    |a^2-b^2| ≤ 2*d*q := by
+  have hs : 0 ≤ a+b := add_nonneg ha hb
+  have hd : a+b ≤ 2*d := by linarith only [had,hbd]
+  rw [show a^2-b^2=(a-b)*(a+b) by ring, abs_mul, abs_of_nonneg hs]
+  calc
+    |a-b| * (a+b) ≤ q*(a+b) := mul_le_mul_of_nonneg_right hab hs
+    _ ≤ q*(2*d) := mul_le_mul_of_nonneg_left hd hq
+    _ = 2*d*q := by ring
+
+/-- Outside the relative near-return region, the squared
+imbalance is controlled solely by the squared connecting chord. -/
+theorem semicircle_nonreturn_imbalance (D d q k : ℝ)
+    (hk : 0 < k) (hq : 0 ≤ q)
+    (hD : |D| ≤ 2*d*q) (hgap : k*d ≤ q) :
+    |D| ≤ 2*q^2/k := by
+  apply (le_div_iff₀ hk).2
+  have h1 := mul_le_mul_of_nonneg_right hD (le_of_lt hk)
+  have h2 := mul_le_mul_of_nonneg_right hgap (show 0 ≤ 2*q by positivity)
+  nlinarith only [h1,h2]
+
+/-- The energy-weighted logarithmic angular span estimate,
+with its analytic Cauchy--Schwarz inequality as hypothesis. -/
+theorem semicircle_energy_log_span (c d E L : ℝ)
+    (hd : 0 < d) (hE : 0 < E)
+    (h : c^2 ≤ (2/Real.pi)*d^2*E*L) :
+    Real.pi*c^2/(2*d^2*E) ≤ L := by
+  have hp : 0 < Real.pi := Real.pi_pos
+  have h1 := mul_le_mul_of_nonneg_left h (le_of_lt hp)
+  have heq : Real.pi*((2/Real.pi)*d^2*E*L)=2*d^2*E*L := by
+    field_simp [ne_of_gt hp]
+  rw [heq] at h1
+  apply (div_le_iff₀ (show 0 < 2*d^2*E by positivity)).2
+  simpa [mul_assoc, mul_left_comm, mul_comm] using h1
+
+end SquarePeg
