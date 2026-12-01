@@ -285,7 +285,7 @@ theorem semicircle_squared_chord_product (a b d q : ℝ)
   have hd : a+b ≤ 2*d := by linarith only [had,hbd]
   rw [show a^2-b^2=(a-b)*(a+b) by ring, abs_mul, abs_of_nonneg hs]
   calc
-    |a-b|*(a+b) ≤ q*(a+b) := mul_le_mul_of_nonneg_right hab hs
+    |a-b| * (a+b) ≤ q*(a+b) := mul_le_mul_of_nonneg_right hab hs
     _ ≤ q*(2*d) := mul_le_mul_of_nonneg_left hd hq
     _ = 2*d*q := by ring
 
