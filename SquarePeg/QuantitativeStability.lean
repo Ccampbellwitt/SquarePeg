@@ -398,3 +398,60 @@ theorem dyadic_crosscut_long_opposite_budget (D d q L T k : ℝ)
   nlinarith only [h1,h2,h3]
 
 end SquarePeg
+
+
+namespace SquarePeg
+
+/-- The four signed contacts are equivalent to their mean,
+two opposite differences and alternating contrast. -/
+theorem annular_contact_transform_zero (a b c d : ℝ)
+    (hm : a+b+c+d=0) (hx : a-c=0) (hy : b-d=0)
+    (ha : a-b+c-d=0) :
+    a=0 ∧ b=0 ∧ c=0 ∧ d=0 := by
+  exact ⟨by linarith only [hm,hx,hy,ha],
+    by linarith only [hm,hx,hy,ha],
+    by linarith only [hm,hx,hy,ha],
+    by linarith only [hm,hx,hy,ha]⟩
+
+/-- If the four radial residuals have the leading mean and
+translation terms plus bounded errors, the first three
+transformed coordinates remain in the same error budget. -/
+theorem annular_contact_normal_budget
+    (a b c d x y s e : ℝ)
+    (ha : |a-(s+x)| ≤ e) (hb : |b-(s+y)| ≤ e)
+    (hc : |c-(s-x)| ≤ e) (hd : |d-(s-y)| ≤ e) :
+    |(a+b+c+d)/4-s| ≤ e ∧
+      |(a-c)/2-x| ≤ e ∧ |(b-d)/2-y| ≤ e := by
+  obtain ⟨al,au⟩ := abs_le.mp ha
+  obtain ⟨bl,bu⟩ := abs_le.mp hb
+  obtain ⟨cl,cu⟩ := abs_le.mp hc
+  obtain ⟨dl,du⟩ := abs_le.mp hd
+  exact ⟨abs_le.mpr ⟨by linarith only [al,bl,cl,dl],
+       by linarith only [au,bu,cu,du]⟩,
+    abs_le.mpr ⟨by linarith only [al,cu],by linarith only [au,cl]⟩,
+    abs_le.mpr ⟨by linarith only [bl,du],by linarith only [bu,dl]⟩⟩
+
+/-- A robust alternating radial contrast determines the sign
+of the last transformed contact despite the four errors. -/
+theorem annular_contact_contrast_budget
+    (a b c d g₀ g₁ g₂ g₃ x y s e : ℝ)
+    (ha : |a-(s+x-g₀)| ≤ e) (hb : |b-(s+y-g₁)| ≤ e)
+    (hc : |c-(s-x-g₂)| ≤ e) (hd : |d-(s-y-g₃)| ≤ e) :
+    |(a-b+c-d)+(g₀-g₁+g₂-g₃)| ≤ 4*e := by
+  obtain ⟨al,au⟩ := abs_le.mp ha
+  obtain ⟨bl,bu⟩ := abs_le.mp hb
+  obtain ⟨cl,cu⟩ := abs_le.mp hc
+  obtain ⟨dl,du⟩ := abs_le.mp hd
+  exact abs_le.mpr ⟨by linarith only [al,bu,cl,du],
+    by linarith only [au,bl,cu,dl]⟩
+
+/-- The opposite strict contrast margins give opposite
+strict signs for the last residual on the angle faces. -/
+theorem annular_contact_contrast_faces (h₀ h₁ f₀ f₁ e : ℝ)
+    (ha : |f₀+h₀| ≤ 4*e) (hb : |f₁+h₁| ≤ 4*e)
+    (hpos : 4*e < h₀) (hneg : h₁ < -(4*e)) :
+    f₀ < 0 ∧ 0 < f₁ := by
+  exact ⟨by linarith only [(abs_le.mp ha).2,hpos],
+    by linarith only [(abs_le.mp hb).1,hneg]⟩
+
+end SquarePeg
