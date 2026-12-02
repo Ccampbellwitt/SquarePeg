@@ -25,7 +25,7 @@ theorem four_end_cyclic_rank (r₀ r₁ r₂ r₃ : ℕ)
     (r₀+r₁+r₂+r₃) % 4 = 0 := by omega
 
 /-- Rank of a window map after short finite bars have been excluded. -/
-def fourEndEssentialCount (a b l₁ l₂ : ℝ) : ℕ :=
+noncomputable def fourEndEssentialCount (a b l₁ l₂ : ℝ) : ℕ :=
   (if a < l₁ ∧ l₁ ≤ b then 1 else 0) +
   (if a < l₂ ∧ l₂ ≤ b then 1 else 0)
 
@@ -66,7 +66,7 @@ theorem four_end_depth_lower (E beta m l₁ l₂ : ℝ)
     omega
   · have hgap : l₁ < l₂ := lt_of_le_of_ne horder heq
     have hT : 0 < min ((E-2*d)/4) ((l₂-l₁)/2) :=
-      lt_min (by linarith) (by linarith)
+      lt_min_iff.mpr ⟨by linarith, by linarith⟩
     obtain ⟨t, ht, htmax, hreg⟩ := hregular l₁ d _ hT
     have ht₁ : t ≤ (E-2*d)/4 := le_trans htmax.le (min_le_left _ _)
     have ht₂ : t ≤ (l₂-l₁)/2 := le_trans htmax.le (min_le_right _ _)
