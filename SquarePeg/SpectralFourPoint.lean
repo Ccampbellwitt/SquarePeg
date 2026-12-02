@@ -60,8 +60,8 @@ theorem spectral_capping_switch (A S T : ℝ) (j k : ℤ)
   have hab : |S-T|=|(k:ℝ)-(j:ℝ)|*A := by
     rw [hdiff,abs_mul,abs_of_pos hA]
   have hlow := mul_le_mul_of_nonneg_right hr hA.le
-  have hup := abs_sub_le S T 0
-  rw [sub_zero,sub_zero] at hup
+  have hup : |S-T| ≤ |S|+|T| := by
+    simpa only [sub_zero,zero_sub,abs_neg] using abs_sub_le S 0 T
   linarith only [hab,hlow,hup,le_max_left |S| |T|,le_max_right |S| |T|]
 
 /-- The midpoint equation cancels the linear part of a translated
