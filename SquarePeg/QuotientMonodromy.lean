@@ -119,11 +119,11 @@ theorem quotient_monodromy_window (q1 q2 source target : ℝ)
 
 theorem quotient_period_cancel (A : ℝ) :
     A-(A/(2*Real.pi))*(2*Real.pi)=0 := by
-  field_simp [Real.pi_ne_zero]
+  field_simp [ne_of_gt Real.pi_pos] <;> ring
 
 theorem quotient_boundary_period_cancel (A : ℝ) :
     2*A-(A/Real.pi)*(2*Real.pi)=0 := by
-  field_simp [Real.pi_ne_zero]
+  field_simp [ne_of_gt Real.pi_pos] <;> ring
 
 theorem quotient_reeb_limit (A eps : ℝ) (he : 0 ≤ eps) :
     A/2-Real.pi*eps/4 ≤ A/2 := by
@@ -134,7 +134,7 @@ theorem quotient_collar_energy (eps delta : ℝ)
     (he : 0 ≤ eps) (hd : eps ≤ delta) :
     0 ≤ Real.pi*(delta-eps)/4 ∧ Real.pi*(delta-eps)/4 ≤ Real.pi*delta/4 := by
   constructor
-  · positivity
+  · exact div_nonneg (mul_nonneg Real.pi_pos.le (sub_nonneg.mpr hd)) (by norm_num)
   · have h := mul_nonneg Real.pi_pos.le he
     linarith
 
