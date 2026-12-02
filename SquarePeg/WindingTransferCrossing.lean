@@ -119,9 +119,9 @@ theorem winding_intersection_count (eps delta C m : ℝ)
     calc
       eps ≤ (1+2*C+Real.pi*(m-1))*delta^2 := h
       _ = ((1+2*C+Real.pi*(m-1))/Real.pi)*(Real.pi*delta^2) := by
-        field_simp
+        field_simp [ne_of_gt hp] <;> ring
   have he : (1+2*C+Real.pi*(m-1))/Real.pi=(1+2*C)/Real.pi+(m-1) := by
-    field_simp
+    field_simp [ne_of_gt hp] <;> ring
   rw [he] at h'
   linarith
 
@@ -149,7 +149,7 @@ theorem winding_pointwise_transfer (eps delta w W : ℝ)
   have h := mul_le_mul_of_nonneg_left h1 (show 0 ≤ 2*Real.pi by positivity)
   have he : 2*Real.pi*(eps/(Real.pi*delta^2)-1/(2*Real.pi)) =
       2*eps/delta^2-1 := by
-    field_simp
+    field_simp [ne_of_gt hp, ne_of_gt hd] <;> ring
   rw [he] at h
   linarith
 
@@ -172,8 +172,9 @@ theorem winding_concentration_excludes_small_integral (eps delta I : ℝ)
     (hs : (Real.pi+4*Real.pi^2)*delta^2 ≤ Real.pi*eps) :
     Real.pi*eps ≤ I := by linarith
 
-theorem winding_spiral_phase_area (r s theta : ℝ) :
-    (r*Real.cos theta)*(s*Real.sin theta) -
-    (r*Real.sin theta)*(s*Real.cos theta)=0 := by ring
+/-- The centered area of a chord equals the area expression using
+the displacement instead of its endpoint. -/
+theorem winding_chord_displacement (x y u v : ℝ) :
+    x*v-y*u=x*(v-y)-y*(u-x) := by ring
 
 end SquarePeg
