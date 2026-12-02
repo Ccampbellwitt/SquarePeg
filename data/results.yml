@@ -636,3 +636,31 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: four_end_rank_depth
+    title: "Four-end window-map boundary-depth obstruction"
+    statement: "A finite filtered complex with a cross-label energy gap E, strict half-turn and quarter-turn duality of window maps, and two reflected essential births must have boundary depth at least E/2. Lean proves the abstract rank-counting implication under explicit hypotheses; barcode normal form and Floer realization remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_birth_long}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_death_long}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_even_rank}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_cyclic_rank}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_depth_lower}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_depth_squeeze}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_window_exclusion}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_detector_energy}
+    python: []
+    tests: []
+    source: research/2026-12-02-four-end-boundary-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: four_end_geometric_depth_bridge
+    title: "Uniform detector, equivariant Floer realization and vanishing depth (open)"
+    statement: "Verify uniform ambient end detectors and perturbed strip Stokes bounds, compatible cyclic chain duality, and an independent vanishing boundary-depth upper bound under square collapse. Conformal collar area alone is insufficient. The general conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-four-end-boundary-depth.md
+    slide: ZeroSizeCollapseScene
