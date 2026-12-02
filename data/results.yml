@@ -636,3 +636,75 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: winding_radial_primitive
+    title: "Radial signed-area and squared-displacement criterion"
+    statement: "Paper-level Green sector identity and Whitney estimates reduce uniform primitive convergence to radial signed area. Uniform square-summable displacements imply the Asano-Ike rectangle criterion."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_dyadic_cauchy_budget}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_chord_displacement}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_intrinsic_complexity
+    title: "Intrinsic length and nested excursion complexity"
+    statement: "Nonvanishing radial signed area forces long intrinsic paths and many line intersections or nested excursions. Lean supports numerical bounds given geometric inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_defect_length}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_competing_length}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_intersection_count}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_harmonic_transfer
+    title: "Harmonic transfer to boundary winding"
+    statement: "The logarithm and maximum-principle argument transfers conformal crosscut signed-area concentration to nonintegrable boundary argument excursions. Local integrability is a paper-level sufficient condition for rectangles."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_argument_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_integral_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_pointwise_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_concentration_excludes_small_integral}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_four_arc_crossing
+    title: "Four continuous arc square crossing criterion"
+    statement: "Three tangential crossings and one transverse radial crossing give a nondegenerate square by Poincare-Miranda. Lean formalizes the exact real equations and face margins, not the topological existence theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_square_equations}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_tangent_lower}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_tangent_upper}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_radial_lower}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_radial_upper}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_diagonal_nonzero}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_rotated_diagonal}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_annulus_error}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_annulus_tangent}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_square_extraction_open
+    title: "Square extraction from nonintegrable winding (open)"
+    statement: "Prove a square-free Jordan curve has locally integrable maximal argument excursion, or extract a square-forcing four-arc configuration or alternative from winding concentration. No monotonicity or annular shape follows from the transfer alone."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
