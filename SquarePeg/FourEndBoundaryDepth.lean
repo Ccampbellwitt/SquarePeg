@@ -33,14 +33,16 @@ def fourEndEssentialCount (a b l₁ l₂ : ℝ) : ℕ :=
 inputs stated explicitly. The rank function denotes the homology rank
 of the inclusion-quotient map with windows (a-d,b] and (a,b+d]. -/
 theorem four_end_depth_lower (E beta m l₁ l₂ : ℝ)
-    (rank : ℝ → ℝ → ℝ → ℕ)
+    (rank : ℝ → ℝ → ℝ → ℕ) (regular : ℝ → ℝ → ℝ → Prop)
+    (hregular : ∀ c d T : ℝ, 0 < T →
+      ∃ t : ℝ, 0 < t ∧ t < T ∧ regular (c-t) (c+t) d)
     (hE : 0 < E) (hb : 0 ≤ beta)
     (horder : l₁ ≤ l₂) (hreflect : l₁+l₂ = 2*m)
-    (hcount : ∀ a b d : ℝ, a < b → beta < d →
+    (hcount : ∀ a b d : ℝ, regular a b d → a < b → beta < d →
       b-a+2*d < E → rank a b d = fourEndEssentialCount a b l₁ l₂)
-    (heven : ∀ a b d : ℝ, a < b → 0 < d →
+    (heven : ∀ a b d : ℝ, regular a b d → a < b → 0 < d →
       b-a+2*d < E → rank a b d % 2 = 0)
-    (hfour : ∀ a b d : ℝ, a < b → 0 < d →
+    (hfour : ∀ a b d : ℝ, regular a b d → a < b → 0 < d →
       a+b = 2*m → b-a+2*d < E → rank a b d % 4 = 0) :
     E/2 ≤ beta := by
   by_contra hn
@@ -52,28 +54,26 @@ theorem four_end_depth_lower (E beta m l₁ l₂ : ℝ)
   by_cases heq : l₁ = l₂
   · have hm₁ : l₁ = m := by linarith
     have hm₂ : l₂ = m := by linarith
-    let t : ℝ := (E-2*d)/4
-    have ht : 0 < t := by dsimp [t]; linarith
-    have hw : (m+t)-(m-t)+2*d < E := by dsimp [t]; linarith
+    obtain ⟨t, ht, htmax, hreg⟩ := hregular m d ((E-2*d)/4) (by linarith)
+    have hw : (m+t)-(m-t)+2*d < E := by linarith
     have hab : m-t < m+t := by linarith
     have hsym : (m-t)+(m+t) = 2*m := by ring
-    have hc := hcount (m-t) (m+t) d hab hd hw
-    have h4 := hfour (m-t) (m+t) d hab hdp hsym hw
+    have hc := hcount (m-t) (m+t) d hreg hab hd hw
+    have h4 := hfour (m-t) (m+t) d hreg hab hdp hsym hw
     have hleft : m-t < m := by linarith
     have hright : m ≤ m+t := by linarith
     simp [fourEndEssentialCount, hm₁, hm₂, hleft, hright] at hc
     omega
   · have hgap : l₁ < l₂ := lt_of_le_of_ne horder heq
-    let t : ℝ := min ((E-2*d)/4) ((l₂-l₁)/2)
-    have ht : 0 < t := by
-      dsimp [t]
-      exact lt_min (by linarith) (by linarith)
-    have ht₁ : t ≤ (E-2*d)/4 := min_le_left _ _
-    have ht₂ : t ≤ (l₂-l₁)/2 := min_le_right _ _
+    have hT : 0 < min ((E-2*d)/4) ((l₂-l₁)/2) :=
+      lt_min (by linarith) (by linarith)
+    obtain ⟨t, ht, htmax, hreg⟩ := hregular l₁ d _ hT
+    have ht₁ : t ≤ (E-2*d)/4 := le_trans htmax.le (min_le_left _ _)
+    have ht₂ : t ≤ (l₂-l₁)/2 := le_trans htmax.le (min_le_right _ _)
     have hab : l₁-t < l₁+t := by linarith
     have hw : (l₁+t)-(l₁-t)+2*d < E := by linarith
-    have hc := hcount (l₁-t) (l₁+t) d hab hd hw
-    have h2 := heven (l₁-t) (l₁+t) d hab hdp hw
+    have hc := hcount (l₁-t) (l₁+t) d hreg hab hd hw
+    have h2 := heven (l₁-t) (l₁+t) d hreg hab hdp hw
     have hleft : l₁-t < l₁ := by linarith
     have hright : l₁ ≤ l₁+t := by linarith
     have hout : ¬ l₂ ≤ l₁+t := by linarith
