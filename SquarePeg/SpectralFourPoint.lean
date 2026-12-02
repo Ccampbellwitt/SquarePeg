@@ -54,10 +54,16 @@ theorem spectral_capping_switch (A S T : ℝ) (j k : ℤ)
     (hA : 0 < A) (hjk : j ≠ k)
     (h : S+(j:ℝ)*A=T+(k:ℝ)*A) :
     A/2 ≤ max |S| |T| := by
-  have hi : (1:ℤ) ≤ |k-j| := by omega
-  have hr : (1:ℝ) ≤ |(k:ℝ)-(j:ℝ)| := by exact_mod_cast hi
+  have hr : (1:ℝ) ≤ |(k:ℝ)-(j:ℝ)| := by
+    rcases lt_or_gt_of_ne hjk with hlt | hgt
+    · have hi : j+1 ≤ k := by omega
+      have hc : (j:ℝ)+1 ≤ (k:ℝ) := by exact_mod_cast hi
+      exact le_trans (by linarith only [hc]) (le_abs_self _)
+    · have hi : k+1 ≤ j := by omega
+      have hc : (k:ℝ)+1 ≤ (j:ℝ) := by exact_mod_cast hi
+      exact le_trans (by linarith only [hc]) (neg_le_abs _)
   have hdiff : S-T=((k:ℝ)-(j:ℝ))*A := by linarith only [h]
-  have hab : |S-T|=|(k:ℝ)-(j:ℝ)|*A := by
+  have hab : |S-T|=|(k:ℝ)-(j:ℝ)| * A := by
     rw [hdiff,abs_mul,abs_of_pos hA]
   have hlow := mul_le_mul_of_nonneg_right hr hA.le
   have hup : |S-T| ≤ |S|+|T| := by
