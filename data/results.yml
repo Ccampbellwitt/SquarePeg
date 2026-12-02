@@ -17,6 +17,78 @@ repo: https://github.com/jkylearmstrong/SquarePeg
 branch: main
 
 results:
+  - id: barcode_halfdisk_localization
+    title: "Uniform low-energy Jordan boundary localization"
+    statement: "Paper-level holomorphic half-disk argument excludes low-energy spikes with Jordan boundary values and gives conditional positive end-changing strip energy. Uniform Floer collars and metrics remain hypotheses."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_halfdisk_cover_exclusion}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-barcode-angular-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: barcode_filtered_depth
+    title: "Filtered chain filling and depth obstruction"
+    statement: "Abstract chain filling and cycle-splitting identities, with scalar filtration budgets, support a paper-level theorem beta+sigma>=e under explicit end-exchange chain hypotheses. The full based filtered complex theorem and geometric realization are not formalized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_fill_transfer}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_split_cycles}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_transfer_budget}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_depth_stability}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_symmetric_depth_stability}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_split_budget}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_exchange_low}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_cross_fill_low}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_depth_obstruction}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_first_long_interval}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_second_long_interval}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-barcode-angular-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: barcode_parity_duality
+    title: "Finite interval parity and complementary-angle reflection"
+    statement: "Conditional paired-generator parity and filtered duality force a centered finite bar and coverage of the essential action gap; the multiset and duality arguments remain paper-level. Lean supports parity recurrence and reflection algebra."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_parity_step}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_degree_one_odd}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_degree_two_even}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_active_odd}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_reflection_fixed}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_centered_interval}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-barcode-angular-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: barcode_radius_budget
+    title: "Conditional global angular radius-spread budget"
+    statement: "With full filtered angular continuation, regular generator branches and zero endpoint depth, the boundary depth is bounded by integrated squared-radius spread. Lean supports scalar spread and threshold estimates, not analytic integration or continuation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_radius_spread}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_angular_budget}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_spread_measure}
+      - {file: SquarePeg/FilteredBarcode.lean, symbol: barcode_collapse_budget}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-barcode-angular-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: barcode_geometric_upper_bound
+    title: "Geometric exclusion of long finite bars (open)"
+    statement: "Prove admissible filtered continuation, uniform end-changing energy correction, and a geometric upper bound on boundary depth or exclusion of the relevant finite bars. No universal noncollapse or conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-barcode-angular-budget.md
+    slide: ZeroSizeCollapseScene
+
   - id: square_detector
     title: "Algebraic square detector"
     statement: "The four corners vertex0..vertex3 of a parametrized square (a, b, u, v) satisfy the four linear detector equations Ax = Ay = Bx = By = 0."
