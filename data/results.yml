@@ -349,3 +349,58 @@ results:
     tests: []
     source: research/2026-12-01-envelope-crosscut-multiplicity.md
     slide: ZeroSizeCollapseScene
+
+  - id: spectral_capacity_packing
+    title: "Conditional spectral concentration and conformal energy budgets"
+    statement: "Paper-level collar estimates give retained-action energy costs and finite sampling or capacity-based noncollapse criteria. Uniform interior action gaps and distribution of selected configurations are hypotheses, not universal conclusions. Lean checks supporting finite inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_weighted_cs}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_retained_gap}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_four_marginal_budget}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_packing_budget}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_half_area_lower}
+    python: []
+    tests: []
+    source: research/2026-12-01-spectral-four-point-noncollapse.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spectral_primitive_transport
+    title: "Signed primitive cancellation and conditional transport"
+    statement: "The paper-level Poisson-area decomposition isolates the Hilbert-transform term. Midpoint cancellation eliminates translation dependence. Scalar Lean lemmas cover positive arc mass, capping-switch cost and weighted transport escape. Global branch accessibility and an exact capping integer formula are not established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_midpoint_linear_cancel}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_positive_arc_budget}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_capping_switch}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_transport_escape}
+    python: []
+    tests: []
+    source: research/2026-12-01-spectral-four-point-noncollapse.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spectral_four_point_isolation
+    title: "Four-point matching and exponential isolated-corner obstruction"
+    statement: "For an action-retaining collapsing sequence, the signed Dirichlet kernel K and optimal matching cost P obey P-2 log(2)<=K<=2P, with bottleneck B<=P<=2B. The analytic tail energy T obeys T*K>=c*eps^2 conditionally. Lean checks the scalar matching, ratio and exponential inequalities; the kernel, conformal and Floer bridges remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_pair_energy_upper}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_matching_bottleneck}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_matching_upper}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_ptolemy_ratio}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_isolated_corner_budget}
+      - {file: SquarePeg/SpectralFourPoint.lean, symbol: spectral_exp_isolation}
+    python: []
+    tests: []
+    source: research/2026-12-01-spectral-four-point-noncollapse.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spectral_isolated_corner_exclusion
+    title: "Spectral action gap and isolated-corner exclusion (open)"
+    statement: "Establish a uniform interior spectral action gap at the square angle and a bounded signed kernel subsequence, or another sufficient exclusion of diagonal action concentration. No universal bound on the optimal matching cost, endpoint capacity, or microlocal diagonal contribution is proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-01-spectral-four-point-noncollapse.md
+    slide: ZeroSizeCollapseScene
