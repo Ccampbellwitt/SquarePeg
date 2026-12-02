@@ -404,3 +404,62 @@ results:
     tests: []
     source: research/2026-12-01-spectral-four-point-noncollapse.md
     slide: ZeroSizeCollapseScene
+
+  - id: localization_winding_countermodels
+    title: "Chord-lobe budgets and spiral action counterexamples"
+    statement: "Paper-level winding estimates and explicit Jordan spiral examples rule out universal small-arc and arbitrary generator action cancellation. Two-sided hyperbolic integrability is conditional. Lean supports finite budgets only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_lobe_budget}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_lobe_count}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_common_winding}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_winding_distance}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_twist_retains_gap}
+    python: []
+    tests: []
+    source: research/2026-12-02-hofer-floer-end-localization.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: localization_hofer_exhaustion
+    title: "Ambient local surgery and conformal Hofer exhaustion"
+    statement: "Conditional spectral limit and slope transfer from an equal-area conformal exhaustion. Small ambient surgery cost does not bound each generator action or supply positive square-angle slope. Lean supports scalar estimates; analytic and spectral bridges remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_commutator_cost}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_surgery_spectral}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_slope_transfer}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_slope_lower}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_increment_error}
+    python: []
+    tests: []
+    source: research/2026-12-02-hofer-floer-end-localization.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: localization_floer_escape
+    title: "Averaged strip escape and two-ended dimension obstruction"
+    statement: "Under separation and uniform metric bounds, averaged strip excursions have positive energy cost. End-exchange naturality would force inter-end communication by odd homology dimension; boundary spikes and total strip energy remain obstacles. Lean checks finite and scalar parts."
+    status: conditional
+    lean:
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_slice_energy}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_return_energy}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_excursion_count}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_window_exclusion}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_odd_dimension}
+      - {file: SquarePeg/HoferFloerLocalization.lean, symbol: localization_boundary_width}
+    python: []
+    tests: []
+    source: research/2026-12-02-hofer-floer-end-localization.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: localization_floer_bridge
+    title: "Essential-strip boundary and total-energy control (open)"
+    statement: "Prove admissible end-exchange naturality, a uniform boundary crossing energy estimate and a small total-energy budget for essential strips, or obtain a positive square-angle spectral slope. The conjecture is not proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-hofer-floer-end-localization.md
+    slide: ZeroSizeCollapseScene

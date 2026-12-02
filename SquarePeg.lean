@@ -88,3 +88,5 @@ import SquarePeg.EnvelopeAreaBudget
 import SquarePeg.EnvelopeLocalWinding
 import SquarePeg.EnvelopeCrosscuts
 import SquarePeg.SpectralFourPoint
+
+import SquarePeg.HoferFloerLocalization
