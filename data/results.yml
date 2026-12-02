@@ -636,3 +636,65 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: relative_depth_filling
+    title: "Relative filtered filling and persistence comparison"
+    statement: "Conditional relative boundary-depth inequalities and local window-rank comparisons; Lean supports additive identities and scalar consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_correct}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_lift_correct}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_contraction_cycle}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_contraction_quotient}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_budget}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_symmetric}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_rank}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_rank_conflict}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_window}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: relative_action_polarization
+    title: "Action period and polarization obstruction"
+    statement: "Conditional action-period, spectral-lifting and continuation estimates; the capped Floer extension and geometric period argument remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_period_double}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_period_positive}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_mixed_gap}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_spectral_lift}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_polarization}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_displacement_budget}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_detector_continuation}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: directional_gap_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: square_density_reduction
+    title: "Square orbit density and zero-area reduction"
+    statement: "Lean checks finite orbit counting and scalar measure inequalities. Planar rotation invariance, Lebesgue density and automatic area convergence are paper-level arguments, not formalized here."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_orbit_three}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_intersection_lower}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_three_quarters}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_radius_area}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_radius_sq}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: relative_geometric_realization
+    title: "Low-cost relative Floer realization (open)"
+    statement: "Establish a compatible filtered relative model or a direct vanishing depth bound for square-free zero-area Jordan boundaries. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
