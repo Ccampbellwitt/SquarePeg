@@ -636,3 +636,97 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: graded_quotient_filling
+    title: "Degree-specific quotient filling costs"
+    statement: "Under the strictly equivariant filtered model, discrepancies in ordinary and quotient essential actions force degree-zero or degree-two quotient persistence exceeding the end-changing threshold. Lean checks abstract correction identities and filling estimates given essential-minimality premises."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_correct_cycle}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lift_cycle}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_local_boundary}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_upper_class_filling}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lower_class_filling}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_degree_two_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_degree_zero_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_positive_part}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_spectral_equal}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_gap_budget}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_dual_gap_positive}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_interval_length}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_short_window
+    title: "Conditional central persistence and area-lattice bounds"
+    statement: "Exact filtered exchange on short windows and paired-generator duality give a central long bar; action-lattice concentration would strengthen its length to nearly the enclosed area. Lean supports scalar interval bounds only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_window_separation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_central_bar}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_bar_perturbation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lattice_length}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_neck_capacity
+    title: "Normalized neck and fractional energy budgets"
+    statement: "Conformal mismatch and fractional Dirichlet energy constrain local necks and exceptional signed-area defects. Local holomorphic and spiral constructions limit universal pointwise conclusions. Lean supports scalar budgets, not analytic estimates."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_neck_budget}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_thin_slice}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_dyadic_budget}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_variational_transport
+    title: "Conditional spectral balance and finite-ensemble transport rigidity"
+    statement: "Finite balances imply rational action sectors and restricted angles; transport and variational arguments remain paper-level. The audit weakens the angular separation constant to account for all Taylor coefficients."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_balance_action}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_transport_cluster}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_transport_scale}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_variational_exclusion}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_penalty_boundary}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_angular_persistence}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_crowding_switching
+    title: "Action crowding and switching countermodels"
+    statement: "Local twists can place prescribed square actions at an essential spectral level without proving homological indispensability. A finite filtered countermodel permits arbitrarily frequent switching with short quotient bars."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_crowding_bracket}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_action_isolation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_switching_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_gap_switching}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_geometric_bound_open
+    title: "Geometric degree-specific persistence bound (open)"
+    statement: "Establish admissible equivariant Floer comparison and a geometric upper bound on degree-zero or degree-two quotient persistence; neither homology rank nor action crowding establishes generator grading restrictions or noncollapse."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
