@@ -535,3 +535,104 @@ results:
     tests: []
     source: research/2026-12-02-hofer-floer-end-localization.md
     slide: ZeroSizeCollapseScene
+
+  - id: quotient_covering_algebra
+    title: "Endpoint-exchange quotient and connecting map"
+    statement: "Under strict equivariance, the finite double-cover extension has a connecting map induced by end-changing terms. The relative homology argument and filtered application are paper-level. Lean proves abstract additive identities and gap inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_differential_sq}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_connecting_lift}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_gap_lower}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_gap_depth}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_filtered_splitting
+    title: "Conditional quotient barcode splitting and depth equality"
+    statement: "With quotient depth at most the cross-end action drop, a filtered triangular conjugation gives two copies of the quotient finite barcode and one essential-gap interval. Lean checks homotopy and shear identities and scalar bounds, not the filtered normal form theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_homotopy_elimination}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_shear_involution}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_fill_residual}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_fill_upper}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_depth_exact}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_length_budget}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_shear_shift}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_depth_error}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_monodromy_graph
+    title: "Odd monodromy in the essential quotient action window"
+    statement: "A gauge-invariant odd closed walk must occur in the generator graph within the essential spectral gap under the finite-chain hypotheses. The graph and geometric strip realization remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_relabel_cycle}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_triangle_gauge}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_monodromy_window}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_exact_contact
+    title: "Exact unordered configuration primitive and contact action"
+    statement: "Paper-level exactness and real blow-up calculations give a half-area connecting Reeb action for fixed smooth curves. The shrinking collar area may nevertheless tend to zero. No uniform no-escape theorem follows."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_period_cancel}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_boundary_period_cancel}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_reeb_limit}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_collar_energy}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_quantized_defect
+    title: "Conditional touching and breaking action defects"
+    statement: "With isolated holomorphic zeros and matched fixed-curve end models, positive diagonal defects are area multiples. Lean checks integer and angle inequalities, not the analytic Stokes or compactness arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_defect_quantum}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_defect_exclusion}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_defect_budget}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_break_angle_gap}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_conformal_neck
+    title: "Conformal-depth mismatch for holomorphic neck reversal"
+    statement: "The divided-difference comparison gives a conditional conformal matching threshold for a reversing neck; it is not a physical-energy lower bound. Lean supports the scalar thresholds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_neck_separation}
+      - {file: SquarePeg/QuotientMonodromy.lean, symbol: quotient_square_neck_separation}
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: quotient_compactness_gap
+    title: "Equivariant realization and uniform noncollapse (open)"
+    statement: "Construct admissible quotient Floer data, verify action conventions and compactness across Jordan approximations, and obtain an independent upper bound on the essential quotient gap or exclude its monodromy cycle. No conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
+    slide: ZeroSizeCollapseScene
