@@ -636,3 +636,65 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: rhombus_exchange_noncollapse
+    title: "Rhombus imbalance, exchange and cyclic noncollapse"
+    statement: "Paper-level geometric and conditional degree arguments. Lean checks imbalance, projection, approximate-square and annular bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_swap}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_factor}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_zero}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_planar_imbalance}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_side_diagonal}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_projection_contradiction}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_inverse_modulus}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_chain_crossing}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_square_approx}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_annulus_difference}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_center_projection}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_unique_large_gap}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_critical_tangent_energy
+    title: "Critical tangent energy prevents cyclic rhombus collapse"
+    statement: "Paper-level special-case proof via fractional tangent energy and smooth approximation; Lean checks scalar length, variance and energy bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_variance_bound}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_length_ratio}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_energy_obstruction}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_critical_energy_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_multiscale_variation
+    title: "Multiscale radial concentration and affine spectral response"
+    statement: "Conditional spectral estimates and paper-level potential bounds. Lean checks elementary threshold and response identities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_capacity_threshold}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_multiscale_budget}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_atomic_budget}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_quadratic_response}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_mixed_response_bound}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_affine_area_radius}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_relative_parity_audit
+    title: "Relative rhombus parity and complete collapse (open)"
+    statement: "Audit the relative bundle pairing and geometric continuation; exclude total collapse without tangent regularity. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
