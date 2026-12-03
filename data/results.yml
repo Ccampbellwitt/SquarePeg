@@ -636,3 +636,73 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: signed_completion_geometry
+    title: "Direct signed square completion and selected-sign sweep"
+    statement: "Paper-level angle-lift, winding and exchange arguments independent of the conditional rhombus continuum. Lean supports square geometry, disk exclusion and scalar sign identities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_equal_diagonal_sq}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_perpendicular}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_midpoint_x}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_similarity_scale}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_similarity_opposite}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_disk_test}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_disk_distance_plus}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_disk_distance_minus}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_winding_zero}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_exchange_sign}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_equal_distance_margin}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_winding_detector_swap}
+    python: []
+    tests: []
+    source: research/2026-12-03-signed-completion-conformal-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_completion_conformal_energy
+    title: "Conformal area concentration and Fourier defect"
+    statement: "Paper-level analytic area identities, similarity escape and defect estimates. Lean checks scalar area and Fourier budgets; no full complex-analysis formalization."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_winding_odd}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_two_copy_budget}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_omitted_area}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_escape_iterates}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_escape_sum}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_four_class_limit}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_defect_bound}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_parseval_two}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_parseval_three}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_radius_cubic}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_variation_pair}
+    python: []
+    tests: []
+    source: research/2026-12-03-signed-completion-conformal-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_completion_record_continuation
+    title: "Connected selected-sign families and equal-distance record exclusion"
+    statement: "Paper-level crossing, local bridge and common-arc exclusion results under the stated forbidden-point hypotheses. Lean checks supporting inequalities; the continuum and angle lift are not mechanized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_wedge_margin}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_wedge_stability}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_record_exclusion}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_record_interval_exclusion}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_level_diameter}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_cap_exclusion}
+      - {file: SquarePeg/SignedCompletionConformal.lean, symbol: completion_shell_width}
+    python: []
+    tests: []
+    source: research/2026-12-03-signed-completion-conformal-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_completion_universal_level_gap
+    title: "Universal selected-sign level-set obstruction (open)"
+    statement: "Establish a universal incompatibility of the selected-sign sweep and exact completion geometry, without assuming forbidden points, a common arc, or extra boundary regularity. No conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-03-signed-completion-conformal-continuation.md
+    slide: ZeroSizeCollapseScene
