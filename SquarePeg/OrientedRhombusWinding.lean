@@ -153,7 +153,9 @@ theorem winding_energy_normalize (far energy h : ℝ)
     (he : far ≤ energy*h^2) :
     8/9 ≤ energy := by
   have hp : 0 < h^2 := by positivity
-  apply (le_of_mul_le_mul_right ?_ hp)
+  by_contra hn
+  have hlt : energy < 8/9 := lt_of_not_ge hn
+  have hm := mul_lt_mul_of_pos_right hlt hp
   linarith
 
 theorem winding_disjoint_scale (h k : ℝ) (hh : 0 < h)
