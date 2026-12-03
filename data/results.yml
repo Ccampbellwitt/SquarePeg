@@ -636,3 +636,67 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_opposite_pairs
+    title: "Essential opposite-side sweeps and geometric bounds"
+    statement: "Conditional winding and separator arguments; Lean checks product detectors, squared diameter and radius bounds and signed side completion exclusions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_pair_exchange}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_odd_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_even_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_separator_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_separator_zero}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_diameter_bound}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_weighted_identity}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_outer_radius}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_acute_excluded}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_obtuse_excluded}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_elliptic_bound}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_local_records
+    title: "Local projection records, width and hairpin obstructions"
+    statement: "Conditional connected-crossing arguments with paper-level geometric estimates. Lean checks projection, width, radial, cone and bounded-turning inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_projection_midpoint}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_projection_level}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_width_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_one_arm}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_radial_threshold}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_cone_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_record_contradiction}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_bounded_turning}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_ray_midpoint}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_cross_cone_dot}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_rhombus_area}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_convex_robustness
+    title: "Convex difference-body forbidden-chord separator"
+    statement: "Paper-level strict convexity and robustness arguments, conditional square-existence conclusion. Lean checks perturbation budget."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_stability_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_stability_contradiction}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_nonconvex_separator_gap
+    title: "Universal forbidden-chord separator (open)"
+    statement: "Audit the relative exchange continuum and extend the convex supporting-chord separator across arbitrary nonconvex indentations. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
