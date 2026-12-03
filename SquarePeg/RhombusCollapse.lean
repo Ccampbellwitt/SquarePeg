@@ -17,7 +17,7 @@ theorem rhombus_imbalance_zero (r s : ℝ)
     r=s := by
   rcases le_total r s with hle | hle
   · by_contra hn
-    have hp : 0 < s-r := by linarith
+    have hp : 0 < s-r := sub_pos.mpr (lt_of_le_of_ne hle hn)
     have hq : 0 < s+r := by linarith
     have hm := mul_pos hp hq
     nlinarith
