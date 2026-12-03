@@ -637,6 +637,510 @@ results:
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
 
+  - id: graded_quotient_filling
+    title: "Degree-specific quotient filling costs"
+    statement: "Under the strictly equivariant filtered model, discrepancies in ordinary and quotient essential actions force degree-zero or degree-two quotient persistence exceeding the end-changing threshold. Lean checks abstract correction identities and filling estimates given essential-minimality premises."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_correct_cycle}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lift_cycle}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_local_boundary}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_upper_class_filling}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lower_class_filling}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_degree_two_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_degree_zero_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_positive_part}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_spectral_equal}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_gap_budget}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_dual_gap_positive}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_interval_length}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_short_window
+    title: "Conditional central persistence and area-lattice bounds"
+    statement: "Exact filtered exchange on short windows and paired-generator duality give a central long bar; action-lattice concentration would strengthen its length to nearly the enclosed area. Lean supports scalar interval bounds only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_window_separation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_central_bar}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_bar_perturbation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_lattice_length}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_neck_capacity
+    title: "Normalized neck and fractional energy budgets"
+    statement: "Conformal mismatch and fractional Dirichlet energy constrain local necks and exceptional signed-area defects. Local holomorphic and spiral constructions limit universal pointwise conclusions. Lean supports scalar budgets, not analytic estimates."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_neck_budget}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_thin_slice}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_dyadic_budget}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_variational_transport
+    title: "Conditional spectral balance and finite-ensemble transport rigidity"
+    statement: "Finite balances imply rational action sectors and restricted angles; transport and variational arguments remain paper-level. The audit weakens the angular separation constant to account for all Taylor coefficients."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_balance_action}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_transport_cluster}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_transport_scale}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_variational_exclusion}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_penalty_boundary}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_angular_persistence}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_crowding_switching
+    title: "Action crowding and switching countermodels"
+    statement: "Local twists can place prescribed square actions at an essential spectral level without proving homological indispensability. A finite filtered countermodel permits arbitrarily frequent switching with short quotient bars."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_crowding_bracket}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_action_isolation}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_switching_depth}
+      - {file: SquarePeg/GradedSpectralRigidity.lean, symbol: graded_gap_switching}
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: graded_geometric_bound_open
+    title: "Geometric degree-specific persistence bound (open)"
+    statement: "Establish admissible equivariant Floer comparison and a geometric upper bound on degree-zero or degree-two quotient persistence; neither homology rank nor action crowding establishes generator grading restrictions or noncollapse."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-graded-spectral-rigidity-variational-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_radial_primitive
+    title: "Radial signed-area and squared-displacement criterion"
+    statement: "Paper-level Green sector identity and Whitney estimates reduce uniform primitive convergence to radial signed area. Uniform square-summable displacements imply the Asano-Ike rectangle criterion."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_dyadic_cauchy_budget}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_chord_displacement}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_intrinsic_complexity
+    title: "Intrinsic length and nested excursion complexity"
+    statement: "Nonvanishing radial signed area forces long intrinsic paths and many line intersections or nested excursions. Lean supports numerical bounds given geometric inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_defect_length}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_competing_length}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_intersection_count}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_harmonic_transfer
+    title: "Harmonic transfer to boundary winding"
+    statement: "The logarithm and maximum-principle argument transfers conformal crosscut signed-area concentration to nonintegrable boundary argument excursions. Local integrability is a paper-level sufficient condition for rectangles."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_argument_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_integral_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_pointwise_transfer}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_concentration_excludes_small_integral}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_four_arc_crossing
+    title: "Four continuous arc square crossing criterion"
+    statement: "Three tangential crossings and one transverse radial crossing give a nondegenerate square by Poincare-Miranda. Lean formalizes the exact real equations and face margins, not the topological existence theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_square_equations}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_tangent_lower}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_tangent_upper}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_radial_lower}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_radial_upper}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_diagonal_nonzero}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_rotated_diagonal}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_annulus_error}
+      - {file: SquarePeg/WindingTransferCrossing.lean, symbol: winding_annulus_tangent}
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_square_extraction_open
+    title: "Square extraction from nonintegrable winding (open)"
+    statement: "Prove a square-free Jordan curve has locally integrable maximal argument excursion, or extract a square-forcing four-arc configuration or alternative from winding concentration. No monotonicity or annular shape follows from the transfer alone."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-winding-transfer-four-arc-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: four_end_rank_depth
+    title: "Four-end window-map boundary-depth obstruction"
+    statement: "A finite filtered complex with a cross-label energy gap E, strict half-turn and quarter-turn duality of window maps, and two reflected essential births must have boundary depth at least E/2. Lean proves the abstract rank-counting implication under explicit hypotheses; barcode normal form and Floer realization remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_birth_long}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_death_long}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_even_rank}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_cyclic_rank}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_depth_lower}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_depth_squeeze}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_window_exclusion}
+      - {file: SquarePeg/FourEndBoundaryDepth.lean, symbol: four_end_detector_energy}
+    python: []
+    tests: []
+    source: research/2026-12-02-four-end-boundary-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: four_end_geometric_depth_bridge
+    title: "Uniform detector, equivariant Floer realization and vanishing depth (open)"
+    statement: "Verify uniform ambient end detectors and perturbed strip Stokes bounds, compatible cyclic chain duality, and an independent vanishing boundary-depth upper bound under square collapse. Conformal collar area alone is insufficient. The general conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-four-end-boundary-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: relative_depth_filling
+    title: "Relative filtered filling and persistence comparison"
+    statement: "Conditional relative boundary-depth inequalities and local window-rank comparisons; Lean supports additive identities and scalar consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_correct}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_lift_correct}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_contraction_cycle}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_contraction_quotient}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_budget}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_depth_symmetric}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_rank}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_rank_conflict}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_local_window}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: relative_action_polarization
+    title: "Action period and polarization obstruction"
+    statement: "Conditional action-period, spectral-lifting and continuation estimates; the capped Floer extension and geometric period argument remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_period_double}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_period_positive}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_mixed_gap}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_spectral_lift}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_polarization}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_displacement_budget}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: relative_detector_continuation}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: directional_gap_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: square_density_reduction
+    title: "Square orbit density and zero-area reduction"
+    statement: "Lean checks finite orbit counting and scalar measure inequalities. Planar rotation invariance, Lebesgue density and automatic area convergence are paper-level arguments, not formalized here."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_orbit_three}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_intersection_lower}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_three_quarters}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_radius_area}
+      - {file: SquarePeg/RelativeDepthDensity.lean, symbol: density_radius_sq}
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: relative_geometric_realization
+    title: "Low-cost relative Floer realization (open)"
+    statement: "Establish a compatible filtered relative model or a direct vanishing depth bound for square-free zero-area Jordan boundaries. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-relative-depth-density-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_defect
+    title: "Two-sided filtered overlap defect and barcode comparison"
+    statement: "Conditional strict filtered gluing and overlap persistence comparison. Lean checks additive correction and scalar depth, shift, rank and bar-length inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_correct_cycle}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_depth_bounds}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_shift_arithmetic}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_rank_difference}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_long_bar}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_gap
+    title: "Action-gap squeeze and low-energy chain counterexample"
+    statement: "A positive splitting gap eliminates the overlap defect when local depths are small. Chain-height examples show why individual small action drops alone are insufficient. Lean checks scalar consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_action_budget}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_gap_squeeze}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_end_contradiction}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_balanced_constants}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_chain_drop}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_chain_height}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: radial_anchor_bounds
+    title: "Uniform dyadic and radial endpoint action control"
+    statement: "Paper-level harmonic analysis and radial endpoint bounds, including improved exceptional angular measure estimate. Lean supports elementary inequalities only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_partition_tail}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_triangle_product}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_good}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_defect}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_one_large}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_markov}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_four_error}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_geometric_realization
+    title: "Geometric gluing and spectral nonconcentration (open)"
+    statement: "Construct admissible local Floer complexes and strict gluing, control local depth and overlap maps, and exclude exceptional endpoint concentration for preferred spectral actions. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_exchange_noncollapse
+    title: "Rhombus imbalance, exchange and cyclic noncollapse"
+    statement: "Paper-level geometric and conditional degree arguments. Lean checks imbalance, projection, approximate-square and annular bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_swap}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_factor}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_imbalance_zero}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_planar_imbalance}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_side_diagonal}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_projection_contradiction}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_inverse_modulus}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_chain_crossing}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_square_approx}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_annulus_difference}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_center_projection}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_unique_large_gap}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_critical_tangent_energy
+    title: "Critical tangent energy prevents cyclic rhombus collapse"
+    statement: "Paper-level special-case proof via fractional tangent energy and smooth approximation; Lean checks scalar length, variance and energy bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_variance_bound}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_length_ratio}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_energy_obstruction}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_critical_energy_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_multiscale_variation
+    title: "Multiscale radial concentration and affine spectral response"
+    statement: "Conditional spectral estimates and paper-level potential bounds. Lean checks elementary threshold and response identities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_capacity_threshold}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_multiscale_budget}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: radial_atomic_budget}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_quadratic_response}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_mixed_response_bound}
+      - {file: SquarePeg/RhombusCollapse.lean, symbol: rhombus_affine_area_radius}
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: rhombus_relative_parity_audit
+    title: "Relative rhombus parity and complete collapse (open)"
+    statement: "Audit the relative bundle pairing and geometric continuation; exclude total collapse without tangent regularity. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-rhombus-collapse-critical-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_rhombus_exchange
+    title: "Orientation-preserving diagonal exchange and collision exclusion"
+    statement: "Paper-level relative mod-2 degree and connected collapse arguments. Lean checks orientation and perpendicularity algebra, not the topological construction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_rotation_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_rotation_imbalance}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_reversal_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_reversal_imbalance}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_lagrange_identity}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_perpendicular_nonzero_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_collision_scalar}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_winding_coverage
+    title: "Quotient-invariant two-diagonal winding detector"
+    statement: "Conditional global interior coverage by the union of both diagonal families. Lean checks quotient invariance, corner values, zero detection and scalar intermediate-value and inradius consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_two_step_invariant}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_one}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_two}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_three}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_four}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_zero_diagonal}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_connected_detector}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_increment_telescopes}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_inradius_diagonal}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_exchange_action_energy
+    title: "Area transfer, disjoint energy bands and spiral collapse"
+    statement: "Paper-level area-transfer and logarithmic energy estimates under stated hypotheses; spiral example defeats local collapse criteria. Lean checks scalar identities and bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_action_corners}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_action_transfer}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_center_cancel}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_angular_budget}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_energy_band}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_energy_normalize}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_disjoint_scale}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_spiral_sign_derivative}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_global_sweep_gap
+    title: "Excluding the unequal-diagonal global sweep (open)"
+    statement: "Verify the relative Euler construction and determine whether a same-orientation connected exchange continuum covering a Jordan interior can retain unequal diagonals throughout. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_opposite_pairs
+    title: "Essential opposite-side sweeps and geometric bounds"
+    statement: "Conditional winding and separator arguments; Lean checks product detectors, squared diameter and radius bounds and signed side completion exclusions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_pair_exchange}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_odd_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_even_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_separator_corner}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_separator_zero}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_diameter_bound}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_weighted_identity}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_outer_radius}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_acute_excluded}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_obtuse_excluded}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_elliptic_bound}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_local_records
+    title: "Local projection records, width and hairpin obstructions"
+    statement: "Conditional connected-crossing arguments with paper-level geometric estimates. Lean checks projection, width, radial, cone and bounded-turning inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_projection_midpoint}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_projection_level}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_width_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_one_arm}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_radial_threshold}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_cone_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_record_contradiction}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_bounded_turning}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_ray_midpoint}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_cross_cone_dot}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_rhombus_area}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_convex_robustness
+    title: "Convex difference-body forbidden-chord separator"
+    statement: "Paper-level strict convexity and robustness arguments, conditional square-existence conclusion. Lean checks perturbation budget."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_stability_budget}
+      - {file: SquarePeg/SideSweepConvex.lean, symbol: side_sweep_stability_contradiction}
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
+  - id: side_sweep_nonconvex_separator_gap
+    title: "Universal forbidden-chord separator (open)"
+    statement: "Audit the relative exchange continuum and extend the convex supporting-chord separator across arbitrary nonconvex indentations. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-03-side-sweep-convex-separator.md
+    slide: ZeroSizeCollapseScene
+
   - id: signed_completion_geometry
     title: "Direct signed square completion and selected-sign sweep"
     statement: "Paper-level angle-lift, winding and exchange arguments independent of the conditional rhombus continuum. Lean supports square geometry, disk exclusion and scalar sign identities."
