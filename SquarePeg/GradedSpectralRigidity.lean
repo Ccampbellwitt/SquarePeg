@@ -175,7 +175,7 @@ theorem graded_balance_action {ι : Type*} (s : Finset ι)
       rw [ha j hj]
       ring
     _ = A*(∑ j ∈ s, c j*m j) := by
-      rw [Finset.sum_add_distrib, hv, zero_add, Finset.sum_mul]
+      rw [Finset.sum_add_distrib, hv, zero_add, ← Finset.sum_mul]
       ring
 
 theorem graded_transport_cluster (T rho imbalance : ℝ)
