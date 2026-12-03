@@ -636,3 +636,61 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_defect
+    title: "Two-sided filtered overlap defect and barcode comparison"
+    statement: "Conditional strict filtered gluing and overlap persistence comparison. Lean checks additive correction and scalar depth, shift, rank and bar-length inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_correct_cycle}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_depth_bounds}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_shift_arithmetic}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_rank_difference}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_long_bar}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_gap
+    title: "Action-gap squeeze and low-energy chain counterexample"
+    statement: "A positive splitting gap eliminates the overlap defect when local depths are small. Chain-height examples show why individual small action drops alone are insufficient. Lean checks scalar consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_action_budget}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_gap_squeeze}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_end_contradiction}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_balanced_constants}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_chain_drop}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_chain_height}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: radial_anchor_bounds
+    title: "Uniform dyadic and radial endpoint action control"
+    statement: "Paper-level harmonic analysis and radial endpoint bounds, including improved exceptional angular measure estimate. Lean supports elementary inequalities only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_partition_tail}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: overlap_triangle_product}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_good}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_defect}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_one_large}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_endpoint_markov}
+      - {file: SquarePeg/FilteredOverlapRadial.lean, symbol: radial_four_error}
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
+
+  - id: filtered_overlap_geometric_realization
+    title: "Geometric gluing and spectral nonconcentration (open)"
+    statement: "Construct admissible local Floer complexes and strict gluing, control local depth and overlap maps, and exclude exceptional endpoint concentration for preferred spectral actions. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-filtered-overlap-radial-control.md
+    slide: ZeroSizeCollapseScene
