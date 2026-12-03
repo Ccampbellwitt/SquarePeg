@@ -93,3 +93,11 @@ import SquarePeg.SpectralFourPoint
 import SquarePeg.HoferFloerLocalization
 import SquarePeg.QuotientMonodromy
 import SquarePeg.GradedSpectralRigidity
+import SquarePeg.WindingTransferCrossing
+import SquarePeg.FourEndBoundaryDepth
+import SquarePeg.RelativeDepthDensity
+import SquarePeg.FilteredOverlapRadial
+import SquarePeg.RhombusCollapse
+import SquarePeg.OrientedRhombusWinding
+import SquarePeg.SideSweepConvex
+import SquarePeg.SignedCompletionConformal
