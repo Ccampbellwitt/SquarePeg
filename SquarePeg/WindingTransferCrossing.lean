@@ -161,9 +161,11 @@ theorem winding_dyadic_cauchy_budget (B E C J : ℝ)
   have hs := Real.sq_sqrt hn
   have hj : |J|^2 = J^2 := sq_abs J
   by_contra! hc
-  have hprod := mul_pos (sub_pos.mpr hc)
-    (add_pos_of_pos_of_nonneg (lt_of_le_of_lt (Real.sqrt_nonneg _) hc)
-      (Real.sqrt_nonneg _))
+  have hprod : 0 < (|J| - Real.sqrt (B*C*E)) *
+      (|J| + Real.sqrt (B*C*E)) :=
+    mul_pos (sub_pos.mpr hc)
+      (add_pos_of_pos_of_nonneg (lt_of_le_of_lt (Real.sqrt_nonneg (B*C*E)) hc)
+        (Real.sqrt_nonneg (B*C*E)))
   nlinarith only [h,hs,hj,hprod]
 
 theorem winding_concentration_excludes_small_integral (eps delta I : ℝ)
