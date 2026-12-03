@@ -636,3 +636,67 @@ results:
     tests: []
     source: research/2026-12-02-quotient-monodromy-diagonal-defects.md
     slide: ZeroSizeCollapseScene
+
+  - id: oriented_rhombus_exchange
+    title: "Orientation-preserving diagonal exchange and collision exclusion"
+    statement: "Paper-level relative mod-2 degree and connected collapse arguments. Lean checks orientation and perpendicularity algebra, not the topological construction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_rotation_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_rotation_imbalance}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_reversal_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_reversal_imbalance}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_lagrange_identity}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_perpendicular_nonzero_det}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: oriented_collision_scalar}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_winding_coverage
+    title: "Quotient-invariant two-diagonal winding detector"
+    statement: "Conditional global interior coverage by the union of both diagonal families. Lean checks quotient invariance, corner values, zero detection and scalar intermediate-value and inradius consequences."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_two_step_invariant}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_one}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_two}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_three}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_corner_four}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_zero_diagonal}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_connected_detector}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_increment_telescopes}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_inradius_diagonal}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_exchange_action_energy
+    title: "Area transfer, disjoint energy bands and spiral collapse"
+    statement: "Paper-level area-transfer and logarithmic energy estimates under stated hypotheses; spiral example defeats local collapse criteria. Lean checks scalar identities and bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_action_corners}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_action_transfer}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_center_cancel}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_angular_budget}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_energy_band}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_energy_normalize}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_disjoint_scale}
+      - {file: SquarePeg/OrientedRhombusWinding.lean, symbol: winding_spiral_sign_derivative}
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: oriented_global_sweep_gap
+    title: "Excluding the unequal-diagonal global sweep (open)"
+    statement: "Verify the relative Euler construction and determine whether a same-orientation connected exchange continuum covering a Jordan interior can retain unequal diagonals throughout. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-02-oriented-rhombus-winding.md
+    slide: ZeroSizeCollapseScene
