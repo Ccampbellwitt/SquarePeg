@@ -79,8 +79,9 @@ theorem side_sweep_width_budget (l a b ka kb : ℝ)
   have h1 : l/ka ≤ a := (div_le_iff₀ hka).2 (by nlinarith only [ha])
   have h2 : l/kb ≤ b := (div_le_iff₀ hkb).2 (by nlinarith only [hb])
   have hm := mul_le_mul_of_nonneg_left hrecip (le_of_lt hl)
-  rw [mul_one,mul_add,mul_one_div,mul_one_div] at hm
-  linarith
+  have hm' : l ≤ l/ka + l/kb := by
+    simpa only [mul_one, mul_add, mul_one_div] using hm
+  linarith only [h1,h2,hm']
 
 theorem side_sweep_one_arm (l a b : ℝ)
     (hb : 0 < b) (h1 : l ≤ a) (h2 : a+b ≤ l) : False := by linarith
