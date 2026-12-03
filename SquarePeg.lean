@@ -92,3 +92,5 @@ import SquarePeg.SpectralFourPoint
 
 import SquarePeg.HoferFloerLocalization
 import SquarePeg.QuotientMonodromy
+
+import SquarePeg.RhombusCollapse
