@@ -102,3 +102,4 @@ import SquarePeg.OrientedRhombusWinding
 import SquarePeg.SideSweepConvex
 import SquarePeg.SignedCompletionConformal
 import SquarePeg.WeightedContinuationArea
+import SquarePeg.OverlapWindingReciprocity
