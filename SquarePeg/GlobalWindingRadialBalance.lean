@@ -22,9 +22,9 @@ theorem winding_level_reparam (a b c d t : ℝ)
     a*t^2+b*t^2+c*t^2+d*t^2=0 := by
   linear_combination t^2*h
 
-theorem winding_completion_midpoint (ax ay bx by : ℝ) :
-    ax+(bx-(by-ay))=bx+(ax-(by-ay)) ∧
-    ay+(by+(bx-ax))=by+(ay+(bx-ax)) := by
+theorem winding_completion_midpoint (ax ay bx bY : ℝ) :
+    ax+(bx-(bY-ay))=bx+(ax-(bY-ay)) ∧
+    ay+(bY+(bx-ax))=bY+(ay+(bx-ax)) := by
   constructor <;> ring
 
 theorem winding_completion_perpendicular (x y : ℝ) :
