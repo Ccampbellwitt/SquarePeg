@@ -104,3 +104,4 @@ import SquarePeg.SignedCompletionConformal
 import SquarePeg.WeightedContinuationArea
 import SquarePeg.OverlapWindingReciprocity
 import SquarePeg.GlobalSquareImbalance
+import SquarePeg.ConformalSpiralIndex
