@@ -43,8 +43,8 @@ theorem overlap_green_mixed (a b : ℝ × ℝ) :
   simp only [overlapDot, overlapP, overlapQ]
   ring
 
-theorem overlap_green_skew (x y hxx hxy hyy : ℝ) :
-    x*hxx*(-0:ℝ) + x*hxy*y - y*hxy*x + y*hyy*0 = 0 := by ring
+theorem overlap_green_skew (hxx hxy hyy : ℝ) :
+    (hxx+hxy-hxy-hyy)/4 + (-hxx+hxy-hxy+hyy)/4 = 0 := by ring
 
 /-- Frobenius contraction of a symmetric Hessian with the two pure
 square-completion coefficient blocks vanishes. -/
@@ -89,16 +89,17 @@ theorem overlap_four_split (a b c d : ℝ) :
 
 theorem overlap_reciprocal_scale (l x y : ℝ) (hl : l ≠ 0) :
     ((-(l*y))/l,l*x/l)=(-y,x) := by
-  apply Prod.ext <;> simp <;> field_simp
+  apply Prod.ext <;> simp <;> field_simp [hl] <;> ring
 
 theorem overlap_scale_density (l s : ℝ) (hl : l ≠ 0) (hs : s ≠ 0) :
-    l^2/(l*s)^2=1/s^2 := by field_simp
+    l^2/(l*s)^2=1/s^2  := by
+  field_simp [hl, hs] <;> ring
 
 theorem overlap_symmetric_shell (p q t B : ℝ)
     (ht : t ≠ 0) (h : p-q= -t*B) :
     (p-q)/(2*t) = -B/2 := by
   rw [h]
-  field_simp
+  field_simp [ht] <;> ring
 
 theorem overlap_split_derivative (B3 B4 L M S : ℝ)
     (hL : L= -B4/2) (hS : S=B3/2+L+M) :
