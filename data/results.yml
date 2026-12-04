@@ -1334,3 +1334,73 @@ results:
     tests: []
     source: research/2026-12-03-overlap-winding-reciprocity.md
     slide: ZeroSizeCollapseScene
+
+  - id: global_square_imbalance_detector
+    title: "Quarter-turn invariant square detector and sufficient degree condition"
+    statement: "Lean proves the scalar interpolation and exact joint-zero detector; mod-two relative degree and convex boundary criterion are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_swap}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_equal}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_half}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_zero}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_inside}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_outside}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_sign}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_interp_negative}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_imbalance_rotation}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_imbalance_norm}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_imbalance_zero}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_four_zero}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_sum_diff_zero}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_inward_homotopy}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_linear_distance_vector}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_support_radius}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-square-imbalance-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_radial_slit_deficit
+    title: "Radial slit clearance and radial deficit bounds"
+    statement: "Paper-level winding and geometry with supporting Lean inequalities, including radial extremum bounds and slit budget."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_radial_deficit_decompose}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_radial_deficit_bound}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_asymmetry_threshold}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_inner_radial_bound}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_outer_radial_bound}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_slit_budget}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_perpendicular_error}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_radial_average_moment}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-square-imbalance-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_contact_midpoint_obstructions
+    title: "Contact packing, parity and stationary midpoint obstructions"
+    statement: "Paper-level examples and midpoint continuation; Lean checks explicit supporting algebra and parity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_rectangle_radius}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_rectangle_strict}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_chord_derivative}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_hessian_trace}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_parity_separate}
+      - {file: SquarePeg/GlobalSquareImbalance.lean, symbol: global_packing_budget}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-square-imbalance-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_imbalance_degree_gap
+    title: "Universal inward imbalance or relative index computation (open)"
+    statement: "Establish a nonzero four-dimensional relative index without the additional inward condition, or prove that condition for a suitable interior disk for arbitrary Jordan curves. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-global-square-imbalance-degree.md
+    slide: ZeroSizeCollapseScene
