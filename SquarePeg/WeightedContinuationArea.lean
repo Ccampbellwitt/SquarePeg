@@ -11,10 +11,10 @@ in the accompanying research note, not mechanized here. -/
 
 def contactDet (x y : ℝ × ℝ) : ℝ := x.1*y.2-x.2*y.1
 
-def contactC (a b : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def contactC (a b : ℝ × ℝ) : ℝ × ℝ :=
   ((a.1+b.1-b.2+a.2)/2, (a.2+b.2+b.1-a.1)/2)
 
-def contactD (a b : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def contactD (a b : ℝ × ℝ) : ℝ × ℝ :=
   ((a.1+b.1+b.2-a.2)/2, (a.2+b.2-b.1+a.1)/2)
 
 theorem contact_swap_c (a b : ℝ × ℝ) : contactC b a = contactD a b := by
