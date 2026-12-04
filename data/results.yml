@@ -1280,3 +1280,57 @@ results:
     tests: []
     source: research/2026-12-03-weighted-continuation-oriented-area.md
     slide: ZeroSizeCollapseScene
+
+  - id: overlap_winding_algebra
+    title: "Opposite completion Jacobians and Green identity algebra"
+    statement: "Lean checks the planar determinant, mixed Hessian coefficient, norm, coordinate and product identities. The Green and signed area integrals are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_jacobian_c}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_jacobian_d}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_jacobian_cancel}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_pq_adjoint}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_green_mixed}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_green_skew}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_hessian_cancel}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_completion_norm}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_center_change}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_wave_symbol}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_green_volume_factor}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_product_difference}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_triple_difference}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_four_difference}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_indicator_split}
+    python: []
+    tests: []
+    source: research/2026-12-03-overlap-winding-reciprocity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: overlap_reciprocal_shell
+    title: "Noncollapsed logarithmic overlap and reciprocal shell cancellation"
+    statement: "Paper-level localization and reciprocal symmetric derivative for bounded measurable domains; Lean checks scalar scale, shell, split and clearance algebra. Sharp derivative transfer is justified for rectifiable curves."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_four_split}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_reciprocal_scale}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_scale_density}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_symmetric_shell}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_split_derivative}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_positive_shell}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_collar_bound}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_cutoff_clearance}
+      - {file: SquarePeg/OverlapWindingReciprocity.lean, symbol: overlap_winding_balance}
+    python: []
+    tests: []
+    source: research/2026-12-03-overlap-winding-reciprocity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: overlap_mixed_derivative_gap
+    title: "Mixed-sign overlap derivative obstruction (open)"
+    statement: "Connect selected-sign continuation to a contradictory constraint on the mixed three-inside one-outside overlap derivative; justify sharp geometric weights uniformly beyond rectifiable boundaries. The positive two-boundary-vertex budget alone does not prove inscribed square existence."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-03-overlap-winding-reciprocity.md
+    slide: ZeroSizeCollapseScene
