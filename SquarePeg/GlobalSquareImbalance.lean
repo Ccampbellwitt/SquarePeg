@@ -17,16 +17,13 @@ theorem global_interp_swap (t a b : ℝ) :
   simp [squareInterp, min_comm, max_comm]
 
 theorem global_interp_equal (t a : ℝ) : squareInterp t a a = a := by
-  simp [squareInterp]
-  ring
+  simp [squareInterp] <;> ring
 
 theorem global_interp_half (a b : ℝ) :
     squareInterp (1/2) a b = (a+b)/2 := by
   rcases le_total a b with h | h
-  · simp [squareInterp, min_eq_left h, max_eq_right h]
-    ring
-  · simp [squareInterp, min_eq_right h, max_eq_left h]
-    ring
+  · simp [squareInterp, min_eq_left h, max_eq_right h] <;> ring
+  · simp [squareInterp, min_eq_right h, max_eq_left h] <;> ring
 
 theorem global_interp_zero (t a b : ℝ) (h : a=b)
     (hz : squareInterp t a b=0) : a=0 ∧ b=0 := by
@@ -36,12 +33,16 @@ theorem global_interp_zero (t a b : ℝ) (h : a=b)
 theorem global_interp_inside (a b : ℝ) (h : squareInterp 0 a b=0) :
     0 ≤ a ∧ 0 ≤ b := by
   have hm : min a b=0 := by simpa [squareInterp] using h
-  exact ⟨hm ▸ min_le_left a b,hm ▸ min_le_right a b⟩
+  constructor
+  · rw [← hm]; exact min_le_left a b
+  · rw [← hm]; exact min_le_right a b
 
 theorem global_interp_outside (a b : ℝ) (h : squareInterp 1 a b=0) :
     a ≤ 0 ∧ b ≤ 0 := by
   have hm : max a b=0 := by simpa [squareInterp] using h
-  exact ⟨hm ▸ le_max_left a b,hm ▸ le_max_right a b⟩
+  constructor
+  · rw [← hm]; exact le_max_left a b
+  · rw [← hm]; exact le_max_right a b
 
 theorem global_interp_sign (t a b : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1)
     (ha : 0 < a) (hb : 0 < b) : 0 < squareInterp t a b := by
