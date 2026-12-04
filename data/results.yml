@@ -1464,3 +1464,93 @@ results:
     tests: []
     source: research/2026-12-04-conformal-parity-spiral-index.md
     slide: ZeroSizeCollapseScene
+
+  - id: global_orientation_equilibrium
+    title: "Orientation flux and radius equilibrium"
+    statement: "Lean checks the scalar parity, equilibrium and reparameterization identities; global branch and relative degree arguments remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_orientation_flux}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_second_order}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_second_order_bound}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_level_reparam}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_angular_gap_winding
+    title: "Antipodal completion and angular-gap winding"
+    statement: "Lean checks completion and gap algebra; angular-gap crossing parity and intrinsic contact graph endpoint winding arguments are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_completion_midpoint}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_completion_perpendicular}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_completion_diagonal}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_gap_total}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_liouville_winding_budget
+    title: "Conformal sector primitives and winding concentration"
+    statement: "Scalar area budgets in Lean. Uniform radial primitive convergence suffices by Asano–Ike; L2 convergence and the dyadic modulus criterion are paper-level. Winding is on approximating arcs, not automatically on the boundary."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_sector_difference}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_endpoint_area}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_arc_difference}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_arc_budget}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_mass_budget}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_mass_concentration}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_dyadic_product}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
+
+  - id: global_alternating_radial_balance
+    title: "Radial square reconstruction and alternating balance"
+    statement: "Exact radial reconstruction and face algebra submitted to Lean. Conditional Poincare–Miranda criterion requires four original-boundary polar graphs and uniform alternating face signs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radius_zero}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radius_one}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radius_two}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radius_three}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_balance}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_coordinates}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_discriminant}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_quadratic}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_reconstruct}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_box}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_box_coordinates}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_radial_safe_box}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_miranda_lower_face}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_miranda_upper_face}
+      - {file: SquarePeg/GlobalWindingRadialBalance.lean, symbol: winding_miranda_fourth}
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_phase_interval_certificate
+    title: "Interval phase enumeration certificate"
+    statement: "Reproducible mpmath interval checks for phase roots and tails under the analytic reduction; global degree and index transfer are not mechanized."
+    status: computational
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
+
+  - id: square_free_winding_bridge_gap
+    title: "Square-free winding lemma and polar extraction (open)"
+    statement: "Prove that square-freeness implies uniform signed-area primitive convergence, or extract the required alternating polar balance from winding concentration. No general conjecture proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-global-winding-radial-balance.md
+    slide: ZeroSizeCollapseScene
