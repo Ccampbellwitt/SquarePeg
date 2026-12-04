@@ -1,5 +1,7 @@
 import SquarePeg.SignedCompletionConformal
 
+open scoped BigOperators
+
 namespace SquarePeg
 
 /-! Exact planar algebra and finite-sum support for weighted continuation,
@@ -186,8 +188,12 @@ theorem contact_adjacent_corner_outer (l k : ℝ)
 
 theorem contact_opposite_corner_outer (l k : ℝ)
     (hl : 0 < l) : 0 < l*(k-1)/2 ↔ 1 < k := by
-  rw [div_pos_iff_of_pos_right (by norm_num : (0:ℝ)<2)]
-  exact contact_adjacent_corner_outer l k hl
+  constructor
+  · intro h
+    exact (contact_adjacent_corner_outer l k hl).1 (by linarith)
+  · intro h
+    have hh := (contact_adjacent_corner_outer l k hl).2 h
+    linarith
 
 theorem contact_corner_parity (n : ℤ) : (2*n)%2=0 := by omega
 
