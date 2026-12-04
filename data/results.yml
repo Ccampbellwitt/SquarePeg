@@ -1210,3 +1210,73 @@ results:
     tests: []
     source: research/2026-12-03-signed-completion-conformal-continuation.md
     slide: ZeroSizeCollapseScene
+
+  - id: weighted_signed_continuation
+    title: "Weighted selected-sign continuation and radial exclusion"
+    statement: "Paper-level compact component and relative-index continuation; scalar Lean support for swapping, weights, radial extrema and clearance gaps."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_swap_c}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_swap_d}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_radial_norm}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_radial_dot}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_radial_min}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_radial_max}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_clearance_gap}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_weight_exclusion}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_weight_ratio}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_reversal_lift_impossible}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_two_distinct_axes}
+    python: []
+    tests: []
+    source: research/2026-12-03-weighted-continuation-oriented-area.md
+    slide: ZeroSizeCollapseScene
+
+  - id: three_vertex_area_law
+    title: "Three-vertex square shoelace and oriented area law"
+    statement: "Exact finite-sum Lean area identity; paper-level polygonal graph degree and winding results require the stated rank and event hypotheses."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_edge_area}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_finite_area}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_degree_minor_a}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_degree_minor_b}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_degree_minor_c}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_degree_minor_pos}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_signed_count}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_signed_area_quantization}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_global_area}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_close_common_arc}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_strict_area_not_integer}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_swept_jacobian}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_collar_compensation}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_multiplicity_area}
+    python: []
+    tests: []
+    source: research/2026-12-03-weighted-continuation-oriented-area.md
+    slide: ZeroSizeCollapseScene
+
+  - id: polygon_contact_corner_branches
+    title: "Polygonal corner branches and contact parity"
+    statement: "Paper-level generic wedge classification and parity; scalar Lean corner inequalities and parity arithmetic."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_adjacent_corner_inner}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_adjacent_corner_outer}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_opposite_corner_outer}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_corner_parity}
+      - {file: SquarePeg/WeightedContinuationArea.lean, symbol: contact_three_degree_parity}
+    python: []
+    tests: []
+    source: research/2026-12-03-weighted-continuation-oriented-area.md
+    slide: ZeroSizeCollapseScene
+
+  - id: weighted_continuation_uniform_noncollapse_gap
+    title: "Uniform selected-sign contact continuation obstruction (open)"
+    statement: "Exclude globally persistent three-vertex contact exchanges with uniform nondegeneracy. The full polygonal signed area law alone does not provide a selected-side essential circuit or a square-size lower bound."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-03-weighted-continuation-oriented-area.md
+    slide: ZeroSizeCollapseScene
