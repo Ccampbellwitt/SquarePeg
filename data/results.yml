@@ -1554,3 +1554,57 @@ results:
     tests: []
     source: research/2026-12-04-global-winding-radial-balance.md
     slide: ZeroSizeCollapseScene
+
+  - id: intrinsic_spiral_chain_transfer
+    title: "Radial area transfer and failed cusp inequality"
+    statement: "Paper-level transfer to boundary chains; a square-free cusp refutes the arbitrary-chain area bound. Lean checks determinant and cusp algebra."
+    status: conditional
+    lean:
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: boundary_edge_perturbation}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: boundary_area_expansion}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: boundary_det_bound}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: cusp_no_peak_then_trough}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: cusp_no_trough_then_peak}
+    python: []
+    tests: []
+    source: research/2026-12-04-intrinsic-distance-power-spiral.md
+    slide: ZeroSizeCollapseScene
+
+  - id: intrinsic_spiral_distance
+    title: "Intrinsic-distance obstruction"
+    statement: "Bounded interior intrinsic diameter is sufficient by the external Gehring–Hayman and Asano–Ike theorems. Two-sided extension remains conditional on local arc concatenation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: intrinsic_area_budget}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: intrinsic_distance_lower}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: intrinsic_bounded_contradiction}
+    python: []
+    tests: []
+    source: research/2026-12-04-intrinsic-distance-power-spiral.md
+    slide: ZeroSizeCollapseScene
+
+  - id: intrinsic_spiral_power_law
+    title: "Power-law spiral square theorem"
+    statement: "Paper-level two-phase IVT proof gives infinitely many squares for every positive power exponent; exact completion and leading norm algebra only in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_completion_side_sq}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_completion_side_dot}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_completion_noncollapse}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_first_order_norm}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_first_order_nonzero}
+      - {file: SquarePeg/IntrinsicSpiral.lean, symbol: spiral_first_order_separation}
+    python: []
+    tests: []
+    source: research/2026-12-04-intrinsic-distance-power-spiral.md
+    slide: ZeroSizeCollapseScene
+
+  - id: intrinsic_spiral_extraction_gap
+    title: "Arbitrary singularity extraction (open)"
+    statement: "No extraction of suitable spiral or strand from a general two-sided singularity is established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-intrinsic-distance-power-spiral.md
+    slide: ZeroSizeCollapseScene
