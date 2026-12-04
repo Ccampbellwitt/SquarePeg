@@ -1404,3 +1404,63 @@ results:
     tests: []
     source: research/2026-12-04-global-square-imbalance-degree.md
     slide: ZeroSizeCollapseScene
+
+  - id: equal_level_conformal_parity
+    title: "Equal-level detector and conformal noncollapse estimates"
+    statement: "Exact detector, projection and scalar budget lemmas in Lean; equal-level degree, conformal estimates, cap covering and residual-energy barriers are paper-level under stated hypotheses."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_equal_level}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_ordered_projection}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_strip_bound}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_energy_budget}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_disjoint_annuli}
+    python: []
+    tests: []
+    source: research/2026-12-04-conformal-parity-spiral-index.md
+    slide: ZeroSizeCollapseScene
+
+  - id: complex_power_spiral_phase
+    title: "Complex-power exponent and spiral phase algebra"
+    statement: "Exact algebraic identities for admissibility, phase derivative numerators and critical-point conditions; geometric model classification and degree transfer remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_exponent_disk}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_exponent_positive}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_exponent_coordinates}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_coordinate_positive}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_coordinate_angle}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_complement_angle}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_conjugate_exponent}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_phase_factor}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_adjacent_critical}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_opposite_critical}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_triple_critical}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_adjacent_critical_zero}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_opposite_critical_zero}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_triple_critical_zero}
+      - {file: SquarePeg/ConformalSpiralIndex.lean, symbol: spiral_transverse_numerator}
+    python: []
+    tests: []
+    source: research/2026-12-04-conformal-parity-spiral-index.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_index_numerical_candidates
+    title: "Exploratory spiral-index transitions"
+    statement: "Finite floating-point phase scan reproduces candidate transitions; completeness, interval certificate, triple transversality and odd total index are not established."
+    status: numerical
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-conformal-parity-spiral-index.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_global_index_balance_gap
+    title: "Global conformal singularity index balance (open)"
+    statement: "Certify the spiral transition enumeration and establish a global constraint on possible compensating local indices. No proof of the general conjecture."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-04-conformal-parity-spiral-index.md
+    slide: ZeroSizeCollapseScene
