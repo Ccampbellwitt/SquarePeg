@@ -142,12 +142,13 @@ theorem offcenter_implicit_jacobian :
 
 theorem offcenter_first_order_gap (K e : ℝ)
     (hK : 1 < K) (he : 0 < e) :
-    0 < (K-1)*e/2 := by positivity
+    0 < (K-1)*e/2 := by
+  exact div_pos (mul_pos (sub_pos.mpr hK) he) (by norm_num)
 
 theorem offcenter_log_tip_coefficient (K k : ℝ)
     (hK : 1 < K) (hk : 0 < k) :
     -(K-1)^2/(2*k) < 0 := by
-  have hp : 0 < (K-1)^2 := by positivity
+  have hp : 0 < (K-1)^2 := pow_pos (sub_pos.mpr hK) 2
   exact div_neg_of_neg_of_pos (neg_neg_of_pos hp) (by positivity)
 
 theorem offcenter_slope_tip_coefficient (f g fp gp : ℝ)
