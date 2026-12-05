@@ -111,3 +111,4 @@ import SquarePeg.TwoEndedStrand
 import SquarePeg.AngularProfileRigidity
 import SquarePeg.AngularConcentration
 import SquarePeg.CompletedMonotoneAction
+import SquarePeg.WindingCrosscutBarriers
