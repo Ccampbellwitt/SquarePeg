@@ -112,3 +112,4 @@ import SquarePeg.AngularProfileRigidity
 import SquarePeg.AngularConcentration
 import SquarePeg.CompletedMonotoneAction
 import SquarePeg.WindingCrosscutBarriers
+import SquarePeg.CompletionParityPockets
