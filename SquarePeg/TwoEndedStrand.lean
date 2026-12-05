@@ -89,6 +89,7 @@ theorem strand_connector_negative (R W delta h : ℝ)
     R < 0 := by linarith
 
 theorem strand_horizontal_height_bound (u v dx : ℝ)
+    (hdx : 0 ≤ dx)
     (hu : u ≤ dx/5+v/10) (hv : v ≤ dx/5+v/5+u/10) :
     u ≤ (2/7)*dx := by linarith
 
