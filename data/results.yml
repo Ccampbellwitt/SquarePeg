@@ -1852,3 +1852,129 @@ results:
     tests: []
     source: research/2026-12-05-angular-concentration-offcenter.md
     slide: ZeroSizeCollapseScene
+
+  - id: completed_action_crosscut
+    title: "Continuous crosscut envelope and local flatness"
+    statement: "Conditional paper-level signed-distance contrast certificate and simultaneous local flatness for extracted winding subcrosscuts. Winding order alone does not force the required contrasts."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: crosscut_mean_error}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: crosscut_contrast_margin}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: crosscut_contact_zero}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_excursion
+    title: "Excursion concentration and paired signed area"
+    statement: "Conditional paper-level shrinking superlevel sets, amplitude-independent integral and matched-angle area bounds. Individual primitive convergence is not implied."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: excursion_reflection_diameter}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: excursion_geometric_integral}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: excursion_matched_boundary}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: excursion_boundary_term}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_crossscale
+    title: "Cross-scale interaction and reflection-only obstruction"
+    statement: "Paper-level cross-scale necessary estimate for persistent peaks and sparse capped-log example satisfying coarse reflection but failing primitive convergence. Example is not square-free."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: crossscale_discriminant_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_smallroot
+    title: "Exact small-root phase criterion"
+    statement: "Conditional paper-level stable local phase box; exact small-root radial algebra, linear phase matrix and margins in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: smallroot_radial_identity}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: smallroot_vertex_radius}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: smallroot_linear_phase}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: smallroot_phase_matrix_inverse}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: smallroot_face_margin}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_turnaround
+    title: "Turnaround degree and bounded-variation gap law"
+    statement: "Conditional paper-level sign-restricted contact degree, averaged BV error estimate and six-turn gap contrast with separation, padding, endpoint and scale hypotheses. No unconditional extraction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_gap_contrast}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_six_differences}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_outer_contact_difference}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_fourth_contact_balance}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_residual_gap}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_sharp_jump
+    title: "Separated sharp-jump criterion"
+    statement: "Conditional paper-level sharp-transition obstruction via exact square-contact limits and negative completion degree. Lean covers strict sign inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_sharp_jump_height}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: winding_sharp_jump_obstruction}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_area
+    title: "Intermediate-scale area and completed graph compactness"
+    statement: "Conditional paper-level monotone completion, conserved area and strict contact margin. Completed graphs become 1-Lipschitz after rotation; ordinary anchor ordering can fail at vertical segments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: monotone_rotated_lipschitz}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: monotone_completion_bounds}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_square_form_identity}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_tail_area}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_contact_margin}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_anchor_order_contradiction}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_partner_order_contradiction}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_order_counterexample}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_spectrum
+    title: "Critical-action spectrum and local degree"
+    statement: "Conditional paper-level null critical-action spectrum by two-dimensional Whitney extension and Lipschitz Morse--Sard, degenerate fibers in countably many lines, nonfragmentation and local action-level degree. Analytic and topological steps are not Lean-verified."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_critical_surface}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_gradient_difference}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_along_completion}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_tail_rotated}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_completion_monotone}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_fiber_equality}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_vertical_fiber}
+      - {file: SquarePeg/CompletedMonotoneAction.lean, symbol: action_horizontal_fiber}
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completed_action_transfer_gap
+    title: "Action-to-anchor degree comparison and extraction (open)"
+    statement: "The local action-level degree is not the fixed-anchor turnaround degree. A compact boundary-controlled comparison on actual curved strands, noncollapse and arbitrary radial/Jordan extraction remain unproved. Earlier informal global transfer claims are not established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-completed-monotone-action.md
+    slide: ZeroSizeCollapseScene
