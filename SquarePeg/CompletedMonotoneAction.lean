@@ -112,18 +112,18 @@ theorem winding_residual_gap (fa fb gt gz Wt Ws e : ℝ)
     (h : fb-fa+gt-gz=Ws-Wt+e) (hn : fb-fa+gt-gz ≤ 0) :
     Ws-Wt ≤ -e := by linarith
 
-theorem winding_sharp_jump_height (FL FR GL GR x H Q : ℝ)
-    (hsep : 0 < FR-GL) (hj : GR ≤ GL)
-    (hx : 0 < x ∧ x < (FR-GL)/2)
-    (hH : 2*H=FR-GR) (hQ : Q ≤ 0)
-    (hneg : -2*Q ≤ GL-GR) :
+theorem winding_sharp_jump_height (fL fR gL gR x H Q : ℝ)
+    (hsep : 0 < fR-gL) (hj : gR ≤ gL)
+    (hx : 0 < x ∧ x < (fR-gL)/2)
+    (hH : 2*H=fR-gR) (hQ : Q ≤ 0)
+    (hneg : -2*Q ≤ gL-gR) :
     0 < x-Q ∧ x-H < 0 ∧ x-Q-H < 0 := by
   exact ⟨by linarith [hx.1],by linarith [hx.2],
     by linarith [hx.2]⟩
 
-theorem winding_sharp_jump_obstruction (FL FR GL GR Q : ℝ)
-    (h : 2*Q=FR-FL) (hn : -2*Q ≤ GL-GR) :
-    FL-FR ≤ GL-GR := by linarith
+theorem winding_sharp_jump_obstruction (fL fR gL gR Q : ℝ)
+    (h : 2*Q=fR-fL) (hn : -2*Q ≤ gL-gR) :
+    fL-fR ≤ gL-gR := by linarith
 
 theorem monotone_rotated_lipschitz (dx dy : ℝ)
     (hx : 0 ≤ dx) (hy : dy ≤ 0) :
