@@ -107,5 +107,6 @@ import SquarePeg.GlobalSquareImbalance
 import SquarePeg.ConformalSpiralIndex
 import SquarePeg.GlobalWindingRadialBalance
 import SquarePeg.IntrinsicSpiral
+import SquarePeg.TwoEndedStrand
 import SquarePeg.AngularProfileRigidity
 import SquarePeg.AngularConcentration

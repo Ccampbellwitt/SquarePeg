@@ -1687,6 +1687,66 @@ results:
     source: research/2026-12-05-angular-profile-rigidity.md
     slide: ZeroSizeCollapseScene
 
+  - id: strand_contact_box
+    title: "Continuous anchored square contact box"
+    statement: "Conditional paper-level Miranda criterion for continuous graph strands and a curved connector; exact square and transformed contact identities in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_square_equal_side}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_square_dot_zero}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_square_noncollapse}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_contact_transform}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_contact_second}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_contact_third}
+    python: []
+    tests: []
+    source: research/2026-12-05-two-ended-strand-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: strand_gap_contraction
+    title: "Anchored square gap-contraction criterion"
+    statement: "Conditional Lipschitz fixed-point construction with noncollapse and quantitative gap-contraction and connector-depth bounds. Lean verifies scalar error and height estimates, not the fixed-point argument."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_gap_error_identity}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_gap_error_budget}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_height_positive}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_height_bounds}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_connector_negative}
+    python: []
+    tests: []
+    source: research/2026-12-05-two-ended-strand-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: strand_two_ended_crossing
+    title: "Two-ended Lipschitz strand crossing theorem"
+    statement: "Conditional paper proof via reversal, vertical stability, strict height decrease under raising the anchor, and continuous contact crossing. Lean supports coordinate identities, quantitative margins and domain checks."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_reverse_coordinates}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_vertical_difference}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_anchor_rise_height}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_vertical_contact_margin}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_horizontal_height_bound}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_right_contact_increasing}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_left_connector_domain}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_right_connector_domain}
+      - {file: SquarePeg/TwoEndedStrand.lean, symbol: strand_reversed_domain}
+    python: []
+    tests: []
+    source: research/2026-12-05-two-ended-strand-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: strand_extraction_gap
+    title: "Extraction of two-ended strands (open)"
+    statement: "The required Lipschitz graphs, two inward connectors and scale-compatible domains have not been obtained from arbitrary angular concentrations. The general Jordan-curve conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-two-ended-strand-crossing.md
+    slide: ZeroSizeCollapseScene
+
   - id: angular_profile_compactness_gap
     title: "Angular profile extraction and compactness (open)"
     statement: "No proof of equicontinuity, monotonicity of normalized limits, extraction of a radial graph from an arbitrary Jordan singularity, or external all-p spiral transfer recurrence."
