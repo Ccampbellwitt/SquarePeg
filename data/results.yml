@@ -1608,3 +1608,91 @@ results:
     tests: []
     source: research/2026-12-04-intrinsic-distance-power-spiral.md
     slide: ZeroSizeCollapseScene
+
+  - id: angular_spiral_decay_extension
+    title: "Spiral decay without fixed contraction"
+    statement: "Paper-level phase-box proof for strictly decreasing regularly varying radii and nonincreasing radii satisfying a one-sided logarithmic decay bound. Lean checks completion norm algebra."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_square_completion_c_norm}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_square_completion_d_norm}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_affine_obstruction
+    title: "Square-free affine angular radial graphs"
+    statement: "Paper-level square-free arc construction via a real quotient of opposite vertex products. Lean checks affine balance, imaginary numerator and equal-radius obstruction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_affine_balance}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_quotient_imaginary}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_real_quotient_axes}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_equal_opposite_radii}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_origin_adjacent_radii}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_weighted_oscillation
+    title: "Weighted oscillation and midpoint-defect regularity"
+    statement: "Paper-level uniform primitive convergence under weighted summability. External arc concatenation remains conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_midpoint_defect_balance}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_phase_box
+    title: "Radial phase box and profile determinant"
+    statement: "Paper-level Miranda construction, with exact determinant and reciprocal factor identities and scalar face margins in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_phase_determinant}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_phase_reciprocal_factor}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_reciprocal_affine_zero}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_face_gap}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_radial_interval_balance}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_continuous_profile_rigidity
+    title: "Continuous strictly monotone angular profile rigidity"
+    statement: "Under global locally uniform normalized convergence and square-freeness, the strictly monotone limit is affine or logarithmic (paper proof). Lean covers midpoint additivity and affine-flow algebra."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_midpoint_translation_additive}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_affine_flow_composition}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_dyadic_compactness
+    title: "Conditional dyadic compactness and area summability"
+    statement: "With strictly monotone locally uniform subsequential limits on growth-violating scales, square-freeness implies summable weighted oscillation. Lean checks log-ratio inequality, recurrence and finite sum bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_log_ratio_order}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_scale_growth}
+      - {file: SquarePeg/AngularProfileRigidity.lean, symbol: angular_weighted_geometric_sum}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_profile_compactness_gap
+    title: "Angular profile extraction and compactness (open)"
+    statement: "No proof of equicontinuity, monotonicity of normalized limits, extraction of a radial graph from an arbitrary Jordan singularity, or external all-p spiral transfer recurrence."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-profile-rigidity.md
+    slide: ZeroSizeCollapseScene
