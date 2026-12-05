@@ -98,7 +98,7 @@ theorem angular_log_ratio_order (c : ℝ) (hc : 0≤c) :
 
 theorem angular_scale_growth (M : ℕ → ℝ) (C K : ℝ)
     (hC : 0≤C) (hK : K≤C) (h0 : M 0≤C)
-    (h : ∀ n : ℕ, M (n+1)≤max K ((3/2:ℝ)*M n)) :
+    (h : ∀ n : ℕ, M (n+1) ≤ max K ((3/2:ℝ)*M n)) :
     ∀ n : ℕ, M n≤C*(3/2:ℝ)^n := by
   intro n
   induction n with
