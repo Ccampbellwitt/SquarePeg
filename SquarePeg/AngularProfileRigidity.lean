@@ -1,5 +1,7 @@
 import SquarePeg.IntrinsicSpiral
 
+open scoped BigOperators
+
 namespace SquarePeg
 
 /-! Exact scalar support for angular profile rigidity. The topological
@@ -102,8 +104,14 @@ theorem angular_scale_growth (M : ℕ → ℝ) (C K : ℝ)
   induction n with
   | zero => simpa using h0
   | succ n ih =>
-    have hp : (1:ℝ)≤(3/2:ℝ)^(n+1) :=
-      one_le_pow₀ (by norm_num) 
+    have hpAll : ∀ k : ℕ, (1:ℝ)≤(3/2:ℝ)^k := by
+      intro k
+      induction k with
+      | zero => norm_num
+      | succ k hk =>
+        rw [pow_succ]
+        nlinarith
+    have hp := hpAll (n+1)
     have hCp : C≤C*(3/2:ℝ)^(n+1) := by
       calc
         C = C*1 := by ring
