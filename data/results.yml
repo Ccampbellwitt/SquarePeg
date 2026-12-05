@@ -1696,3 +1696,99 @@ results:
     tests: []
     source: research/2026-12-05-angular-profile-rigidity.md
     slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_derivative
+    title: "Derivative propagation for normalized angular profiles"
+    statement: "Paper-level residual phase-box proof propagates differentiability across a balanced quadruple; classification follows from a positive-measure nonzero derivative set. Exact scalar identities in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_derivative_residual}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_reciprocal_balance}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_reflection
+    title: "Oscillation reflection and long-range propagation"
+    statement: "Paper-level safe reconstruction and phase-box argument with universal 4pi loss; record-scale tail bound excludes two separated persistent oscillations for q>sqrt(2). Exact interval and discriminant algebra in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_reflection_endpoints}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_reflection_width}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_reflection_center}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_discriminant}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_reflection_discriminant}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_discriminant_margin}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_loss_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_jump
+    title: "Controlled concentrated angular jump"
+    statement: "Paper-level nonmonotone jump criterion with amplitude >100, near-centered geometry and controlled range/tails. Exact radius and face inequalities in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_jump_reflected_radius}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_jump_box_radius}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_jump_first_faces}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_jump_last_faces}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_jump_margin}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_monotone_length
+    title: "Monotone spiral finite-length reduction"
+    statement: "Paper-level record-scale measure compactness, reflection and concentrated-jump exclusion imply subexponential dyadic oscillation and rectifiability under radial and angular monotonicity and square-freeness. Analytic proof not Lean-formalized."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_log_obstruction
+    title: "Logarithmic excursion and centered-square obstruction"
+    statement: "Paper-level reflection-compatible logarithmic example excludes sufficiently centered squares for k=1/2. Exact separation, balance and small-root bound in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_geometric_separation}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_balance_abs}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_small_root_identity}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: concentration_small_root_bound}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_offcenter
+    title: "Off-center square on logarithmic excursion"
+    statement: "Paper-level implicit-function and second-order radial balance construction for capped logarithmic excursions; conditional smooth neighboring-strand criterion with inward radial segment. Lean checks square algebra, Jacobian determinant and coefficient signs, not IFT or asymptotics."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_square_balance}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_square_perpendicular}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_square_side_length}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_implicit_jacobian}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_first_order_gap}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_log_tip_coefficient}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_slope_tip_coefficient}
+      - {file: SquarePeg/AngularConcentration.lean, symbol: offcenter_tip_inside}
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_concentration_isolated_gap
+    title: "Arbitrary isolated angular excursions and radial extraction (open)"
+    statement: "General isolated oscillatory concentrations with uncontrolled overshoots, nonsmooth connecting arcs and extraction of a radial graph from arbitrary Jordan singularities remain unproved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-angular-concentration-offcenter.md
+    slide: ZeroSizeCollapseScene
