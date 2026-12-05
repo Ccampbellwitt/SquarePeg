@@ -1978,3 +1978,118 @@ results:
     tests: []
     source: research/2026-12-05-completed-monotone-action.md
     slide: ZeroSizeCollapseScene
+
+  - id: winding_action_followup
+    title: "Action degree boundary and degenerate gap audit"
+    statement: "Conditional action level and noncollapse identities; padded-domain comparison remains to be audited. Zero-tail spectral selection is not established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: action_positive_level_not_diagonal}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: action_tail_level_exists}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_integrable_envelope
+    title: "Integrable angular winding implies square inscription"
+    statement: "Paper-level conformal-log, winding Green formula and equicontinuity criterion for zero-area Jordan boundaries; positive-area curves handled by translation continuity."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_count_obstruction
+    title: "Opposite winding count alone does not force local squares"
+    statement: "Explicit square-free logarithmic spiral with arbitrarily many opposite turns and vanishing signed-area budget. Lean checks supporting scalar bounds."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: winding_packing_span}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: winding_closed_chord_bound}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_annular_bottleneck
+    title: "Annular winding packing and bottleneck criterion"
+    statement: "Paper-level dyadic packing bound, summable tubular-neighborhood criterion and dimension/separation exponents."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: winding_packing_count}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: winding_exponent_threshold}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_mixed_certificate
+    title: "Mixed radial-angular crosscut certificate"
+    statement: "Conditional exact square via independent mixed contact equations and strict Miranda signs, including unequal nominal heights."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: mixed_crosscut_inverse}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: mixed_crosscut_remaining}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: mixed_crosscut_three_margin}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: mixed_crosscut_noncollapse}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: mixed_crosscut_unequal_height}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: square_quarter_turn_identity}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_rotating_barrier
+    title: "Rotating crosscuts and long-winding barrier"
+    statement: "Conditional rotating-square certificate and confinement of one-turn arcs by three-turn thin winding barriers; repeated-passage dichotomy."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: rotating_crosscut_inward_margin}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: rotating_crosscut_outward_margin}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: rotating_crosscut_radial_faces}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: rotating_crosscut_barrier_radius}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: rotating_crosscut_lift_padding}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_dual_radial
+    title: "Dual radial corridor square certificate"
+    statement: "Conditional square from three quarter-separated radial corridors and an angular transit with strict padding; exact inverse and margins in Lean."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: dual_crosscut_inverse}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: dual_crosscut_longitudinal}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: dual_crosscut_target_faces}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: dual_crosscut_noncollapse}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_radial_count_obstruction
+    title: "Scale-independent radial passage count obstruction"
+    statement: "Arbitrarily many radial passages on square-free half-Lipschitz graph as relative annulus width tends to zero; no full winding around the selected center."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: radial_zigzag_low}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: radial_zigzag_high}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: radial_zigzag_lipschitz}
+      - {file: SquarePeg/WindingCrosscutBarriers.lean, symbol: winding_cone_product}
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: winding_radial_distribution_open
+    title: "Angular distribution and winding-area summability (open)"
+    statement: "Retain full-turn data to derive separated radial corridors and a transverse transit, a confined angular barrier, or summable winding area. Passage count alone across varying relative widths is insufficient; general conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-winding-crosscut-barriers.md
+    slide: ZeroSizeCollapseScene
