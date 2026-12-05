@@ -152,12 +152,14 @@ theorem completion_pocket_disk (eps s : ℝ)
   have hm := mul_nonneg (sub_nonneg.mpr hs) (show 0≤s+eps by linarith)
   nlinarith [sq_nonneg eps]
 
-theorem completion_disjoint_budget (N mu A pi : ℝ)
-    (hmu : 0<mu) (hp : 0<pi) (h : N*(pi*mu^2/2) ≤ A) :
-    N ≤ 2*A/(pi*mu^2) := by
-  have hd : 0<pi*mu^2 := mul_pos hp (pow_pos hmu 2)
+theorem completion_disjoint_budget (count clearance area circleConst : ℝ)
+    (hclear : 0 < clearance) (hpc : 0 < circleConst)
+    (h : count * (circleConst * clearance^2 / 2) ≤ area) :
+    count ≤ 2 * area / (circleConst * clearance^2) := by
+  have hd : 0 < circleConst * clearance^2 := mul_pos hpc (pow_pos hclear 2)
   apply (le_div_iff₀ hd).2
   nlinarith only [h]
+
 
 theorem pocket_quadratic_area (C l d area pi : ℝ)
     (hp : 0≤pi) (hd : d^2 ≤ C*l) (ha : area≤pi*d^2) :
@@ -175,9 +177,10 @@ theorem pocket_finite_sum_budget (n : ℕ) (l area : Fin n → ℝ)
     _ = C*(∑ j, l j) := by rw [Finset.mul_sum]
     _ ≤ C*L := mul_le_mul_of_nonneg_left hl hC
 
-theorem pocket_winding_integral_budget (W inside outside C L : ℝ)
-    (hW : W≤inside+outside) (hi : inside+outside≤C*L) :
-    W≤C*L := by linarith
+theorem pocket_winding_integral_budget (windArea innerArea outerArea C L : ℝ)
+    (hW : windArea ≤ innerArea + outerArea) (hi : innerArea + outerArea ≤ C * L) :
+    windArea ≤ C * L := by linarith
+
 
 theorem pocket_bottleneck_ratio (c r l : ℝ)
     (hc : 0<c) (h : c*r^2≤l) :
