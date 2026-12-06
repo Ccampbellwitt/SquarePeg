@@ -2685,3 +2685,56 @@ results:
     tests: []
     source: research/2026-12-05-flux-recurrence-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: radius_coverage_exact_reconstruction
+    title: "Exact square with prescribed squared radii"
+    statement: "Explicit exact square reconstruction, three independent reference bands, strict radial-face signs, and conditional six-variable contact extraction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_square_diagonals}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_norm_A}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_norm_C}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_prescribed}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_transfer_faces}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_width_choice}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_box_bounds}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_sqrt_margin}
+    python: []
+    tests: []
+    source: research/2026-12-06-exact-square-radius-coverage.md
+    slide: ZeroSizeCollapseScene
+
+  - id: radius_coverage_grid
+    title: "Three-band grid expansion and radial barriers"
+    statement: "Under reference-band and passage hypotheses, grid indices expand from [0,N] to [-N,2N]; short angular subarcs cannot cross any full covered target band, giving a scale-relative radial confinement bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_grid_center}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_grid_indices}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_barrier_width}
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_linear_winding}
+    python: []
+    tests: []
+    source: research/2026-12-06-exact-square-radius-coverage.md
+    slide: ZeroSizeCollapseScene
+
+  - id: radius_coverage_concentration
+    title: "Concentration obstruction and finite-variation bound"
+    statement: "Uniform radial-drift spirals obstruct bounded-loss thinning from injectivity alone. Finite radial variation yields a weaker concentration estimate; reference coverage can replace finite variation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactSquareRadiusCoverage.lean, symbol: radiusCoverage_spiral_fraction}
+    python: []
+    tests: []
+    source: research/2026-12-06-exact-square-radius-coverage.md
+    slide: ZeroSizeCollapseScene
+
+  - id: radius_coverage_global_extraction
+    title: "Global seed grid extraction (open)"
+    statement: "Deriving a dense strongly wound reference grid from arbitrary square-free Jordan winding remains unproved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-06-exact-square-radius-coverage.md
+    slide: ZeroSizeCollapseScene
