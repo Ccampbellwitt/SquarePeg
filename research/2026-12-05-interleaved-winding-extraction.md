@@ -80,6 +80,29 @@ The relative-wide gaps ell>r/4 have an additional bound. Order all such disjoint
 
 This strengthens the previous ray interleaving obstruction into many nested winding-bearing loops and explicit radial departures. It still does not force a square on Gamma: three-corner clearance can decay rapidly, high winding can be concentrated at exponentially small depth, and radial returns of nested loops may share portions of the same boundary arc. The next objective is to exploit the ordered nested loops and their actual boundary passages to produce compatible radial/angular crosscuts or a controlled signed-area cancellation. It would be invalid to infer three independent corridors from straight crosscuts alone. No general square peg proof is claimed.
 
+
+## 11. NEW after initial PR submission: disjoint opposite-winding strips
+
+In section 8, select exactly one gap for every integer transition level between the two extremal labels (the level of a gap is min(k(P),k(Q))). These N-1 selected gaps have *distinct* levels, still disjoint and with total length <=R. Retain the at least (N-1)/2 gaps of width <=2R/(N-1). In a sufficiently small concentration neighborhood, section 9 puts all the corresponding small pockets in the same domain as q, nested about q. Let h denote the number retained, and order them P_1 ⊃ ... ⊃ P_h.
+
+All small winding arcs, oriented positively along the original Jordan curve, have the same signed winding sigma: +1 if q is interior, -1 if exterior. To see this, close both connecting arcs by the same gap in opposite directions; their winding sum is the full Jordan index. If q is interior the nonzero small-loop index must be +1, as the other simple loop has index at most one. If q is exterior, the large loop has winding +1 around the distant interior reference (the small loop excludes that reference), so its index at q is either 0 or +1, and the nonzero small-loop index at q must be -1.
+
+Write the positively oriented small arc of P_j as gamma([a_j,b_j]) in the parameter interval cut at the common distant basepoint. Nesting of the pockets implies nesting of their boundary arcs: closure(P_(j+1)) is contained in closure(P_j), whose only Gamma points are on gamma([a_j,b_j]). By injectivity this gives [a_(j+1),b_(j+1)] subset [a_j,b_j]. Let k_j be the lifted argument sheet of its starting endpoint on the ray; the other endpoint has sheet k_j+sigma. The k_j are pairwise distinct by the gap-level selection. Therefore no two nested arcs share either endpoint, and
+ a_j<a_(j+1)<b_(j+1)<b_j.
+
+The two genuine difference arcs
+ U_j=gamma([a_j,a_(j+1)]), V_j=gamma([b_(j+1),b_j])
+ have endpoints on the common ray and lifted argument increments
+ Delta theta(U_j)=2pi(k_(j+1)-k_j),
+ Delta theta(V_j)=-2pi(k_(j+1)-k_j).
+Both magnitudes are at least 2pi. Their chord closures (radial closing chords; not necessarily crosscuts) therefore have opposite nonzero winding about q. The four pieces U_j, V_j and the two actual disjoint ray-gap crosscuts of P_j and P_(j+1) form a simple Jordan loop: the two original arcs are disjoint and the open crosscuts avoid Gamma and each other. Its bounded interior is P_j minus closure(P_(j+1)), a strip between successive pockets. This follows from Jordan separation, or by subtracting the two consistently oriented pocket boundary loops. These strip interiors are pairwise disjoint, and the actual boundary strand pairs U_j,V_j are parameter-disjoint except endpoints across consecutive j.
+
+Let tau=2R/(N-1) and rho(tau) be the small-arc diameter modulus from section 9. The largest pocket has area <=pi rho(tau)^2. Consequently
+ sum_(j<h) |P_j minus closure(P_(j+1))| <= pi rho(tau)^2.
+At least half the h-1 strips have area <=2pi rho(tau)^2/(h-1). When N>=c/(2pi R²), h>= (N-1)/2 and R sufficiently small, this is O_c(R² rho(O_c(R³))²). Thus there are on the order of R^-2 distinct actual pairs of oppositely winding strands, each joined at both ends by genuine crosscuts of width O(R³), and many have the stated tiny inter-strand area. A pair can wind many more than one turn. This avoids counting the same boundary excursion in many nested loops: the difference strands are genuinely disjoint.
+
+This is a stronger next-step geometry than the nested return theorem: it provides both actual boundary strands of each narrow strip, not just its straight caps. It does not imply that the strands are Lipschitz graphs, that a Euclidean square can be forced within the strip, or that small strip area controls the radial diameter. Long narrow twisted strips can have very small area. The remaining square-extraction objective is to show that one of these paired strands has the crosscut directions of our existing certificates, a usable narrow-neck graph subregion, or another stable square configuration. No contradiction for arbitrary Jordan curves has been proved.
+
 ## References
 
 - Benjamin Matschke, On the Square Peg Problem and Its Relatives, Theorem 1.3, https://arxiv.org/abs/1001.0186.
@@ -89,4 +112,4 @@ This strengthens the previous ray interleaving obstruction into many nested wind
 - Rectangular Pegs on Jordan Curves of Finite p-Variation, https://arxiv.org/abs/2609.04918 (preprint; cited as such).
 - Standard winding number, Jordan separation, proper crosscuts, Brouwer degree, and Poincare-Miranda theorems.
 
-All 26 Lean declarations verify supporting scalar identities or numerical implications only. The unit-jump topology, nested-pocket theorem, analytic arguments, and general extraction remain paper-level.
+All 30 Lean declarations verify supporting scalar identities or numerical implications only. The unit-jump topology, nested-pocket theorem, analytic arguments, and general extraction remain paper-level.
