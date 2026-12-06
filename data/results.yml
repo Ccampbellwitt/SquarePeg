@@ -2775,3 +2775,42 @@ results:
     tests: []
     source: research/2026-12-06-cubic-pocket-endpoint-charge.md
     slide: ZeroSizeCollapseScene
+
+  - id: spiral_four_contact_rank
+    title: "Four-contact rank for homogeneous angular profiles"
+    statement: "Paper-level small-square rank test for every nonconstant positive C2 periodic profile; leading determinant factors are h²(4+2k'+k²) and 2h²k'. C1 anchored-square test covers non-45-degree-periodic profiles."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_hessian_factors}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_hessian_positive}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_small_square_det}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_leading_nonzero}
+    python: []
+    tests: []
+    source: research/2026-12-06-spiral-four-contact-rank.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_four_contact_transfer
+    title: "Exact spiral squares with arbitrary smooth angular modulation"
+    statement: "Power-law envelopes with any positive C2 periodic modulation yield exact squares approaching the origin; nonconstant modulations allow any uniformly slowly changing envelope. Local nearby-scale graph coverage suffices without global factorization."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_adjacent_det}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_adjacent_pos}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_square_balance}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_box_faces}
+      - {file: SquarePeg/SpiralFourContactRank.lean, symbol: spiralRank_drift_signs}
+    python: []
+    tests: []
+    source: research/2026-12-06-spiral-four-contact-rank.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_multiscale_extraction_open
+    title: "Multiscale genuine angular graph coverage (open)"
+    statement: "Nested opposite-winding strips have not been shown to supply nearby-scale profiles with a stable rank square. Arbitrary strands need not be angular graphs; recurrence alone is insufficient."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-06-spiral-four-contact-rank.md
+    slide: ZeroSizeCollapseScene
