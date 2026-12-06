@@ -115,3 +115,4 @@ import SquarePeg.WindingCrosscutBarriers
 import SquarePeg.CompletionParityPockets
 import SquarePeg.ConformalAngularEnergy
 import SquarePeg.InterleavedWindingExtraction
+import SquarePeg.CompactCompletionDegree
