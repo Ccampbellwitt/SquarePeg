@@ -2453,7 +2453,7 @@ results:
     statement: "Paper-level area preservation for graph slope below sqrt(2)-1 with genuine contact containment; arbitrary proper strands have signed degree one, not positive multiplicity."
     status: conditional
     lean:
-      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_equal_jacobians}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: compact_completion_equal_jacobians}
       - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_jacobian_dot_det}
       - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_graph_jacobian}
       - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_graph_jacobian_positive}
