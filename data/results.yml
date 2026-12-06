@@ -2301,3 +2301,123 @@ results:
     tests: []
     source: research/2026-12-05-conformal-angular-energy.md
     slide: ZeroSizeCollapseScene
+
+  - id: interleaved_radial_reconstruction
+    title: "Radial reconstruction and selectable contact directions"
+    statement: "Exact radial contact identities and conditional proper-crosscut correction; two flexible vertices suffice to select independent normals. Porosity follows from uniform relative four-corner clearance."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: opposite_vertex_squared_balance}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: opposite_vertex_squared_difference}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: radial_fourth_balance}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: radial_reconstruction_discriminant}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: radial_balance_contact}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_spiral_signs
+    title: "Monotone spiral radial imbalance and scale-transfer margins"
+    statement: "Paper-level sign change for nonintegrable decreasing profiles and log-convex extraction; the general outward transfer requires a complete angular-window audit."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: spiral_transfer_positive}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: spiral_transfer_negative}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: spiral_offset_margin}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: spiral_decay_factor}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_recurrent_profiles
+    title: "Ordered turn recurrence and stable limiting squares"
+    statement: "Paper-level L1 recurrence from simple-spiral ordering, conditional uniform compactness, and stable transverse or selected singular squares. The oscillating-profile counterexample rules out universal narrow-annulus confinement."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: spiral_normalized_mean_gap}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: centered_radial_normal_det}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: centered_radial_similarity_det}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_narrow_neck
+    title: "Exact square extraction from narrow graph necks"
+    statement: "Conditional paper-level open-strand extraction using Rifford's quantitative theorem and cap exclusion; genuine graph hypotheses are required."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: narrow_neck_horizontal_bound}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: narrow_neck_cap_exclusion}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: narrow_neck_gap_contradiction}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_paired_bursts
+    title: "Uniform mean oscillation and paired area bursts"
+    statement: "Paper-level conjugate-Poisson VMO and opposing area bursts on conformal approximations; integrated winding gives opposite original-curve winding near a common center."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: area_burst_pair}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_opposite_burst}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_unit_jump
+    title: "Integer-sheet unit-jump crosscut theorem"
+    statement: "New paper-level topological law: ray-gap endpoints change lifted argument sheet by at most one; high winding gives many genuine unit-jump crosscuts of cubic width."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_sheet_unit_jump}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_sheet_nonzero_jump}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_sheet_span}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_sheet_cubic_width}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_nested_returns
+    title: "Nested winding-bearing pockets and radial-return alternative"
+    statement: "New paper-level common-center nested small loops; Matschke's annular theorem gives a three-exact-corner clearance bound or two genuine radial passages. Relatively wide gaps have a logarithmic count bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_short_gap_clearance}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_unit_jump_radial_escape}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_pocket_area_lower}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_paired_radial_return}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_escape_or_clearance}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_extraction_gap
+    title: "Radial return and square extraction (open)"
+    statement: "Nested loops may share boundary subarcs; neither the needed angular alignment nor a scale-uniform clearance estimate is proved. General conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: interleaved_disjoint_winding_strips
+    title: "Disjoint pairs of genuine opposite-winding strands"
+    statement: "New paper-level distinct-sheet selection and nested-pocket subtraction yields disjoint opposite-winding boundary strand pairs with two short caps and a finite inter-strand area budget. Extraction of a square from arbitrary twisted strips remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_opposite_increments}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_nonzero_increment}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_area_difference}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_area_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
