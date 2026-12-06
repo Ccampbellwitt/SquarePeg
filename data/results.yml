@@ -2738,3 +2738,40 @@ results:
     tests: []
     source: research/2026-12-06-exact-square-radius-coverage.md
     slide: ZeroSizeCollapseScene
+
+  - id: pocket_endpoint_charge
+    title: "Signed pocket forest via chord endpoint charge"
+    statement: "Paper-level endpoint-charge and weighted strip bounds remove branching and distinct-sheet requirements; Lean verifies scalar implications only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_turn_difference}
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_same_sign_count}
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_exception_budget}
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_integral_bound}
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_endpoint_bound}
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_tube_bound}
+    python: []
+    tests: []
+    source: research/2026-12-06-cubic-pocket-endpoint-charge.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_cubic_dini
+    title: "Cubic bottleneck and critical Dini sufficient criteria"
+    statement: "Paper-level criterion conditional on the integrated winding bridge of PR165: a bottleneck lower bound c s^p, p<3, or summable dyadic s^3/delta(s), implies square inscription. Endpoint-local refinement is also derived."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketEndpointCharge.lean, symbol: pocketCharge_bottleneck_term}
+    python: []
+    tests: []
+    source: research/2026-12-06-cubic-pocket-endpoint-charge.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_cubic_global_bridge
+    title: "Extreme endpoint-local bottleneck bridge (open)"
+    statement: "No proof that every Jordan curve satisfies the endpoint-local Dini condition or yields exact squares when it fails."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-06-cubic-pocket-endpoint-charge.md
+    slide: ZeroSizeCollapseScene
