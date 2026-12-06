@@ -2529,3 +2529,19 @@ results:
     tests: []
     source: research/2026-12-05-compact-completion-degree.md
     slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_opposite_dilation_exclusion
+    title: "Square-free separation of opposite dilation endpoint escapes"
+    statement: "A common point of Gamma and its two opposite quarter-angle dilated images about a boundary anchor gives an exact square. Fixed-side clearance quantifies separation for different nearby pocket anchors; shrinking-scale and rotational escape control remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_opposite_dilation_preimages}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_opposite_dilation_orthogonal}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_opposite_dilation_equal_sides}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_opposite_dilation_side_squared}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_dilation_inverse_error}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_escape_clearance_exclusion}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
