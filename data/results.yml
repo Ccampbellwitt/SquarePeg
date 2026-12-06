@@ -2407,3 +2407,17 @@ results:
     tests: []
     source: research/2026-12-05-interleaved-winding-extraction.md
     slide: ZeroSizeCollapseScene
+
+  - id: interleaved_disjoint_winding_strips
+    title: "Disjoint pairs of genuine opposite-winding strands"
+    statement: "New paper-level distinct-sheet selection and nested-pocket subtraction yields disjoint opposite-winding boundary strand pairs with two short caps and a finite inter-strand area budget. Extraction of a square from arbitrary twisted strips remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_opposite_increments}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_nonzero_increment}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_area_difference}
+      - {file: SquarePeg/InterleavedWindingExtraction.lean, symbol: winding_strip_area_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-interleaved-winding-extraction.md
+    slide: ZeroSizeCollapseScene
