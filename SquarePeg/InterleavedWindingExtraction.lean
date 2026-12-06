@@ -155,4 +155,23 @@ theorem winding_escape_or_clearance (gap clearance : ℝ) (confined : Prop)
   intro hc
   exact winding_short_gap_clearance gap clearance (h hc) hs
 
+
+theorem winding_strip_opposite_increments (a b sigma : ℤ) :
+    (b-a)+((a+sigma)-(b+sigma))=0 := by ring
+
+theorem winding_strip_nonzero_increment (a b : ℤ) (h : a ≠ b) :
+    1 ≤ |b-a| := by
+  have hp : 0 < |b-a| := abs_pos.mpr (sub_ne_zero.mpr (Ne.symm h))
+  omega
+
+theorem winding_strip_area_difference (outerArea innerArea stripArea : ℝ)
+    (h : stripArea = outerArea-innerArea) (hi : 0 ≤ innerArea) :
+    stripArea ≤ outerArea := by linarith
+
+theorem winding_strip_area_budget (n : ℕ) (areas : Fin n → ℝ)
+    (budget cost : ℝ) (h : ∀ j, cost ≤ areas j)
+    (ht : ∑ j, areas j ≤ budget) :
+    (n:ℝ)*cost ≤ budget :=
+  annular_disjoint_energy_budget n areas cost budget h ht
+
 end SquarePeg
