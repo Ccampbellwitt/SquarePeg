@@ -153,4 +153,27 @@ theorem completion_two_ray_contact_inverse (a b p0 p1 p2 : ℝ)
     (h : b = (1+a)*p0+p1-p2) :
     b-p1+p2 = (1+a)*p0 := by linarith
 
+
+theorem completion_opposite_dilation_preimages (x y : ℝ) :
+    ((x-y)/2)+((x+y)/2)=x ∧
+    ((x+y)/2)+((y-x)/2)=y := by
+  constructor <;> ring
+
+theorem completion_opposite_dilation_orthogonal (x y : ℝ) :
+    ((x-y)/2)*((x+y)/2)+((x+y)/2)*((y-x)/2)=0 := by ring
+
+theorem completion_opposite_dilation_equal_sides (x y : ℝ) :
+    ((x-y)/2)^2+((x+y)/2)^2 =
+      ((x+y)/2)^2+((y-x)/2)^2 := by ring
+
+theorem completion_opposite_dilation_side_squared (x y : ℝ) :
+    ((x-y)/2)^2+((x+y)/2)^2=(x^2+y^2)/2 := by ring
+
+theorem completion_dilation_inverse_error (x y : ℝ) :
+    ((x-y)/2)^2+((x+y)/2)^2=(x^2+y^2)/2 := by ring
+
+theorem completion_escape_clearance_exclusion (clearance error factor : ℝ)
+    (h : clearance ≤ error*factor) (hs : error*factor < clearance) :
+    False := by linarith
+
 end SquarePeg
