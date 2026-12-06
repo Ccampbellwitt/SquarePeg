@@ -2545,3 +2545,143 @@ results:
     tests: []
     source: research/2026-12-05-compact-completion-degree.md
     slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_escape_pair
+    title: "Rotational escape degree pairing"
+    statement: "Paired escape maps have opposite signed degrees on transposed admissible regions, including interior and exterior restrictions. Global cancellation and dilation propagation are not established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_rotation_pair}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_dilation_composition}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_occupancy
+    title: "Two-scale square-free occupancy restriction"
+    statement: "At most five of eight related radial positions can be occupied in a square-free clearance neighborhood; averaging yields a two-scale density inequality."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_two_scale_count}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_density_bound}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_radial_channel
+    title: "Annular channels and collective angular sheets"
+    statement: "Matschke annular theorem implies positive-clearance radial channels and sheet separation for confined networks. Short-gap winding alone need not force separation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_annular_margin}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_radial_packing}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_weighted_variation
+    title: "Clearance-weighted radial variation"
+    statement: "Conditional convergence of polar area when weighted squared-radius variation is finite; cubic threshold for monotone radius."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_block_inward}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_block_outward}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_weighted_block}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_phase_transfer
+    title: "Phase transfer for near-monotone radial spirals"
+    statement: "Paper-level Miranda transfer and iteration force squares on divergent-integral spirals with monotone squared radius or squared radius bounded by 1.03 times running minimum and bounded phase error."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_monotone_four_transfer}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_rebound_two_transfer}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_rebound_reconstruction_margin}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_rebound_radial_signs}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_reconstruction_norm_sum}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_reconstruction_norm_diff}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_profile_measurements
+    title: "Recurring profile measurement and concentration"
+    statement: "Paper-level independent measurement boxes for smooth noncircular and certain Lipschitz profiles; radial-circular and two-radial crossing extraction under compatible crossing and envelope conditions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_radial_circular_det}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_two_radial_square}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_cluster_caps
+    title: "Clustered crossing and transverse cap extraction"
+    statement: "Conditional three-crossing extraction with shallow transverse caps and two-strand gap reversal with genuine padding; connectedness does not force deep-cap propagation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_three_strand_square}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_return_corridor_faces}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_two_strand_identity}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_three_contact_collar}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_graph_flux
+    title: "Graph square-completion flux balance"
+    statement: "For small-slope graph pairs, area-preserving square completion produces a scalar flux; equality at two padded cuts forces a square. Fanning stacks disprove automatic global flux cancellation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_graph_transport}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_upper_graph_constant}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_flux_balance}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_affine_gap_drift}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_irregular_upper
+    title: "Flux recurrence for arbitrary proper upper strand"
+    statement: "New paper-level theorem: one Lipschitz lower graph and arbitrary bounded-height proper upper strand; disjointness implies strictly monotone flux. Thinning at both ends or finite strip area forces square."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_gap_bounds
+    title: "Quantitative flux-gap comparison"
+    statement: "New paper-level bounds H²/(2(1+k)²) <= flux <= H²/(2(1-2k-k²)); robust gap peaks or valleys force recurrent flux for small-slope graph pairs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_flux_lower_integrand}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_flux_upper_integrand}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_triangle_integral}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_flux_gap_comparison}
+      - {file: SquarePeg/FluxRecurrenceAudit.lean, symbol: fluxAudit_flux_factor_quarter}
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: flux_audit_global_bridge
+    title: "Nested-strip flux bridge (open)"
+    statement: "General winding obstruction has not been shown to yield genuine proper graph-like strands, thinning ends, or recurrent flux. No general proof of square peg conjecture."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-flux-recurrence-audit.md
+    slide: ZeroSizeCollapseScene
