@@ -117,3 +117,4 @@ import SquarePeg.ConformalAngularEnergy
 import SquarePeg.InterleavedWindingExtraction
 import SquarePeg.CompactCompletionDegree
 import SquarePeg.FluxRecurrenceAudit
+import SquarePeg.ExactSquareRadiusCoverage
