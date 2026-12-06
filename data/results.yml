@@ -2093,3 +2093,110 @@ results:
     tests: []
     source: research/2026-12-05-winding-crosscut-barriers.md
     slide: ZeroSizeCollapseScene
+
+  - id: completion_annular_clearance
+    title: "Annular winding and square-completion clearance"
+    statement: "Paper-level confined-winding multiplicity and radial-escape count using Matschke's annular theorem; curve-dependent clearance is positive at fixed scale but has no established polynomial bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_radial_packing}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_escape_count}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_local_correction
+    title: "Local square correction by independent corridors"
+    statement: "Conditional paper-level Miranda correction bound and singular-value estimate; Lean checks parameter margins. Directional degeneracy and curvature criteria require local regularity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_clearance_margin}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_half_margin}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_box_exists}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_singular_value_bound}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_curvature_integral_bound}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_velocity_inverse}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_relative_area
+    title: "Relative square sweeps and signed-area obstruction"
+    statement: "Conditional paper-level alternating area conservation and integer-area obstruction for simple interior fourth-vertex crosscuts. Global sweep existence and controlled completion winding are not automatic."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_area_bilinear_cancel}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_area_integer_obstruction}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_defect_inverse}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_config_degree
+    title: "Configuration-space degree and paired contacts"
+    statement: "Conditional paper-level equal-Jacobian area identity, secant winding, relabeling and degree continuation; no universal winding sign bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_relabel}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_fixed_q_inverse}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_equal_jacobians}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_collapsed_degree_det}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_parity_pair}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_collapse_types
+    title: "Collapse-order parity and winding invariants"
+    statement: "Conditional paper-level generic configuration continuation with regular basepoint and collapse-type endpoints; conserved integer arc winding and positive-scale order change. General continuation audit remains necessary."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_endpoint_type_parity}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_order_scale}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_winding_sum}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_angular_overshoot}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_nested_pockets
+    title: "Nested crosscut pockets and length budgets"
+    statement: "Paper-level signed crosscut-pocket decomposition, laminar nesting and bottleneck packing; disjoint-pocket area bound alone does not control nested multiplicity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_chord_packing}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_pocket_disk}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: completion_disjoint_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_quadratic_bottleneck
+    title: "Quadratic bottleneck criterion via integrated winding"
+    statement: "New paper-level sufficient theorem: delta_Gamma(r)>=c r² implies square inscription, with no tubular-dimension assumption. Charge each pocket area to its chord component length; Poisson transfer gives Liouville regularity. Lean verifies scalar and finite-sum estimates only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: pocket_quadratic_area}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: pocket_finite_sum_budget}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: pocket_winding_integral_budget}
+      - {file: SquarePeg/CompletionParityPockets.lean, symbol: pocket_bottleneck_ratio}
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_superquadratic_gap
+    title: "Superquadratic bottlenecks and arbitrary square extraction (open)"
+    statement: "Square-freeness would require liminf delta_Gamma(r)/r²=0; no square-extraction or uniform pocket-area decay theorem for arbitrary Jordan curves is established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-completion-parity-quadratic-pockets.md
+    slide: ZeroSizeCollapseScene
