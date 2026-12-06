@@ -103,3 +103,23 @@ For any pocket on a square-free Gamma, its affine boundary copies and chords hav
 We now have an endpoint-escape localization and a chain-length-independent total-degree monotonicity law away from one exceptional set. To close the conjecture one needs a bridge: force a restricted degree change along an actual complementary arc outside the exceptional set, or show opposite signed inside/outside contributions in zero-total-degree shells must connect through a fourth boundary contact. The absolute vanishing area of E_delta does not imply such an arc exists. The large winding obstruction from PR167 has not been shown to force any of these alternatives. No general proof or Lean formalization of these topological arguments is claimed.
 
 References: Tao, An integration approach to the Toeplitz square peg problem, https://arxiv.org/abs/1611.07441; Asano and Ike, The rectifiable rectangular peg problem, https://arxiv.org/abs/2412.21057; Liouville regular Jordan curves, https://arxiv.org/abs/2609.11598. Standard Brouwer degree, winding, Jordan separation and continuation are used in their usual finite-dimensional forms.
+
+
+## 12. NEW: opposite-dilation escape exclusion at fixed scale
+
+Let c be a point of the original curve Gamma. Let S_c(z)=c+(I-J)(z-c), T_c(z)=c+(I+J)(z-c) as in section 7. For p!=c on Gamma, define v=p-c and
+ A=c+(I+J)v/2=S_c^-1(p),
+ B=c+(I-J)v/2=T_c^-1(p).
+ Then A-c and B-c have equal positive lengths |v|/sqrt(2), are perpendicular, and sum to v. Thus (c,A,p,B) is an exact geometric square. In particular square-freeness implies
+ Gamma intersect S_c(Gamma) intersect T_c(Gamma) = {c}.
+ This is a restriction on two of the endpoint-escape images, not on arbitrary overlaps of the four affine copies.
+
+The statement is quantitative. Fix r>0 and p in Gamma with |p-c|>=r. Let e_S=dist(p,S_c(Gamma)), e_T=dist(p,T_c(Gamma)). Since S_c and T_c are similarities with dilation sqrt(2),
+ dist(A,Gamma)=e_S/sqrt(2), dist(B,Gamma)=e_T/sqrt(2).
+ Using the four-corner clearance nu_Gamma(s) defined as the infimum of the maximal vertex distance over all geometric squares of side >=s, this yields
+ max(e_S,e_T) >= sqrt(2) nu_Gamma(r/sqrt(2)).
+ Under square-freeness the right side is positive by compactness, uniformly for all choices c,p in Gamma separated by r.
+
+Now let all nested-pocket endpoints e_j,f_j lie within delta of c (itself in Gamma). If p belongs to S_fj(I_j), then e_S<=delta by the exact anchor translation error. If p also belongs to T_ek(I_k), then e_T<=delta, even for a different pocket k. Thus simultaneous events of these two types are impossible whenever delta<sqrt(2) nu_Gamma(r/sqrt(2)) and |p-c|>=r. More generally the maximum of the distances to any chosen moving S_f and T_e copies is at least sqrt(2) nu_Gamma(r/sqrt(2))-delta, by the triangle inequality for the translating image sets. Hence their closed neighborhoods of any common thickness below this margin are disjoint on Gamma at distance >=r from c. The same conclusion holds for a single sequence with endpoints tending to c. No smoothness or finite winding is assumed.
+
+On a compact complementary subarc staying at distance >=r from c, the two families of dilation-escape sets therefore admit disjoint relatively closed neighborhoods for sufficiently small delta. If a connected subarc meets both families it contains intervening points outside both neighborhoods (otherwise it would split into two disjoint nonempty relatively closed sets). This does not rule out rotational endpoint escapes through R_e or U_f, nor does it force a change of restricted degree. Also for shrinking winding pockets the relevant distance r may tend to zero and nu_Gamma(r/sqrt(2)) may decay faster than delta. The uniform fixed-scale exclusion is new but does not provide the missing scale comparison. The next objective is to pair this separation with the restricted-degree identities while controlling the rotational escapes and noncollapse.
