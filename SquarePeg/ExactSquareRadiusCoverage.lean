@@ -70,7 +70,7 @@ theorem radiusCoverage_box_bounds (a b c e E m n r : ℝ)
   rcases hm with ⟨hm1,hm2⟩
   rcases hn with ⟨hn1,hn2⟩
   rcases hr with ⟨hr1,hr2⟩
-  repeat' constructor <;> linarith
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
 
 theorem radiusCoverage_sqrt_margin (x r b : ℝ)
     (hx : x^2 ≤ 1/16) (hb : 4/5 ≤ b) :
