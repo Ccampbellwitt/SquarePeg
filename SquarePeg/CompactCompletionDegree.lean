@@ -6,7 +6,7 @@ namespace SquarePeg
 and common-anchor comparison. This file does not formalize Brouwer degree,
 Jordan separation, area formulas, or the Square Peg conjecture. -/
 
-theorem completion_equal_jacobians (ux uy vx vy : ℝ) :
+theorem compact_completion_equal_jacobians (ux uy vx vy : ℝ) :
     (ux+uy)*vx-(uy-ux)*(-vy) =
       uy*(vx+vy)-(-ux)*(vx-vy) := by ring
 
