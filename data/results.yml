@@ -2200,3 +2200,104 @@ results:
     tests: []
     source: research/2026-12-05-completion-parity-quadratic-pockets.md
     slide: ZeroSizeCollapseScene
+
+  - id: conformal_pocket_cancellation
+    title: "Reinforcing pocket cancellation and paired bounds"
+    statement: "Signed pocket cancellation is exact. The paired bound additionally requires localization and long-crosscut charging estimates; those remain to be independently audited."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: paired_indicator_cancel}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: reinforcing_sign_identity}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: paired_child_area_charge}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_area_normalization
+    title: "Conformal Green decomposition and signed boundary asymmetry"
+    statement: "Paper-level Green decomposition with corrected factor 1/4 and exact signed-Cauchy criterion for radial approximations; finite-energy remainder converges uniformly."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: conjugate_radial_factor}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_square_difference}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_narrow_returns
+    title: "Narrow return energy and exceptional logarithmic measure"
+    statement: "Paper-level corrected crosscut-energy estimate and concentration of severe boundary imbalance on narrow returns."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_reverse_triangle_bound}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_bounded_ratio}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_exceptional_narrow}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_exceptional_contribution}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: imbalance_log_measure}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_strip_area
+    title: "Strip area identity and wide passage elimination"
+    statement: "Paper-level strip area comparison with the conformal radial path and wide-passage signed-area bound."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: strip_cr_area_identity}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: strip_average_area_factor}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: strip_wide_pointwise}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: strip_wide_energy_bound}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: strip_angular_variation_bound}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_annular_clearance
+    title: "Annular extraction from repeated confined turns"
+    statement: "Paper-level theorem: blocks of confined turns force a fat middle point at fixed positive four-corner clearance; annulus theorem used with winding-generator hypothesis and polygonal cycle reduction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_clearance_chord}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_radial_pair_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_annular_energy
+    title: "Fat-point energy and angular oscillation count"
+    statement: "Paper-level Koebe/Schwarz and disjoint energy-disk proof yields a scale-dependent bound on confined angular oscillation and uniform bound under linear clearance."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_derivative_energy_cost}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_disjoint_energy_budget}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_energy_count}
+      - {file: SquarePeg/ConformalAngularEnergy.lean, symbol: annular_block_count}
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_radial_variation
+    title: "Conditional radial-variation square criterion"
+    statement: "Linear relative four-corner clearance under square-freeness together with vanishing squared-radial variation implies Liouville regularity and contradiction. Neither hypothesis is established for arbitrary Jordan curves."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: conformal_angular_extraction_gap
+    title: "Noncollapse and radial oscillation (open)"
+    statement: "The general square peg conjecture remains open: no positive scale-relative clearance bound or general radial variation control has been proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-conformal-angular-energy.md
+    slide: ZeroSizeCollapseScene

@@ -113,3 +113,4 @@ import SquarePeg.AngularConcentration
 import SquarePeg.CompletedMonotoneAction
 import SquarePeg.WindingCrosscutBarriers
 import SquarePeg.CompletionParityPockets
+import SquarePeg.ConformalAngularEnergy
