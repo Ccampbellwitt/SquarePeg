@@ -2421,3 +2421,111 @@ results:
     tests: []
     source: research/2026-12-05-interleaved-winding-extraction.md
     slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_radial_transfer
+    title: "Radial transfer and local fourth-contact geometry"
+    statement: "Audited conditional four-parameter radial transfer and two-ray square identities; arbitrary winding does not guarantee the needed bands or thin corridors."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_transfer_sum_signs}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_two_ray_square_side}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_two_ray_perpendicular}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_two_ray_fourth_angle}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_two_ray_contact_inverse}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_continuum_area
+    title: "Three-contact continuation and disjoint tube budget"
+    statement: "Conditional connected three-contact continuum and positive-scale area estimate. Placement in distinct nested strips and fixed-scale noncollapse remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_area_tube_budget}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_nonlinear_shear
+    title: "Nonlinear shear and signed completion area"
+    statement: "Paper-level area preservation for graph slope below sqrt(2)-1 with genuine contact containment; arbitrary proper strands have signed degree one, not positive multiplicity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_equal_jacobians}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_jacobian_dot_det}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_graph_jacobian}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_graph_jacobian_positive}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_graph_horizontal_drift}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_shear_error_squared}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_endpoint_cones
+    title: "Restricted degree and endpoint cone collapse"
+    statement: "Paper-level conditional degree contradiction for explicit endpoint cones; artificial contacts excluded by containment and cap inequalities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_cone_collapse}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_cone_quantitative}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_cone_left_cap}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_cone_right_cap}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_pocket_formula
+    title: "Exact winding-degree identities for compact arcs"
+    statement: "Paper-level compact parameter triangle formula using two endpoint-anchored similarities, with explicit triangle correction and signed integral balance."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_triangle_phi_boundary}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_degree_integral_balance}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_degree_integral_value}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_escape
+    title: "Endpoint escape classification"
+    statement: "Paper-level restricted-degree changes require a fourth-boundary contact or endpoint-anchored triple with fourth vertex in the restricted region; the two endpoint distance ratios are reciprocal."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_endpoint_outward_squared}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_endpoint_inward_squared}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_frozen_anchors
+    title: "Common-anchor nested degree monotonicity"
+    statement: "New paper-level simultaneous frozen-anchor comparison outside a single exceptional set; at most two nested shell total degrees can be nonzero at a common admissible complementary point."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_anchor_rotation_error}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_anchor_negative_rotation_error}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_anchor_dilation_error}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_frozen_degree_monotone}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_frozen_degree_two_bound}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_frozen_degree_shell_bound}
+      - {file: SquarePeg/CompactCompletionDegree.lean, symbol: completion_degree_cancellation}
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: compact_degree_bridge_open
+    title: "Restricted degree cancellation and exceptional-set bridge (open)"
+    statement: "Absolute planar area of the common exceptional set tends to zero, but need boundary-parameter control and a mechanism forcing inside/exterior degree imbalance or connecting opposite contributions. No general square proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-05-compact-completion-degree.md
+    slide: ZeroSizeCollapseScene
