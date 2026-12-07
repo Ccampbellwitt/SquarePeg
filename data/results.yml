@@ -2963,3 +2963,65 @@ results:
     tests: []
     source: research/2026-12-07-endpoint-annular-access.md
     slide: ZeroSizeCollapseScene
+
+  - id: pocket_budget_area
+    title: "Area-sensitive pocket winding"
+    statement: "Conditional on PR171, actual root areas give the winding error 4 Phi(s) s^3/delta(s), and the root sum of A^(3/2)."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_area_weight}
+    python: []
+    tests: []
+    source: research/2026-12-07-area-variation-pocket-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_budget_shared_variation
+    title: "Shared-chain variation and hybrid area budget"
+    statement: "Paper-level packing and disjoint parameter intervals along a single full chain give a shared p-variation budget. Maximal-root variation allocation and Holder give a hybrid error s^2[Phi V/delta^p]^(1/(p+1)); all-scale allocation across distinct branches is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_radial_step}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_endpoint_sum}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_shared_two_scales}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_shape_hybrid}
+    python: []
+    tests: []
+    source: research/2026-12-07-area-variation-pocket-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_budget_radial_contacts
+    title: "Radial winding and monotone-phase anticoncentration"
+    statement: "Paper-level exact radial winding identity and monotone-phase anticoncentration via three angular contact equations; reflection compositions require genuine padded bands."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_reflected_radius}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_opposite_faces}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_anticoncentration}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_reflection_composition}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_translation_width}
+    python: []
+    tests: []
+    source: research/2026-12-07-area-variation-pocket-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_budget_transport
+    title: "Quantitative pocket area exchange"
+    statement: "Conditional on an admissible square-completion map, exchanged area E>=S^2/(4DL); stable contact degree requires a valid inverse chart and boundary separation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_area_exchange}
+      - {file: SquarePeg/AreaVariationPocketBudget.lean, symbol: pocketBudget_exchange_positive}
+    python: []
+    tests: []
+    source: research/2026-12-07-area-variation-pocket-budget.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_budget_extraction_open
+    title: "Unrestricted variation and contact extraction (open)"
+    statement: "No unconditional finite variation, monotone radial geometry, collar extraction or vanishing dyadic winding tails are established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-area-variation-pocket-budget.md
+    slide: ZeroSizeCollapseScene
