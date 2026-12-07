@@ -2913,3 +2913,53 @@ results:
     tests: []
     source: research/2026-12-07-two-center-contact-wall.md
     slide: ZeroSizeCollapseScene
+
+  - id: endpoint_access_scale_selection
+    title: "Comparable-scale endpoint-charge extraction"
+    statement: "Paper-level consequence of PR165 and PR171: square-freeness forces disjoint opposite-winding strands at one chord endpoint, with angular advance at least c/(Ds); one entire strand stays outside radius delta(s/2)."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_scale_selection}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_scale_growth}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_charge_pair}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_charge_join}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_split_charge}
+    python: []
+    tests: []
+    source: research/2026-12-07-endpoint-annular-access.md
+    slide: ZeroSizeCollapseScene
+
+  - id: endpoint_access_translated_wall
+    title: "Annular access and translated-wall winding occupancy"
+    statement: "Paper-level lifted-strip crossing bounds use actual annular access and the linear packing capacity of artificial radial extensions. No monotone radial graph or finite variation is assumed."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_wall_count}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_linear_caps}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_wall_concentration}
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_scale_local_cost}
+    python: []
+    tests: []
+    source: research/2026-12-07-endpoint-annular-access.md
+    slide: ZeroSizeCollapseScene
+
+  - id: endpoint_access_dini
+    title: "Dyadic annular-access sufficient criterion"
+    statement: "Conditional on earlier integrated-winding and endpoint-charge results, summable dyadic s^2 F(s) tails suffice. Uniform logarithmic annular access permits bottleneck lower bounds c exp(-C/s^p) for any p<2."
+    status: conditional
+    lean:
+      - {file: SquarePeg/EndpointAnnularAccess.lean, symbol: endpointAccess_weighted_radial_threshold}
+    python: []
+    tests: []
+    source: research/2026-12-07-endpoint-annular-access.md
+    slide: ZeroSizeCollapseScene
+
+  - id: endpoint_access_general_open
+    title: "Uncontrolled annular winding (open)"
+    statement: "Neither an unconditional bound on annular access costs nor exact-square extraction from their failure has been established. Shared pocket boundaries cannot stand in for independent genuine paths."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-endpoint-annular-access.md
+    slide: ZeroSizeCollapseScene
