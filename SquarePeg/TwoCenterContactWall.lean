@@ -6,7 +6,7 @@ namespace SquarePeg
 reconstruction and radial-wall packing. The contact degree, crossing
 topology and extraction hypotheses are paper-level, not formalized. -/
 
-def twoCenterDet (e : ℝ) : ℝ :=
+noncomputable def twoCenterDet (e : ℝ) : ℝ :=
   (-e/2)*((-e)*(1-3*e/2)-(1-e/2)*(1-2*e)) -
   (1-e)*((1-e/2)*(1-3*e/2)-(1-e/2)*(1-e)) +
   (1-e)*((1-e/2)*(1-2*e)-(-e)*(1-e))
