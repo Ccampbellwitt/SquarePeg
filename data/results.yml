@@ -2814,3 +2814,52 @@ results:
     tests: []
     source: research/2026-12-06-spiral-four-contact-rank.md
     slide: ZeroSizeCollapseScene
+
+  - id: pocket_transport_graph_localization
+    title: "Genuine one-cap graph contacts and linear area bound"
+    statement: "Paper-level small-slope graph theorem: square-free pockets meeting at a genuine tip have width <=10w/sqrt(7) and area <=10Dw/sqrt(7). Straight base and arbitrary continuous upper graph give area <=3Dw."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_tip_contact}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_entrance_contact}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_width_squared}
+    python: []
+    tests: []
+    source: research/2026-12-07-pocket-transport-recursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_transport_escape_orbits
+    title: "Escape crosscuts and weighted orbit decomposition"
+    statement: "Paper-level straight-base theorem: escape region covered by child pockets of total cap length <=(1+sqrt(2))w; A^2<=4D^2 sum of child areas. Exact orbit decomposition preserves height."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_shear_inverse}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_orbit_weight}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_area_density}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_quadratic_cap}
+    python: []
+    tests: []
+    source: research/2026-12-07-pocket-transport-recursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_transport_diagonal_cone
+    title: "Diagonal cap cone obstruction"
+    statement: "New paper-level height transfer: under the child cone condition v<=2w+k|u|, k<=1/4, the parent has area <=8Dw/3. Fat square-free parents force a genuine cap-parallel excursion."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_cone_height}
+      - {file: SquarePeg/PocketTransportRecursion.lean, symbol: pocketRecursion_parallel_overshoot}
+    python: []
+    tests: []
+    source: research/2026-12-07-pocket-transport-recursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: pocket_transport_general_bridge
+    title: "Arbitrary child excursion obstruction (open)"
+    statement: "Neither a straight base, a quadratic child cap-area bound, nor the diagonal cone condition is derived for general Jordan winding pockets. No general proof."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-pocket-transport-recursion.md
+    slide: ZeroSizeCollapseScene
