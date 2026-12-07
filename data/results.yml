@@ -2863,3 +2863,53 @@ results:
     tests: []
     source: research/2026-12-07-pocket-transport-recursion.md
     slide: ZeroSizeCollapseScene
+
+  - id: two_center_contact_rank
+    title: "Two-center radial contact rank and exact transfer"
+    statement: "Paper-level four-corridor theorem: det M=1-3e/2 for three first-center contacts; the fourth multiplies it by its nonzero scale-direction normal component. Relative accuracy w=o(d) suffices with compatible padding and noncollinearity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_det}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_det_lower}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_four_det}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_reference_square}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_scale_contact}
+    python: []
+    tests: []
+    source: research/2026-12-07-two-center-contact-wall.md
+    slide: ZeroSizeCollapseScene
+
+  - id: two_center_one_sided_transfer
+    title: "One-sided angular padding and radial balance"
+    statement: "Paper-level transfer of three radial contacts and an irregular fourth angular passage with one-sided radial padding. Selected scalar radial-balance and band-growth estimates are audited; the full propagation and extraction remain conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_radial_inner_margin}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_radial_outer_margin}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_balance}
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_band_error_ratio}
+    python: []
+    tests: []
+    source: research/2026-12-07-two-center-contact-wall.md
+    slide: ZeroSizeCollapseScene
+
+  - id: two_center_radial_wall
+    title: "Genuine radial wall and bypass bottleneck bound"
+    statement: "Paper-level topological obstruction: a radial wall can meet at most one of disjoint angular traversals of the same Jordan curve. Padded bypass witnesses yield delta(A/2)<=2(t+2R omega)/(sqrt(M)-1), under stated parameter separation."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoCenterContactWall.lean, symbol: twoCenter_wall_box_bound}
+    python: []
+    tests: []
+    source: research/2026-12-07-two-center-contact-wall.md
+    slide: ZeroSizeCollapseScene
+
+  - id: two_center_global_extraction_open
+    title: "Compatible endpoint-charge contact corridors (open)"
+    statement: "Endpoint winding charge does not establish radial corridors or o(d) accuracy. Relabeling one corridor by a different center does not generally improve accuracy. Dense transverse genuine corridors in an overlapping open region are incompatible with injectivity. General extraction is open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-two-center-contact-wall.md
+    slide: ZeroSizeCollapseScene
