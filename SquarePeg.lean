@@ -128,3 +128,4 @@ import SquarePeg.RadialProfileCompatibility
 import SquarePeg.LogarithmicOrientationStability
 import SquarePeg.AffineWeakRigidity
 import SquarePeg.GenuineBaseExcursion
+import SquarePeg.PairedPocketContinuation
