@@ -3215,3 +3215,41 @@ results:
     tests: []
     source: research/2026-12-08-exact-phase-defect.md
     slide: ZeroSizeCollapseScene
+
+  - id: direct_completion_degree_transfer
+    title: "Quantitative graph-free completion degree transfer"
+    statement: "For uniformly close Jordan parametrizations, signed distance differs by at most the parametrization error e. The two square-completion residuals differ by at most (2+sqrt(2))e. A robust nonzero boundary winding on an off-diagonal pair disk gives an exact nondegenerate square on the original curve. Degree may vanish even when squares exist."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionDegree_error_budget}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionDegree_noncollapse}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionDegree_sign_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-08-direct-completion-degree-gap-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_gate_and_micro_audit
+    title: "Finite-width gate and microscopic cap audit"
+    statement: "Exact square equations and strict face signs force genuine four-gate contacts; graph sign transfer requires genuine padded contacts; microscopic cap forcing requires phase errors much smaller than the squared gap divided by squared winding frequency."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionGate_square_equations}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionGate_three_error}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionGate_side_bound}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionDegree_lipschitz_margin}
+      - {file: SquarePeg/DirectCompletionDegree.lean, symbol: completionDegree_microscopic_sign}
+    python: []
+    tests: []
+    source: research/2026-12-08-direct-completion-degree-gap-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: direct_completion_universal_gap
+    title: "Fixed-curve noncollapse and universal extraction (open)"
+    statement: "High winding alone gives neither a macroscopic square nor exact graph subarcs. For every fixed arbitrary Jordan curve, one must still force simultaneous completion residual zero away from the diagonal, or prove an applicable regularity criterion."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-08-direct-completion-degree-gap-audit.md
+    slide: ZeroSizeCollapseScene
