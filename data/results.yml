@@ -3093,3 +3093,50 @@ results:
     tests: []
     source: research/2026-12-07-affine-weak-rigidity.md
     slide: ZeroSizeCollapseScene
+
+  - id: excursion_winding_budgets
+    title: "Critical and anisotropic excursion winding budgets"
+    statement: "Paper-level winding integrals bounded by quadratic variation, mixed coordinate oscillations or triangle area budgets; finite budgets imply uniformly vanishing local winding via disjoint interval packing. Square existence uses earlier analytical transfer."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-genuine-base-excursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: genuine_base_shear
+    title: "Robust shear contact and genuine base extraction"
+    statement: "Conditional square forcing for arbitrary upper excursions with two padded near-horizontal genuine contact paths. Dense line contacts yield those paths via inverse continuity, subject to curve-dependent degree tolerances."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_shear_error_x}
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_shear_error_y}
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_shear_error_sq}
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_signed_distance_error}
+    python: []
+    tests: []
+    source: research/2026-12-07-genuine-base-excursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: aligned_cap_square
+    title: "Exact square on aligned concentric caps"
+    statement: "A thin annular double spiral defeats unconditional base extraction from winding and Jordan separation, but its aligned genuine circular caps contain a nondegenerate square of side between the radial gap and twice that gap."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_cap_radius_balance}
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_cap_lower_sign}
+      - {file: SquarePeg/GenuineBaseExcursion.lean, symbol: excursion_cap_upper_sign}
+    python: []
+    tests: []
+    source: research/2026-12-07-genuine-base-excursion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: unrestricted_genuine_base_open
+    title: "Unrestricted genuine contact extraction (open)"
+    statement: "Nested two-sided compactness and winding concentration do not guarantee stable square contacts or the padded base paths needed for the shear theorem. The general conjecture remains unproved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-genuine-base-excursion.md
+    slide: ZeroSizeCollapseScene
