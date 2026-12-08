@@ -3177,3 +3177,41 @@ results:
     tests: []
     source: research/2026-12-08-paired-pocket-continuation-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: exact_phase_defect
+    title: "Exact phase defect and radial balance"
+    statement: "Alternating complex product imaginary numerator equals the product of opposite squared-radius differences divided by four. The exact sine formula controls near-equal radial increments without Taylor cancellation loss."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_imag_product}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_radius_product}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_increment_product}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_radius_balance}
+    python: []
+    tests: []
+    source: research/2026-12-08-exact-phase-defect.md
+    slide: ZeroSizeCollapseScene
+
+  - id: equal_lattice_narrow_gap
+    title: "Equal-lattice narrow-gap contact forcing"
+    statement: "Conditional exact square forcing on two genuine affine-phase radial passages with phase gap delta tending to zero, errors o(delta), and k^3 delta tending to infinity; equal lattice increments treat the narrow-gap regime by contraction and degree."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_equal_lattice}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_difference_factor}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_contact_cancel}
+      - {file: SquarePeg/ExactPhaseDefect.lean, symbol: exactPhase_margin}
+    python: []
+    tests: []
+    source: research/2026-12-08-exact-phase-defect.md
+    slide: ZeroSizeCollapseScene
+
+  - id: terminal_phase_extraction_open
+    title: "Unrestricted terminal phase extraction (open)"
+    statement: "Winding and paired pockets do not yet imply affine-phase extraction, controlled genuine terminal passages, or a phase gap exceeding the cubic winding-resolution threshold. Radial escape count alone cannot control winding."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-08-exact-phase-defect.md
+    slide: ZeroSizeCollapseScene
