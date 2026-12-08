@@ -126,3 +126,4 @@ import SquarePeg.EndpointAnnularAccess
 import SquarePeg.AreaVariationPocketBudget
 import SquarePeg.RadialProfileCompatibility
 import SquarePeg.LogarithmicOrientationStability
+import SquarePeg.AffineWeakRigidity
