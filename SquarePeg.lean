@@ -129,3 +129,4 @@ import SquarePeg.LogarithmicOrientationStability
 import SquarePeg.AffineWeakRigidity
 import SquarePeg.GenuineBaseExcursion
 import SquarePeg.PairedPocketContinuation
+import SquarePeg.ExactPhaseDefect
