@@ -3140,3 +3140,40 @@ results:
     tests: []
     source: research/2026-12-07-genuine-base-excursion.md
     slide: ZeroSizeCollapseScene
+
+  - id: paired_pocket_continuation_audit
+    title: "Paired-pocket continuation and clearance"
+    statement: "Paper-level winding coexistence and relative crosscut count; localized chord diameter and opposite-sign completion clearance bounds. Large-square parity and inter-color pairing are conditional, not automatic."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_chord_bound}
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_signed_clearance}
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_half_chord}
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_odd_split}
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_radial_bound}
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_bad_budget}
+    python: []
+    tests: []
+    source: research/2026-12-08-paired-pocket-continuation-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: dyadic_radial_displacement_energy
+    title: "Dyadic radial displacement-energy criterion"
+    statement: "Uniform square-summability of dyadic radial displacement gives uniform signed-area convergence by bounded-overlap conformal energy and Cauchy-Schwarz. Square existence uses the Liouville regularity theorem; Lean checks scalar energy comparison."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PairedPocketContinuation.lean, symbol: pairedPocket_energy_bound}
+    python: []
+    tests: []
+    source: research/2026-12-08-paired-pocket-continuation-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: paired_pocket_global_open
+    title: "Unrestricted paired-pocket forcing (open)"
+    statement: "Neither odd macroscopic endpoint square parity nor a relative completion-clearance bound is established for arbitrary paired pockets. The general conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-08-paired-pocket-continuation-audit.md
+    slide: ZeroSizeCollapseScene
