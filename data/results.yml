@@ -3040,3 +3040,29 @@ results:
     tests: []
     source: research/2026-12-07-radial-profile-compatibility.md
     slide: ZeroSizeCollapseScene
+ 
+  - id: logarithmic_orientation_stability
+    title: "Endpoint-only logarithmic orientation stability"
+    statement: "Conditional paper-level square existence using both orientations, irrational winding adjustment and endpoint microscopic increments. Locally uniformly BV normalized log slopes suffice without a macroscopic convergence rate; Lean audits scalar margins and linearized correction only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_span}
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_weighted_correction}
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_center_product}
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_radial_increment}
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_face_margin}
+      - {file: SquarePeg/LogarithmicOrientationStability.lean, symbol: logOrientation_secant_squeeze}
+    python: []
+    tests: []
+    source: research/2026-12-07-logarithmic-orientation-stability.md
+    slide: ZeroSizeCollapseScene
+
+  - id: logarithmic_unrestricted_stability_open
+    title: "Unrestricted microscopic angular oscillation (open)"
+    statement: "Macroscopic logarithmic convergence alone does not ensure microscopic increment control. General square forcing and extraction from arbitrary Jordan curves are open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-07-logarithmic-orientation-stability.md
+    slide: ZeroSizeCollapseScene
