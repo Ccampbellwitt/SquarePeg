@@ -3066,3 +3066,30 @@ results:
     tests: []
     source: research/2026-12-07-logarithmic-orientation-stability.md
     slide: ZeroSizeCollapseScene
+
+  - id: affine_weak_rigidity
+    title: "Weak-limit affine rigidity and interior contraction"
+    statement: "Paper-level averaged square-contact argument excludes non-affine weak limits and interior weak-zero spikes at scales exceeding the winding lattice. Monotone padded radial inverse profiles are required. Interior affine approximation improves relative to the outer error; boundary concentration and general extraction remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_mixed_affine}
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_mixed_quadratic}
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_quadratic_secants}
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_positive_persistence}
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_negative_persistence}
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_center_margin}
+    python: []
+    tests: []
+    source: research/2026-12-07-affine-weak-rigidity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: affine_connector_contact_cancel
+    title: "Affine connector phase barrier"
+    statement: "Conditional localized square construction from a genuine phase-confined passage and a padded connector; radial backtracking is allowed. Lean checks the exact residual cancellation, not the degree theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AffineWeakRigidity.lean, symbol: affineWeak_contact_cancel}
+    python: []
+    tests: []
+    source: research/2026-12-07-affine-weak-rigidity.md
+    slide: ZeroSizeCollapseScene
