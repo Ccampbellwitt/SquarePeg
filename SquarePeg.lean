@@ -124,3 +124,4 @@ import SquarePeg.PocketTransportRecursion
 import SquarePeg.TwoCenterContactWall
 import SquarePeg.EndpointAnnularAccess
 import SquarePeg.AreaVariationPocketBudget
+import SquarePeg.RadialProfileCompatibility

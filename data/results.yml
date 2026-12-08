@@ -3025,3 +3025,18 @@ results:
     tests: []
     source: research/2026-12-07-area-variation-pocket-budget.md
     slide: ZeroSizeCollapseScene
+
+  - id: radial_profile_compatibility
+    title: "Conditional radial profile compatibility"
+    statement: "Conditional tubular charge, reflection support propagation, midpoint preservation and subcritical winding growth; geometric extraction and sign invariance remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RadialProfileCompatibility.lean, symbol: radialProfile_adjacent_integrand}
+      - {file: SquarePeg/RadialProfileCompatibility.lean, symbol: radialProfile_weighted_contraction}
+      - {file: SquarePeg/RadialProfileCompatibility.lean, symbol: radialProfile_midpoint}
+      - {file: SquarePeg/RadialProfileCompatibility.lean, symbol: radialProfile_reflection_gap}
+      - {file: SquarePeg/RadialProfileCompatibility.lean, symbol: radialProfile_center_error}
+    python: []
+    tests: []
+    source: research/2026-12-07-radial-profile-compatibility.md
+    slide: ZeroSizeCollapseScene
