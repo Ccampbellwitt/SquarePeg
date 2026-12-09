@@ -135,3 +135,4 @@ import SquarePeg.ParabolicAngularCritical
 import SquarePeg.ExactCompletionPropagation
 import SquarePeg.SpiralOuterCap
 import SquarePeg.SpiralCompletionLocus
+import SquarePeg.AnnularWeightedTransfer
