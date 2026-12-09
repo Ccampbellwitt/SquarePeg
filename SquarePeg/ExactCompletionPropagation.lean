@@ -68,4 +68,31 @@ theorem completionPropagation_model_edges (h : ℝ) (h0 : 0<h) (h1 : h<1) :
   have H := completionPropagation_model_order h h0 h1
   exact ⟨⟨h0,H.2.2.1⟩,⟨H.2.2.1,h0⟩⟩
 
+/-- Abstract relation on endpoint representatives in the cut circle. -/
+def completionPropagation_modelRelation (x y : ℝ × ℝ) : Prop :=
+  ∃ h : ℝ, 0<h ∧ h<1 ∧
+    ((x=(0,h) ∧ y=(completionPropagation_modelD h,completionPropagation_modelC h)) ∨
+     (x=(completionPropagation_modelC h,completionPropagation_modelD h) ∧ y=(h,0)))
+
+theorem completionPropagation_model_source (h : ℝ) (h0 : 0<h) (h1 : h<1) :
+    completionPropagation_modelRelation (0,h)
+      (completionPropagation_modelD h,completionPropagation_modelC h) := by
+  exact ⟨h,h0,h1,Or.inl ⟨rfl,rfl⟩⟩
+
+theorem completionPropagation_model_oriented (x y : ℝ × ℝ)
+    (H : completionPropagation_modelRelation x y) :
+    x.1<x.2 ∧ y.2<y.1 := by
+  obtain ⟨h,h0,h1,hh⟩ := H
+  have hc := (completionPropagation_model_order h h0 h1).2.2.1
+  rcases hh with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact ⟨h0,hc⟩
+  · exact ⟨hc,h0⟩
+
+theorem completionPropagation_model_no_two_steps (x y z : ℝ × ℝ)
+    (hxy : completionPropagation_modelRelation x y)
+    (hyz : completionPropagation_modelRelation y z) : False := by
+  exact completionPropagation_no_composition x y z
+    (completionPropagation_model_oriented x y hxy)
+    (completionPropagation_model_oriented y z hyz)
+
 end SquarePeg
