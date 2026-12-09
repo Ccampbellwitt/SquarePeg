@@ -3412,3 +3412,51 @@ results:
     tests: []
     source: research/2026-12-09-spiral-completion-locus-winding-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: annular_multiscale_turn_cost
+    title: "Annular winding clearance and multiscale radial cost"
+    statement: "Using Matschke's annulus theorem and its nonzero-winding extension, square-freeness forces radial variation on each full angular turn at least min(R^2/4,4 delta(R/sqrt(2))^2), where delta is the fixed-curve completion clearance. Fixed-scale radial packing and escape estimates follow; a uniform relative clearance bound remains unproved."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_escape_cost}
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_clearance_cost}
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_cost_dichotomy}
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_relative_cost}
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_clearance_packing}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-multiscale-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_linear_contact_degree
+    title: "Exact linear contact equations and continuous four-arc forcing"
+    statement: "Cardinal local coordinates give exact midpoint and rotated-diagonal equations. Under explicit radial bracketing and tangential endpoint inequalities, Poincare-Miranda forces a noncollapsing square on four continuous arcs; arbitrary curve extraction is not proved."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_linear_contacts}
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_diagonal_bound}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-multiscale-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_crosscut_winding_field_transfer
+    title: "Boundary winding-field transfer by short crosscut trimming"
+    statement: "For collapsing interior hyperbolic geodesic segments with nonvanishing chord-closed signed area and endpoints approaching the boundary, Gehring-Hayman permits short trimming to a genuine crosscut. Closing the short boundary subarc and the crosscut by the same chord gives winding fields differing by at most one off the curves. The integrated upper boundary winding envelope stays nonzero even if the boundary has positive planar measure."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularMultiscaleTransfer.lean, symbol: annularTurn_index_transfer}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-multiscale-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_multicenter_clearance_open
+    title: "Multicenter winding cost and clearance collapse (open)"
+    statement: "An integrated boundary winding defect does not yet imply a protected single-center weighted turn sum or a uniform relative clearance. A multi-center estimate on disjoint boundary intervals or an alternative noncollapse argument remains necessary."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-multiscale-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
