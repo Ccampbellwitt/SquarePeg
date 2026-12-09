@@ -133,3 +133,4 @@ import SquarePeg.ExactPhaseDefect
 import SquarePeg.DirectCompletionDegree
 import SquarePeg.ParabolicAngularCritical
 import SquarePeg.ExactCompletionPropagation
+import SquarePeg.SpiralOuterCap

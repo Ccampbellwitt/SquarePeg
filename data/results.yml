@@ -3334,3 +3334,44 @@ results:
     tests: []
     source: research/2026-12-09-exact-completion-propagation-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: spiral_two_arm_local_obstruction
+    title: "Two-arm logarithmic spiral obstruction"
+    statement: "For each fixed number of turns, two logarithmic spiral arcs with relative phase offset pi/3 have no inscribed square at sufficiently small positive pitch. The scaled family can retain nonzero signed cap area while collapsing. This is a local model, not a square-free Jordan curve or a spectral-selection example."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_phase_lattice_gap}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_radius_alternation}
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-outer-cap-square.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_radial_outer_connector_square
+    title: "Exact square on a radial outer spiral connector"
+    statement: "For two logarithmic spiral arms with fixed phase offset c in (0,2pi), sufficiently small positive pitch p, and a genuine radial outer connector, an implicit-function construction yields a square with three vertices on the arms and one strictly on the connector. The connector margin is c^2 p^3+O(p^4). The same conclusion holds for any continuous connector joining the endpoints within the normalized strip |y| <= c^2 p^2/(4(1+c)). The Lean certificates cover algebra, not the analytic implicit-function proof."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_perpendicular}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_equal_sides}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_contacts}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_vertical_positive}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_cubic_coefficient}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_margin}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_strip_coefficient}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_shifted_coefficient}
+      - {file: SquarePeg/SpiralOuterCap.lean, symbol: spiralCap_shifted_contacts}
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-outer-cap-square.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_general_connector_forcing_open
+    title: "Arbitrary winding reversal and connector forcing (open)"
+    statement: "A fixed arbitrary Jordan curve need not supply analytic spiral graph charts or radial connectors. Extracting genuine contact configurations, or a degree argument that survives arbitrary winding reversals with noncollapse, remains unproved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-outer-cap-square.md
+    slide: ZeroSizeCollapseScene
