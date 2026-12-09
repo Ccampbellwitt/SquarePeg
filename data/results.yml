@@ -3375,3 +3375,40 @@ results:
     tests: []
     source: research/2026-12-09-spiral-outer-cap-square.md
     slide: ZeroSizeCollapseScene
+
+  - id: spiral_exact_completion_locus
+    title: "Exact logarithmic square-completion locus"
+    statement: "The radial-cap square of PR 186 propagates by complex similarities along the finite logarithmic arms. If the connector admits a lifted backward angle entirely in the protected translated-contact window, its phase brackets the exact completion spiral and an exact square follows. Arbitrary radial excursions within that angular window are allowed."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_quarter_turn}
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_scale_norm}
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_positive_side}
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_parameter_window}
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_phase_bracket}
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-completion-locus-winding-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_winding_nested_metric_audit
+    title: "Signed crossing and nested winding metric audit"
+    statement: "Under the stated conformal and crosscut hypotheses, large signed area forces signed crossing imbalance and opposite boundary angular excursions. Radial packing is constrained by the fixed curve's bounded-turning modulus; nested order alone gives no uniform affine phase estimate. Lean covers scalar inequalities only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_gap_noncollapse}
+      - {file: SquarePeg/SpiralCompletionLocus.lean, symbol: spiralLocus_imbalance_budget}
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-completion-locus-winding-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spiral_completion_angular_escape_open
+    title: "General square-completion separator and angular escape (open)"
+    statement: "Extracting an exact completion separator on arbitrary opposing winding boundary strands and excluding escape by their connector remain open. Neither a common scale nor nested order guarantees the quantitative logarithmic phase or connector hypotheses."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-spiral-completion-locus-winding-audit.md
+    slide: ZeroSizeCollapseScene
