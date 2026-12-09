@@ -49,8 +49,28 @@ Hence the fourth vertex is strictly inside the actual connector. This completes 
 
 The positive cubic margin matters: a first-order approximation would put the vertex on the endpoint and would not prove existence of an actual square on the connector.
 
-## 3. What this does and does not establish
+## 3. Robust continuous connector theorem
 
-This resolves the connecting-arc question for the precise radial-cap model above, with no assumption of approximate contacts being exact. It does not resolve arbitrary winding reversals. A general connecting arc need not coincide with a radial segment or even admit an appropriate graph chart; the implicit function theorem used here relies on analytic spiral models and the actual radial cap. Replacing the cap by a uniformly close curve is not justified at arbitrary error scales, especially since the margin is cubic in the pitch. Nor does a square on one smooth approximant give a nondegenerate square on the limiting curve without a separate size bound. The preceding high-winding and spectral selection discussion is conditional and is not formalized here.
+In the normalized coordinates of Section 2, replace the radial segment by ANY continuous connector from (1,0) to (b,0) contained in the strip |y|<=c p^2/4. It need not be a graph, smooth, or close to a radial segment in the radial direction. Then for all sufficiently small positive p a nondegenerate square exists on the two arms and connector.
+
+Proof: solve only the second graph equation d=f_b(y+d;p)-f_1(d;p) for d=D(p,y) by the analytic implicit function theorem (the derivative of the residual in d at the origin is 1). Put y=p^2 z for z in a compact interval around c+c^2/2. Uniformly there, D(p,p^2 z)=cp+O(p^2), and define
+ L(p,y)=y+f_b(y+D;p)-f_b(y;p),
+ K(p,y)=f_b(y;p)-D(p,y).
+The candidate fourth point is (K,L), obtained by rotating the side vector of the first two outer-arm points and translating it; the third point is on the inner arm by the equation defining D. The square side length is at least D>0.
+
+Taylor expansion as in Section 2 gives
+ L(p,p^2 z)=p^2(z-c-c^2/2)+O(p^3),
+ K(p,p^2 z)-1=p^3(c z-c^3/2)+O(p^4).
+For example, the second equation follows from K=f_1(D)+f_b(y)-f_b(y+D) and the cancellation of pD. The function L has derivative in y tending uniformly to 1 near (p,y)=(0,0). Therefore for every eta in [-c p^2/4,c p^2/4] there is a unique nearby y>0, continuously dependent on eta, such that L(p,y)=eta. To justify this, take z in [c+c^2/2-c/2,c+c^2/2+c/2]; the endpoint L values strictly bracket the desired eta interval for sufficiently small p, and L is strictly increasing there. Substitution gives z=c+c^2/2+eta/p^2+O(p), so
+ K(p,y(eta))-1=p^3(c^2+c eta/p^2)+O(p^4).
+The coefficient lies in [3c^2/4,5c^2/4]. Consequently 1<K(p,y(eta))<b uniformly in this strip for sufficiently small p, since b-1=cp+O(p^2). All three arm contacts have positive heights O(p) and lie within the actual finite arms.
+
+Write the connector continuously as (X(t),Y(t)), t in [0,1]. The function X(t)-K(p,y(Y(t))) is negative at the first endpoint and positive at the second. The intermediate value theorem yields an exact fourth contact. This proves the robust continuous connector theorem without any graph condition on the connector itself.
+
+This extension still requires the specified strip confinement and exact analytic arm charts. The width of the strip is quadratic in pitch in normalized coordinates; the radial crossing margin is cubic. There is no demonstrated mechanism to extract these hypotheses on an arbitrary fixed Jordan curve from high winding alone.
+
+## 4. What this does and does not establish
+
+This resolves the connecting-arc question for the precise radial-cap model above, with no assumption of approximate contacts being exact. It does not resolve arbitrary winding reversals. A general connecting arc need not coincide with a radial segment or even admit an appropriate graph chart; the implicit function theorem used here relies on analytic spiral models and the actual radial cap. Section 3 does allow arbitrary continuous caps confined to a quadratic-width strip. Replacing the cap or the arms by a uniformly close curve at arbitrary error scales is not justified. Nor does a square on one smooth approximant give a nondegenerate square on the limiting curve without a separate size bound. The preceding high-winding and spectral selection discussion is conditional and is not formalized here.
 
 The next legitimate target is a fixed-curve theorem forcing a genuine connector/contact configuration (or a topological degree analogue) with adequate scale and error control. This has not been established. The Lean module verifies the phase-lattice separation, square-coordinate equations, and cubic coefficient/margin arithmetic. It does not verify the analytic inverse/implicit-function arguments or the general Jordan topology.
