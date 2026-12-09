@@ -3253,3 +3253,42 @@ results:
     tests: []
     source: research/2026-12-08-direct-completion-degree-gap-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: parabolic_angular_critical_zero
+    title: "Angular critical-zero square criterion"
+    statement: "For a genuine rectangle the lifted angular residual is harmonic in the Jordan interior and its only possible critical point is the rectangle center. A critical zero implies equal half-sides. Approximate critical zeros with fixed positive interior clearance also force a nondegenerate square by quantitative estimates and compactness."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_real_numerator}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_imag_numerator}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_balance}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_center_gap}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_center_square}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_log_derivative_zero}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_approximate_gap}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_clearance}
+      - {file: SquarePeg/ParabolicAngularCritical.lean, symbol: angularCritical_midpoint}
+    python: []
+    tests: []
+    source: research/2026-12-08-parabolic-angular-critical-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: parabolic_center_contact_index
+    title: "Genuine short-arc center-contact index"
+    statement: "On a connected nonsquare rectangle family with center avoiding the actual short-side arcs, the integer difference between lifted angular change at the center and its principal geometric value is constant. A change forces a genuine center contact on a short-side boundary arc."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-08-parabolic-angular-critical-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: parabolic_angular_global_gap
+    title: "Universal angular-critical forcing (open)"
+    statement: "Schwartz's extensive family supplies the full alternating arc-mass and lifted angular sign transition. It remains unproved that compatibility with one arbitrary Jordan curve forces an approximate critical zero at positive scale or an alternative square-forcing event."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-08-parabolic-angular-critical-audit.md
+    slide: ZeroSizeCollapseScene
