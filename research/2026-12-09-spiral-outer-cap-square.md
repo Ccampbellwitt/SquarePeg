@@ -51,19 +51,20 @@ The positive cubic margin matters: a first-order approximation would put the ver
 
 ## 3. Robust continuous connector theorem
 
-In the normalized coordinates of Section 2, replace the radial segment by ANY continuous connector from (1,0) to (b,0) contained in the strip |y|<=c p^2/4. It need not be a graph, smooth, or close to a radial segment in the radial direction. Then for all sufficiently small positive p a nondegenerate square exists on the two arms and connector.
+In the normalized coordinates of Section 2, put kappa=c^2/(4(1+c)). Replace the radial segment by ANY continuous connector from (1,0) to (b,0) contained in the strip |y|<=kappa p^2. It need not be a graph, smooth, or close to a radial segment in the radial direction. Then for all sufficiently small positive p a nondegenerate square exists on the two arms and connector.
 
-Proof: solve only the second graph equation d=f_b(y+d;p)-f_1(d;p) for d=D(p,y) by the analytic implicit function theorem (the derivative of the residual in d at the origin is 1). Put y=p^2 z for z in a compact interval around c+c^2/2. Uniformly there, D(p,p^2 z)=cp+O(p^2), and define
- L(p,y)=y+f_b(y+D;p)-f_b(y;p),
- K(p,y)=f_b(y;p)-D(p,y).
-The candidate fourth point is (K,L), obtained by rotating the side vector of the first two outer-arm points and translating it; the third point is on the inner arm by the equation defining D. The square side length is at least D>0.
+Proof: for outer-arm points at heights y and y+d, define
+ L(p,y,d)=y+f_b(y+d;p)-f_b(y;p).
+The fourth point has coordinates (f_b(y;p)-d,L), and the third has coordinates (f_b(y+d;p)-d,d+L). To ensure that the third lies on the inner arm, solve the exact equation
+ d=f_b(y+d;p)-f_1(d+L(p,y,d);p)
+ for d=D(p,y). The derivative of the residual in d at the origin is 1, so the analytic implicit function theorem applies. This shifted inner-arm height is essential when L is not zero. Put y=p^2 z for z in a compact interval around c+c^2/2. Uniformly there, D(p,p^2 z)=cp+O(p^2). Set L(p,y)=L(p,y,D(p,y)) and K(p,y)=f_b(y;p)-D(p,y). The candidate fourth point is (K,L); the third is exactly on the inner arm by the defining equation. The square side length is at least D>0.
 
-Taylor expansion as in Section 2 gives
+Taylor expansion gives
  L(p,p^2 z)=p^2(z-c-c^2/2)+O(p^3),
- K(p,p^2 z)-1=p^3(c z-c^3/2)+O(p^4).
-For example, the second equation follows from K=f_1(D)+f_b(y)-f_b(y+D) and the cancellation of pD. The function L has derivative in y tending uniformly to 1 near (p,y)=(0,0). Therefore for every eta in [-c p^2/4,c p^2/4] there is a unique nearby y>0, continuously dependent on eta, such that L(p,y)=eta. To justify this, take z in [c+c^2/2-c/2,c+c^2/2+c/2]; the endpoint L values strictly bracket the desired eta interval for sufficiently small p, and L is strictly increasing there. Substitution gives z=c+c^2/2+eta/p^2+O(p), so
- K(p,y(eta))-1=p^3(c^2+c eta/p^2)+O(p^4).
-The coefficient lies in [3c^2/4,5c^2/4]. Consequently 1<K(p,y(eta))<b uniformly in this strip for sufficiently small p, since b-1=cp+O(p^2). All three arm contacts have positive heights O(p) and lie within the actual finite arms.
+ K-1= yD/b+(1/b-1)D^2/2-(p+D)L+O(p^4).
+The second equation follows from K=f_1(D+L)+f_b(y)-f_b(y+D) and cancellation of pD. The derivative of L in y tends uniformly to 1 near (p,y)=(0,0). Therefore for every eta in [-kappa p^2,kappa p^2] there is a unique nearby y>0, continuously dependent on eta, such that L(p,y)=eta. Indeed take z in [c+c^2/2-c/2,c+c^2/2+c/2]; the endpoint L values strictly bracket the desired eta interval (kappa<c/4), and L is strictly increasing for small p. Substitution gives z=c+c^2/2+eta/p^2+O(p), hence
+ K(p,y(eta))-1=p^3(c^2-eta/p^2)+O(p^4).
+The coefficient lies between 3c^2/4 and 5c^2/4 because kappa<c^2/4. Consequently 1<K(p,y(eta))<b uniformly in the strip for small p, since b-1=cp+O(p^2). The outer-arm contacts have positive heights y and y+D, and the inner-arm height D+eta is positive; all are O(p) and lie within the actual finite arms.
 
 Write the connector continuously as (X(t),Y(t)), t in [0,1]. The function X(t)-K(p,y(Y(t))) is negative at the first endpoint and positive at the second. The intermediate value theorem yields an exact fourth contact. This proves the robust continuous connector theorem without any graph condition on the connector itself.
 
