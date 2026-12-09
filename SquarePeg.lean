@@ -131,3 +131,4 @@ import SquarePeg.GenuineBaseExcursion
 import SquarePeg.PairedPocketContinuation
 import SquarePeg.ExactPhaseDefect
 import SquarePeg.DirectCompletionDegree
+import SquarePeg.ParabolicAngularCritical
