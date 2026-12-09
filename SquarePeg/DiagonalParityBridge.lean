@@ -3,14 +3,14 @@ import SquarePeg.AnnularMultiscaleTransfer
 namespace SquarePeg
 
 /-- Exact coordinate formulas for the opposite-diagonal square completions. -/
-theorem diagBridge_completion_identity (ax ay bx by : ℝ) :
-    let px := (ax+bx-ay+by)/2
-    let py := (ay+by+ax-bx)/2
-    let qx := (ax+bx+ay-by)/2
-    let qy := (ay+by-ax+bx)/2
-    px+qx=ax+bx ∧ py+qy=ay+by ∧
-      px-qx=by-ay ∧ py-qy=ax-bx ∧
-      (px-qx)^2+(py-qy)^2=(ax-bx)^2+(ay-by)^2 := by
+theorem diagBridge_completion_identity (ax ay bx bY : ℝ) :
+    let px := (ax+bx-ay+bY)/2
+    let py := (ay+bY+ax-bx)/2
+    let qx := (ax+bx+ay-bY)/2
+    let qy := (ay+bY-ax+bx)/2
+    px+qx=ax+bx ∧ py+qy=ay+bY ∧
+      px-qx=bY-ay ∧ py-qy=ax-bx ∧
+      (px-qx)^2+(py-qy)^2=(ax-bx)^2+(ay-bY)^2 := by
   dsimp
   constructor
   · ring
@@ -57,7 +57,10 @@ theorem diagBridge_balanced_straddle (p q : ℝ)
     (h : p+q=0) (hn : p ≠ 0) : p*q < 0 := by
   have he : q = -p := by linarith
   rw [he]
-  have hs : 0 < p*p := mul_self_pos.mpr hn
+  have hs : 0 < p*p := by
+    rcases lt_or_gt_of_ne hn with hneg | hpos
+    · exact mul_pos_of_neg_of_neg hneg hneg
+    · exact mul_pos hpos hpos
   nlinarith
 
 /-- Equal distances and opposite distances can coincide only at a square. -/
