@@ -3292,3 +3292,45 @@ results:
     tests: []
     source: research/2026-12-08-parabolic-angular-critical-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: exact_completion_finite_rank
+    title: "Exact graceful completion finite rank and two-sided budget"
+    statement: "A graceful longer-side completion preserves the directed chord vector and strictly increases its forward parameter gap. Forward rank plus reversed forward rank is strictly below D/d; the forward gap budget is 2 delta(d) times rank less than 1-h. The rank is upper semicontinuous on nondegenerate chords under square-freeness."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_gap}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_modulus}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_iterate}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_length_bound}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_gap_budget}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_two_sided_budget}
+    python: []
+    tests: []
+    source: research/2026-12-09-exact-completion-propagation-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: exact_completion_abstract_countermodel
+    title: "Cyclic ordering alone does not propagate completion rank"
+    statement: "An explicit abstract relation on circle parameter pairs has an essential first completion set, strict gap increase, reversal symmetry and correct parameter degeneration patterns, but no two-step chains. This is not a relation realized by a Jordan embedding."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_model_order}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_no_composition}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_model_edges}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_model_source}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_model_oriented}
+      - {file: SquarePeg/ExactCompletionPropagation.lean, symbol: completionPropagation_model_no_two_steps}
+    python: []
+    tests: []
+    source: research/2026-12-09-exact-completion-propagation-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: exact_completion_geometric_propagation_open
+    title: "Genuine Euclidean completion rank propagation (open)"
+    statement: "For a fixed arbitrary square-free Jordan embedding it remains unproved that essentiality of C_n forces essentiality of C_{n+1}, or that rank becomes unbounded on a fixed noncollapsing chord set. Reversal identifies bilateral short-side completions as intermediates of two-step chains, but their essentiality is not established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-exact-completion-propagation-audit.md
+    slide: ZeroSizeCollapseScene
