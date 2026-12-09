@@ -43,4 +43,12 @@ theorem spiralCap_margin (c p K e : ℝ) (hc : 0<c) (hp : 0<p)
   have hlo := (abs_le.mp he).1
   nlinarith
 
+/-- Uniform positive cubic coefficient across a quadratic-width cap strip. -/
+theorem spiralCap_strip_coefficient (c ell : ℝ) (hc : 0<c)
+    (hl : -(c/4)≤ell) (hu : ell≤c/4) :
+    3*c^2/4≤c^2+c*ell ∧ c^2+c*ell≤5*c^2/4 := by
+  have h1 := mul_le_mul_of_nonneg_left hl (le_of_lt hc)
+  have h2 := mul_le_mul_of_nonneg_left hu (le_of_lt hc)
+  constructor <;> nlinarith
+
 end SquarePeg
