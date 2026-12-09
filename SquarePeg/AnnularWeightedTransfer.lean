@@ -67,4 +67,18 @@ theorem annular_run_loss (W S a b rho : ℝ)
     (ha : a ≤ 4*rho^2) (hb : b ≤ 4*rho^2)
     (h : W ≤ S+a+b) : W-8*rho^2 ≤ S := by linarith
 
+/-- Combined scalar budget after endpoint transport and three terminal losses. -/
+theorem annular_signed_run_dichotomy (E rho C A T V : ℝ)
+    (h₁ : E-(8*C+13)*rho^2 ≤ A+4*rho*V)
+    (h₂ : A-12*rho^2 ≤ T) :
+    E-(8*C+25)*rho^2 ≤ T+4*rho*V := by
+  linarith
+
+/-- At least one term bears half of any positive combined budget. -/
+theorem annular_budget_alternative (E T U : ℝ)
+    (h : E ≤ T+U) : E/2 ≤ T ∨ E/2 ≤ U := by
+  by_cases ht : E/2 ≤ T
+  · exact Or.inl ht
+  · exact Or.inr (by linarith)
+
 end SquarePeg
