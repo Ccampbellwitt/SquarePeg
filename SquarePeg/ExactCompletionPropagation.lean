@@ -39,9 +39,9 @@ theorem completionPropagation_two_sided_budget (n m d D l r : ℝ)
 
 /-- A countermodel to propagation using cyclic parameter data alone.
 The two short parameter gaps are h and h*(1-h)/4. -/
-def completionPropagation_modelC (h : ℝ) : ℝ := (1+h)/2
+noncomputable def completionPropagation_modelC (h : ℝ) : ℝ := (1+h)/2
 
-def completionPropagation_modelD (h : ℝ) : ℝ :=
+noncomputable def completionPropagation_modelD (h : ℝ) : ℝ :=
   completionPropagation_modelC h+h*(1-h)/4
 
 theorem completionPropagation_model_order (h : ℝ) (h0 : 0<h) (h1 : h<1) :
