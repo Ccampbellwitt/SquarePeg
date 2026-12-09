@@ -136,3 +136,4 @@ import SquarePeg.ExactCompletionPropagation
 import SquarePeg.SpiralOuterCap
 import SquarePeg.SpiralCompletionLocus
 import SquarePeg.AnnularMultiscaleTransfer
+import SquarePeg.DiagonalParityBridge
