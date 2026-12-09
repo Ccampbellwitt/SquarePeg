@@ -3412,3 +3412,40 @@ results:
     tests: []
     source: research/2026-12-09-spiral-completion-locus-winding-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: annular_completion_barrier_turn_budget
+    title: "Annular completion barriers and multiscale turn budget"
+    statement: "Using Matschke's annular square theorem, same-ray closing chords force exact fourth contacts or a square on the boundary. Under a square-free assumption each full-turn interval pays radial quadratic variation at least min(R^2/4,4 delta(R/sqrt(2))^2). Completion multiplicity, connected separator, and escape deductions are paper-level consequences under the stated annulus hypotheses."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_turn_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_relative_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_gap_clearance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_escape_cost}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_crosscut_transfer
+    title: "Weighted boundary turns or radial backtracking"
+    statement: "For an analytic interior hyperbolic geodesic inside a small disk centered at an exterior point, polar coarea, Gehring-Hayman, and nested crosscut order give a signed-area bound by O(L^2), twice the sum of squared maximum radii of disjoint genuine full-turn boundary arcs, and twice L times radial endpoint displacement of disjoint opposite-sign pairs. Backtracking is explicitly retained. The topological transfer is a paper-level argument; Lean covers only the scalar budgets."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_radial_balance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_weight_difference}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_same_sign_budget}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_backtracking_clearance_open
+    title: "Eliminate radial backtracking and relative clearance collapse (open)"
+    statement: "Weighted crosscut transfer does not force weighted full turns alone. Arbitrary Jordan curves need not satisfy vanishing local radial variation or uniform positive relative completion clearance; these gaps remain open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
