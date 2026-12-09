@@ -43,12 +43,25 @@ theorem spiralCap_margin (c p K e : ℝ) (hc : 0<c) (hp : 0<p)
   have hlo := (abs_le.mp he).1
   nlinarith
 
-/-- Uniform positive cubic coefficient across a quadratic-width cap strip. -/
-theorem spiralCap_strip_coefficient (c ell : ℝ) (hc : 0<c)
-    (hl : -(c/4)≤ell) (hu : ell≤c/4) :
-    3*c^2/4≤c^2+c*ell ∧ c^2+c*ell≤5*c^2/4 := by
-  have h1 := mul_le_mul_of_nonneg_left hl (le_of_lt hc)
-  have h2 := mul_le_mul_of_nonneg_left hu (le_of_lt hc)
-  constructor <;> nlinarith
+/-- The shifted inner contact changes the cubic coefficient by minus ell. -/
+theorem spiralCap_shifted_coefficient (c ell : ℝ) :
+    c*(c+c^2/2+ell)-c^3/2-(1+c)*ell=c^2-ell := by ring
+
+/-- Uniform positive cubic coefficient across the corrected cap strip. -/
+theorem spiralCap_strip_coefficient (c ell : ℝ)
+    (hl : -(c^2/4)≤ell) (hu : ell≤c^2/4) :
+    3*c^2/4≤c^2-ell ∧ c^2-ell≤5*c^2/4 := by
+  constructor <;> linarith
+
+/-- Exact square algebra for a displaced connector contact. -/
+theorem spiralCap_shifted_contacts (x xNext xInner y d ell : ℝ)
+    (h1 : ell=y+xNext-x) (h2 : d=xNext-xInner) :
+    x-d=xInner+y-ell ∧ y+d+xNext-x=d+ell ∧
+    (xNext-x)*(-d)+d*(xNext-x)=0 := by
+  constructor
+  · linarith
+  constructor
+  · linarith
+  · ring
 
 end SquarePeg
