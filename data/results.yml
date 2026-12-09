@@ -3460,3 +3460,50 @@ results:
     tests: []
     source: research/2026-12-09-annular-multiscale-crosscut-transfer.md
     slide: ZeroSizeCollapseScene
+
+  - id: diagonal_parity_anchor_exchange
+    title: "Diagonal endpoint exchange and anchor obstruction"
+    statement: "Under square-freeness, the signed diagonal residual admits an angular lift whose preferred equal-distance sign is constant across all endpoint exchange paths. The three-anchor quantitative criterion and single-anchor collapse alternative follow. Topology is paper-level; Lean certifies coordinate and error algebra."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_completion_identity}
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_equal_error}
+    python: []
+    tests: []
+    source: research/2026-12-09-diagonal-parity-balanced-straddling.md
+    slide: ZeroSizeCollapseScene
+
+  - id: diagonal_completion_area_coverage
+    title: "Quarter-turn completion image and area coverage"
+    statement: "For a Jordan domain closure K, the individual square completion image of boundary pairs equals the completion image of K pairs; Brunn–Minkowski gives area at least twice area(K). This does not control simultaneous completion contacts."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-diagonal-parity-balanced-straddling.md
+    slide: ZeroSizeCollapseScene
+
+  - id: diagonal_balanced_straddling
+    title: "Inscribed disk and diameter force balanced straddling"
+    statement: "For a hypothetical square-free curve a largest inscribed disk gives a strictly negative sum of completion signed distances and a diameter or translated diameter gives a strictly positive sum. On a protected connected parameter band their sum vanishes with opposite nonzero signed distances. Lean certifies scalar and coordinate inequalities, not the Jordan-domain argument."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_disk_sum}
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_diameter_sum}
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_shift_strict}
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_balanced_straddle}
+    python: []
+    tests: []
+    source: research/2026-12-09-diagonal-parity-balanced-straddling.md
+    slide: ZeroSizeCollapseScene
+
+  - id: diagonal_preferred_bridge_open
+    title: "Preferred bridge and joint-zero obstruction (open)"
+    statement: "An endpoint exchange from a balanced straddling diagonal forces a noncollapsing bridge between exact three-contact configurations with the missing contact switching corners. A connected balanced-sum exchange path would force a square, but the strict signed-sum witnesses do not establish it."
+    status: open
+    lean:
+      - {file: SquarePeg/DiagonalParityBridge.lean, symbol: diagBridge_equal_and_balanced}
+    python: []
+    tests: []
+    source: research/2026-12-09-diagonal-parity-balanced-straddling.md
+    slide: ZeroSizeCollapseScene
