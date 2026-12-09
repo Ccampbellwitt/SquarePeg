@@ -3412,3 +3412,53 @@ results:
     tests: []
     source: research/2026-12-09-spiral-completion-locus-winding-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: annular_cardinal_and_macroscopic_forcing
+    title: "Graph-free cardinal square forcing and macroscopic spiral cap"
+    statement: "Exact cardinal-coordinate identities yield a Poincare-Miranda criterion with positive diagonal bound; fixed-turn logarithmic caps have a macroscopic branch for pi/2<c<pi or pi<c<2pi, whereas c=pi/3 excludes that branch. Analytic existence and extraction are not Lean-formalized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_four_contact}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_diagonal_lower}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_wide_phase}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_wider_phase}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_narrow_phase}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_multiscale_completion_cost
+    title: "Annular completion clearance and multiscale escape cost"
+    statement: "Under a no-square hypothesis, annular winding forces exact fourth-contact barriers; each full turn pays radial quadratic variation through either annular escape or the completion clearance at its own positive scale. No uniform relative clearance is asserted."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_radial_clearance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_escape_cost}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_relative_clearance_cost}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_polar_crosscut_transfer
+    title: "Weighted polar crosscut transfer to genuine boundary endpoints"
+    statement: "For an interior analytic hyperbolic geodesic in a disk of radius rho with centered signed area at least eta in magnitude, and an exterior center q in the disk, some ray carries essential nested crosscuts whose squared maximum endpoint radii sum to at least eta/pi-(8C+5)rho^2. Coarea and crosscut proofs remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_weighted_transfer_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_run_loss}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_same_label_open
+    title: "Weighted repeated-label removal and relative noncollapse (open)"
+    statement: "A positive weighted sum of genuine crosscuts does not establish a positive weighted sum of full angular turns without controlling repeated angular labels; nor does the latter imply an exact square without an additional clearance or variation contradiction."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
