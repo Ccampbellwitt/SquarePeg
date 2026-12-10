@@ -62,4 +62,35 @@ theorem localExtension_mixed_odd (a b : ℕ)
     (ha : a%2 = 1) (ht : (a+b)%2 = 0) : b%2 = 1 := by
   omega
 
+/-- A leftmost contact on the exterior tail cannot belong to an
+    exact square in the upper cap plus its horizontal tails. -/
+theorem localExtension_no_left_tail (l X x y : ℝ)
+    (hX : X < l) (hx : 0 ≤ x) (hy : 0 ≤ y) (hqx : 0 ≤ -y)
+    (hn : 0 < x^2+y^2) (hq : l ≤ X-y ∨ x = 0) : False := by
+  obtain ⟨hy0, hxpos⟩ := localExtension_left_corner x y hx hy hqx hn
+  rcases hq with hq | hq <;> linarith
+
+/-- A rightmost contact on the exterior tail cannot belong to an
+    exact square in the upper cap plus its horizontal tails. -/
+theorem localExtension_no_right_tail (r X x y : ℝ)
+    (hX : r < X) (hx : x ≤ 0) (hy : 0 ≤ y) (hqy : 0 ≤ x)
+    (hn : 0 < x^2+y^2) (hp : X+x ≤ r ∨ y = 0) : False := by
+  obtain ⟨hx0, hypos⟩ := localExtension_right_corner x y hx hy hqy hn
+  rcases hp with hp | hp <;> linarith
+
+/-- If the cap drops at most eps below its endpoint line, any
+    leftmost exterior contact of a nonzero square is within eps
+    of the endpoint abscissa. -/
+theorem localExtension_near_tail_gap (l X x y eps : ℝ)
+    (hX : X < l) (hx : 0 ≤ x) (hy : -eps ≤ y)
+    (hqx : 0 ≤ -y) (hn : 0 < x^2+y^2)
+    (hp : l ≤ X+x ∨ y = 0) (hq : l ≤ X-y ∨ x = 0) :
+    l-X ≤ eps := by
+  rcases hq with hq | hx0
+  · linarith
+  · rcases hp with hp | hy0
+    · linarith
+    · rw [hx0, hy0] at hn
+      norm_num at hn
+
 end SquarePeg
