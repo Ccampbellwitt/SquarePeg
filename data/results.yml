@@ -3665,3 +3665,61 @@ results:
     tests: []
     source: research/2026-12-10-graceful-quadratic-radial-peak-reduction.md
     slide: ZeroSizeCollapseScene
+
+  - id: missing_corner_winding_dichotomy
+    title: "Missing-corner area and winding dichotomy"
+    statement: "For a degree-one closed nondegenerate triangle family with piecewise C1 contact paths on a rectifiable Jordan curve, a missing corner avoiding the curve must either wind at least twice around an interior point or have negative winding around an exterior point."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_area_integrand}
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_quarter_area}
+    python: []
+    tests: []
+    source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
+    slide: ZeroSizeCollapseScene
+
+  - id: long_trapezoid_regular_transport
+    title: "Regular-anchor long-trapezoid degree transport"
+    statement: "Long exact right trapezoids cannot collapse or escape in aspect ratio when anchored in a compact regular subarc. Their mod-2 degree is constant on regular portions under the graceful-square-free hypothesis. The global odd-degree transfer remains unproved."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_noncollapse}
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_lambda_bound}
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_trapezoid_zero}
+    python: []
+    tests: []
+    source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
+    slide: ZeroSizeCollapseScene
+
+  - id: triangle_shared_edge_gluing
+    title: "Shared-edge exact square completion"
+    statement: "If two equally oriented exact right-isosceles triangles share the second ordered edge of one as the first ordered edge of the other, the four vertices form a nondegenerate square on the original curve."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_edge_gluing}
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_quarter_norm}
+    python: []
+    tests: []
+    source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
+    slide: ZeroSizeCollapseScene
+
+  - id: triangle_edge_strip_cancellation
+    title: "Quarter-turn orbit cancellation on an ordered-pair strip"
+    statement: "For a degree-one closed exact triangle family with diffeomorphic anchor and middle contact parameters, square-freeness forces disjoint ordered edge graphs. The chord map has zero integrated signed Jacobian on the strip and zero sum of degrees on each quarter-turn orbit away from boundary images."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MissingCornerTransport.lean, symbol: missingCorner_quarter_orbit_cancel}
+    python: []
+    tests: []
+    source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
+    slide: ZeroSizeCollapseScene
+
+  - id: missing_corner_no_cancellation_open
+    title: "No-cancellation and coherent triangle family (open)"
+    statement: "Neither existence of the required nondegenerate degree-one triangle family on arbitrary Jordan curves nor a winding or strip no-cancellation theorem has been established. A shared ordered edge would complete a square, but overlap is not yet proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
+    slide: ZeroSizeCollapseScene
