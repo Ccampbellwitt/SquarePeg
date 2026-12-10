@@ -3616,3 +3616,52 @@ results:
     tests: []
     source: research/2026-12-10-completion-clearance-angular-obstruction.md
     slide: ZeroSizeCollapseScene
+
+  - id: graceful_quadratic_potential_balance
+    title: "Graceful rectangle quadratic-potential obstruction"
+    statement: "Every rectangle in cyclic order obeys F(A)+F(C)=F(B)+F(D) for an isotropic quadratic potential. For a proposed ordered quadruple, two nondecreasing comparisons on opposite edges, one strict, exclude a graceful rectangle; full monotonicity is unnecessary."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_balance}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_two_pairs}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_weak_monotone}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_reversal}
+    python: []
+    tests: []
+    source: research/2026-12-10-graceful-quadratic-radial-peak-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: graceful_radial_surgery_peak
+    title: "Exactly one new radial contact and a strict radial peak"
+    statement: "At a distinct-tangent-ray singularity, last-exit radial surgery on a hypothetical graceful-square-free curve forces any local new graceful square onto one branch. Its unique new contact is on the radial segment and its three exact original contacts form a right-isosceles triangle with a strict radial peak at the middle contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_two_core}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_two_core_strict}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_radial_peak}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_peak_margin}
+      - {file: SquarePeg/GracefulPotentialCollar.lean, symbol: gracefulPotential_collar}
+    python: []
+    tests: []
+    source: research/2026-12-10-graceful-quadratic-radial-peak-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: graceful_persistent_radial_peak
+    title: "Persistent exact radial-peak triangles at a fixed singularity"
+    statement: "If a curve regular off finitely many distinct-ray singularities had no graceful square, at least one fixed singularity would have an exact radial-peak triangle on a retained branch at every sufficiently small last-exit radius. The missing vertex is strictly inside the cutting circle on its replacement segment. This recovers the radially monotone collar criterion."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-graceful-quadratic-radial-peak-reduction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: graceful_unrestricted_radial_peak_open
+    title: "Eliminate persistent radial peaks (open)"
+    statement: "No argument yet forces an original fourth contact from the persistent three-contact obstruction or removes the finite-singularity and distinct-ray hypotheses. The general Square Peg Conjecture remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-graceful-quadratic-radial-peak-reduction.md
+    slide: ZeroSizeCollapseScene

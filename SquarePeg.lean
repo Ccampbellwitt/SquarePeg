@@ -139,3 +139,4 @@ import SquarePeg.AnnularMultiscaleTransfer
 import SquarePeg.DiagonalParityBridge
 import SquarePeg.ConnectedTriangleBarriers
 import SquarePeg.CompletionClearanceParity
+import SquarePeg.GracefulPotentialCollar
