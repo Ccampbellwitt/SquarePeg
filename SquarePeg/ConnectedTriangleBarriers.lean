@@ -76,4 +76,17 @@ theorem triangleBarrier_exit (d r a b : ℝ)
     (hd : d < r/2) (hsep : r/2 ≤ a-b) (hdiam : a-b ≤ d) :
     False := by linarith
 
+/-- An acute-middle triangle with nondecreasing or nonincreasing
+    transverse projections must reverse the perpendicular projection
+    with product at most minus its squared side length. -/
+theorem triangleBarrier_quantitative_reversal (u₁ u₂ v₁ v₂ s : ℝ)
+    (h : u₁*u₂+v₁*v₂ = -s^2) (hv : 0 ≤ v₁*v₂) :
+    u₁*u₂ ≤ -s^2 := by linarith
+
+/-- If the quantitative reversal is absent, the transverse increments
+    are strictly opposite in sign. -/
+theorem triangleBarrier_strict_extremum (u₁ u₂ v₁ v₂ s : ℝ)
+    (h : u₁*u₂+v₁*v₂ = -s^2) (hu : -s^2 < u₁*u₂) :
+    v₁*v₂ < 0 := by linarith
+
 end SquarePeg
