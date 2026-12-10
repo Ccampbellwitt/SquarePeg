@@ -3558,3 +3558,61 @@ results:
     tests: []
     source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
     slide: ZeroSizeCollapseScene
+
+  - id: completion_core_protection
+    title: "Protected core replacement"
+    statement: "On a compact square-free curve the missing-corner set above a positive side cutoff has positive clearance from a boundary anchor. A modification in a sufficiently small core cannot create a square reaching outside the protected outer ball."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_core_unique}
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_linear_cutoff}
+    python: []
+    tests: []
+    source: research/2026-12-10-completion-clearance-angular-obstruction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_two_line_linear_clearance
+    title: "Linear clearance for two-line tangent cones"
+    statement: "If the boundary is within relative distance 1/16 of two lines through an anchor near that point, a three-contact square with local contacts has its missing corner farther than s/4 from the anchor. Square-freeness and compactness then give delta_R > R/(8 sqrt(2)) for sufficiently small R."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_three_determinants}
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_det_bound}
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_tube_error}
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_det_contradiction}
+    python: []
+    tests: []
+    source: research/2026-12-10-completion-clearance-angular-obstruction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_angular_blowup_pattern
+    title: "Angular obstruction to vanishing normalized clearance"
+    statement: "Failure of positive linear completion clearance forces a vanishing-scale blowup with three original contacts approaching two perpendicular unit legs and their sum, with radial ratios 1:1:sqrt(2)."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-completion-clearance-angular-obstruction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_symmetry_parity_protection
+    title: "Fourth-power quotient and local half-turn pairing"
+    statement: "For a centrally symmetric square-free arc, the fourth-power image of one arm is injective. Local half-turn pairing excludes odd finite counts when centered squares are absent. The full relative genericity and protected parity application remain conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_halfturn_center}
+      - {file: SquarePeg/CompletionClearanceParity.lean, symbol: completionClearance_fourth_factor}
+    python: []
+    tests: []
+    source: research/2026-12-10-completion-clearance-angular-obstruction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: completion_asymmetric_annulus_open
+    title: "Arbitrary asymmetric singularity parity (open)"
+    statement: "Linear clearance can protect a small core but does not symmetrize an arbitrary surrounding annulus. No general angular-cone bound or parity-preserving symmetric deformation has been established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-completion-clearance-angular-obstruction.md
+    slide: ZeroSizeCollapseScene

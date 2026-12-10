@@ -138,3 +138,4 @@ import SquarePeg.SpiralCompletionLocus
 import SquarePeg.AnnularMultiscaleTransfer
 import SquarePeg.DiagonalParityBridge
 import SquarePeg.ConnectedTriangleBarriers
+import SquarePeg.CompletionClearanceParity
