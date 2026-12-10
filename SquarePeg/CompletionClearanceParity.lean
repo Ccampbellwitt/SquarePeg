@@ -15,18 +15,18 @@ theorem completionClearance_three_determinants (x y : ℝ) :
 /-- Two vectors near the same line have small determinant. -/
 theorem completionClearance_det_bound (x₁ x₂ y₁ y₂ d : ℝ)
     (h₁ : |y₁| ≤ d) (h₂ : |y₂| ≤ d) :
-    |x₁*y₂-x₂*y₁| ≤ (|x₁|+|x₂|)*d := by
+    |x₁*y₂-x₂*y₁| ≤ (|x₁| +|x₂|)*d := by
   calc
-    |x₁*y₂-x₂*y₁| ≤ |x₁*y₂|+|x₂*y₁| := by
+    |x₁*y₂-x₂*y₁| ≤ |x₁*y₂| +|x₂*y₁| := by
       apply abs_le.mpr
       constructor
       · linarith [neg_abs_le (x₁*y₂), le_abs_self (x₂*y₁)]
       · linarith [le_abs_self (x₁*y₂), neg_abs_le (x₂*y₁)]
-    _ = |x₁|*|y₂|+|x₂|*|y₁| := by rw [abs_mul, abs_mul]
-    _ ≤ |x₁|*d+|x₂|*d := add_le_add
+    _ = |x₁| *|y₂| +|x₂| *|y₁| := by rw [abs_mul, abs_mul]
+    _ ≤ |x₁| *d+|x₂| *d := add_le_add
       (mul_le_mul_of_nonneg_left h₂ (abs_nonneg _))
       (mul_le_mul_of_nonneg_left h₁ (abs_nonneg _))
-    _ = (|x₁|+|x₂|)*d := by ring
+    _ = (|x₁| +|x₂|)*d := by ring
 
 /-- Numerical margin: a 1/16 relative two-line tube and a missing
     contact within s/4 give transverse error at most 23s/64. -/
