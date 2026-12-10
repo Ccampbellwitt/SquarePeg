@@ -3537,11 +3537,13 @@ results:
 
   - id: triangle_family_projection_reversal
     title: "Family-wise projection reversal at opposite tangent rays"
-    statement: "A connected nondegenerate acute-middle family accumulating at a point with opposite tangent rays must contain projection-reversing triangles arbitrarily nearby in every fixed nontangent direction. First and last transverse crossings yield clopen traps if the family is projection ordered. The limiting bisector-line cluster cannot fit in an arc of width less than pi/4."
+    statement: "A connected nondegenerate acute-middle family accumulating at opposite tangent rays must have triangles arbitrarily nearby in each fixed nontangent projection e with consecutive projected product at most minus the squared side length. First and last transverse crossings trap strict peaks or troughs. The limiting bisector lines form a pi/8-net of the projective circle, hence cannot fit in an arc of width less than 3*pi/4."
     status: conditional
     lean:
       - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_transverse_turn}
       - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_exit}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_quantitative_reversal}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_strict_extremum}
     python: []
     tests: []
     source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
