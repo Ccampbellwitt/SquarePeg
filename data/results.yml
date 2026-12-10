@@ -3507,3 +3507,54 @@ results:
     tests: []
     source: research/2026-12-09-diagonal-parity-balanced-straddling.md
     slide: ZeroSizeCollapseScene
+
+  - id: triangle_cutoff_projection_parity_audit
+    title: "Positive-cutoff triangle parity and order-preserving collapse"
+    statement: "Under square-freeness and a two-sided tangent-disk anchor, generic approximation on a fixed positive cutoff preserves the three anchored projection parities. Mod-2 boundary degree gives odd cutoff counts for both acute-middle labels and both missing-vertex signs, forcing four scale-spanning continua. This is a paper-level topology argument, not Lean-formalized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_disk_cutoff}
+    python: []
+    tests: []
+    source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: triangle_connected_length_cone_barriers
+    title: "Length-defect and supporting-cone barriers to connected collapse"
+    statement: "An acute-middle triangle has a 135-degree secant turn. Additive length defect and supporting cones give relatively clopen configuration traps at sufficiently straight rectifiable or graph scales; these independently exclude connected collapse there."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_acute_dot}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_strip}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_cone_slopes}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_cone_exclusion}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_length_cost}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_budget}
+    python: []
+    tests: []
+    source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: triangle_family_projection_reversal
+    title: "Family-wise projection reversal at opposite tangent rays"
+    statement: "A connected nondegenerate acute-middle family accumulating at opposite tangent rays must have triangles arbitrarily nearby in each fixed nontangent projection e with consecutive projected product at most minus the squared side length. First and last transverse crossings trap strict peaks or troughs. The limiting bisector lines form a pi/8-net of the projective circle, hence cannot fit in an arc of width less than 3*pi/4."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_transverse_turn}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_exit}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_quantitative_reversal}
+      - {file: SquarePeg/ConnectedTriangleBarriers.lean, symbol: triangleBarrier_strict_extremum}
+    python: []
+    tests: []
+    source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
+    slide: ZeroSizeCollapseScene
+
+  - id: triangle_unrestricted_collapse_open
+    title: "Unrestricted connected triangle collapse (open)"
+    statement: "The two-sided tangent-disk anchor need not be available, and the connected nondegenerate families may accumulate at points without tangent rays or with enough orientation variation to evade projection traps. Neither a contradiction nor a divergent geometric cost for these cases has been established."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-connected-triangle-cutoff-parity-and-projection-barriers.md
+    slide: ZeroSizeCollapseScene
