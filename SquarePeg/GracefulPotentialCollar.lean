@@ -5,15 +5,15 @@ namespace SquarePeg
 /-- Opposite-pair conservation for an isotropic quadratic potential
     on a rectangle expressed by its center and equal half diagonals. -/
 theorem gracefulPotential_balance
-    (mx my ux uy vx vy a bx by c : ℝ)
+    (mx my ux uy vx vy a bx b_y c : ℝ)
     (h : ux^2+uy^2=vx^2+vy^2) :
-    (a*((mx+ux)^2+(my+uy)^2)+bx*(mx+ux)+by*(my+uy)+c) +
-    (a*((mx-ux)^2+(my-uy)^2)+bx*(mx-ux)+by*(my-uy)+c) =
-    (a*((mx+vx)^2+(my+vy)^2)+bx*(mx+vx)+by*(my+vy)+c) +
-    (a*((mx-vx)^2+(my-vy)^2)+bx*(mx-vx)+by*(my-vy)+c) := by
+    (a*((mx+ux)^2+(my+uy)^2)+bx*(mx+ux)+b_y*(my+uy)+c) +
+    (a*((mx-ux)^2+(my-uy)^2)+bx*(mx-ux)+b_y*(my-uy)+c) =
+    (a*((mx+vx)^2+(my+vy)^2)+bx*(mx+vx)+b_y*(my+vy)+c) +
+    (a*((mx-vx)^2+(my-vy)^2)+bx*(mx-vx)+b_y*(my-vy)+c) := by
   calc
-    _ = 2*a*(mx^2+my^2+ux^2+uy^2)+2*bx*mx+2*by*my+2*c := by ring
-    _ = 2*a*(mx^2+my^2+vx^2+vy^2)+2*bx*mx+2*by*my+2*c := by
+    _ = 2*a*(mx^2+my^2+ux^2+uy^2)+2*bx*mx+2*b_y*my+2*c := by ring
+    _ = 2*a*(mx^2+my^2+vx^2+vy^2)+2*bx*mx+2*b_y*my+2*c := by
       rw [show mx^2+my^2+ux^2+uy^2 = mx^2+my^2+vx^2+vy^2 by linarith]
     _ = _ := by ring
 
@@ -23,7 +23,8 @@ theorem gracefulPotential_two_pairs (A B C D : ℝ)
     A=B ∧ C=D := by
   constructor <;> linarith
 
-/-- A monotone potential on four ordered contacts must be constant. -/
+/-- A weakly monotone potential must tie on the first and third edges;
+    the two levels need not coincide. -/
 theorem gracefulPotential_weak_monotone (A B C D : ℝ)
     (h : A+C=B+D) (hAB : A ≤ B) (hBC : B ≤ C) (hCD : C ≤ D) :
     A=B ∧ C=D := by
