@@ -3723,3 +3723,43 @@ results:
     tests: []
     source: research/2026-12-10-missing-corner-winding-and-edge-strip.md
     slide: ZeroSizeCollapseScene
+
+  - id: spatial_escape_local_barrier
+    title: "Spatial escape size and far-vertex bounds"
+    statement: "A square crossing a protected point at distance d from all contacts has side at least 2d and both far vertices at distance at least sqrt(5)d. Preserving an interior disk alone does not preserve odd coverage."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: spatialEscape_side_bound}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: spatialEscape_far_vertices}
+    python: []
+    tests: []
+    source: research/2026-12-10-spatial-escape-local-parity-extension.md
+    slide: ZeroSizeCollapseScene
+
+  - id: local_parity_straight_tail_exclusion
+    title: "Cap extension and quantitative mixed contact exclusion"
+    statement: "An arc inside its endpoint slab and on one side of its endpoint line has no nondegenerate mixed squares with exterior horizontal tails. A near-cap dipping by eps confines mixed tail vertices within eps of a join. Even cyclic square parity for smooth straightenable extensions is a paper-level bordism argument."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_left_corner}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_right_corner}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_near_left}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_no_left_tail}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_no_right_tail}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_near_tail_gap}
+    python: []
+    tests: []
+    source: research/2026-12-10-spatial-escape-local-parity-extension.md
+    slide: ZeroSizeCollapseScene
+
+  - id: local_parity_isolation_open
+    title: "Parity-neutral isolation of the collapsing cluster (open)"
+    statement: "An odd parent count has an odd child and odd internal count on a line with even total count forces odd mixed count. Neither protection of arbitrary dyadic cuts nor a parity-neutral extension around every possible collapse point has been established."
+    status: open
+    lean:
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_odd_child}
+      - {file: SquarePeg/SpatialEscapeLocalParity.lean, symbol: localExtension_mixed_odd}
+    python: []
+    tests: []
+    source: research/2026-12-10-spatial-escape-local-parity-extension.md
+    slide: ZeroSizeCollapseScene
