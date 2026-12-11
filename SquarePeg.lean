@@ -142,3 +142,4 @@ import SquarePeg.CompletionClearanceParity
 import SquarePeg.GracefulPotentialCollar
 import SquarePeg.MissingCornerTransport
 import SquarePeg.SpatialEscapeLocalParity
+import SquarePeg.SpectralShearAudit
