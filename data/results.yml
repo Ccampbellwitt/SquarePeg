@@ -3853,3 +3853,29 @@ results:
     tests: []
     source: research/2026-12-10-moving-disk-contact-degree.md
     slide: ZeroSizeCollapseScene
+
+  - id: angular_gate_translated_graph_degree
+    title: "Lifted angular gates and derivative-free translated-graph forcing"
+    statement: "Under explicit local radial control, angular gates isolate a winding turn with contact degree one. A one-gap finite difference sign change gives an exact axis square on continuous translated graphs; opposite strictly monotone contact intervals give a stable nonzero four-contact degree without differentiability. Corrugated winding example has stable microscopic squares. Topology and model limits are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: translatedGraph_equal_height}
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: translatedGraph_square_coordinates}
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: translatedGraph_opposite_increment}
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: translatedGraph_tangent_kernel}
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: angularGate_strip_budget}
+      - {file: SquarePeg/AngularGateTranslatedGraph.lean, symbol: angularGate_sine_margin}
+    python: []
+    tests: []
+    source: research/2026-12-10-angular-gate-translated-graph-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: angular_gate_profile_extraction_open
+    title: "Relative winding profile extraction (active open objective)"
+    statement: "Winding and small separation do not imply radial flatness, and large oscillation alone does not force a one-gap finite difference reversal. Derive protected opposite witnesses or stable four-contact degree from actual paired strands, without assuming periodicity, exact translation, monotonicity or an exhaustive dichotomy."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-angular-gate-translated-graph-degree.md
+    slide: ZeroSizeCollapseScene

@@ -4,7 +4,7 @@ Last substantive update: 2026-12-10. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**Active objective (C4a):** From genuine paired winding strands and a connector, extract a sliding reference interval with a locally isolated thin strip, nonzero signed passage count, and opposite genuine fourth-side witnesses, or derive the equivalent moving-index obstruction. A closed two-ended channel on a proper boundary subarc is impossible. Do not merely rederive winding, energy, or contact identities.
+**Active objective (C4a):** Derive either a protected angular-gate moving contact with opposite genuine fourth-side witnesses, or a stable four-contact degree box from correlated relative winding profiles. Winding alone does not force flatness; high oscillation alone does not force the required finite-difference reversal. These are alternative certificates, not a proved exhaustive dichotomy. A closed local two-ended channel is impossible.
 
 ## Proof tree
 
@@ -41,7 +41,11 @@ ROOT  Arbitrary planar Jordan curve
     │   ├── C4a  Sliding reference interval + moving-disk contact degree
     │   │   ├── Closed two-ended channel in a proper subarc [IMPOSSIBLE]
     │   │   ├── Local signed passage degree n²; no seam choice [conditional]
-    │   │   └── Extract strip isolation and opposite genuine witnesses [OPEN]
+    │   │   ├── Lifted angular gates isolate selected turn [conditional]
+    │   │   ├── Low oscillation: extract radial control + opposite witnesses [OPEN]
+    │   │   ├── Large oscillation alone forces thin strip [FAILED: corrugated coils]
+    │   │   ├── Exact translated graph IVT + robust opposite-monotone degree [conditional]
+    │   │   └── Extract correlated profiles / stable degree box [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -63,7 +67,7 @@ The new [connector transport note](https://github.com/Ccampbellwitt/SquarePeg/bl
 - L(K) joins the inside and outside of D with endpoint clearances exceeding sqrt(5)e.
 - L(K) stays farther than sqrt(5)e from sigma.
 
-This forces an exact square of side >=h-2e, without radial monotonicity or a selected contact branch. An alternative is the [moving-disk contact degree](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-10-moving-disk-contact-degree.md): local single-strip isolation gives total contact degree n² (n the signed reference passage count), constant along a moving chart. Opposite genuine interior/exterior fourth-point witnesses force a square without a continuous contact selection or chart seam matching. The **next task is deriving sliding isolation and those witnesses from C2–C3**, or the original corridor margins, not reproving either certificate. Two genuine caps closing the same two strands would constitute the entire Jordan curve; this cannot be extracted within a proper shrinking subarc. If an endpoint escapes, track which real boundary or artificial chord it meets. A disjoint witness arc with a nonzero fourth-vertex index difference is an alternative allowing intermediate collapse. The weighted variation alternative must also be addressed, not silently discarded.
+This forces an exact square of side >=h-2e, without radial monotonicity or a selected contact branch. An alternative is the [moving-disk contact degree](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-10-moving-disk-contact-degree.md): local single-strip isolation gives total contact degree n² (n the signed reference passage count), constant along a moving chart. Opposite genuine interior/exterior fourth-point witnesses force a square without a continuous contact selection or chart seam matching. [Angular gates and translated-graph degree](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-10-angular-gate-translated-graph-degree.md) replace sliding endpoints by lifted turn labels, provided local radial control holds; a derivative-free opposite-monotone contact criterion proves stable squares for translated profiles, including the corrugated winding example. The **next task is extracting radial control plus opposite witnesses, or a stable four-contact box from actual correlated profiles**, not assuming that large oscillation implies reversal or that the alternatives are exhaustive. Two genuine caps closing the same two strands would constitute the entire Jordan curve; this cannot be extracted within a proper shrinking subarc. If an endpoint escapes, track which real boundary or artificial chord it meets. A disjoint witness arc with a nonzero fourth-vertex index difference is an alternative allowing intermediate collapse. The weighted variation alternative must also be addressed, not silently discarded.
 
 ## Evidence and branch history
 
@@ -88,3 +92,4 @@ With each substantive research PR, update this same document: keep the root and 
 
 - 2026-12-10: initial full-tree audit synthesis; selected connector-to-square-completion as the active objective. Added graph-free corridor transport, disjoint-witness collapse protection, and local graph continuation as conditional tools; C4 remains open.
 - 2026-12-10: corrected the local closed two-cap extraction; added moving-disk contact localization and signed passage degree. The new sliding-strip and witness extraction remains open. Chat-only general capped-channel claims are not promoted to established results.
+- 2026-12-10: PR199 merged after all three checks passed. Added conditional angular-gate isolation, translated-graph IVT and robust continuous opposite-monotonicity degree, and explicit corrugated coil / finite-difference obstructions. C4a extraction remains open.
