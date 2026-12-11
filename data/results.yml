@@ -4154,3 +4154,50 @@ results:
     tests: []
     source: research/2026-12-11-winding-turnaround-consolidation.md
     slide: ZeroSizeCollapseScene
+
+  - id: phase_rank_local_rigidity
+    title: "Continuous phase rank and affine-flow rigidity"
+    statement: "Conditional local exact square for a protected nonconstant phase-difference box; classification of failure for strictly monotone continuous limit. Geometry and functional equations paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_determinant}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_reciprocal}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_inverse_power_gap}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_square_coordinates}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_error_faces}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_angle_error}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_affine_midpoint}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_affine_composition}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_affine_commute}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_affine_fixed_point}
+    python: []
+    tests: []
+    source: research/2026-12-11-phase-rank-global-winding.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: phase_rank_global_distribution
+    title: "Global affine exclusion and rate-free band extraction"
+    statement: "Conditional nearby-band recurrence and partition extraction on genuine radial graphs. Arbitrary paired winding extraction remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_near_band_width}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_mass_budget}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_distributed_budget}
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_partition_step}
+    python: []
+    tests: []
+    source: research/2026-12-11-phase-rank-global-winding.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: phase_rank_two_sided_length
+    title: "Localized two-sided path length obstruction"
+    statement: "Paper-level localized winding Green estimate, not a square contradiction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhaseRankWinding.lean, symbol: phase_rank_local_length}
+    python: []
+    tests: []
+    source: research/2026-12-11-phase-rank-global-winding.md
+    slide: ZeroSizeCollapseScene
