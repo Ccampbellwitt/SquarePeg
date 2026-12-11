@@ -3763,3 +3763,31 @@ results:
     tests: []
     source: research/2026-12-10-spatial-escape-local-parity-extension.md
     slide: ZeroSizeCollapseScene
+
+  - id: spectral_shear_diagonal_response
+    title: "Exact quadratic diagonal-pair response"
+    statement: "Two quadratic Hamiltonian differences have squared norm equal to the squared difference of diagonal squared lengths plus four times the squared determinant. For squares this equals side length to the fourth power. Interpretation as a spectral derivative requires a justified common branch and normalization."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_center_first}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_center_second}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_general}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_equal_norm}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_square}
+    python: []
+    tests: []
+    source: research/2026-12-10-spectral-shear-nondegeneration-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: spectral_shear_stationarity_open
+    title: "Spectral stationarity and diagonal class localization (open)"
+    statement: "A cubic local model satisfies the squared flat-coordinate shear relation with zero derivative at the origin. Endpoint exchange of unordered pairs forces a macroscopic pair somewhere along the path, not necessarily at a generator. Small Dirichlet energy alone does not exclude boundary excursions. A uniform Floer-specific exclusion and essential-class link remain open."
+    status: open
+    lean:
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_cubic_relation}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_cubic_stationary}
+      - {file: SquarePeg/SpectralShearAudit.lean, symbol: shearAudit_response_bound}
+    python: []
+    tests: []
+    source: research/2026-12-10-spectral-shear-nondegeneration-audit.md
+    slide: ZeroSizeCollapseScene
