@@ -46,7 +46,9 @@ theorem translatedGraph_tangent_kernel (m n a b c d : ℝ)
     rw [← hx] at hy
     nlinarith only [hy]
   have hda : d-a=0 := (mul_eq_zero.mp he).resolve_left (sub_ne_zero.mpr hm)
-  have hba : b=a := by nlinarith only [hrot2,hda]
+  have hba : b=a := by
+    rw [hda, mul_zero] at hrot2
+    linarith only [hrot2]
   have hmna : (n-m)*a=0 := by rw [hba] at hrot1; nlinarith only [hrot1,hda]
   have ha : a=0 := (mul_eq_zero.mp hmna).resolve_left (sub_ne_zero.mpr (Ne.symm hm))
   exact ⟨ha,by linarith,by linarith,by linarith⟩
