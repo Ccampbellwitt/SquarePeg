@@ -4,7 +4,7 @@ Last substantive update: 2026-12-11. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**Active objective (C4a):** Extract protected four-contact geometry from genuine paired winding: two common endpoint guards with an opposing area balance or discrepancy below the fixed-scale fourth-completion clearance; alternatively extract two independent genuine padded reference passages for the now quantitative shear witnesses. Check repository and applicable academic results before each proof attempt. Neither extraction is established.
+**Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
 ## Proof tree
 
@@ -58,7 +58,12 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Independent genuine reference passages [EXTRACTION OPEN]
     │   │   ├── Protected periodic four-contact via Valerio theorem [conditional]
     │   │   ├── Quantitative area discrepancy vs fixed-size completion clearance [conditional]
-    │   │   └── ACTIVE: extract compatible guarded area inversion/near-balance [OPEN]
+    │   │   ├── Two-band logarithmic outward transfer; broad inner reference [conditional]
+    │   │   ├── Mixed radial/angular contact boxes; padded fast rebound exclusion [conditional]
+    │   │   ├── Concentric winding from fixed hollow concentration [FAILED]
+    │   │   ├── Affine protected turnaround [conditional model only]
+    │   │   ├── Thin-strip support witnesses; repeated-label periodic seam [conditional]
+    │   │   └── ACTIVE: genuine connector forces protected degree change or winding budget [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -121,3 +126,10 @@ With each substantive research PR, update this same document: keep the root and 
 - 2026-12-11: audited PR188 CI logs (parser failure), preserved its distinct historical pairwise weighted transfer and repaired seven scalar declarations on PR201. Height-weighted flux now gives relative endpoint/area bounds or at least half of winding mass in an exponentially thin chord layer. Neither branch forces a square; both remain active extraction obligations.
 
 - 2026-12-11: PR201 passed Lean, all Python versions, slides and site build and merged (501d7199). PR188 and PR189 were recovered and closed as superseded. Added the adaptive chord, localization, quadratic winding, protected shear and periodic four-contact audit, with scalar certificates. Active goal is guarded area inversion/near-balance or genuine reference-passage extraction. C5-to-FINAL remains conditional on closing C4.
+
+
+## Post-202 consolidation — keep C4 fixed
+
+See [audited winding turnaround consolidation](../research/2026-12-11-winding-turnaround-consolidation.md). The conditional radial-transfer recurrence reaches a fixed radius only given initial reference bands with adequate winding and relative width O(1/log(S/a)); the mixed contact boxes require genuine padded angular/radial crossings. A fixed zero-area Jordan curve with shrinking hollow double spirals disproves concentric deep-reference extraction from paired winding and fixed-curve compactness alone, at the specified centers. It is not a square-free Jordan curve. Protected affine turnaround forcing is a model result; arbitrary reference extraction and endpoint escape remain unresolved. A full turn alone may lack padding for arbitrary rotated windows, and shrinking affine turnaround requires k eta² large to preserve radial margins. No prior chat-only claim of general extraction is promoted.
+
+Next proof obligation: use the actual nested paired strips and their genuine boundary continuations, under square-freeness, to obtain an opposite-side restricted-degree witness path with all three existing contacts genuine and protected, or a scale-sensitive area/winding contradiction. Track every escape and artificial cap. Existing periodic/transfer/contact lemmas are tools, not separate active goals. Only once this implication is proved for the same fixed original curve does C5 give a nondegenerate square and C6 contradict C1, completing ROOT. Lean currently covers scalar algebra, not the general C4 extraction or the full conjecture.

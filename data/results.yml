@@ -4081,3 +4081,76 @@ results:
     tests: []
     source: research/2026-12-11-protected-periodic-four-contact.md
     slide: ZeroSizeCollapseScene
+
+
+  - id: winding_mixed_contact_box
+    title: "Mixed radial/angular contact forcing"
+    statement: "One or two radial passages and the remaining tangential passages with strict longitudinal padding give exact squares by Miranda; full angular references need endpoint angular padding. Topology not Lean-formalized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_mixed_one}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_mixed_two}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_contact_padding}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_one_noncollapse}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_opposite_radii}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_inner_outer_faces}
+    python: []
+    tests: []
+    source: research/2026-12-11-winding-turnaround-consolidation.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_two_reference_propagation
+    title: "Four-variable radial transfer and two-band recurrence"
+    statement: "Exact reconstruction with broad inner or two narrow references, explicit positive radicand and radial coverage, block recurrence, and fixed-curve compactness yield a conditional contradiction. Initial reference extraction remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_broad_radial_faces}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_broad_radicand}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_transfer_faces}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_block_center}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_block_width}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_growth}
+    python: []
+    tests: []
+    source: research/2026-12-11-winding-turnaround-consolidation.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_hollow_turnaround
+    title: "Hollow paired winding obstruction and affine turnaround"
+    statement: "A fixed Jordan curve may have paired hollow concentration without deep winding at those centers. Affine antipodal arms and tiny-gap exclusions do not extend to arbitrary Jordan curves; a protected radial turnaround of the affine model forces a square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_critical_radii}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_phase_cancel}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_hollow_mass}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_hollow_area}
+    python: []
+    tests: []
+    source: research/2026-12-11-winding-turnaround-consolidation.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_rough_contact_guards
+    title: "Conditional thin-strip and repeated-label seam certificates"
+    statement: "Protected quadratic reference accuracy and supporting witnesses give restricted-degree forcing; repeated periodic labels automatically balance area, with directional seam exclusion requiring separate collar extraction and the external theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_support_witness}
+      - {file: SquarePeg/WindingTurnaroundAudit.lean, symbol: turnaround_repeated_area}
+    python: []
+    tests: []
+    source: research/2026-12-11-winding-turnaround-consolidation.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: winding_general_turnaround_open
+    title: "C4 genuine paired winding to protected fourth contact (principal open)"
+    statement: "Use square-freeness on genuine connectors to force a protected restricted-degree change or a scale-sensitive winding contradiction. No implication from packing or hollow concentration alone and no exhaustive radial-rebound extraction."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-11-winding-turnaround-consolidation.md
+    slide: ZeroSizeCollapseScene
