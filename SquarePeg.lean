@@ -148,3 +148,4 @@ import SquarePeg.MovingDiskContact
 import SquarePeg.AngularGateTranslatedGraph
 import SquarePeg.AnnularWeightedTransfer
 import SquarePeg.SignedBankExtraction
+import SquarePeg.ProtectedPeriodicContact
