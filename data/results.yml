@@ -3984,3 +3984,32 @@ results:
     tests: []
     source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
     slide: ZeroSizeCollapseScene
+
+  - id: annular_legacy_pairwise_transfer
+    title: "Recovered PR188 pairwise full-turn and radial backtracking transfer"
+    statement: "Historical conditional pairwise signed crossing transfer bounds weighted area by full-turn radius squares plus radial backtracking and scale errors. The original seven scalar declarations are recovered with parser correction; analytic and topological hypotheses require independent audit."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_radial_balance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_weight_difference}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_same_sign_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_turn_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_relative_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_gap_clearance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_escape_cost}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer-pr188-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_bank_relative_or_chord_layer
+    title: "Relative narrow strips or exponential chord-layer concentration"
+    statement: "A height-weighted winding witness h(N-1)>KD gives relative endpoint and area bounds 6/K at the crossing height scale. Otherwise at least half the absolute winding mass lies in an exponentially thin chord layer under 2DH<=c/4. Integration and extraction remain paper-level; neither branch yet forces a square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_relative_gaps}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_thin_layer_mass}
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene

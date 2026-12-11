@@ -37,3 +37,20 @@ Given the existing winding-concentration obstruction integral |w_n|>=c>0 with su
 Prove graph-free narrow-strip rigidity: extract proper aligned corridors with genuine transverse witnesses, a stable four-contact degree, or a signed-area/variation contradiction from these cancellation-free banks with small endpoint gaps and area. Small strip area does not bound maximum separation, and two artificial end caps cannot be counted as genuine contacts. The flat-stack obstruction prevents a compactness-only argument. The angular gate, nonconstant profile area-flux rigidity and weighted annular transfer alternatives remain conditional. The unrestricted conjecture remains open.
 
 Lean covers majority and return accounting, scalar gap and area identities, square coordinate identities, strict connector residual and padding inequalities, aggregate normalized cost and a finite bad-count bound. It does not mechanize winding decomposition, Jordan separation, Rifford, compactness or Poincare-Miranda. Prior PR189 is recovered separately in the same clean commit without replacing current main content; its unique weighted-run analytic hypotheses remain conditional.
+
+## 7. Height-weighted flux and exponential chord-layer alternative
+
+The absolute estimates of section 5 do not ensure relative narrowness. There is a useful exact dichotomy at every scale. Let D>0 be a horizontal width containing the chord-closed winding support and H>0 a bound on |y| relative to the chord line. Let integral |w|>=c>0 and fix K>0. If a genuine off-boundary witness q=(x,y), h=|y|>0, satisfies h(N-1)>KD for N=|w(q)|, then the same-sign bank construction gives at least half of its N-1 consecutive strips with
+
+    (e0+eh)/h < 6/K,   A/h^2 < 6/K.
+
+Indeed multiply the section 5 packing inequalities by K and use KD<h(N-1). This gives genuinely relative narrowness without assuming h comparable to D, although it still does not imply geometric flatness or force a square.
+
+Otherwise h(|w(x,y)|-1)<=KD for every q off the curve and chord. The pointwise bound |w(x,y)|<=1+KD/|y| holds. Under the zero-area boundary hypothesis of C1 we may integrate it over the two halves of the containing rectangle. For 0<a<H,
+
+    integral_{|y|>=a} |w| <= 2 D (H-a) + 2 K D^2 log(H/a)
+                                <= 2DH+2KD^2 log(H/a).
+
+If 2DH<=c/4, set a=H exp(-c/(8KD^2)). The integral outside |y|<a is at most c/2, so at least c/2 of the absolute winding mass must lie in the exponentially thin chord layer. If D,H=O(R), fixed K and R->0, this is a relative thickness exp(-Omega_c,K(R^-2)). No bound on the mass in such layers follows from uniform continuity alone. The alternative does not assert that any one point has exponentially small distance to Gamma, nor that the support of all winding is in the layer. It only concerns at least half of the absolute winding integral. This is a scale-selection improvement: either obtain relative narrow strips or reduce the unresolved obstruction to concentration exponentially close to the chord line. To close C4a, prove that this layer concentration cannot persist under square-freeness or produces a different oriented crossing certificate, and handle graph-free rigidity even in the relative-narrow branch.
+
+The relative strip inequalities and final mass subtraction have Lean scalar support. The integration and geometric extraction remain paper-level.

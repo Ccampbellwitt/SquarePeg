@@ -51,7 +51,8 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Three-corridor connector confinement / signed transfer [conditional]
     │   │   ├── Connectivity alone forces macroscopic return [FAILED]
     │   │   ├── Chord excursion banks and endpoint/area packing [conditional on C2]
-    │   │   └── ACTIVE: graph-free narrow-strip rigidity / relative extraction [OPEN]
+    │   │   ├── Relative narrow strips OR exponential chord-layer concentration [conditional]
+    │   │   └── ACTIVE: graph-free narrow-strip rigidity / eliminate chord-layer concentration [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -88,7 +89,7 @@ See [signed-bank narrow-strip extraction](../research/2026-12-11-signed-bank-nar
 | R3: propagation | [Exact completion propagation audit](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-09-exact-completion-propagation-audit.md); abstract no-composition countermodel is not a planar Jordan counterexample. |
 | C1–C2 | [Winding concentration frontier](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/winding-concentration-frontier.md), [paired boundary winding](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/paired-boundary-winding.md), [interleaved extraction](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-05-interleaved-winding-extraction.md). |
 | C3a | [Alternating sector contacts](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/alternating-winding-sector-contacts.md), [ordered crosscut phase](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/ordered-crosscut-phase-compactness.md). |
-| C3b | [PR 189](https://github.com/Ccampbellwitt/SquarePeg/pull/189), all checks passed but merge was rejected due to conflicts. The complete unique module, note and registry entries are recovered on the current branch with fresh CI required. PR 188 overlaps and failed Lean. |
+| C3b | [PR 189](https://github.com/Ccampbellwitt/SquarePeg/pull/189), all checks passed but merge was rejected due to conflicts. The complete unique module, note and registry entries are recovered on the current branch with fresh CI required. PR 188 failed Lean on adjacent absolute-value/multiplication tokens. Its distinct seven scalar lemmas and historical pairwise weighted transfer are now recovered with syntax corrections, pending fresh CI and analytic audit. |
 | C3 failures | [Four-strand transfer](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/four-strand-transfer.md), [Fermat spiral obstruction](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/fermat-spiral-winding-obstruction.md), [direct completion audit](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-08-direct-completion-degree-gap-audit.md), [spiral locus escape](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-09-spiral-completion-locus-winding-audit.md). These refute shortcuts, not the conjecture. |
 | C4/C5 support | [Compact completion degree](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-05-compact-completion-degree.md), [moving contact degree](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/moving-contact-degree-index.md), [opposite vertex index](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/opposite-vertex-index-certificate.md), [annular contrast](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/annular-contrast-square-degree.md), [three-band coverage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-06-exact-square-radius-coverage.md). |
 
@@ -105,3 +106,5 @@ With each substantive research PR, update this same document: keep the root and 
 - 2026-12-10: PR199 merged after all three checks passed. Added conditional angular-gate isolation, translated-graph IVT and robust continuous opposite-monotonicity degree, and explicit corrugated coil / finite-difference obstructions. C4a extraction remains open.
 
 - 2026-12-11: PR200 passed Lean, Python, website and slides and merged. Recovered PR189 unique weighted-transfer files after its merge-conflict rejection; PR188 failed Lean and remains unmerged. Added the signed-bank reduction and scalar/packing certificates. The graph-free relative extraction is the active open goal.
+
+- 2026-12-11: audited PR188 CI logs (parser failure), preserved its distinct historical pairwise weighted transfer and repaired seven scalar declarations on PR201. Height-weighted flux now gives relative endpoint/area bounds or at least half of winding mass in an exponentially thin chord layer. Neither branch forces a square; both remain active extraction obligations.

@@ -105,4 +105,26 @@ theorem signedBank_bad_count (n : ℕ) (costs : Fin n → ℝ) (N : ℝ)
   have h' := (div_le_iff₀ (show 0 < N-1 by linarith)).1 h
   linarith
 
+/-- Relative strip bounds from a strong height-weighted winding witness. -/
+theorem signedBank_relative_gaps (D h N K e A : ℝ)
+    (hD : 0 < D) (hh : 0 < h) (hN : 1 < N) (hK : 0 < K)
+    (hw : K*D < h*(N-1))
+    (he : e*(N-1) ≤ 6*D) (hA : A*(N-1) ≤ 6*D*h) :
+    K*e < 6*h ∧ K*A < 6*h^2 := by
+  have hmul := mul_lt_mul_of_pos_left hw (show (0:ℝ) < 6 by norm_num)
+  have hmulA := mul_lt_mul_of_pos_right hmul hh
+  have heK := mul_le_mul_of_nonneg_left he hK.le
+  have hAK := mul_le_mul_of_nonneg_left hA hK.le
+  have he' : (K*e)*(N-1) < (6*h)*(N-1) := by nlinarith only [hmul,heK]
+  have hA' : (K*A)*(N-1) < (6*h^2)*(N-1) := by nlinarith only [hmulA,hAK]
+  exact ⟨(mul_lt_mul_right (sub_pos.mpr hN)).mp he',
+    (mul_lt_mul_right (sub_pos.mpr hN)).mp hA'⟩
+
+/-- A logarithmic band carrying at most half of the total mass leaves a
+positive mass in the complementary thin layer. -/
+theorem signedBank_thin_layer_mass (c total outside inside : ℝ)
+    (hc : 0 < c) (ht : c ≤ total) (hs : total=outside+inside)
+    (ho : outside ≤ c/2) :
+    c/2 ≤ inside := by linarith
+
 end SquarePeg
