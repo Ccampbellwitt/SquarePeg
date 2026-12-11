@@ -117,8 +117,14 @@ theorem signedBank_relative_gaps (D h N K e A : ℝ)
   have hAK := mul_le_mul_of_nonneg_left hA hK.le
   have he' : (K*e)*(N-1) < (6*h)*(N-1) := by nlinarith only [hmul,heK]
   have hA' : (K*A)*(N-1) < (6*h^2)*(N-1) := by nlinarith only [hmulA,hAK]
-  exact ⟨(mul_lt_mul_right (sub_pos.mpr hN)).mp he',
-    (mul_lt_mul_right (sub_pos.mpr hN)).mp hA'⟩
+  have hn : 0 ≤ N-1 := by linarith
+  constructor
+  · by_contra hn'
+    have hh' : 6*h ≤ K*e := le_of_not_gt hn'
+    exact (not_le_of_gt he') (mul_le_mul_of_nonneg_right hh' hn)
+  · by_contra hn'
+    have hh' : 6*h^2 ≤ K*A := le_of_not_gt hn'
+    exact (not_le_of_gt hA') (mul_le_mul_of_nonneg_right hh' hn)
 
 /-- A logarithmic band carrying at most half of the total mass leaves a
 positive mass in the complementary thin layer. -/
