@@ -4013,3 +4013,71 @@ results:
     tests: []
     source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
     slide: ZeroSizeCollapseScene
+
+  - id: adaptive_three_chord_relative_extraction
+    title: "Adaptive three-chord height-weighted winding extraction"
+    statement: "Splitting at maximum chord height makes the minimum reciprocal-line-distance bound integrable. Under persistent genuine winding mass c, a selected chord has h(N-1)>c/(64D), supplying relative narrow strips; bounded-aspect localization preserves large crossing counts. Topology and integration paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedChord_budget}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedChord_local_count}
+    python: []
+    tests: []
+    source: research/2026-12-11-protected-periodic-four-contact.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: opposite_passage_and_critical_variation
+    title: "Opposite passage recurrence and critical quadratic winding domination"
+    statement: "Jordan index forces opposite through crossings between equally oriented strands. Excursion areas are dominated by local 2-variation; finite 2-variation yields vanishing short-arc winding and square existence through the existing conditional Poisson transfer and external Liouville theorem. No graph structure inferred."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-11-protected-periodic-four-contact.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: nested_shear_protected_witnesses
+    title: "Quantitative nested shear witnesses and independent reference passages"
+    statement: "Height-penalized horizontal maxima give exterior clearance, and disjoint inner/outer excursions give protected interior witnesses. Two independent genuine padded lower paths suffice for exact restricted-degree fourth contact; their extraction is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_width}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_height}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_exterior}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_inverse}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_fourth}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedShear_no_chord}
+    python: []
+    tests: []
+    source: research/2026-12-11-protected-periodic-four-contact.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: protected_periodic_area_certificate
+    title: "Protected periodic four-contact and area-clearance comparison"
+    statement: "Using Valerio arXiv:2610.21076v2 Theorem 1.2, a guarded seam balances area and excludes artificial contacts. Shifting one curve by delta/L yields three genuine contacts and controlled fourth error. Square-freeness requires delta>=L min(g,G-H,mu(d)); no universal clearance rate or guard extraction claimed."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_seam}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_guard}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_span}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_shift_balance}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_shift_padding}
+      - {file: SquarePeg/ProtectedPeriodicContact.lean, symbol: protectedPeriodic_clearance}
+    python: []
+    tests: []
+    source: research/2026-12-11-protected-periodic-four-contact.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: protected_periodic_extraction_open
+    title: "Protected area inversion or near-balance extraction (active open)"
+    statement: "Obtain two compatible guarded endpoint collars and area discrepancy below the fixed-scale completion-clearance threshold from genuine paired winding, or extract independent genuine reference corridors. Dense disconnected line stacks refute packing-only forcing."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-11-protected-periodic-four-contact.md
+    slide: ZeroSizeCollapseScene
