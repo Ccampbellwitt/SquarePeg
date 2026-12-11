@@ -1,0 +1,39 @@
+# Moving-disk square contact degree and the local two-cap obstruction
+
+Paper-level conditional theorem with supporting Lean scalar certificates. This note corrects the proposed local extraction target in the December 10 research discussion. No general Square Peg proof or novelty claim.
+
+## 1. The local two-cap target is impossible
+
+If four genuine subarcs of a Jordan curve Gamma form two disjoint strands and two disjoint caps joining corresponding endpoints, meeting only at the four joins, their union is a Jordan curve. A proper subset of a Jordan curve cannot be a Jordan curve: remove a point outside that subset and identify the remaining parameter circle with an open interval; a compact connected subset of an interval is an interval, not a circle. Hence the union is all of Gamma. In particular a proper shrinking concentration arc cannot contain such a closed two-ended channel. The earlier two-cap conditional argument is not an extraction mechanism for shrinking subarcs. Two independent connector excursions not closing the same pair, as in the existing two-ended strand criterion, are not ruled out.
+
+The chat-only arbitrary capped-channel contraction and collective interlacing arguments have not been independently reviewed or formalized; do not use them as established unconditional geometric extraction. The known thin-coil models show why high winding and small area alone do not force large width contraction.
+
+## 2. A moving-disk contact chart
+
+Fix a Jordan curve Gamma, a genuine injective reference arc alpha:[0,1]->Gamma and continuous anchor path P:[0,1]->Gamma. Let h(t)>0 and l(t)<u(t) in [0,1] be continuous. Write I_t=[l(t),u(t)]. Assume both reference endpoint positions alpha(l(t)),alpha(u(t)) are strictly outside the closed disk B(P(t),3h(t)). For each t assume there is an oriented orthonormal frame with origin P(t), in which every point of alpha(I_t) in that closed disk satisfies |Y+h(t)|<=h(t)/10. The frame can vary from time to time and need not be continuously selected. This is a local single-strip condition on a sliding reference parameter interval, not a global graph or monotonicity hypothesis. Define V_t={s:l(t)<s<u(t), |alpha(s)-P(t)|<3h(t)} and D_t=V_t x V_t. For A=alpha(s), B=alpha(r), let J denote positive quarter turn and
+  Phi=A+J(B-A), Psi=B+J(B-A).
+These are the other vertices of the exact geometric square with adjacent vertices A,B.
+
+In any stated frame at a zero Phi=P, write A=(a,-h+e1), B=(b,-h+e2), |ej|<=h/10. The equations give a=e2-e1, b=h+e2-2e1. Consequently |a|<=h/5, |b-h|<=3h/10, and both |A|,|B|<2h. The horizontal side b-a=h-e1>=9h/10. The fourth vertex Psi=P+B-A in this frame is (h-e1,e2-e1); hence its Euclidean distance from (h,0) is at most sqrt(5)h/10. In physical coordinates the latter reference is P+h times the positive first frame vector. All these bounds apply on the closure of D_t. In particular no zero can escape through the radius-3h boundary or sliding interval endpoints, and every zero is nondegenerate.
+
+## 3. Total degree is the square of signed passage count
+
+At fixed t the open set V_t is a union of disjoint parameter intervals. Each component whose closure meets the radius-2h disk is of parameter length bounded away from zero by uniform continuity of alpha, since its endpoint is at radius 3h. There are only finitely many such components. Their endpoints are strictly inside I_t and lie on the radius-3h circle. In the chosen frame their longitudinal coordinates have magnitude at least sqrt(9-1.21)h>2h, because their vertical coordinates are in [-1.1h,-.9h].
+
+For each relevant component J_i=(s_i,t_i), let n_i be +1 if its longitudinal endpoints go from negative to positive, -1 if from positive to negative, and 0 otherwise. Equivalently n_i is the scalar degree of its longitudinal coordinate at either 0 or h. All opposite-sign components are relevant by the intermediate value theorem. Let n=sum n_i (signed passage count).
+
+The ordinary Brouwer degree deg(Phi-P,D_t,0) is n^2. To prove this, excise all other component pairs, since actual preimages have both contacts inside radius 2h. On the finite product of relevant component intervals, deform each vertical error ej to lambda*ej, lambda from one to zero. Longitudinal coordinates are unchanged. The same inverse estimates hold during this homotopy, so no zero lies on any parameter endpoint. At lambda=0 the contact equations are a=0,b=h; the affine change from (a,b-h) to Phi-P has determinant +1. The degree on the product of two component intervals is n_i*n_j by the product rule for Brouwer degree. Summing yields (sum n_i)^2. No injectivity of the longitudinal coordinate, positive local multiplicity, or continuous branch selection is required.
+
+## 4. Automatic matching across overlapping chart directions
+
+The zero set of Phi-P(t) in the moving D_t is compact: any sequence of zeros has a subsequence converging in the compact full parameter box, and the radius-2h localization and the strict endpoint exclusion put the limit inside the moving domain. More explicitly h is bounded below on the compact time interval, so radius 2h stays uniformly separated from 3h, and continuity of the interval endpoints excludes limit contacts on them. The moving-domain degree is thus constant, by excision to a common local isolator at each time and homotopy invariance, as in moving-contact-degree-index.md. In particular n(t)^2 is independent of chart direction and time. No seam-sign matching or globally straight chart is needed.
+
+Assume Gamma square-free and let Omega denote its bounded complementary domain. Restrict D_t to the open set on which Psi lies in Omega. Its contact zero set is also compact in the moving domain: a limiting zero with Psi on Gamma would be an exact square, nondegenerate by section 2. The restricted degree is therefore constant in t as well. If n at one time is nonzero and the reference fourth point P+h e_x at the initial time lies in Omega with clearance >sqrt(5)h/10 from Gamma, every contact zero at that endpoint has Psi in Omega, so the restricted degree equals the nonzero total degree. If at the terminal time the reference fourth point is exterior with the same strict clearance, the restricted degree is zero. Contradiction. Reversed signs give the same conclusion. Thus any such sliding interval and anchor path with opposite endpoint witnesses forces an exact square on the genuine curve.
+
+This is a graph-free finite moving-domain criterion; it permits rotation, backtracking, multiple same-strip visits, and variable local size. Its hypotheses exclude other reference turns inside the moving disk unless they lie in the same strip, so it is not yet automatic for tightly interleaved winding arms. A sliding interval can isolate one turn only if its moving endpoints stay outside the disk throughout. Endpoint witnesses must lie on opposite sides of the actual Gamma, not merely opposite sides of artificial chords. Neither the sliding intervals and thin-strip isolation nor these two endpoint witnesses have been extracted from arbitrary nested winding. The full conjecture remains open.
+
+## 5. Next objective
+
+C4a must now ask whether a genuine connector and paired winding strand yield a moving corridor with a nonzero signed passage count and a forced change of fourth-side degree, or whether inevitable failures of sliding isolation can be converted into another genuine contact via existing nested-crosscut or moving-index arguments. Do not pursue a closed two-ended subchannel within a proper boundary arc. Existing independent two-ended connector criterion and C4b witness-index route remain alternatives.
+
+The Lean file MovingDiskContact.lean checks the inverse coordinates, radius bounds, noncollapse and fourth-point error only. The Jordan topology, component-degree computation and moving-domain excision are paper-level. No Lean verification of the conjecture is claimed.
