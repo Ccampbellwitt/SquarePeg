@@ -3829,3 +3829,27 @@ results:
     tests: []
     source: research/2026-12-10-connector-pocket-transport.md
     slide: ZeroSizeCollapseScene
+
+  - id: moving_disk_contact_passage_degree
+    title: "Moving-disk contact localization and signed passage degree"
+    statement: "With a continuous sliding reference interval and local strip isolation in radius 3h, contact zeros lie within radius 2h, have side at least 9h/10, and fourth point within sqrt(5)h/10 of the ideal transport. Total contact degree is the square of the signed longitudinal passage count and remains constant through admissible moving domains. Opposite genuine fourth-side witnesses force a square. The topological argument is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MovingDiskContact.lean, symbol: movingDisk_inverse}
+      - {file: SquarePeg/MovingDiskContact.lean, symbol: movingDisk_contact_localization}
+      - {file: SquarePeg/MovingDiskContact.lean, symbol: movingDisk_noncollapse}
+      - {file: SquarePeg/MovingDiskContact.lean, symbol: movingDisk_fourth_error}
+    python: []
+    tests: []
+    source: research/2026-12-10-moving-disk-contact-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: moving_disk_extraction_open
+    title: "Sliding isolated reference extraction (active open objective)"
+    statement: "A closed two-cap channel of genuine disjoint arcs equals the entire Jordan curve and cannot be extracted in a proper concentration subarc. Derive instead sliding interval isolation, nonzero signed passage count and opposite genuine fourth-side witnesses from the paired winding geometry, or an equivalent moving-index certificate. No general extraction is proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-moving-disk-contact-degree.md
+    slide: ZeroSizeCollapseScene

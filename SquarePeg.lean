@@ -144,3 +144,4 @@ import SquarePeg.MissingCornerTransport
 import SquarePeg.SpatialEscapeLocalParity
 import SquarePeg.SpectralShearAudit
 import SquarePeg.ConnectorPocketTransport
+import SquarePeg.MovingDiskContact
