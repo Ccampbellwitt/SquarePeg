@@ -67,6 +67,14 @@ ROOT  Arbitrary planar Jordan curve
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
+    │       ├── Persistent affine spiral detours on fixed curve [excluded conditionally]
+    │       ├── Nearby-band separation [conditional]
+    │       ├── Nonlinear continuous phase rank; inverse-power spirals [conditional/local]
+    │       ├── Rank-failure classification: affine / shifted logarithmic [paper-level]
+    │       ├── Rate-free distributed radial-graph band extraction [conditional]
+    │       ├── Local turnaround and two-sided labyrinth alone [FAILED]
+    │       ├── Fixed-size marginal signed degree implies joint contact [FAILED]
+    │       └── ACTIVE: arbitrary genuine winding to protected contact or distributed bands [OPEN]
     ├── C5  Exact square forcing once a C4 certificate is obtained
     │   ├── Graph-free corridor transport + restricted degree [conditional]
     │   ├── Protected periodic seam + area balance + genuine contact exclusion [conditional]
@@ -77,6 +85,12 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## Latest audited progress and fixed next obligation
+
+[Global winding, phase rank and rate-free extraction](../research/2026-12-11-phase-rank-global-winding.md) now excludes persistent affine spiral detours on a fixed hypothetical square-free curve. Nearby bands can be separated with logarithmic angular loss. Continuous phase rank produces exact local squares on nonlinear radial arms (including inverse-power spirals); failure of rank in a strictly monotone continuous limit gives local affine or shifted-logarithmic rigidity. Partitioning two fixed radial windows removes any convergence-rate requirement: a nonconstant continuous limiting phase with K/log²(1/R) tending to infinity gives a contradiction under the radial graph and radial coverage hypotheses. These are paper-level arguments with scalar Lean certificates. Same-endpoint localized length divergence and marginal signed-degree transport are rigorously weaker than the needed global contact claim; local square-free detours and the acute-cone example explain why. Prior chat-only estimates not used here remain unaudited rather than marked proved.
+
+**Next:** derive distributed confined passages (or a protected exact-contact configuration) from the original genuine paired winding itself, including arbitrarily rapid radial backtracking and exceptionally thin layers. Neither normalized profile convergence nor radial graph structure may be assumed. If this implication holds, the existing C5/C6 bridges yield the full conjecture. It has not been proved.
 
 ## Current certificate and next proof obligation
 
