@@ -3879,3 +3879,137 @@ results:
     tests: []
     source: research/2026-12-10-angular-gate-translated-graph-degree.md
     slide: ZeroSizeCollapseScene
+
+  - id: annular_cardinal_and_macroscopic_forcing
+    title: "Graph-free cardinal square forcing and macroscopic spiral cap"
+    statement: "Exact cardinal-coordinate identities yield a Poincare-Miranda criterion with positive diagonal bound; fixed-turn logarithmic caps have a macroscopic branch for pi/2<c<pi or pi<c<2pi, whereas c=pi/3 excludes that branch. Analytic existence and extraction are not Lean-formalized."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_four_contact}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_diagonal_lower}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_wide_phase}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_wider_phase}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_narrow_phase}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_multiscale_completion_cost
+    title: "Annular completion clearance and multiscale escape cost"
+    statement: "Under a no-square hypothesis, annular winding forces exact fourth-contact barriers; each full turn pays radial quadratic variation through either annular escape or the completion clearance at its own positive scale. No uniform relative clearance is asserted."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_radial_clearance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_escape_cost}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_relative_clearance_cost}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_polar_crosscut_transfer
+    title: "Weighted polar crosscut transfer to genuine boundary endpoints"
+    statement: "For an interior analytic hyperbolic geodesic in a disk of radius rho with centered signed area at least eta in magnitude, and an exterior center q in the disk, some ray carries essential nested crosscuts whose squared maximum endpoint radii sum to at least eta/pi-(8C+5)rho^2. Coarea and crosscut proofs remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_weighted_transfer_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_run_loss}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_signed_run_dichotomy}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annular_budget_alternative}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_weighted_same_label_open
+    title: "Weighted repeated-label removal and relative noncollapse (open)"
+    statement: "A positive weighted sum of genuine crosscuts does not establish a positive weighted sum of full angular turns without controlling repeated angular labels; nor does the latter imply an exact square without an additional clearance or variation contradiction."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_bank_profile_gap_rigidity
+    title: "Conditional common-cone profile compactness"
+    statement: "Rifford narrow-neck exclusion bounds maximum gaps by endpoint gaps under square-freeness; joint Lipschitz compactness yields parallel profiles assuming dense genuine common-cone graphs and nonvanishing thickness. Area-coordinate compactness alone does not yield transverse differentiability."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_gap_rigidity}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_area_increment}
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: signed_bank_connector_confinement
+    title: "Three-corridor connector confinement and signed flux"
+    statement: "Padded proper thin crosscuts and dense reference levels force a square if a connector oscillates in height by more than 10e+2delta. Returning components consume opposite passages; weighted flux conservation is conditional on the corridor geometry."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_through_surplus}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_connector_coordinates}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_connector_low}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_connector_high}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_connector_padding}
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: signed_bank_excursion_packing
+    title: "Cancellation-free excursion banks and narrow-strip packing"
+    statement: "A chord-closed index of magnitude N gives N same-sign genuine upper excursions and two proper crossing banks with degrees +/-N. At least half of consecutive bank strips have normalized endpoint plus area cost at most 6/(N-1). Under winding concentration these give cubic endpoint gaps and quartic area bounds, with no relative height control. Topology remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_majority}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_cost_budget}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_bad_count}
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: signed_bank_graph_free_rigidity_open
+    title: "Graph-free narrow-strip rigidity (active open objective)"
+    statement: "Extract stable genuine square contacts or an area/variation contradiction from cancellation-free banks. Dense near-parallel disconnected stacks can be square-free; small absolute strip area and endpoint gaps do not imply a thin aligned corridor or relative noncollapse."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene
+
+  - id: annular_legacy_pairwise_transfer
+    title: "Recovered PR188 pairwise full-turn and radial backtracking transfer"
+    statement: "Historical conditional pairwise signed crossing transfer bounds weighted area by full-turn radius squares plus radial backtracking and scale errors. The original seven scalar declarations are recovered with parser correction; analytic and topological hypotheses require independent audit."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_radial_balance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_weight_difference}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_same_sign_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_turn_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_relative_budget}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_gap_clearance}
+      - {file: SquarePeg/AnnularWeightedTransfer.lean, symbol: annularTransfer_escape_cost}
+    python: []
+    tests: []
+    source: research/2026-12-09-annular-weighted-crosscut-transfer-pr188-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: signed_bank_relative_or_chord_layer
+    title: "Relative narrow strips or exponential chord-layer concentration"
+    statement: "A height-weighted winding witness h(N-1)>KD gives relative endpoint and area bounds 6/K at the crossing height scale. Otherwise at least half the absolute winding mass lies in an exponentially thin chord layer under 2DH<=c/4. Integration and extraction remain paper-level; neither branch yet forces a square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_relative_gaps}
+      - {file: SquarePeg/SignedBankExtraction.lean, symbol: signedBank_thin_layer_mass}
+    python: []
+    tests: []
+    source: research/2026-12-11-signed-bank-narrow-strip-extraction.md
+    slide: ZeroSizeCollapseScene
