@@ -59,6 +59,8 @@ writeup when a `v*` tag is pushed. See `AGENTS.md` for what to keep in sync.
 
 ## Read the research
 
+**[Living proof roadmap](docs/proof-roadmap.md)** — the active proof tree, failed branches, verified dependencies, next objective, and final conjecture goal.
+
 1. [Project overview and strategy](docs/00-project-overview.md)
 2. [Square-detection equations and configuration spaces](docs/01-square-detectors.md)
 3. [Local geometry, bounded turning, and compactness](docs/02-local-geometry-and-compactness.md)

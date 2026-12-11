@@ -33,3 +33,12 @@ The Quarto project is `website/`, rendering to `_site/` (not committed). The pre
 hook `website/_sync_sources.py` copies `docs/*.md` into the site and builds
 `website/explorer.qmd` from `explorer.template.qmd` by embedding the current
 `square_peg` modules, so edit the template, not the generated file.
+
+## Living proof roadmap
+
+Before continuing mathematical research, consult `docs/proof-roadmap.md`, the
+result registry and linked existing proofs. Update the same roadmap in every
+substantive research PR: record the current objective, dependency/status changes,
+failed shortcuts and source links. Preserve the final unrestricted theorem as an
+unreached goal until a full proof is established. Distinguish Lean certificates
+from paper-level results; do not treat conditional extraction as proved.

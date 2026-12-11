@@ -3791,3 +3791,41 @@ results:
     tests: []
     source: research/2026-12-10-spectral-shear-nondegeneration-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: connector_pocket_transport_degree
+    title: "Graph-free corridor transport and restricted pocket degree"
+    statement: "For two genuine padded corridor strands with separation h>2e, exact square completions satisfy |P-L(Q)|<=sqrt(5)e. A genuine witness whose transported image crosses a Jordan pocket with strict endpoint and crosscut avoidance margins forces an exact square by restricted Brouwer degree. The topology is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: corridorTransport_affine_error}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: corridorTransport_error_bound}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: corridorTransport_height_inverse}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: corridorTransport_padding}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: corridorTransport_side}
+    python: []
+    tests: []
+    source: research/2026-12-10-connector-pocket-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: connector_witness_and_local_continuation
+    title: "Local connector continuation and disjoint witness noncollapse"
+    statement: "Small-Lipschitz companion graphs give a locally protected fixed-point continuation. For a fixed disjoint witness arc at distance d from the anchor arc, a fourth-vertex index difference forces a witness contact of side at least d/sqrt(2), even if intermediate configurations collapse. Existence of the requisite contact cycle remains conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: connectorContinuation_anchor_bounds}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: connectorContinuation_padding}
+      - {file: SquarePeg/ConnectorPocketTransport.lean, symbol: connectorWitness_noncollapse}
+    python: []
+    tests: []
+    source: research/2026-12-10-connector-pocket-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: connector_pocket_extraction_open
+    title: "Protected genuine connector extraction (active open objective)"
+    statement: "Derive padded aligned corridors and a transported witness crossing a genuine pocket away from its artificial chord, or an equivalent nonzero fourth-vertex witness index, from the genuine nested boundary strands forced by persistent signed action. No such general implication is proved."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-10-connector-pocket-transport.md
+    slide: ZeroSizeCollapseScene
