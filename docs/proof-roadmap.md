@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-11. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-12. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -61,7 +61,8 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Two-band logarithmic outward transfer; broad inner reference [conditional]
     │   │   ├── Mixed radial/angular contact boxes; padded fast rebound exclusion [conditional]
     │   │   ├── Concentric winding from fixed hollow concentration [FAILED]
-    │   │   ├── Affine protected turnaround [conditional model only]
+    │   │   ├── Oblique turnaround, including arbitrarily thin affine bands [conditional]
+    │   │   ├── Connected paired return alone forces contact [FAILED: two affine arms]
     │   │   ├── Thin-strip support witnesses; repeated-label periodic seam [conditional]
     │   │   ├── Ordered crosscut Hausdorff clustering and protected degree transfer [paper-level conditional]
     │   │   ├── Same-side cusp + separated wound references + slow outer ray alone [FAILED: local obstruction]
@@ -87,6 +88,12 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## 2026-12-12 — Local returns and the remaining global step
+
+[Oblique turnaround](../research/2026-12-12-oblique-turnaround.md) removes the thickness restriction in PR203 §5. A single exact arm traps shallow continuations within phase 50000/k² at pitch scale. The six-variable argument also permits small phase errors and radial backtracking. Only the [radius and tangent algebra](../SquarePeg/ObliquePhase.lean) is Lean-verified. The final counting argument gives repeated crossings when distributed extraction fails in separated proper windows. Their lift separation gives no planar clearance.
+
+[Connected return obstruction](../research/2026-12-12-connected-return.md) shows why the phase bound cannot alone close C4. Two affine arms sharing a tip can have persistent opposite winding and vanishing strip area while their union is square-free. This paper-level counterexample leaves the exterior continuations unspecified. The active task is to use those genuine continuations on the same fixed curve to force protected contact or a winding budget contradiction. Iterating the local phase estimate lacks reference coverage and starting-face error control. C4 and ROOT remain open.
 
 ## Latest connector continuation audit (2026-12-11)
 
@@ -150,6 +157,6 @@ With each substantive research PR, update this same document: keep the root and 
 
 ## Post-202 consolidation — keep C4 fixed
 
-See [audited winding turnaround consolidation](../research/2026-12-11-winding-turnaround-consolidation.md). The conditional radial-transfer recurrence reaches a fixed radius only given initial reference bands with adequate winding and relative width O(1/log(S/a)); the mixed contact boxes require genuine padded angular/radial crossings. A fixed zero-area Jordan curve with shrinking hollow double spirals disproves concentric deep-reference extraction from paired winding and fixed-curve compactness alone, at the specified centers. It is not a square-free Jordan curve. Protected affine turnaround forcing is a model result; arbitrary reference extraction and endpoint escape remain unresolved. A full turn alone may lack padding for arbitrary rotated windows, and shrinking affine turnaround requires k eta² large to preserve radial margins. No prior chat-only claim of general extraction is promoted.
+See [audited winding turnaround consolidation](../research/2026-12-11-winding-turnaround-consolidation.md). The conditional radial-transfer recurrence reaches a fixed radius only given initial reference bands with adequate winding and relative width O(1/log(S/a)); the mixed contact boxes require genuine padded angular/radial crossings. A fixed zero-area Jordan curve with shrinking hollow double spirals disproves concentric deep-reference extraction from paired winding and fixed-curve compactness alone, at the specified centers. It is not a square-free Jordan curve. Protected affine turnaround forcing is a model result; arbitrary reference extraction and endpoint escape remain unresolved. A full turn alone may lack padding for arbitrary rotated windows, and the original real-edge argument required large k eta² (superseded by the oblique argument above). No prior chat-only claim of general extraction is promoted.
 
 Next proof obligation: use the actual nested paired strips and their genuine boundary continuations, under square-freeness, to obtain an opposite-side restricted-degree witness path with all three existing contacts genuine and protected, or a scale-sensitive area/winding contradiction. Track every escape and artificial cap. Existing periodic/transfer/contact lemmas are tools, not separate active goals. Only once this implication is proved for the same fixed original curve does C5 give a nondegenerate square and C6 contradict C1, completing ROOT. Lean currently covers scalar algebra, not the general C4 extraction or the full conjecture.
