@@ -1,0 +1,63 @@
+# C4 audit: annular seams, recurring profiles and ultra-thin phase continuation
+
+2026-12-12. Paper-level reductions from the recent chat, with corrected hypotheses. C4 and ROOT remain OPEN. Companion scalar Lean file: [CorrugatedPhaseAudit.lean](../SquarePeg/CorrugatedPhaseAudit.lean). No claim that the analytic/topological steps are formalized. Keep the active target of the living roadmap; do not substitute model certificates for the missing extraction/global continuation.
+
+## 1. Annular seams and a graph-free completion barrier
+
+External input verified directly: B. Matschke, *On the Square Peg Problem and Its Relatives*, [arXiv:1001.0186v2](https://arxiv.org/pdf/1001.0186), Theorem 1.3, p. 2: a continuous closed curve in the annulus of radii 1 and 1+sqrt(2) representing a generator of its fundamental group has an inscribed square of side >=sqrt(2). Reverse orientation if necessary. Rescale to inner radius a.
+
+Let A be a genuine simple subarc confined to a<=|z-q|<=b<(1+sqrt(2))a, with continuous angular lift and oscillation H. On a ray, the integer labels of A contacts are continuous on the compact contact set. For each radial gap with endpoints on A and no A interior contact, the A subarc plus the gap is Jordan; thus the label difference is at most 1 in absolute value. Linear interpolation across gaps implies at least D distinct nonzero gaps if the label range is D (at least floor(H/(2*pi))-1 on a suitable ray). Each such gap closes an index +/-1 cap. The annular theorem forces a square with side >=sqrt(2)a. Since the seam length <sqrt(2)a, under square-freeness exactly one vertex is on the seam and the other three are genuine. The missing vertex belongs to the compact exact completion set K_a, defined by three genuine contacts and side >=sqrt(2)a. K_a is disjoint from Gamma under square-freeness. Every seam costs at least 2 mu_Gamma(sqrt(2)a) in length. Hence 2 D mu<=b-a. This needs no outer access and is not a uniform small-scale clearance bound.
+
+For b<=1.1a, a sector of width pi/3 has diameter squared <=(b-a)^2+b^2<=1.22a^2<2a^2. Any simple seam in the sector, with interior disjoint from A, closing an A subarc with nonzero index must meet K_a. The relative winding label is defined using a common angular branch on the sector, not just arbitrary turn numbering. If two proper disjoint A crossings bounding a Jordan rectangle have different labels, every transverse simple path meets K_a: otherwise its compact A-contact set would have a nonzero-label gap, contradicting the seam assertion. The planar rectangle crossing lemma gives a compact connected K_a continuum joining angular ends. Distinct adjacent strips with distinct labels give disjoint continua. Do not infer that continua in overlapping sectors automatically join, or that a continuum contains a path. A lifted spiral barrier need not close after projection.
+
+For a proper simple inner-to-outer crossing P avoiding K_a, let W be angular oscillation and V total angular variation. At contacts define the integer relative lift (theta_A-theta_P)/(2*pi). Across any nonzero-label gap along P, the chord-closed A/P loop is Jordan with index +/-1, so that gap must have diameter >=sqrt(2)a or it would meet K_a. Thus its angular variation exceeds pi/3. The translated proper crossings P+2*pi*j separate the lifted annulus; at least (H-W)/(2*pi)-2 distinct label steps occur, by counting translates lying between the angular extrema of A. Interpolating labels across gaps handles infinite contact sets. Therefore W+6V>=H-4*pi, V>=(H-4*pi)/7, and the squared increment variation is at least a^2(H-W-4*pi)/pi. Infinite variation is allowed. For a genuine crossing disjoint from A the lift separation itself already forces large oscillation; do not count the seam argument as a new global contradiction.
+
+## 2. Earlier crosscut-bank bookkeeping (audit status)
+
+The lifted-bank proposal uses a trimmed A whose endpoints are angular extrema, all translates in a common window of width H-2*pi*k-2*eta, and signed through-surplus >=k+1. Same-oriented consecutive A crossings force intervening oppositely oriented genuine crossings by Jordan-side separation. A negative full crossing that partially follows A cannot exit through its maximum or enter through its minimum without reaching the wrong boundary; avoid extremal levels and shared endpoints. This suggests a complementary passage of width approaching H-2*pi and mean strip thickness <=(b-a)/k for a bank of k strips. The finite/generic boundary-crossing argument and projection bookkeeping still require independent audit; lifted strips are not independent physical bands.
+
+The full-Gamma radial gap construction uses q off Gamma and a parameter seam P0 at the opposite extremal projection. Nonzero winding-label gaps close Jordan pockets around q, avoiding P0; the same-side/nesting argument uses crosscuts in the complementary domain containing q (in the exterior case work on the sphere and exclude the infinity pocket). Short seams selected at widely separated integer levels yield nested cap intervals and two genuine connector subarcs with opposing angular advance. This is a candidate extraction, not a formalized theorem; endpoints, shared seams, nesting and the choice of P0 must be checked before use. Their interiors need not remain in the original annulus. Section 1 avoids these hypotheses by working solely with A.
+
+## 3. Protected profile transfer, including nontransverse contacts
+
+If a smooth positive radial reference profile has a transverse square, its four-contact map admits a local inverse. For genuine independent passages with small radial residuals and padded angular coverage of the four contact windows, use four residual parameters plus four passage parameters; residual matching and angle matching give eight Poincare–Miranda face conditions. The output is a genuine exact square. No monotonicity or differentiability of actual passages is needed. Uniform Hausdorff closeness alone does not give the required passage windows.
+
+For the test spiral in adaptive-grid.md, a central normalized turn tends to the profile r^2=1+epsilon sin(theta), epsilon=4/41. Reflection gives a square (+/-h,y_+), (+/-h,y_-), with y_+-y_-=2h by IVT between h=sqrt((1-epsilon)/2) and sqrt((1+epsilon)/2). The right-side gradients of f=x^2+y^2-1-epsilon*y/r have A=h(2+epsilon*y/r^3)>0, B=2y-epsilon*h^2/r^3, B_+>0>B_-. The even block determinant is (A_++B_+)B_--(A_--B_-)B_+<0; the odd block is nonsingular since B_+/A_+-B_-/A_->2. Indeed B/A=y/h-epsilon/[h*r*(2+epsilon*y/r^3)], and the positive upper height and larger upper radius give a larger denominator than at the lower height. Thus this explicit corrugated countermodel to thin-layer extraction has squares for large m; it was never a counterexample to square existence.
+
+For a C^1-near-unit-circle profile r(theta), use f(z)=|z|-r(arg z), Q_j=c+rho*exp(i(theta+j*pi/2)). Solve F0-F2=0, F1-F3=0, sum F=0, where F_j=f(Q_j), in (c_x,c_y,rho). The circle Jacobian, in rotated center coordinates and after dividing rows by 2,2,4, is identity. Uniform local inversion yields a unique solution on a common small ball; quarter-turn relabeling implies (D,-D,D,-D) and D(theta+pi/2)=-D(theta). When D is not identically zero, use strict opposite signs at two orientations. For actual passages set e_j=f(P_j); solve the same three equations with right sides e0-e2,e1-e3,sum e. The four angle matching equations plus alternating residual give a five-variable Poincare–Miranda box, provided each passage spans its entire padded angular window throughout the orientation interval. Overlap of windows is harmless only if the chosen output square is nondegenerate. For centrally symmetric profiles the unique centered solution gives D=(r(theta+pi/2)-r(theta))/2. Fourfold symmetry is the exceptional case here. General D=0 means a continuous square family, not necessarily fourfold symmetry about q.
+
+## 4. Quantitative thin fourfold profile (conditional paper-level)
+
+Let g be fixed positive C^2, pi/2-periodic, and consider an exact arm s(phi)=g(phi)+p*phi, 0<=phi<=2*pi*m, w=2*pi*m*p, w->0. For Z_j=e^(i theta)(x+iy+i^j rho), put R_j=|Z_j|^2-g(arg Z_j), M=sum R/4, d1=R0-R2, d2=R1-R3, S=R0-R1+R2-R3. Taylor at zero center yields
+
+    S=[g''(x^2-y^2)+4g'xy]/rho^2 + o(x^2+y^2)
+    d1=4rho*x-2g'*y/rho+o(|c|)
+    d2=4rho*y+2g'*x/rho+o(|c|).
+
+Uniform inversion of (M,d1,d2) is legitimate near the centered family. With d=d1+i*d2,
+
+    S=Re(C(theta)*d^2)+o(|d|^2),
+    C=(g''-2i*g')/[4(M+g)+2i*g']^2.
+
+The derivative of 1/[4(M+g)+2i*g'] equals -2i*C; periodicity implies a constant C is zero, hence g'=0. For nonconstant g take two orientations with different C at M=0 and a fixed direction d making the real projections different. Choose M=w/2, d of size kappa*w with sufficiently small fixed kappa. Then all four R levels are interior to [0,w]. The residual S changes by a definite multiple of w^2. For actual phase residual R_j-p*arg Z_j, angle branches on a bounded orientation interval, p=o(w^2) gives the same strict separation. Use (M,d1,d2) of the phase residuals as the three inverse coordinates, and a fixed small relative box about their chosen values. Round four target residuals to lattice 2*pi*p*Z, preserving three coordinate margins and fourth strict signs (choose targets with midpoint alternating value). Inversion plus IVT supplies a genuine square. This yields mw->infty as a sufficient asymptotic condition for this exact model, and errors o(w^2) with protected genuine angular coverage transfer via the eight-variable face construction. It is not an extraction from arbitrary winding.
+
+For near-centered macroscopic squares, the half-turn label mismatch gives |S|>=pi*p-O(p|c|^2) and |S|<=C_g|c|^2. If g is sufficiently C^1-close to a circle at the prescribed noncollapse cutoff and the configuration is in the controlled centered neighborhood, the opposite contact differences yield |c|<=C_g*w by absorbing the profile Lipschitz term. Hence p<=C'_g*w^2 is necessary there. Do not assert exclusion of all macroscopic squares for arbitrary g or of small squares.
+
+## 5. Protected actual-connector phase test (corrected)
+
+Use the exact reference arm of section 4 and a genuine continuation P=r*exp(i theta), h=r^2-g(theta)-p*theta, with a continuous lift. This is a conditional local test on a path starting at phase zero **inside the protected reference range**, or at another point with the appropriate strict starting sign. It is not automatically applicable to an endpoint of the reference arm. Assume r stays uniformly bounded away from zero and infinity. For an anchor A=P define Z_j=e^(i theta)[i^j*r+(1-i^j)c] with c=x+iy; use consistent branches near theta+j*pi/2. H_j=|Z_j|^2-g(arg Z_j)-p*arg Z_j. Genuine reference contact is H_j in 2*pi*p*Z with adjusted angular label inside [0,2*pi*m].
+
+Set H1=0,H3=-2*pi*p. The two-contact Jacobian at c=0 is
+
+    [-2r+a, 2r+a; -2r-a, -2r+a], a=(g'+p)/r,
+
+with determinant 8r^2+2a^2>0 (the earlier leading matrix omitted the harmless p term). Uniform IFT gives |c|=O_g(p) while |h|=O(p). All four angular positions require padding, e.g. theta between 4*pi and 2*pi*m-4*pi, with p small. By fourfold periodicity and squared-radius balance,
+
+    H0-H1+H2-H3=pi*p+O_g(p^2).
+
+First-order angular perturbations cancel, including the linear pitch contribution. Therefore E=H2+2*pi*p=pi*p-h+O_g(p^2). At h=0 E>0; if h>pi*p+C*p^2 then E<0. A first-hit/IVT argument forces a square while coverage persists. For the negative direction instead choose H1=H3=0 and E=H2-2*pi*p=-pi*p-h+O_g(p^2). Hence |h|<=pi*p+C*p^2 for a protected phase-zero start in a square-free curve. For corrected radial drift d over such a path, |Delta theta|>=|d|/p-pi-C*p; between two arbitrary protected points the error bound doubles. The square here has macroscopic normalized side. The previous local oblique turnaround in oblique-turnaround.md remains independent and often sharper for constant profiles.
+
+## 6. Fixed C4 objective and handoff
+
+Neither sector completion barriers nor phase confinement alone control the genuine global endpoints. In particular the reference endpoint lies outside the above protected angular range; using the test there without new contact coverage would be circular. Folded affine returns and connected-return.md remain genuine local obstructions. The next work must (i) audit/derive a reference extraction from actual paired winding, or (ii) use the genuine connectors at the first exit to prove new protected coverage or a fixed-curve winding budget contradiction. Keep signed advances distinct from variation, and do not infer a clearance rate from compactness. No general proof, no claim of novelty, no C4 closure.
+
