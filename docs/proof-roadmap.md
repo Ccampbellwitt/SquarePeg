@@ -88,6 +88,17 @@ ROOT  Arbitrary planar Jordan curve
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
 
+## C4 update on repeated returns and local square forcing (2026-12-12)
+
+**C4 remains open.** The following two advances at paper level address different branches of the return problem.
+
+* [Two-sided returns](../research/2026-12-12-phase-returns.md) sharpen the retreat conclusion below. If kh divided by (1 + log(1/R))² diverges for an exact affine arm, then before the first exit on either side its genuine external continuation must traverse the same middle band at least floor(log base 4096 of (kh/10⁷)) times. This applies separately to the two external paths in PR206 even when they dip into the core. Controlling only the last crossing would miss phase errors from earlier visits. The proof controls three overlapping radial ranges in each episode.
+* [Local square forcing](../research/2026-12-12-corrugated-rank.md) rules out the sinusoidal high-return example of the adaptive grid as a square-free model. More generally, dense genuine passages approximating regular C² level arcs give protected contact when the complex second-derivative ratio varies along one level. For a closed regular annular family, failure throughout forces concentric circles. The open-chart classification uses C⁴ regularity. These are restrictions on smooth limits, with no compactness theorem yielding such limits yet.
+
+[ReturnRank.lean](../SquarePeg/ReturnRank.lean) covers the phase numerator, quantitative box bounds, sign arithmetic, recovery of four levels, the centered determinant and mixed-derivative polynomial identities. The analytic, degree and extraction arguments are outside these checks.
+
+**Remaining objective.** Use the original paired winding to obtain a contradiction for uncontrolled returns or protected fourth contact. The count is a lower bound, and even many crossings do not by themselves supply a dense smooth family. The signed-area to comparable-band step remains open.
+
 ## C4 continuation and clearance (2026-12-12)
 
 **C4 remains open.** Three paper arguments sharpen the constraints on one fixed hypothetical square-free Jordan curve.

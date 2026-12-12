@@ -4314,3 +4314,30 @@ results:
     tests: []
     source: research/2026-12-12-slit-sweep.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_phase_returns
+    title: "Two-sided radial returns"
+    statement: "Phase numerator and sign margins for the paper proof of repeated traversals on external continuations of exact affine arms."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_numerator}
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_boxes}
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_sign}
+    python: []
+    tests: []
+    source: research/2026-12-12-phase-returns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_corrugated_rank
+    title: "Local square forcing on corrugated returns"
+    statement: "Level recovery, centered determinant and mixed-derivative algebra. The local square theorem and smooth classifications are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_recovery}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_sine_det}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_mixed}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_two_roots}
+    python: []
+    tests: []
+    source: research/2026-12-12-corrugated-rank.md
+    slide: ZeroSizeCollapseScene
