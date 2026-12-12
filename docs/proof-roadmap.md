@@ -63,7 +63,9 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Concentric winding from fixed hollow concentration [FAILED]
     │   │   ├── Affine protected turnaround [conditional model only]
     │   │   ├── Thin-strip support witnesses; repeated-label periodic seam [conditional]
-    │   │   └── ACTIVE: genuine connector forces protected degree change or winding budget [OPEN]
+    │   │   ├── Ordered crosscut Hausdorff clustering and protected degree transfer [paper-level conditional]
+    │   │   ├── Same-side cusp + separated wound references + slow outer ray alone [FAILED: local obstruction]
+    │   │   └── ACTIVE: genuine global connectors force protected contact or winding budget [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -85,6 +87,10 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## Latest connector continuation audit (2026-12-11)
+
+[Connector continuation audit](../research/2026-12-11-connector-continuation-audit.md): ordered crosscut Hausdorff clustering and exact protected degree transfer are paper-level; the simple limiting arc and its nonzero local degree remain extraction hypotheses. A single affine wound spiral plus a narrow genuine same-side cusp and slow outer ray can be square-free as a disconnected local set; global connectors are indispensable. New connected three-contact degree theorem transfers deep inner angular oscillation H to ANY genuine outer radial crossing with W >= min(Theta-3pi,H-pi-2arcsin(tau)), using one narrow reference, arbitrary backtracking and no selected solution branch. It supplies the second outward reference when the inner passage is sufficiently deep and confined; hollow winding does not supply that passage automatically. Supporting scalar algebra is in ConnectorContinuationAudit.lean. Prior chat-only flux, phase and gate estimates with unverified hypotheses are not promoted. The fixed C4 target remains global extraction from genuine paired winding on one curve, followed by C5/C6 and the full conjecture. The next proof attempt must use global connectors or exclude hollow concentration, not assume deep access or a stable limiting square.
 
 ## Latest audited progress and fixed next obligation
 
