@@ -88,6 +88,17 @@ ROOT  Arbitrary planar Jordan curve
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
 
+## C4 update on edge excursions and rough profiles (2026-12-12)
+
+**Still open.** Two paper-level results narrow the return alternatives.
+
+* [Restricted degree on excursions](../research/2026-12-12-cluster-degree.md) forces at least order (kh)^(1/4) genuine crossings of one of the two edge intervals along each exact-arm continuation when kh/(1 + log(1/R))² diverges. The argument keeps earlier returns by summing signed degrees on triples of middle segments. Ignoring them would lose possible contributions after restricting by phase sign. Same-side bounces count, so this result does not replace the logarithmic bound on middle crossings.
+* [Rough additive profiles](../research/2026-12-12-rough-rank.md) allow a nonconstant continuous angular modulation differentiable on any set of positive measure, or constant on a subinterval. Dense genuine approximating passages then give an exact square. A nonzero derivative uses a radial diagonal and a determinant test. Zero derivatives use a steep secant and a midpoint target. Both arguments protect the square before passage approximation.
+
+[RoughReturn.lean](../SquarePeg/RoughReturn.lean) verifies the expanded determinant, coefficient obstruction, midpoint estimate, tuning, perturbation bound, discrete threshold change and scalar budget. The excursion decomposition, degree invariance, measure arguments and extraction remain paper-level.
+
+**Next obligation.** Obtain the reference structure from paired winding or contradict the necessary returns. No upper bound on edge excursions follows from the lower bound, and many crossings need not give dense limiting levels. Even in the additive model the tests leave continuous profiles with no plateau and finite derivative only on a null set.
+
 ## C4 update on repeated returns and local square forcing (2026-12-12)
 
 **C4 remains open.** The following two advances at paper level address different branches of the return problem.

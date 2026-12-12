@@ -4341,3 +4341,30 @@ results:
     tests: []
     source: research/2026-12-12-corrugated-rank.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_cluster_degree
+    title: "Polynomial excursion cost for affine arms"
+    statement: "Threshold change, tuning and error arithmetic for the signed degree argument. Polynomial crossing extraction is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_chain}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_tuning}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_error}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_budget}
+    python: []
+    tests: []
+    source: research/2026-12-12-cluster-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rough_rank
+    title: "Rough additive angular profiles"
+    statement: "Scaled determinant, coefficient obstruction and midpoint margins. The positive-measure and degree arguments are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_det}
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_coefficients}
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_midpoint}
+    python: []
+    tests: []
+    source: research/2026-12-12-rough-rank.md
+    slide: ZeroSizeCollapseScene
