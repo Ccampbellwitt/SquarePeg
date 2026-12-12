@@ -4233,3 +4233,38 @@ results:
     tests: []
     source: research/2026-12-11-connector-continuation-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: oblique_phase_algebra
+    title: "Oblique square phase algebra"
+    statement: "Opposite squared radii balance. The phase tangent has the sign of x minus y and magnitude at most max(x,y) squared over r squared for distinct positive x,y and positive r."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObliquePhase.lean, symbol: oblique_radius_sum}
+      - {file: SquarePeg/ObliquePhase.lean, symbol: oblique_im}
+      - {file: SquarePeg/ObliquePhase.lean, symbol: oblique_re}
+      - {file: SquarePeg/ObliquePhase.lean, symbol: oblique_phase_bound}
+      - {file: SquarePeg/ObliquePhase.lean, symbol: oblique_phase_bound_swapped}
+    python: []
+    tests: []
+    source: research/2026-12-12-oblique-turnaround.md
+    slide: ZeroSizeCollapseScene
+
+  - id: shallow_phase_confinement
+    title: "Protected contact on shallow returns"
+    statement: "A confined reference with phase error at most t²/100 forces a square at first phase escape through ±5t² under the stated radial margins. Paper-level Miranda argument."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-12-oblique-turnaround.md
+    slide: ZeroSizeCollapseScene
+
+  - id: connected_return_obstruction
+    title: "Connected hollow return obstruction"
+    statement: "For fixed positive pitch parameter and band width, sufficiently close unequal affine slopes yield a square-free simple returning arc. Paper-level local result only."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-12-connected-return.md
+    slide: ZeroSizeCollapseScene
