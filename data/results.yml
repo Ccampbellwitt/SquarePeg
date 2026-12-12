@@ -4465,3 +4465,28 @@ results:
     tests: []
     source: research/2026-12-12-superlog-peak.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_corrugated_phase_audit
+    title: "Annular clearance and shifted endpoint contact tests"
+    statement: "Scalar bounds and shifted contact algebra. Annular barriers, smaller squares on nonconstant profiles and finite-window continuation are conditional paper arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_contact_det}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_contact_det_pos}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_centered_balance}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_residual_reduction}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_quarter_turn}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_phase_positive}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_phase_negative}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_phase_signs}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_phase_negative_signs}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_pitch_threshold}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: annular_sector_diameter_sq}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: annular_seam_clearance}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: annular_detour_bound}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_shifted_balance}
+      - {file: SquarePeg/CorrugatedPhaseAudit.lean, symbol: corrugated_face_margin}
+    python: []
+    tests: []
+    source: research/2026-12-12-annular-corrugated-audit.md
+    slide: ZeroSizeCollapseScene
