@@ -4233,3 +4233,138 @@ results:
     tests: []
     source: research/2026-12-11-connector-continuation-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_collar
+    title: "Affine collar and cap phase bounds"
+    statement: "Scaled face, phase and balance bounds for the single-arm proof. The six-variable degree argument and shallow-cap extension are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_phase}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_balance}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_box}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_face}
+    python: []
+    tests: []
+    source: research/2026-12-12-collar-trap.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_last_hit
+    title: "Last-hit common projection alternative"
+    statement: "Face estimates and common projection choice assuming the sign-specific degree exits. The restricted degree proof remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_faces}
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_window}
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_alternative}
+    python: []
+    tests: []
+    source: research/2026-12-12-common-root.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_concentration
+    title: "Radial returns and concentration budget"
+    statement: "Hull and inherited gap bounds, iteration of a given oscillation loss, surviving range and crossing cost. Geometric extraction of the step bounds remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: marked_span}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: inherited_gap}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: concentration_loss}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: surviving_range}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: crossing_cost}
+    python: []
+    tests: []
+    source: research/2026-12-12-concentration.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_outward_cascade
+    title: "Outward continuation of a wound arm"
+    statement: "Radial margins and terminal sign for one continuation step. The logarithmic iteration and shared-tip return bound are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: cascade_step}
+      - {file: SquarePeg/WindingSweep.lean, symbol: cascade_sign}
+    python: []
+    tests: []
+    source: research/2026-12-12-outward-cascade.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_adaptive_grid
+    title: "Additive radial crossing cost"
+    statement: "Overlap accounting and the transition versus concentration alternative given the geometric bounds. Annular crossing cancellation is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: grid_overlap}
+      - {file: SquarePeg/WindingSweep.lean, symbol: grid_dichotomy}
+    python: []
+    tests: []
+    source: research/2026-12-12-adaptive-grid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_slit_sweep
+    title: "Outward fourth-contact clearance"
+    statement: "Reconstruction, larger-root uniqueness, radial packing induction and clearance arithmetic. The degree interpolation and separation proof are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_radii}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_center_product}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_root}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_pack}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_gain}
+    python: []
+    tests: []
+    source: research/2026-12-12-slit-sweep.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_phase_returns
+    title: "Two-sided radial returns"
+    statement: "Phase numerator and sign margins for the paper proof of repeated traversals on external continuations of exact affine arms."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_numerator}
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_boxes}
+      - {file: SquarePeg/ReturnRank.lean, symbol: return_sign}
+    python: []
+    tests: []
+    source: research/2026-12-12-phase-returns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_corrugated_rank
+    title: "Local square forcing on corrugated returns"
+    statement: "Level recovery, centered determinant and mixed-derivative algebra. The local square theorem and smooth classifications are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_recovery}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_sine_det}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_mixed}
+      - {file: SquarePeg/ReturnRank.lean, symbol: rank_two_roots}
+    python: []
+    tests: []
+    source: research/2026-12-12-corrugated-rank.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cluster_degree
+    title: "Polynomial excursion cost for affine arms"
+    statement: "Threshold change, tuning and error arithmetic for the signed degree argument. Polynomial crossing extraction is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_chain}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_tuning}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_error}
+      - {file: SquarePeg/RoughReturn.lean, symbol: threshold_budget}
+    python: []
+    tests: []
+    source: research/2026-12-12-cluster-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rough_rank
+    title: "Rough additive angular profiles"
+    statement: "Scaled determinant, coefficient obstruction and midpoint margins. The positive-measure and degree arguments are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_det}
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_coefficients}
+      - {file: SquarePeg/RoughReturn.lean, symbol: rough_midpoint}
+    python: []
+    tests: []
+    source: research/2026-12-12-rough-rank.md
+    slide: ZeroSizeCollapseScene

@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-11. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-12. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -88,7 +88,55 @@ ROOT  Arbitrary planar Jordan curve
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
 
-## Latest connector continuation audit (2026-12-11)
+## C4 update on edge excursions and rough profiles (2026-12-12)
+
+**Still open.** Two paper-level results narrow the return alternatives.
+
+* [Restricted degree on excursions](../research/2026-12-12-cluster-degree.md) forces at least order (kh)^(1/4) genuine crossings of one of the two edge intervals along each exact-arm continuation when kh/(1 + log(1/R))² diverges. The argument keeps earlier returns by summing signed degrees on triples of middle segments. Ignoring them would lose possible contributions after restricting by phase sign. Same-side bounces count, so this result does not replace the logarithmic bound on middle crossings.
+* [Rough additive profiles](../research/2026-12-12-rough-rank.md) allow a nonconstant continuous angular modulation differentiable on any set of positive measure, or constant on a subinterval. Dense genuine approximating passages then give an exact square. A nonzero derivative uses a radial diagonal and a determinant test. Zero derivatives use a steep secant and a midpoint target. Both arguments protect the square before passage approximation.
+
+[RoughReturn.lean](../SquarePeg/RoughReturn.lean) verifies the expanded determinant, coefficient obstruction, midpoint estimate, tuning, perturbation bound, discrete threshold change and scalar budget. The excursion decomposition, degree invariance, measure arguments and extraction remain paper-level.
+
+**Next obligation.** Obtain the reference structure from paired winding or contradict the necessary returns. No upper bound on edge excursions follows from the lower bound, and many crossings need not give dense limiting levels. Even in the additive model the tests leave continuous profiles with no plateau and finite derivative only on a null set.
+
+## C4 update on repeated returns and local square forcing (2026-12-12)
+
+**C4 remains open.** The following two advances at paper level address different branches of the return problem.
+
+* [Two-sided returns](../research/2026-12-12-phase-returns.md) sharpen the retreat conclusion below. If kh divided by (1 + log(1/R))² diverges for an exact affine arm, then before the first exit on either side its genuine external continuation must traverse the same middle band at least floor(log base 4096 of (kh/10⁷)) times. This applies separately to the two external paths in PR206 even when they dip into the core. Controlling only the last crossing would miss phase errors from earlier visits. The proof controls three overlapping radial ranges in each episode.
+* [Local square forcing](../research/2026-12-12-corrugated-rank.md) rules out the sinusoidal high-return example of the adaptive grid as a square-free model. More generally, dense genuine passages approximating regular C² level arcs give protected contact when the complex second-derivative ratio varies along one level. For a closed regular annular family, failure throughout forces concentric circles. The open-chart classification uses C⁴ regularity. These are restrictions on smooth limits, with no compactness theorem yielding such limits yet.
+
+[ReturnRank.lean](../SquarePeg/ReturnRank.lean) covers the phase numerator, quantitative box bounds, sign arithmetic, recovery of four levels, the centered determinant and mixed-derivative polynomial identities. The analytic, degree and extraction arguments are outside these checks.
+
+**Remaining objective.** Use the original paired winding to obtain a contradiction for uncontrolled returns or protected fourth contact. The count is a lower bound, and even many crossings do not by themselves supply a dense smooth family. The signed-area to comparable-band step remains open.
+
+## C4 continuation and clearance (2026-12-12)
+
+**C4 remains open.** Three paper arguments sharpen the constraints on one fixed hypothetical square-free Jordan curve.
+
+* [Outward continuation](../research/2026-12-12-outward-cascade.md) pays for the logarithmic doubling cost even for exponentially thin affine arms. Both external continuations of the shared-tip example from [PR206](https://github.com/Ccampbellwitt/SquarePeg/pull/206) must return nearly to the tip in squared radius and unwind almost all of the arm's angular advance. This leaves the possibility of further returns. The reverse passage has only a full-turn phase bound, insufficient to reuse the quadratic phase estimate.
+* [Adaptive radial grid](../research/2026-12-12-adaptive-grid.md) accounts for passages that oscillate on both sides of a grid vertex by overlapping consecutive crossings. Under the high-winding hypothesis in §5, either the grid records at least H/(12π) transitions or a single exponentially thin passage retains H/10 angular oscillation. The earlier loss proportional to the return count times the local angular threshold is avoided.
+* [Outward completion sweep](../research/2026-12-12-slit-sweep.md) uses two choices of missing vertex to select a connected family of completions lying radially beyond genuine contacts. The clearance bound gains a factor of order 1/H for a passage of angular oscillation H, including hollow passages with no bound on returns. Combined with the grid's thin alternative, it gives clearance at side cutoff √b/2 of order at most √b · 4^(−n)/H. No matching lower bound at shrinking side lengths is known.
+
+[WindingSweep.lean](../SquarePeg/WindingSweep.lean) verifies nine supporting declarations covering reconstruction, root uniqueness, packing induction, clearance arithmetic, grid accounting and continuation margins. The pinned build passed and the axiom audit found only `propext`, `Classical.choice` and `Quot.sound`. The degree, topology and extraction arguments remain paper-level.
+
+**Remaining objective.** Force a genuine fourth contact or contradict concentration from the original signed-area defect. Neither the comparable-band input nor control of the high-return alternative follows from these estimates. Repeated returns can invalidate a phase induction started at an artificial endpoint.
+
+## C4 update (2026-12-12)
+
+**C4 remains open.** The following paper-level results use genuine passages on the same curve. The Lean modules cover selected arithmetic and logical deductions. Brouwer degree, existence of the input passages and the full geometric implications remain outside those modules.
+
+* **C4a.** The [single-arm argument](../research/2026-12-12-collar-trap.md) uses two positive radial increments of order h. It removes the old requirement that kh² be large for PR203's hollow cap. The [small-gap argument](../research/2026-12-12-micro-cap.md) covers every positive phase gap below 2π for the stated affine arms and shallow caps, including curved caps. General winding supplies no known h² phase accuracy. See [CollarTrap](../SquarePeg/CollarTrap.lean).
+* **C4b.** A [last-hit degree argument](../research/2026-12-12-common-root.md) compares two inner continuations at the same outer point even in a hollow collar. Opposite projections force outer winding. The example output width 7e at separation 8e fails the nearby-band test. See [CommonRoot](../SquarePeg/CommonRoot.lean).
+* **C4c.** [Repeated crossings](../research/2026-12-12-crossing-cost.md) quantify the radial cost of backtracking in separated windows. [Multiscale concentration](../research/2026-12-12-concentration.md) bounds discarded winding through many resolutions. With bounded returns and angular range at least c/b, a passage survives in exponentially small relative width, forcing small fourth-contact clearance on every ray. Clearance tending to zero with side length does not yield a nondegenerate limit. See [ConcentrationBudget](../SquarePeg/ConcentrationBudget.lean).
+
+Local verification on Lean 4.20.0 with the pinned Mathlib succeeded for `lake build SquarePeg.CollarTrap SquarePeg.CommonRoot SquarePeg.ConcentrationBudget`. All twelve new declarations report only `propext`, `Classical.choice` and `Quot.sound` under `#print axioms`.
+
+**Overlap with [PR206](https://github.com/Ccampbellwitt/SquarePeg/pull/206).** That branch already gives the oblique two-increment construction and a repeated-crossing argument. Its [connected return](https://github.com/Ccampbellwitt/SquarePeg/blob/257751772c9847dacc6f3db96ceac8660f07be84/research/2026-12-12-connected-return.md) has a shared tip, so the positive-gap cap result here does not apply. The distinct gains here include the microscopic cap proof, the inward reach of the collar, the common last-hit test, and iteration with radial returns.
+
+**Next obligation.** Derive protected contact or a contradiction from the actual paired winding. The estimates leave uncontrolled repeated returns and hollow thin layers. In particular the single-band input c/b still needs justification from the signed-area defect. Do not infer confined winding by telescoping first hits across radial returns.
+
+## Connector continuation audit (2026-12-11)
 
 [Connector continuation audit](../research/2026-12-11-connector-continuation-audit.md): ordered crosscut Hausdorff clustering and exact protected degree transfer are paper-level; the simple limiting arc and its nonzero local degree remain extraction hypotheses. A single affine wound spiral plus a narrow genuine same-side cusp and slow outer ray can be square-free as a disconnected local set; global connectors are indispensable. New connected three-contact degree theorem transfers deep inner angular oscillation H to ANY genuine outer radial crossing with W >= min(Theta-3pi,H-pi-2arcsin(tau)), using one narrow reference, arbitrary backtracking and no selected solution branch. It supplies the second outward reference when the inner passage is sufficiently deep and confined; hollow winding does not supply that passage automatically. Supporting scalar algebra is in ConnectorContinuationAudit.lean. Prior chat-only flux, phase and gate estimates with unverified hypotheses are not promoted. The fixed C4 target remains global extraction from genuine paired winding on one curve, followed by C5/C6 and the full conjecture. The next proof attempt must use global connectors or exclude hollow concentration, not assume deep access or a stable limiting square.
 
