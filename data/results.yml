@@ -4275,3 +4275,42 @@ results:
     tests: []
     source: research/2026-12-12-concentration.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_outward_cascade
+    title: "Outward continuation of a wound arm"
+    statement: "Radial margins and terminal sign for one continuation step. The logarithmic iteration and shared-tip return bound are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: cascade_step}
+      - {file: SquarePeg/WindingSweep.lean, symbol: cascade_sign}
+    python: []
+    tests: []
+    source: research/2026-12-12-outward-cascade.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_adaptive_grid
+    title: "Additive radial crossing cost"
+    statement: "Overlap accounting and the transition versus concentration alternative given the geometric bounds. Annular crossing cancellation is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: grid_overlap}
+      - {file: SquarePeg/WindingSweep.lean, symbol: grid_dichotomy}
+    python: []
+    tests: []
+    source: research/2026-12-12-adaptive-grid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_slit_sweep
+    title: "Outward fourth-contact clearance"
+    statement: "Reconstruction, larger-root uniqueness, radial packing induction and clearance arithmetic. The degree interpolation and separation proof are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_radii}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_center_product}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_root}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_pack}
+      - {file: SquarePeg/WindingSweep.lean, symbol: sweep_gain}
+    python: []
+    tests: []
+    source: research/2026-12-12-slit-sweep.md
+    slide: ZeroSizeCollapseScene

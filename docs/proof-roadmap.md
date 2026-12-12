@@ -88,6 +88,18 @@ ROOT  Arbitrary planar Jordan curve
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
 
+## C4 continuation and clearance (2026-12-12)
+
+**C4 remains open.** Three paper arguments sharpen the constraints on one fixed hypothetical square-free Jordan curve.
+
+* [Outward continuation](../research/2026-12-12-outward-cascade.md) pays for the logarithmic doubling cost even for exponentially thin affine arms. Both external continuations of the shared-tip example from [PR206](https://github.com/Ccampbellwitt/SquarePeg/pull/206) must return nearly to the tip in squared radius and unwind almost all of the arm's angular advance. This leaves the possibility of further returns. The reverse passage has only a full-turn phase bound, insufficient to reuse the quadratic phase estimate.
+* [Adaptive radial grid](../research/2026-12-12-adaptive-grid.md) accounts for passages that oscillate on both sides of a grid vertex by overlapping consecutive crossings. Under the high-winding hypothesis in §5, either the grid records at least H/(12π) transitions or a single exponentially thin passage retains H/10 angular oscillation. The earlier loss proportional to the return count times the local angular threshold is avoided.
+* [Outward completion sweep](../research/2026-12-12-slit-sweep.md) uses two choices of missing vertex to select a connected family of completions lying radially beyond genuine contacts. The clearance bound gains a factor of order 1/H for a passage of angular oscillation H, including hollow passages with no bound on returns. Combined with the grid's thin alternative, it gives clearance at side cutoff √b/2 of order at most √b · 4^(−n)/H. No matching lower bound at shrinking side lengths is known.
+
+[WindingSweep.lean](../SquarePeg/WindingSweep.lean) verifies nine supporting declarations covering reconstruction, root uniqueness, packing induction, clearance arithmetic, grid accounting and continuation margins. The pinned build passed and the axiom audit found only `propext`, `Classical.choice` and `Quot.sound`. The degree, topology and extraction arguments remain paper-level.
+
+**Remaining objective.** Force a genuine fourth contact or contradict concentration from the original signed-area defect. Neither the comparable-band input nor control of the high-return alternative follows from these estimates. Repeated returns can invalidate a phase induction started at an artificial endpoint.
+
 ## C4 update (2026-12-12)
 
 **C4 remains open.** The following paper-level results use genuine passages on the same curve. The Lean modules cover selected arithmetic and logical deductions. Brouwer degree, existence of the input passages and the full geometric implications remain outside those modules.
