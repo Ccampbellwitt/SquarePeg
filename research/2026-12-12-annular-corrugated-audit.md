@@ -43,6 +43,51 @@ The derivative of 1/[4(M+g)+2i*g'] equals -2i*C; periodicity implies a constant 
 
 For near-centered macroscopic squares, the half-turn label mismatch gives |S|>=pi*p-O(p|c|^2) and |S|<=C_g|c|^2. If g is sufficiently C^1-close to a circle at the prescribed noncollapse cutoff and the configuration is in the controlled centered neighborhood, the opposite contact differences yield |c|<=C_g*w by absorbing the profile Lipschitz term. Hence p<=C'_g*w^2 is necessary there. Do not assert exclusion of all macroscopic squares for arbitrary g or of small squares.
 
+### 4a. Smaller squares without the fine-pitch condition
+
+There is a different conclusion at side comparable to w, which can vanish
+in the normalization of §4. Suppose g is fixed positive nonconstant C²
+and 2π-periodic (fourfold symmetry is unnecessary), m≥8 an integer,
+w=2πmp→0 with p>0. A genuine passage with lift spanning [0,2πm] and
+uniform squared-radius error o(w²) from g(θ)+pθ contains a square of
+side Θ_g(w). This covers exact arms regardless of the ratio p/w².
+
+Write F=|z|²−g(arg z)−p arg z on local angle branches and z₀(t)=√g(t) exp(it).
+Along this limiting curve the gradient magnitude of F₀ (p=0) is
+L=√(4g+g′²/g). It differs at a maximum and a minimum of g. Choose
+t₀<t₁ in (π,5π) where the arc length derivative of L has strict opposite
+signs, possible by periodicity. Set l=floor(m/2), d=2πpl, comparable to w.
+Use t in [t₀,t₁], s in [a d,b d] with fixed 0<a<b chosen below.
+Define A,B at angles t,t+s by F(A)=u,F(B)=v with |u|,|v|≤d².
+Put V=B−A, D=A−iV, C=B−iV. Evaluate F on this small parallelogram
+using the branch near t, continuously lifted as t varies.
+
+Uniformly V=s z₀′(t)+O_g(s²+ps+d²). Thus
+
+    F(D) = s L(t)|z₀′(t)| + o(d).
+
+Indeed the clockwise normal is outward and agrees with the normalized
+gradient by its positive radial component. Choose a,b so a times the
+maximum coefficient is below 1 and b times the minimum exceeds 1.
+Also, with T the unit positive tangent,
+
+    [F(C)−F(B)−F(D)+F(A)] / |V|² → Hess F₀(T,−iT) = ∂_T L.
+
+This follows by integrating the mixed derivative over the unit parameter
+square with directions V,−iV and using uniform continuity of the Hessian.
+Both estimates are uniform on the box.
+
+Add four independent genuine passage parameters with errors r_A,...,r_D.
+Match their lifted angles to those of A,B,C,D, adding 2πl for C,D.
+All targets are strictly interior by the choice of t and m. On the u,v
+faces match u=r_A, v=r_B. On the s faces use F(D)−d−r_D.
+On the t faces use the mixed difference above before division minus
+(r_C−r_B−r_D+r_A). The strict signs persist since all errors are o(d²)
+and |V| is comparable to d. Poincaré–Miranda gives a common zero,
+hence also F(C)=d+r_C, so all four vertices are genuine. This proof
+does not require a monotone passage. It gives no fixed positive cutoff
+as w shrinks and leaves constant profiles and uncontrolled errors open.
+
 ## 5. Protected actual-connector phase test (corrected)
 
 Use the exact reference arm of section 4 and a genuine continuation P=r*exp(i theta), h=r^2-g(theta)-p*theta, with a continuous lift. This is a conditional local test on a path starting at phase zero **inside the protected reference range**, or at another point with the appropriate strict starting sign. It is not automatically applicable to an endpoint of the reference arm. Assume r stays uniformly bounded away from zero and infinity. For an anchor A=P define Z_j=e^(i theta)[i^j*r+(1-i^j)c] with c=x+iy; use consistent branches near theta+j*pi/2. H_j=|Z_j|^2-g(arg Z_j)-p*arg Z_j. Genuine reference contact is H_j in 2*pi*p*Z with adjusted angular label inside [0,2*pi*m].
@@ -57,7 +102,69 @@ with determinant 8r^2+2a^2>0 (the earlier leading matrix omitted the harmless p 
 
 First-order angular perturbations cancel, including the linear pitch contribution. Therefore E=H2+2*pi*p=pi*p-h+O_g(p^2). At h=0 E>0; if h>pi*p+C*p^2 then E<0. A first-hit/IVT argument forces a square while coverage persists. For the negative direction instead choose H1=H3=0 and E=H2-2*pi*p=-pi*p-h+O_g(p^2). Hence |h|<=pi*p+C*p^2 for a protected phase-zero start in a square-free curve. For corrected radial drift d over such a path, |Delta theta|>=|d|/p-pi-C*p; between two arbitrary protected points the error bound doubles. The square here has macroscopic normalized side. The previous local oblique turnaround in oblique-turnaround.md remains independent and often sharper for constant profiles.
 
+### 5a. Continuing from either actual endpoint by shifting the three labels
+
+The interior phase-zero start above lies on the exact arm itself. On a Jordan
+curve one cannot branch there. The anchor needs no reference label, however.
+Moving the other three labels together with the following arithmetic removes
+the endpoint restriction, even for an approximate reference.
+
+Let T=2πm, p>0, m≥8N for an integer N≥1. Work with the fixed positive
+fourfold C² profile of §4. A genuine continuous reference passage has lift
+from 0 to T and squared radius g(φ)+pφ+δ with |δ|≤ε. Allow backtracking
+(trim to a crossing in [0,T]). Assume pT≤1. Start a genuine continuation
+at either crossing endpoint with matching lift θ₀=0 or T. There is a
+constant C depending only on g such that, for p sufficiently small and
+
+    B = C(Np)²,    4ε+B < πp,
+
+square-freeness implies, until and including first |θ−θ₀|=2πN,
+
+    |h| ≤ πp+3ε+B,    h = r²−g(θ)−pθ.
+
+In particular this works for N proportional to min(m,1/√p) with a sufficiently
+small constant when ε=o(p). No a priori bound on the continuation radius
+is needed. Before angular exit, a first |h|=2πp would still have r bounded
+above and away from zero by positivity of g and Np→0, so approaching the
+origin cannot bypass the test.
+
+**Proof (paper-level).** Use n=N at 0 and n=−N−1 at T. Give contacts
+1,2,3 the respective labels n,2n+k,n where k=0 tests positive escape and
+k=1 negative escape. For |h|≤2πp solve H₁=2πpn+u and H₃=2πpn+v for
+the center c, with |u|,|v|≤ε. The determinant in §5 and compactness
+(r in a fixed positive band, θ modulo 2π for the angle increments) give a
+continuous small solution with |c|=O_g(Np). Indeed the initial residuals
+at zero center are h−pjπ/2 minus the prescribed targets. Uniform local
+uniqueness patches the solutions. By §5 the remaining residual is
+
+    H₂−2πp(2n+k)−z = (1−2k)πp−h+u+v−z+e,   |e|≤B.
+
+Here C absorbs the uniform second-order Taylor remainder. The adjusted
+angles are θ+jπ/2+2π(label)+O_g(Np). At the lower endpoint all unperturbed
+angles lie between π/2 and 2π(3N+1)+π. At the upper endpoint they lie
+between T−2π(3N+2)+π and T−π/2. Both ranges have strict padding.
+
+If the bound fails, stop at the first absolute violation of a slightly
+larger level below 2πp and choose k by its sign. This keeps both signs
+of h under control throughout. Apply Poincaré–Miranda on the continuation
+interval, three independent reference parameter intervals and the three
+error intervals [−ε,ε] for u,z,v. For ε=0 omit the error coordinates.
+Match each error to δ at its parameter (weak opposite signs), and each
+reference lift to its adjusted angle (strict opposite signs). The displayed
+remaining residual has strict opposite signs at the continuation ends by
+|h(start)|≤ε and the margin hypothesis. At the common zero, fourfold
+periodicity and the label shifts give exactly the three genuine squared
+radii. The anchor is genuine by construction and the side √2|r−c| is
+uniformly positive. This contradicts square-freeness.
+
+At angular exit the change in r²−g(θ) differs from ±2πNp by at most
+πp+4ε+B, strictly less than 2πp. Thus a continuation reaching outside
+the resulting radial band must first traverse the angular window. This
+allows retracing in a nearby fold and supplies no new reference after
+that exit. The Lean certificates verify the shifted balance and scalar
+margin only.
+
 ## 6. Fixed C4 objective and handoff
 
-Neither sector completion barriers nor phase confinement alone control the genuine global endpoints. In particular the reference endpoint lies outside the above protected angular range; using the test there without new contact coverage would be circular. Folded affine returns and connected-return.md remain genuine local obstructions. The next work must (i) audit/derive a reference extraction from actual paired winding, or (ii) use the genuine connectors at the first exit to prove new protected coverage or a fixed-curve winding budget contradiction. Keep signed advances distinct from variation, and do not infer a clearance rate from compactness. No general proof, no claim of novelty, no C4 closure.
+Neither sector completion barriers nor phase confinement alone control the genuine global endpoints. In particular §5a covers the endpoint but continuing past its window requires new coverage or a new argument. Folded affine returns and connected-return.md remain genuine local obstructions. The next work must (i) audit/derive a reference extraction from actual paired winding, or (ii) use the genuine connectors at the first exit to prove new protected coverage or a fixed-curve winding budget contradiction. Keep signed advances distinct from variation, and do not infer a clearance rate from compactness. No general proof, no claim of novelty, no C4 closure.
 

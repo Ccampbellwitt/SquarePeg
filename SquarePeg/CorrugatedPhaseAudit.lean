@@ -56,7 +56,7 @@ theorem corrugated_pitch_threshold (m w p pi C : ℝ)
     1 ≤ 2*pi*m*C*w := by
   have hm2 : 0 ≤ 2*pi*m := by positivity
   have hh := mul_le_mul_of_nonneg_left hbound hm2
-  apply (mul_le_mul_right₀ hw).mp
+  apply (mul_le_mul_iff_of_pos_right hw).mp
   calc
     1*w = 2*pi*m*p := by linarith
     _ ≤ (2*pi*m)*(C*w^2) := hh
@@ -86,5 +86,24 @@ theorem annular_seam_clearance (N w mu : ℝ)
 theorem annular_detour_bound (H W V pi : ℝ)
     (hWV : W ≤ V) (h : H-4*pi ≤ W+6*V) :
     (H-4*pi)/7 ≤ V := by linarith
+
+end SquarePeg
+
+namespace SquarePeg
+
+/-- Shifted reference labels and three independent contact errors. -/
+theorem corrugated_shifted_balance (h A B D p pi n k e u v z : ℝ)
+    (hb : h-A+B-D = pi*p+e)
+    (hA : A = 2*pi*p*n+u) (hD : D = 2*pi*p*n+v) :
+    B-(2*pi*p*(2*n+k)+z) = (1-2*k)*pi*p-h+e+u+v-z := by
+  rw [show B = pi*p+e-h+A+D by linarith, hA, hD]
+  ring
+
+/-- Worst case error margin on either pair of opposite faces. -/
+theorem corrugated_face_margin (t h e u v z E d : ℝ)
+    (he : |e| ≤ E) (hu : |u| ≤ d) (hv : |v| ≤ d) (hz : |z| ≤ d)
+    (hgap : E + 3*d < t-h) :
+    0 < t-h+e+u+v-z := by
+  linarith [(abs_le.mp he).1, (abs_le.mp hu).1, (abs_le.mp hv).1, (abs_le.mp hz).2]
 
 end SquarePeg
