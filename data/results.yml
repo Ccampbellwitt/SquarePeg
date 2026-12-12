@@ -4502,3 +4502,16 @@ results:
     tests: []
     source: research/2026-12-12-lifted-bank.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_turn_barrier
+    title: "Between-turn fourth completions and angular displacement before exit"
+    statement: "Lean checks the reconstruction inequality, cyclic degree arithmetic and jump accounting. The completion sweep, two-sided exit obstruction and per-ray jump budget are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TurnBarrier.lean, symbol: height_margin}
+      - {file: SquarePeg/TurnBarrier.lean, symbol: mixed_degree}
+      - {file: SquarePeg/TurnBarrier.lean, symbol: charge_identity}
+    python: []
+    tests: []
+    source: research/2026-12-12-turn-barrier.md
+    slide: ZeroSizeCollapseScene
