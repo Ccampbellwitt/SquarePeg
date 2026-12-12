@@ -4201,3 +4201,35 @@ results:
     tests: []
     source: research/2026-12-11-phase-rank-global-winding.md
     slide: ZeroSizeCollapseScene
+
+  - id: connector_continuation_deep_transfer
+    title: "Connected three-contact deep angular transfer and cusp obstruction"
+    statement: "Conditional degree continuation with a single wound reference transfers deep inner angular range to an actual outer crossing. Ordered crossing compactness and local cusp obstruction audited; global extraction and topology remain paper-level. Scalar certificates only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_radius_sum}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_radius_diff}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_radial_faces}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_positive_projection}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_negative_projection}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_phase_range}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_outer_band}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_collinear_adjacent}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_collinear_diagonal}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_opposite_radius}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_balance_shift}
+      - {file: SquarePeg/ConnectorContinuationAudit.lean, symbol: connectorAudit_orbit_flux_count}
+    python: []
+    tests: []
+    source: research/2026-12-11-connector-continuation-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: connector_continuation_global_extraction_open
+    title: "Global connector extraction from persistent paired winding (C4)"
+    statement: "Obtain protected genuine contact or distributed reference bands from arbitrary paired winding, including hollow centers and extreme concentration. Local disconnected cusp and affine detour models do not imply global square-freeness."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-11-connector-continuation-audit.md
+    slide: ZeroSizeCollapseScene
