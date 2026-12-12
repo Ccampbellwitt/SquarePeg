@@ -95,6 +95,20 @@ The tree represents alternative sufficient routes, not a requirement that every 
 
 [Connected return obstruction](../research/2026-12-12-connected-return.md) shows why the phase bound cannot alone close C4. Two affine arms sharing a tip can have persistent opposite winding and vanishing strip area while their union is square-free. This paper-level counterexample leaves the exterior continuations unspecified. The active task is to use those genuine continuations on the same fixed curve to force protected contact or a winding budget contradiction. Iterating the local phase estimate lacks reference coverage and starting-face error control. C4 and ROOT remain open.
 
+## C4 update from paired mass to signed returns (2026-12-12)
+
+**C4 remains open.** The [endpoint grid](../research/2026-12-12-chord-grid.md) now connects the [paired winding mass estimate](../research/paired-boundary-winding.md) directly to the comparable-band analysis. For both genuine flanks at one common center, potentially at different scales, either a passage in [b, 3b/2] has angular oscillation at least K or the signed sum assigned to crossings of [b, 6b/5] has magnitude at least 3πK in the common orientation. Here b = 4R²(5/6)^j and K = c/(300 b (j+1)²). Returns through the unresolved inner disk cost only a bounded signed increment each. This uses integrated common mass c, not merely high index at one point.
+
+The angular case feeds the adaptive grid with depth proportional to 1/((j+1)√(b log(S/b))). This gives many adaptive crossings or an exponentially thin wound passage with small fourth-contact clearance. The signed alternative retains cancellations but can include contributions from adjacent cells. The earlier question of extracting c/b oscillation without a return alternative is still open.
+
+* [Folded returns](../research/2026-12-12-folded-return.md) extend both ends of the PR206 example by any finite number of nearly coincident affine passages while keeping the local arc square-free. Counting crossings alone cannot exclude this.
+* [Phase separation](../research/2026-12-12-phase-spread.md) strengthens the polynomial estimate for exact affine arms. Before escape, one edge interval needs order (kh)^(1/4) crossings with separated lifted phase ranges. The folds above can occupy just two phase bins. This is an escape constraint, with no known contradiction for genuinely separated returns.
+* [Steep angular tangents](../research/2026-12-12-steep-tangent.md) give protected squares from a strict peak or valley of a continuous rescaled limit in the dense additive family. The category argument concerns profiles only.
+
+* [Peak and valley estimate](../research/2026-12-12-superlog-peak.md) bounds every reversal of a square-avoiding continuous additive limit on a compact interior interval by O(W log(e/W)) at width W. Balanced subdivision then gives finite p-variation for every p > 1 on that interval. This is a bound on the limiting profile only.
+
+[ChordGrid.lean](../SquarePeg/ChordGrid.lean) verifies weighted selection from a finite budget, summability and supporting scalar bounds, including the peak correction and single-point variation estimate. The input reduction, planar topology, integration and contact arguments are paper-level. The next task is to use the signed return terms or the thin passage on the actual curve. Neither family of models is known to exhaust these cases.
+
 ## C4 update on edge excursions and rough profiles (2026-12-12)
 
 **Still open.** Two paper-level results narrow the return alternatives.

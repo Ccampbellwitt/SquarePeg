@@ -4403,3 +4403,65 @@ results:
     tests: []
     source: research/2026-12-12-rough-rank.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_chord_grid
+    title: "Endpoint grid for paired winding mass"
+    statement: "Weighted finite selection, endpoint scale and summability. The integrated reduction to angular oscillation or signed returns is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordGrid.lean, symbol: chordGrid_active}
+      - {file: SquarePeg/ChordGrid.lean, symbol: chordGrid_summable}
+      - {file: SquarePeg/ChordGrid.lean, symbol: chordGrid_select}
+    python: []
+    tests: []
+    source: research/2026-12-12-chord-grid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_folded_return
+    title: "Folded return obstruction"
+    statement: "Normal displacement and separation bounds for a finite square-free extension with arbitrarily many local returns. The construction is paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordGrid.lean, symbol: fold_numerator}
+      - {file: SquarePeg/ChordGrid.lean, symbol: fold_separation}
+    python: []
+    tests: []
+    source: research/2026-12-12-folded-return.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_phase_spread
+    title: "Separated phase images on a common gate"
+    statement: "Scalar costs and gaps for the occupied interval argument. Degree invariance and phase-separated extraction remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordGrid.lean, symbol: spread_cost}
+      - {file: SquarePeg/ChordGrid.lean, symbol: spread_gap}
+    python: []
+    tests: []
+    source: research/2026-12-12-phase-spread.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_steep_tangent
+    title: "Continuous steep tangents"
+    statement: "Linearized angular compatibility and peak face margins. The contact and category arguments remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordGrid.lean, symbol: peak_linear}
+      - {file: SquarePeg/ChordGrid.lean, symbol: peak_faces}
+    python: []
+    tests: []
+    source: research/2026-12-12-steep-tangent.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_superlog_peak
+    title: "Peak and valley bounds on additive limits"
+    statement: "Quadratic margins, halving and the single split variation bound. The genuine degree argument and finite p-variation consequence are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordGrid.lean, symbol: peak_quadratic}
+      - {file: SquarePeg/ChordGrid.lean, symbol: depth_halving}
+      - {file: SquarePeg/ChordGrid.lean, symbol: profile_split}
+    python: []
+    tests: []
+    source: research/2026-12-12-superlog-peak.md
+    slide: ZeroSizeCollapseScene
