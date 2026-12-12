@@ -1,6 +1,9 @@
 # One wound passage constrains every connected continuation near its tip
 
 Paper-level C4 result extending [PR203 §5](2026-12-11-winding-turnaround-consolidation.md).
+Compare the [oblique argument of PR206](https://github.com/Ccampbellwitt/SquarePeg/blob/257751772c9847dacc6f3db96ceac8660f07be84/research/2026-12-12-oblique-turnaround.md).
+The same six-variable method appears there. Here the inward reach
+is h/4, whereas PR206 allows a smaller phase threshold near the tip.
 The [Lean file](../SquarePeg/CollarTrap.lean) checks polynomial identities and bounds.
 The argument uses Poincaré–Miranda on a six-dimensional box.
 
