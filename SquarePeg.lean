@@ -154,3 +154,10 @@ import SquarePeg.WindingTurnaroundAudit
 import SquarePeg.PhaseRankWinding
 import SquarePeg.ConnectorContinuationAudit
 import SquarePeg.ObliquePhase
+import SquarePeg.CollarTrap
+import SquarePeg.ConcentrationBudget
+import SquarePeg.CommonRoot
+import SquarePeg.WindingSweep
+import SquarePeg.ReturnRank
+import SquarePeg.RoughReturn
+import SquarePeg.ChordGrid
