@@ -4490,3 +4490,15 @@ results:
     tests: []
     source: research/2026-12-12-annular-corrugated-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_lifted_bank
+    title: "Ordered contacts on a complementary winding passage"
+    statement: "Lean proves the signed crossing count. Planar alternation and ordered mesh extraction are paper-level. Excursions between witnesses remain uncontrolled."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LiftedBank.lean, symbol: slots_bound}
+      - {file: SquarePeg/LiftedBank.lean, symbol: bank_count}
+    python: []
+    tests: []
+    source: research/2026-12-12-lifted-bank.md
+    slide: ZeroSizeCollapseScene
