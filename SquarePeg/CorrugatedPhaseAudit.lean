@@ -1,7 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 namespace SquarePeg
 
@@ -52,18 +52,11 @@ theorem corrugated_phase_negative_signs (p pi E h e : ℝ)
 
 theorem corrugated_pitch_threshold (m w p pi C : ℝ)
     (hp : 0 < p) (hw : 0 < w) (h : w=2*pi*m*p)
-    (hC : 0 < C) (hpi : 0 < pi) (hbound : p ≤ C*w^2) :
+    (hm : 0 < m) (hC : 0 < C) (hpi : 0 < pi) (hbound : p ≤ C*w^2) :
     1 ≤ 2*pi*m*C*w := by
-  have hm : 0 < m := by
-    by_contra hn
-    have hm' : m ≤ 0 := le_of_not_gt hn
-    have hz : 2*pi*m*p ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg
-        (mul_nonpos_of_nonneg_of_nonpos (by positivity) hm') hp.le
-    linarith
   have hm2 : 0 ≤ 2*pi*m := by positivity
   have hh := mul_le_mul_of_nonneg_left hbound hm2
-  apply (mul_le_mul_right hw).mp
+  apply (mul_le_mul_right₀ hw).mp
   calc
     1*w = 2*pi*m*p := by linarith
     _ ≤ (2*pi*m)*(C*w^2) := hh
