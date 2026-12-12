@@ -4233,3 +4233,45 @@ results:
     tests: []
     source: research/2026-12-11-connector-continuation-audit.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_collar
+    title: "Affine collar and cap phase bounds"
+    statement: "Scaled face, phase and balance bounds for the single-arm proof. The six-variable degree argument and shallow-cap extension are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_phase}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_balance}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_box}
+      - {file: SquarePeg/CollarTrap.lean, symbol: collar_face}
+    python: []
+    tests: []
+    source: research/2026-12-12-collar-trap.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_last_hit
+    title: "Last-hit common projection alternative"
+    statement: "Face estimates and common projection choice assuming the sign-specific degree exits. The restricted degree proof remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_faces}
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_window}
+      - {file: SquarePeg/CommonRoot.lean, symbol: commonRoot_alternative}
+    python: []
+    tests: []
+    source: research/2026-12-12-common-root.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_concentration
+    title: "Radial returns and concentration budget"
+    statement: "Hull and inherited gap bounds, iteration of a given oscillation loss, surviving range and crossing cost. Geometric extraction of the step bounds remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: marked_span}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: inherited_gap}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: concentration_loss}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: surviving_range}
+      - {file: SquarePeg/ConcentrationBudget.lean, symbol: crossing_cost}
+    python: []
+    tests: []
+    source: research/2026-12-12-concentration.md
+    slide: ZeroSizeCollapseScene
