@@ -236,3 +236,9 @@ See [annular-corrugated audit](../research/2026-12-12-annular-corrugated-audit.m
 * C4a/C4c: [§5a of the audit](../research/2026-12-12-annular-corrugated-audit.md#5a-continuing-from-either-actual-endpoint-by-shifting-the-three-labels) shifts three labels to cover either genuine endpoint through N turns in either direction, assuming m≥8N, 2πmp≤1 and 4ε+C(Np)²<πp. The approximate passage may backtrack. The phase bound πp+3ε+C(Np)² is a conditional paper result. Lean checks the residual algebra. Folded returns remain possible.
 
 **Next objective (unchanged C4):** work on the actual genuine global continuation at its first exit from a protected region, or derive reference coverage from paired winding on the same fixed curve. Prove a protected contact or a fixed-curve budget contradiction; do not add another conditional model certificate in place of this missing implication. See [Codex handoff](codex-c4-handoff.md). C4 and ROOT remain OPEN.
+
+## 2026-12-12 — Complementary passage from actual winding
+
+[The lifted crossing argument](../research/2026-12-12-lifted-bank.md) addresses the first §2 candidate of the annular audit. At the common winding center, a trimmed genuine flank of angular range H forces a complementary passage with opposite orientation spanning H−2π−2η inside the same radial range. Trading angular width for multiplicity gives ordered close contacts on one pair over a diverging angular mesh, even with uncontrolled radial returns. [Lean](../SquarePeg/LiftedBank.lean) verifies the finite sign count. Planar extraction is paper-level. Lifted strips may overlap after projection and the nested-cap candidate remains unaudited.
+
+C4 and ROOT remain open. The next step is to control genuine excursions **between** ordered contacts or use those excursions for a fourth-contact obstruction. Small summed gaps alone do not give protected passage coverage.
