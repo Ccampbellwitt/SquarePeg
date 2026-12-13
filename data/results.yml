@@ -4515,3 +4515,16 @@ results:
     tests: []
     source: research/2026-12-12-turn-barrier.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_net_exit
+    title: "Net angle at first exits and matching across moving rays"
+    statement: "Lean verifies the interval, finite occupancy and squared jump estimates. First-exit extraction and the extended completion-sweep dichotomy are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/NetExit.lean, symbol: wall_jumps}
+      - {file: SquarePeg/NetExit.lean, symbol: exit_interval}
+      - {file: SquarePeg/NetExit.lean, symbol: stable_block}
+    python: []
+    tests: []
+    source: research/2026-12-13-net-exit.md
+    slide: ZeroSizeCollapseScene
