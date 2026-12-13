@@ -167,3 +167,4 @@ import SquarePeg.TurnBarrier
 import SquarePeg.NetExit
 import SquarePeg.PassageTransfer
 import SquarePeg.RelativeCaps
+import SquarePeg.NestedCap
