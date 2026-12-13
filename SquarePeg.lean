@@ -164,3 +164,4 @@ import SquarePeg.ChordGrid
 import SquarePeg.CorrugatedPhaseAudit
 import SquarePeg.LiftedBank
 import SquarePeg.TurnBarrier
+import SquarePeg.NetExit
