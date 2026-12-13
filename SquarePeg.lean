@@ -165,3 +165,4 @@ import SquarePeg.CorrugatedPhaseAudit
 import SquarePeg.LiftedBank
 import SquarePeg.TurnBarrier
 import SquarePeg.NetExit
+import SquarePeg.PassageTransfer
