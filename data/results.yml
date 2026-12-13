@@ -4541,3 +4541,17 @@ results:
     tests: []
     source: research/2026-12-13-passage-transfer.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_relative_caps
+    title: "Relative matching on both flanks and paired radial returns"
+    statement: "Lean proves the noncrossing endpoint graph count and scalar estimates. The weighted center, simultaneous leg extraction and first-exit conclusions are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RelativeCaps.lean, symbol: pair_count}
+      - {file: SquarePeg/RelativeCaps.lean, symbol: common_floor}
+      - {file: SquarePeg/RelativeCaps.lean, symbol: separate_stops}
+      - {file: SquarePeg/RelativeCaps.lean, symbol: paired_budget}
+    python: []
+    tests: []
+    source: research/2026-12-13-relative-caps.md
+    slide: ZeroSizeCollapseScene
