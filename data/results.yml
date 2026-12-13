@@ -4555,3 +4555,18 @@ results:
     tests: []
     source: research/2026-12-13-relative-caps.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_cap
+    title: "Nested whole returns and paired endpoint trapping"
+    statement: "Lean checks safe windows, comparison alternation, the combined block count and orientation budget. The planar nesting, end-crosscut selection and whole-return transfer are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/NestedCap.lean, symbol: alternating}
+      - {file: SquarePeg/NestedCap.lean, symbol: safe_window}
+      - {file: SquarePeg/NestedCap.lean, symbol: joint_budget}
+      - {file: SquarePeg/NestedCap.lean, symbol: probe_window}
+      - {file: SquarePeg/NestedCap.lean, symbol: orientation_room}
+    python: []
+    tests: []
+    source: research/2026-12-13-nested-caps.md
+    slide: ZeroSizeCollapseScene
