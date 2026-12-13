@@ -4528,3 +4528,16 @@ results:
     tests: []
     source: research/2026-12-13-net-exit.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_passage_transfer
+    title: "Matching genuine subpassages between gates"
+    statement: "Lean checks transfer from finite interval covers, the block budget and angular padding. Planar separation and recovery of genuine passages are paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PassageTransfer.lean, symbol: transport}
+      - {file: SquarePeg/PassageTransfer.lean, symbol: passage_budget}
+      - {file: SquarePeg/PassageTransfer.lean, symbol: gate_padding}
+    python: []
+    tests: []
+    source: research/2026-12-13-passage-transfer.md
+    slide: ZeroSizeCollapseScene
