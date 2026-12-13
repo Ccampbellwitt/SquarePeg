@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-12. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-13. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -272,3 +272,8 @@ C4 and ROOT remain open. In the angular case the eighth-turn jump transfers with
 [Whole nested returns](../research/2026-12-13-nested-caps.md) strengthen the radial alternative of #213. Either a long angular passage survives or nested caps enclose one original flank endpoint. With the paired conformal input the same disks contain the corresponding other endpoint and trap both exterior components until radius δ. The whole caps, including the arcs between the two legs, now have matched gate signatures and separate common first- and last-visit orders. The index and separation proof is paper-level. [Lean](../SquarePeg/NestedCap.lean) verifies the probe windows, comparison alternation and counting budgets.
 
 C4 and ROOT remain open. The next task is to exploit the two genuine continuations trapped at the same endpoint pair. They can still escape through the small base circle. First and last visits do not determine intervening repetitions. The angular alternative still needs a forced fourth contact or a scale contradiction.
+
+
+## 2026-12-13 — Preserve C4-A and pursue C4-B constraint compatibility
+
+User-directed change of method, not a change of the conjecture or C4 obligation. Preserve the baseline at merged PR #214 (90b717a3cf9ff647175bcbc23715f9798c8444a5) and the [C4-A checkpoint](../research/2026-12-13-c4-a-checkpoint.md), including the post-214 conversational candidates and audit limitations. The [C4-B constraint ledger](../research/2026-12-13-c4-b-constraint-ledger.md) separates elementary necessities, paper-level implications, conditional exclusions, and unverified candidates. Work on one fixed hypothetical square-free curve; do not silently combine incompatible quantifiers or existential choices. New active method: seek incompatibility between global chord-space exclusion and the necessary paired winding/return constraints. In complex coordinates the square-free hypothesis makes the unordered-chord map (m,d^4) injective; this is an elementary reformulation, not a contradiction or claim of novelty. C4-A can be resumed from its checkpoint without losing the previous research. C4 and ROOT remain OPEN. Documentation only; no new Lean proof claimed.
