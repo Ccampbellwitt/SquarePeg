@@ -737,4 +737,20 @@ theorem c4g_planar_nonfixed_bigons (b f n : ℕ)
 theorem c4g_odd_class_not_paired (m n : ℕ)
     (hm : m % 2 = 1) : m ≠ 2*n := by omega
 
+
+/-- An integer cut difference with even parity vanishes. -/
+theorem c4g_even_cut_difference_zero (a b : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (h : (b-a) % 2 = 0) : b-a = 0 := by omega
+
+/-- An annihilating pair of unit integer charges has opposite signs. -/
+theorem c4g_signed_pair_cancellation (a b : ℤ)
+    (ha : a = -1 ∨ a = 1) (hb : b = -1 ∨ b = 1)
+    (h : a+b = 0) : a = -b := by omega
+
+/-- A finite collection of unit charges of total +1 has one
+    more positive than negative contribution. -/
+theorem c4g_signed_count_positive (p n m : ℤ)
+    (hm : p+n=m) (h : p-n=1) : 2*p=m+1 ∧ 2*n=m-1 := by omega
+
 end SquarePeg
