@@ -325,7 +325,9 @@ theorem c4c_seam_radial_gap (x r d L : ℝ)
     rw [show x^2-r^2=(x-r)*(x+r) by ring, abs_mul, abs_of_pos hp]
   rw [he] at h
   have hb := mul_le_mul_of_nonneg_left hL (show 0 ≤ 2*d by linarith)
-  exact (mul_le_mul_right₀ hp).mp (h.trans hb)
+  by_contra hn
+  have hs := mul_lt_mul_of_pos_right (lt_of_not_ge hn) hp
+  exact (not_lt_of_ge (h.trans hb)) hs
 
 
 /-- Two visits in the same target disk violate an inverse-continuity
