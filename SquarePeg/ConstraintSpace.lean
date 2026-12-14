@@ -368,4 +368,51 @@ theorem c4c_turn_label_cancellation (a b x y T : ℝ)
     (ha : a=x+T) (hb : b=y+T) : a-b=x-y := by linarith
 
 
+/-- Equal pushed midpoints give an explicit normal form for the
+    two genuine endpoints of either colliding chord. -/
+theorem c4c_pushed_midpoint_normal_form (m d x l : ℂ)
+    (h : m-l*d=x) :
+    m-d=x-(1-l)*d ∧ m+d=x+(1+l)*d := by
+  rw [← h]
+  constructor <;> ring
+
+/-- Fourth-power coincidence restricts the direction to one of
+    four roots. This is algebra only, not a collision existence theorem. -/
+theorem c4c_fourth_root_collision (d e : ℂ)
+    (h : e^4=d^4) :
+    e=d ∨ e = -d ∨ e=Complex.I*d ∨ e = -(Complex.I*d) := by
+  have hf : (e-d)*(e+d)*(e^2+d^2)=0 := by
+    calc
+      (e-d)*(e+d)*(e^2+d^2)=e^4-d^4 := by ring
+      _=0 := by rw [h, sub_self]
+  rcases mul_eq_zero.mp hf with h1 | h2
+  · rcases mul_eq_zero.mp h1 with ha | hb
+    · exact Or.inl (sub_eq_zero.mp ha)
+    · exact Or.inr (Or.inl (eq_neg_of_add_eq_zero_left hb))
+  · have hi : (e-Complex.I*d)*(e+Complex.I*d)=0 := by
+      calc
+        (e-Complex.I*d)*(e+Complex.I*d)=e^2-(Complex.I*d)^2 := by ring
+        _=e^2+d^2 := by rw [mul_pow, Complex.I_sq]; ring
+        _=0 := h2
+    rcases mul_eq_zero.mp hi with ha | hb
+    · exact Or.inr (Or.inr (Or.inl (sub_eq_zero.mp ha)))
+    · exact Or.inr (Or.inr (Or.inr (eq_neg_of_add_eq_zero_left hb)))
+
+/-- The two parallel bases of the perpendicular-diagonal collision
+    have squared length difference 8*l*r². -/
+theorem c4c_trapezoid_base_gap (r l : ℝ) :
+    2*((1+l)*r)^2-2*((1-l)*r)^2=8*l*r^2 := by ring
+
+/-- A translated perpendicular diagonal approximates the missing
+    completion with squared error 2*l² times half-length squared. -/
+theorem c4c_trapezoid_completion_error (x y l : ℝ) :
+    (l*(x+y))^2+(l*(y-x))^2=2*l^2*(x^2+y^2) := by ring
+
+/-- Clearance enforces a positive normalized trapezoid asymmetry. -/
+theorem c4c_trapezoid_asymmetry (r l mu : ℝ)
+    (hr : 0 < r) (h : mu ≤ Real.sqrt 2 * r * l) :
+    mu/(Real.sqrt 2*r) ≤ l := by
+  exact (div_le_iff₀ (mul_pos (Real.sqrt_pos.2 (by norm_num)) hr)).2 (by simpa [mul_comm] using h)
+
+
 end SquarePeg
