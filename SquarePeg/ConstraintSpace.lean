@@ -1047,4 +1047,27 @@ theorem c4g_charged_crosscut_length (a b u v l c g m : ℝ)
 theorem c4g_crosscut_defect_difference (a b c d e : ℝ) :
     (a+e-b)-(c+e-d)=(a-c)-(b-d) := by ring
 
+
+/-- The sum of forward and reciprocal lens jumps is exactly the
+    alternating sum of the four short-edge symmetry defects. -/
+theorem c4g_reciprocal_crosscut_identity
+    (au av bu bv ua ub va vb : ℝ) :
+    ((av-bv)-(au-bu))+((ub-vb)-(ua-va)) =
+      (av+va)-(au+ua)+(bu+ub)-(bv+vb) := by ring
+
+/-- Zero alternating symmetry defect forces a nonzero reciprocal
+    jump whenever the original jump is nonzero. -/
+theorem c4g_reciprocal_jump_nonzero (n m s : ℝ)
+    (hn : n ≠ 0) (h : n+m=s) (hs : s=0) :
+    m ≠ 0 := by
+  intro hm
+  apply hn
+  linarith
+
+/-- In a collinear triple with repeated last anchor, the defect
+    reduces to the two-way symmetry defect of the shorter chord. -/
+theorem c4g_repeated_anchor_defect (a b c : ℝ)
+    (hc : c=0) :
+    a+b-c=a+b := by rw [hc, sub_zero]
+
 end SquarePeg
