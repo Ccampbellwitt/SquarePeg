@@ -4570,3 +4570,26 @@ results:
     tests: []
     source: research/2026-12-13-nested-caps.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4g_anchored_charge_transfer
+    title: "Localized signed acute-middle and anchored straddling charges"
+    statement: "Supporting integer and real algebra for the conditional geometric degree-transfer and subscale straddling arguments. Geometric degree, Jordan topology, first-exit, covering and unrestricted noncollapse are not certified by these declarations; exact-head CI required."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_equal_strip_charges}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_zero_diagonal_counts}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_signed_middle_charges}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_order_marginal_difference}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_anchored_charge_transfer}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_charge}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_nonzero}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_consistent}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_side_diagonal_norm}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_diagonal_chart_inverse}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_full_configuration_gap}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_four_angular_steps}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_covering_deficit}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-essential-descent-countermodel.md
+    slide: ZeroSizeCollapseScene
