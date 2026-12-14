@@ -534,4 +534,26 @@ theorem c4g_complementary_pair_gap (mu sep : ℝ)
     (h : mu ≤ sep/2) : 2*mu ≤ sep := by linarith
 
 
+/-- A perpendicular nonzero pair of directions in the same midpoint
+    fiber supplies all four square vertices on the original set. -/
+theorem c4g_midpoint_quarter_match (G : Set ℂ) (m v : ℂ)
+    (hv : v ≠ 0)
+    (h₁ : m+v ∈ G ∧ m-v ∈ G)
+    (h₂ : m+Complex.I*v ∈ G ∧ m-Complex.I*v ∈ G) :
+    ∃ d : ℂ, d ≠ 0 ∧ m+d ∈ G ∧ m-d ∈ G ∧
+      m+Complex.I*d ∈ G ∧ m-Complex.I*d ∈ G :=
+  ⟨v, hv, h₁.1, h₁.2, h₂.1, h₂.2⟩
+
+/-- The antipodal diagonal pairs of a parallel collision
+    belong to a common midpoint fiber. -/
+theorem c4g_parallel_midpoint_fiber (x d k : ℂ) :
+    ((x+(k-1)*d)+(x-(k-1)*d))/2=x ∧
+    ((x+(k+1)*d)+(x-(k+1)*d))/2=x := by
+  constructor <;> ring
+
+/-- Integer boundary-degree obstruction, after the topology has
+    independently justified the doubling of the Möbius core degree. -/
+theorem c4g_boundary_degree_parity (n : ℤ) : 2*n ≠ 1 := by omega
+
+
 end SquarePeg
