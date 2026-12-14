@@ -651,4 +651,23 @@ theorem c4g_midpoint_reflection_equiv (U : Set ℂ) (p : ℂ) :
     exact hy
 
 
+
+/-- Once persistence of the strict reflection type has independently
+    excluded mixed endpoint-order types, the integer defect is even. -/
+theorem c4g_reflection_type_even_defect (a b : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 2) (hb : 0 ≤ b ∧ b ≤ 2)
+    (ht : a = 1 ↔ b = 1) : a-b = -2 ∨ a-b = 0 ∨ a-b = 2 := by
+  omega
+
+/-- If Type A is excluded at both ends of every remote interval,
+    the surviving Type B endpoint integers give zero defect. -/
+theorem c4g_type_b_zero_defect (a b k : ℤ)
+    (ha : a = 1) (hb : b = 1) (hk : k = a-b) : k = 0 := by
+  omega
+
+/-- The inward displacement and the reflection of the original
+    boundary point lie on the same inward affine segment. -/
+theorem c4g_inward_reflection (p x e : ℂ) :
+    2*(p+e*(x-p))-p = p+(2*e)*(x-p) := by ring
+
 end SquarePeg
