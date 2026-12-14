@@ -1188,4 +1188,23 @@ theorem c4g_opposite_leg_nonzero {G : Type*} [AddGroup G]
   intro hb
   exact ha (by simpa [hb] using hab)
 
+
+/-- Reversing the two anchors and both winding centers preserves
+    the difference of their winding indices. -/
+theorem c4g_double_swap_winding (c d : ℤ) :
+    (-d)-(-c)=c-d := by ring
+
+/-- The genuine subsegment around the protected witness cannot
+    collapse, and saturation forces both discarded gaps to vanish. -/
+theorem c4g_separating_return_saturation
+    (a b x y r l e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hx : r ≤ x) (hy : r ≤ y)
+    (hl : l = a+x+y+b) (he : l ≤ e) :
+    2*r ≤ x+y ∧ x+y ≤ e ∧
+      (x+y=e → a=0 ∧ b=0 ∧ l=e) := by
+  refine ⟨by linarith, by linarith, ?_⟩
+  intro hs
+  exact ⟨by linarith, by linarith, by linarith⟩
+
 end SquarePeg
