@@ -570,4 +570,26 @@ theorem c4g_midpoint_exterior_pair (a b : ℕ)
     b % 2 = 1 := by omega
 
 
+/-- Reflecting a genuine endpoint about a reference point rather than
+    its actual chord midpoint changes the reflected point by twice
+    the displacement of the midpoint. -/
+theorem c4g_boundary_reflection_error (p m q b : ℂ)
+    (h : q+b=2*m) : (2*p-q)-b=2*(p-m) := by
+  linear_combination -h
+
+/-- Squared-distance form of the reflection error. -/
+theorem c4g_boundary_reflection_error_sq (x y : ℝ) :
+    (2*x)^2+(2*y)^2=4*(x^2+y^2) := by ring
+
+/-- Core phase defect over one oriented boundary gap, in turn units. -/
+theorem c4g_boundary_phase_defect (a b la lb na nb : ℝ)
+    (ha : 2*a-la=na) (hb : 2*b-lb=nb) :
+    lb-la=2*(b-a)-(nb-na) := by linarith
+
+/-- The positive fixed-curve reflection defect bounds the diameter
+    of every nonzero-defect arc once geometric coverage is proved. -/
+theorem c4g_boundary_defect_diameter (eta delta : ℝ)
+    (h : eta ≤ 2*delta) : eta/2 ≤ delta := by linarith
+
+
 end SquarePeg
