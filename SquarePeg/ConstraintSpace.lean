@@ -1139,4 +1139,27 @@ theorem c4g_reciprocal_odd_charge (n m : ℤ)
     (h : m = -n) (hn : n % 2 = 1) :
     m % 2 = 1 := by omega
 
+
+/-- Complementary interior winding labels sum to one, so their
+    difference is odd and the signed arc degrees are opposite. -/
+theorem c4g_interior_winding_charge (nc nd ip im : ℤ)
+    (h : nc+nd=1) (hi : nd-nc=1+ip) (ht : ip+im=0) :
+    (nd-nc) % 2 = 1 ∧ ip = -2*nc ∧ im = 2*nc := by omega
+
+/-- The two alternating mixed-order pair counts have odd parity
+    whenever the integer winding label is odd. -/
+theorem c4g_alternating_mixed_order_parity (n : ℤ)
+    (hn : n % 2 = 1) :
+    (n*(2*n+1)) % 2 = 1 ∧ (n*(2*n-1)) % 2 = 1 := by
+  have hp : n*(2*n+1) = n+2*(n*n) := by ring
+  have hm : n*(2*n-1) = -n+2*(n*n) := by ring
+  rw [hp, hm]
+  omega
+
+/-- Interior completion clearance makes every perpendicular
+    genuine return pair strictly subcritical. -/
+theorem c4g_interior_return_strict (l e delta w : ℝ)
+    (hp : 0 < delta) (hl : l ≤ e) (hw : w ≤ l-2*delta) :
+    w < e := by linarith
+
 end SquarePeg
