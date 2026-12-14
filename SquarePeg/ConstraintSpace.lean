@@ -719,4 +719,22 @@ theorem c4g_resistant_word_no_paired_blocks :
       c4g_cyclic_labels s.val k.val ≠ c4g_cyclic_labels t.val k.val := by
   decide
 
+
+/-- The quotient Euler bound after the sphere graph and its
+    orientation-preserving involution have been justified. -/
+theorem c4g_planar_fixed_face_bound (m f q : ℤ)
+    (h : 2*q = 2*m+2+f) (hχ : m-2*m+q ≤ 2) :
+    f ≤ 2 := by omega
+
+/-- Four bigons and at most two fixed faces leave at least
+    two nonfixed bigons. The graph-theoretic premises are separate. -/
+theorem c4g_planar_nonfixed_bigons (b f n : ℕ)
+    (hb : 4 ≤ b) (hf : f ≤ 2) (h : b ≤ f+n) : 2 ≤ n := by
+  omega
+
+/-- Pairing all elements of one parity class contradicts its
+    odd cardinality. The noncrossing/parity argument is separate. -/
+theorem c4g_odd_class_not_paired (m n : ℕ)
+    (hm : m % 2 = 1) : m ≠ 2*n := by omega
+
 end SquarePeg
