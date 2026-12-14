@@ -264,4 +264,21 @@ theorem c4c_connected_phase_range
   exact hK.intermediate_value hp hq hf
 
 
+/-- The fixed-length square vertex displacement from either genuine endpoint.
+    The variables are the two coordinates of the genuine diagonal vector. -/
+theorem c4c_local_completion_displacement (u v : ℝ) :
+    ((u-v)/2)^2+((u+v)/2)^2 = (u^2+v^2)/2 := by ring
+
+/-- Scalar connector cost, after the index-kernel bound and closing-segment
+    estimate have been independently justified. -/
+theorem c4c_local_connector_cost (c R L chi : ℝ)
+    (hR : 0 < R) (h : c/4 ≤ R*(L+chi)) (hchi : chi ≤ 3*R) :
+    c/(4*R)-3*R ≤ L := by
+  have hden : 0 < 4*R := by linarith
+  have h1 : c/(4*R) ≤ L+chi := by
+    apply (div_le_iff₀ hden).2
+    nlinarith only [h]
+  linarith
+
+
 end SquarePeg
