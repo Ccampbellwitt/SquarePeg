@@ -1070,4 +1070,20 @@ theorem c4g_repeated_anchor_defect (a b c : ℝ)
     (hc : c=0) :
     a+b-c=a+b := by rw [hc, sub_zero]
 
+
+/-- Changing a lift by a constant integer on an exchange-invariant
+    connected component cannot remove an odd symmetry defect. -/
+theorem c4g_odd_exchange_defect (s k n : ℤ)
+    (h : s = 2*k+1) : s+2*n ≠ 0 := by omega
+
+/-- The centered real lift is odd under endpoint exchange. -/
+theorem c4g_exchange_centered_lift (a b s : ℝ)
+    (h : a+b=s) : a-s/2 = -(b-s/2) := by linarith
+
+/-- The odd-contact parity transfer on two interval factors
+    has the same terminal parity as its two successive reductions. -/
+theorem c4g_contact_parity_transfer (a b c : ℤ)
+    (hab : a % 2 = b % 2) (hbc : b % 2 = c % 2)
+    (hc : c % 2 = 1) : a % 2 = 1 := by omega
+
 end SquarePeg
