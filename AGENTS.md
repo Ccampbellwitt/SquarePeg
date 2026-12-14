@@ -42,3 +42,7 @@ substantive research PR: record the current objective, dependency/status changes
 failed shortcuts and source links. Preserve the final unrestricted theorem as an
 unreached goal until a full proof is established. Distinguish Lean certificates
 from paper-level results; do not treat conditional extraction as proved.
+
+## Current Codex research handoff
+
+For C4 on this branch, start with `docs/codex-c4-handoff-2026-12-14.md` and the linked roadmap and audit. Pursue the stated missing geometric implication, preserve earlier research, and keep C4/ROOT open until the full proof is established. Use only included/free resources; do not purchase credits or incur additional charges.
