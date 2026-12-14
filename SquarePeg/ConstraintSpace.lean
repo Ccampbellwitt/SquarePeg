@@ -614,4 +614,41 @@ theorem c4g_order_defect_identity (c na nb ha hb : ℝ)
     (h₁ : ha=c-na) (h₂ : hb=c-nb) : nb-na=ha-hb := by linarith
 
 
+/-- Comparing two oriented cut-triangle degrees recovers the
+    local integer degree of the endpoint-separating pieces.
+    The geometric degree formulas and orientation change are separate. -/
+theorem c4g_cut_degree_difference (i a b dq dq' de : ℤ)
+    (h₁ : dq = i-2*a) (h₂ : dq' = i-2*b)
+    (h₃ : dq'-dq = -2*de) :
+    de=b-a := by omega
+
+/-- Opposite strict reflected-domain signs give an odd local
+    degree after the cut comparison. -/
+theorem c4g_cut_opposite_sign_odd (a b de : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 1) (hb : 0 ≤ b ∧ b ≤ 1)
+    (hne : a ≠ b) (h : de=b-a) :
+    de % 2 = 1 := by omega
+
+/-- With an odd total, two distinct odd cells require an odd
+    complementary group. The clopen partition is geometric. -/
+theorem c4g_cut_third_odd (a b c : ℤ)
+    (ha : a % 2 = 1) (hb : b % 2 = 1)
+    (ht : (a+b+c) % 2 = 1) :
+    c % 2 = 1 := by omega
+
+/-- The exact reflection equivalence underlying the open midpoint hull. -/
+theorem c4g_midpoint_reflection_equiv (U : Set ℂ) (p : ℂ) :
+    (∃ x ∈ U, 2*p-x ∈ U) ↔
+      (∃ x ∈ U, ∃ y ∈ U, (x+y)/2=p) := by
+  constructor
+  · rintro ⟨x,hx,hy⟩
+    refine ⟨x,hx,2*p-x,hy,?_⟩
+    ring
+  · rintro ⟨x,hx,y,hy,h⟩
+    refine ⟨x,hx,?_⟩
+    have he : 2*p-x=y := by linear_combination -2*h
+    rw [he]
+    exact hy
+
+
 end SquarePeg
