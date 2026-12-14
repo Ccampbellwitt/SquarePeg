@@ -753,4 +753,34 @@ theorem c4g_signed_pair_cancellation (a b : ℤ)
 theorem c4g_signed_count_positive (p n m : ℤ)
     (hm : p+n=m) (h : p-n=1) : 2*p=m+1 ∧ 2*n=m-1 := by omega
 
+
+/-- Inner sheet permutation squares to the identity. -/
+theorem c4g_inner_sheet_double (a b : Bool) :
+    (a,b) = ((b,a).2,(b,a).1) := rfl
+
+/-- The outer signed swap squares to simultaneous sign reversal. -/
+def c4g_outer_sheet (p : Bool × Bool) : Bool × Bool :=
+  (p.2, !p.1)
+
+theorem c4g_outer_sheet_double (a b : Bool) :
+    c4g_outer_sheet (c4g_outer_sheet (a,b)) = (!a,!b) := rfl
+
+theorem c4g_outer_double_no_fixed (a b : Bool) :
+    c4g_outer_sheet (c4g_outer_sheet (a,b)) ≠ (a,b) := by
+  cases a <;> cases b <;> decide
+
+theorem c4g_outer_fourth (a b : Bool) :
+    c4g_outer_sheet (c4g_outer_sheet
+      (c4g_outer_sheet (c4g_outer_sheet (a,b)))) = (a,b) := by
+  cases a <;> cases b <;> decide
+
+/-- Opposite genuine pairs are the two distinct square diagonals. -/
+theorem c4g_quarter_fold_pair_identity (v : ℂ) :
+    (Complex.I*v)^4 = v^4 := by
+  have hi : Complex.I ^ 4 = 1 := by
+    calc
+      Complex.I ^ 4 = (Complex.I ^ 2)^2 := by ring
+      _ = 1 := by rw [Complex.I_sq]; norm_num
+  rw [mul_pow, hi, one_mul]
+
 end SquarePeg
