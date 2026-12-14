@@ -233,4 +233,35 @@ theorem c4c_opposite_triple_endpoint_gap (mu eA eB : ℝ)
   nlinarith only [ha',hb',h]
 
 
+/-- Connected sets with an absolute phase level H>0 cannot
+    contain both signed phases. This uses Mathlib's connected-set
+    intermediate value theorem, not a continuous path selection. -/
+theorem c4c_connected_absolute_level_no_opposite
+    {X : Type*} [TopologicalSpace X] (K : Set X) (f : X → ℝ)
+    (hK : IsPreconnected K) (hf : ContinuousOn f K)
+    (H : ℝ) (hH : 0 < H)
+    (habs : ∀ x ∈ K, |f x| = H)
+    (p q : X) (hp : p ∈ K) (hq : q ∈ K)
+    (hm : f p = -H) (hplus : f q = H) : False := by
+  have hz : (0 : ℝ) ∈ Set.Icc (f p) (f q) := by
+    rw [hm, hplus]
+    exact ⟨by linarith, hH.le⟩
+  obtain ⟨x, hx, he⟩ := hK.intermediate_value hp hq hf hz
+  have h := habs x hx
+  rw [he, abs_zero] at h
+  linarith
+
+/-- Once a connected exact-length family is constructed and both
+    extreme phase witnesses are in it, every intermediate signed
+    phase is attained in the SAME family. -/
+theorem c4c_connected_phase_range
+    {X : Type*} [TopologicalSpace X] (K : Set X) (f : X → ℝ)
+    (hK : IsPreconnected K) (hf : ContinuousOn f K)
+    (H : ℝ) (p q : X) (hp : p ∈ K) (hq : q ∈ K)
+    (hm : f p = -H) (hplus : f q = H) :
+    Set.Icc (-H) H ⊆ f '' K := by
+  rw [← hm, ← hplus]
+  exact hK.intermediate_value hp hq hf
+
+
 end SquarePeg
