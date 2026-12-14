@@ -195,3 +195,24 @@ Combining with section 10 yields the unconditional necessary statement under squ
 Indeed the disjoint-compact-set assumption would force a persistent mixed arc by the odd side generator degree. The preceding contradiction rules out that arc. More locally, any p outside S_+ union S_- has a small anchored parameter rectangle on which BOTH completions have the same strict sign: compactness excludes contacts on a rectangle, connectedness fixes the quadrant, and the first-exit proof excludes the mixed quadrants after shrinking to an arc.
 
 The new common collapse point conclusion means that, for the SAME p, for every neighborhood of p and every upper side-length cutoff lambda>0 there exist actual nondegenerate exact triples of BOTH missing signs with all genuine vertices in that neighborhood and both side lengths <=lambda. They may be distinct configurations at arbitrarily disparate scales. This does NOT prove that they have equal lengths, same centers, or can be joined through a positive-length exact-triple continuum. The next objective is to upgrade this simultaneous local accumulation to protected-scale sign incompatibility. No Lean verification, no closure of C4/ROOT.
+
+
+## 12. Exact same-scale, shared-side countermodel to automatic noncollapse
+
+2026-12-14. Elementary geometric audit. Even substantially stronger scale and vertex matching than common collapse does not alone force a fourth contact. This is a local arc of a Jordan curve, not a globally square-free curve, and does not realize all the global signed-degree constraints.
+
+Use the positively oriented boundary of the triangle with vertices (0,0), (4,0), (4,2). Its portion near the origin consists of two nonperpendicular, nonparallel rays y=0 and y=x/2 with x>=0. Its interior near the origin is 0<y<x/2. For every sufficiently small lambda>0 define
+    P=(2lambda,0), H=(2lambda,lambda),
+    R_+=(3lambda,0), R_-=(lambda,0),
+    Q_+=(3lambda,lambda), Q_-=(lambda,lambda).
+The triples (P,R_+,H) and (P,R_-,H) are exact right-isosceles triples with right angle at P, both legs of length lambda. They share the same genuine side PH, the same right-angle vertex, the same physical scale, and their missing vertices are Q_+, Q_-. Q_+ is strictly interior and Q_- strictly exterior. They collapse to the very same origin and exist simultaneously at EVERY sufficiently small lambda, not just on incomparable sequences. For the counterclockwise oriented side-pair convention, order the other acute vertices (R_+,H) for the interior triple and (H,R_-) for the exterior triple.
+
+No nondegenerate square can have all vertices on these two rays. If at least three vertices lie on one supporting line they are collinear, impossible for a square. Otherwise exactly two vertices belong to each line (if a vertex belongs to both lines, assign it to one line; the same argument applies). In any partition of a square's four vertices into two pairs, the two supporting lines are either parallel opposite sides or perpendicular diagonals. The two rays are neither parallel nor perpendicular. Thus no local square, despite the matched triples at every scale. Any square entirely in a ball about the origin of radius <4 could use only the two rays as its genuine boundary.
+
+The full triangle has an actual inscribed square elsewhere (vertices (8/3,0), (4,0), (4,4/3), (8/3,4/3)); it is not a counterexample to Toeplitz. The displayed interior triple has the right-angle vertex P in the middle of the local parameter order, and the exterior triple has an acute vertex in the middle, so this example does not refute a deduction genuinely using both opposite-sign ACUTE-middle localized charges from sections 8–9. It refutes the shortcut from common collapse + matched physical scales + shared genuine side + shared right-angle vertex alone.
+
+On a hypothetical square-free curve consider the space T of noncollapsed exact ordered triples. The missing sign is continuous into {+,-}, so a connected compact family in T containing both signs is impossible. More quantitatively at a fixed positive lower diagonal bound ell, let mu(ell)>0 be the minimum of |f(A+B-H)| on the compact set of exact triples (A,B,H), |A-B|>=ell, if nonempty. Signed distance is 1-Lipschitz (for opposite sides, their segment meets Gamma). Thus for any opposite-sign exact triples x,x' in this band,
+    2 mu(ell) <= |Q(x)-Q(x')| <= |A-A'|+|B-B'|+|H-H'|.
+Their maximum vertex separation is at least 2 mu(ell)/3. Matching side length or a single vertex does not control this configuration separation. No scale-uniform lower bound on mu(ell)/ell follows.
+
+Priority: use actual opposite-sign acute-middle signed charges to force connectedness or intersection in a PROTECTED full-configuration band (or a nonzero residual degree on a contractible protected loop), rather than assert that matched lengths near a common collapse point are sufficient. No Lean verification or general C4 closure.
