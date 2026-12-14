@@ -973,4 +973,32 @@ theorem c4g_box_corridor_separation (b e s : ℝ)
     s*(b+e) < (1+s)*(b-e) := by
   nlinarith
 
+
+/-- Signed power of an angular incidence point (the origin) with
+    respect to the circumcircle of the square on the directed edge. -/
+theorem c4g_circumcircle_power (a b c d k : ℝ)
+    (hk : k = 1 ∨ k = -1) :
+    ((a+c-k*(d-b))/2)^2 + ((b+d+k*(c-a))/2)^2 -
+      ((c-a)^2+(d-b)^2)/2 =
+      a*c+b*d-k*(a*d-b*c) := by
+  rcases hk with rfl | rfl <;> ring
+
+/-- A genuine subedge through the interior target is protected
+    at both ends and is shorter than the missing full edge. -/
+theorem c4g_missing_edge_subedge_bound (s x y r g : ℝ)
+    (hx : r ≤ x) (hy : r ≤ y) (hg : 0 < g)
+    (hs : x+y+g ≤ s) :
+    2*r ≤ x+y ∧ x+y < s ∧ 2*r+g ≤ s := by
+  constructor
+  · linarith
+  constructor <;> linarith
+
+/-- Conservation of four cyclic edge increments: if both missing
+    edge increments vanish, the genuine leg increments cancel. -/
+theorem c4g_exterior_edge_conservation {G : Type*} [AddCommGroup G]
+    (a b c d : G) (h : a+b+c+d=0) (hc : c=0) (hd : d=0) :
+    b = -a := by
+  rw [hc, hd, add_zero, add_zero] at h
+  exact eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact h)
+
 end SquarePeg
