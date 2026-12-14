@@ -463,4 +463,31 @@ theorem c4g_parallel_swap_error (x d k : ℂ) :
   constructor <;> ring
 
 
+/-- Endpoint differences for complex collar collisions. -/
+theorem c4g_same_endpoint_factors (x d e k : ℂ) :
+    (x-(1-k)*d)-(x-(1-k)*e)=(k-1)*(d-e) ∧
+    (x+(1+k)*d)-(x+(1+k)*e)=(k+1)*(d-e) := by
+  constructor <;> ring
+
+/-- Cross-endpoint differences using the coincidence coefficient c. -/
+theorem c4g_cross_endpoint_factors (x d e k c : ℂ)
+    (h : c*(d-e)=d+e) :
+    (x-(1-k)*d)-(x+(1+k)*e)=(k-c)*(d-e) ∧
+    (x+(1+k)*d)-(x-(1-k)*e)=(k+c)*(d-e) := by
+  constructor
+  · linear_combination h
+  · linear_combination -h
+
+/-- The cross-endpoint coincidence coefficient is zero for parallel
+    collision pairs and I for the positive perpendicular pair. -/
+theorem c4g_cross_coefficients (d : ℂ) :
+    (0 : ℂ)*(d-(-d))=d+(-d) ∧
+    Complex.I*(d-Complex.I*d)=d+Complex.I*d := by
+  constructor
+  · ring
+  · calc
+      Complex.I*(d-Complex.I*d)=Complex.I*d-Complex.I^2*d := by ring
+      _=d+Complex.I*d := by rw [Complex.I_sq]; ring
+
+
 end SquarePeg
