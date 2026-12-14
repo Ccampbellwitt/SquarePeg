@@ -281,4 +281,26 @@ theorem c4c_local_connector_cost (c R L chi : ℝ)
   linarith
 
 
+/-- Two triples with different genuine completion labels are separated
+    in residual coordinates, regardless of the signs of their fourth
+    residuals. The geometric cutoff and Lipschitz transfer are separate. -/
+theorem c4c_different_contact_labels (a b mu : ℝ)
+    (hm : 0 ≤ mu) (ha : mu ≤ |a|) (hb : mu ≤ |b|) :
+    2*mu^2 ≤ a^2+b^2 := by
+  have h1 := mul_nonneg (sub_nonneg.mpr ha)
+    (show 0 ≤ |a|+mu by linarith [abs_nonneg a])
+  have h2 := mul_nonneg (sub_nonneg.mpr hb)
+    (show 0 ≤ |b|+mu by linarith [abs_nonneg b])
+  nlinarith only [h1,h2,sq_abs a,sq_abs b]
+
+/-- The gap between selected C-hit indices forces an intermediate
+    D membership change when the depth discrepancy is bounded. -/
+theorem c4c_cap_depth_step (r m d0 d1 : ℤ)
+    (h0 : |d0-r| ≤ m) (h1 : |d1-(r+2*m+2)| ≤ m) :
+    d0 < r+m+1 ∧ r+m+1 < d1 := by
+  obtain ⟨h0a,h0b⟩ := abs_le.mp h0
+  obtain ⟨h1a,h1b⟩ := abs_le.mp h1
+  constructor <;> omega
+
+
 end SquarePeg
