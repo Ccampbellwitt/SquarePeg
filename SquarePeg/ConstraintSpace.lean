@@ -1086,4 +1086,16 @@ theorem c4g_contact_parity_transfer (a b c : ℤ)
     (hab : a % 2 = b % 2) (hbc : b % 2 = c % 2)
     (hc : c % 2 = 1) : a % 2 = 1 := by omega
 
+
+/-- Telescoping the interval sign changes through a merged exterior
+    cluster leaves only its initial and terminal signs. -/
+theorem c4g_exterior_cluster_telescoping (a b c : ℤ) :
+    ((a+b)+(b+c)) % 2 = (a+c) % 2 := by omega
+
+/-- In an equivariant clopen partition, exchanged pairs contribute
+    even degree. Odd total degree requires an invariant odd part. -/
+theorem c4g_invariant_odd_partition (fixed paired total : ℤ)
+    (h : total=fixed+2*paired) (ho : total % 2=1) :
+    fixed % 2=1 := by omega
+
 end SquarePeg
