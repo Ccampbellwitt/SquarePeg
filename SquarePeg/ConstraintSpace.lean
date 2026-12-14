@@ -783,4 +783,25 @@ theorem c4g_quarter_fold_pair_identity (v : ℂ) :
       _ = 1 := by rw [Complex.I_sq]; norm_num
   rw [mul_pow, hi, one_mul]
 
+
+/-- The relative sweep index is one precisely for opposite
+    boundary signs. The bundle degree calculation is paper-level. -/
+theorem c4g_sweep_sign_index (d s : ℤ)
+    (hd : d = 1 ∨ d = -1) (hs : s = 1 ∨ s = -1) :
+    (1-d*s)/2 = (if d = s then 0 else 1) := by
+  rcases hd with rfl | rfl <;> rcases hs with rfl | rfl <;> norm_num
+
+/-- Scalar identity underlying the weighted Klein midpoint
+    boundary estimate. -/
+theorem c4g_weighted_midpoint_error (a b p w t : ℝ)
+    (h : w+t ≠ 0) :
+    (w*a+t*b)/(w+t)-p =
+      (w*(a-p)+t*(b-p))/(w+t) := by
+  field_simp [h] <;> ring
+
+/-- In each quarter-rotation completion, either endpoint has
+    coefficient of squared modulus one half. -/
+theorem c4g_completion_coefficient_norm :
+    (1/2 : ℝ)^2+(1/2 : ℝ)^2=1/2 := by norm_num
+
 end SquarePeg
