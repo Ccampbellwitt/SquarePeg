@@ -820,4 +820,26 @@ theorem c4g_triple_protected_length (b l : ℝ)
   rw [hz] at h
   nlinarith [sq_pos_of_pos hb]
 
+
+/-- An in-arc parameter offset tends to zero when the ordered
+    endpoint separation tends to zero (scalar estimate). -/
+theorem c4g_in_arc_offset_bound (u t e : ℝ)
+    (hu : 0 < u) (hut : u < t) (hte : t ≤ e) :
+    |u| ≤ e := by
+  rw [abs_of_pos hu]
+  linarith
+
+/-- The complementary-arc offset tends to one when the ordered
+    endpoint separation tends to one (scalar estimate). -/
+theorem c4g_out_arc_offset_bound (u t e : ℝ)
+    (hu : u < 1) (htu : t < u) (hte : 1-t ≤ e) :
+    |u-1| ≤ e := by
+  rw [abs_of_neg (sub_neg.mpr hu)]
+  linarith
+
+/-- The positive geometric size of each genuine triple is
+    independent of which of the two perpendicular completions is used. -/
+theorem c4g_fixed_type_length_identity (x y : ℝ) :
+    (x-y)^2+(x+y)^2 = (x+y)^2+(y-x)^2 := by ring
+
 end SquarePeg
