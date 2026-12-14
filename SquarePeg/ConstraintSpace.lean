@@ -670,4 +670,20 @@ theorem c4g_type_b_zero_defect (a b k : ℤ)
 theorem c4g_inward_reflection (p x e : ℂ) :
     2*(p+e*(x-p))-p = p+(2*e)*(x-p) := by ring
 
+
+/-- Scalar contribution of one limiting component to the loss of
+    odd-degree multiplicity, after the topological grouping is proved. -/
+theorem c4g_odd_merge_count (n : ℕ) : n = n % 2 + 2*(n/2) := by omega
+
+/-- The odd-group complement enlarges an even collection when the
+    total mod-two degree is one. -/
+theorem c4g_even_collection_odd_complement (n c : ℕ)
+    (hn : n % 2 = 0) (ht : (n+c) % 2 = 1) : c % 2 = 1 := by omega
+
+/-- Coordinate identity behind the radial three-direction countermodel.
+    A complex cube and its quarter-rotated counterpart cannot both have
+    real part zero for a nonzero vector. -/
+theorem c4g_cubic_quarter_identity (x y : ℝ) :
+    (x^3-3*x*y^2)^2 + (y^3-3*x^2*y)^2 = (x^2+y^2)^3 := by ring
+
 end SquarePeg
