@@ -1162,4 +1162,30 @@ theorem c4g_interior_return_strict (l e delta w : ℝ)
     (hp : 0 < delta) (hl : l ≤ e) (hw : w ≤ l-2*delta) :
     w < e := by linarith
 
+
+/-- The actual half-diagonal return is uniformly shorter
+    in squared side distance when the missing vertex has clearance. -/
+theorem c4g_half_diagonal_squared_gap (a z mu : ℝ)
+    (ha : 0 ≤ a) (hz : 0 ≤ z) (hm : 0 ≤ mu)
+    (h : z ≤ a-mu) :
+    mu*a ≤ 2*a^2-(a^2+z^2) := by
+  have h₁ : 0 ≤ (a-z-mu)*(a+z) :=
+    mul_nonneg (by linarith) (by linarith)
+  have h₂ : 0 ≤ mu*z := mul_nonneg hm hz
+  nlinarith
+
+/-- The signed degree -1 ensures a locally defined sum of
+    branch labels is unchanged by changing the local argument. -/
+theorem c4g_signed_contact_lift_change (a n q degree : ℝ)
+    (hd : degree = -1) :
+    (a+q)-(n-q*degree)=a-n := by rw [hd]; ring
+
+/-- Both genuine legs retain nonzero relative class when the
+    original diagonal has trivial relative class. -/
+theorem c4g_opposite_leg_nonzero {G : Type*} [AddGroup G]
+    (a b : G) (hab : a+b=0) (ha : a ≠ 0) :
+    b ≠ 0 := by
+  intro hb
+  exact ha (by simpa [hb] using hab)
+
 end SquarePeg
