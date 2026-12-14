@@ -1028,4 +1028,23 @@ theorem c4g_lens_midline_strict (a d x : ℝ)
   obtain ⟨hr₁, hr₂⟩ := abs_le.mp hr
   exact abs_lt.mpr ⟨by linarith, by linarith⟩
 
+
+/-- An interior crosscut with a protected midpoint witness and
+    a missing-completion clearance is shorter than the original
+    perpendicular segment by that clearance. -/
+theorem c4g_charged_crosscut_length (a b u v l c g m : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hu : c ≤ u) (hv : c ≤ v)
+    (hg : 0 < g) (hgap : g ≤ a+b)
+    (hl : l = a+u+v+b) (hm : l ≤ m) :
+    2*c ≤ u+v ∧ u+v ≤ m-g ∧ u+v < m := by
+  constructor
+  · linarith
+  constructor <;> linarith
+
+/-- The difference of the two short-triangle lift defects is
+    exactly the exterior-lens branch jump. -/
+theorem c4g_crosscut_defect_difference (a b c d e : ℝ) :
+    (a+e-b)-(c+e-d)=(a-c)-(b-d) := by ring
+
 end SquarePeg
