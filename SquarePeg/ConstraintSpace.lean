@@ -804,4 +804,20 @@ theorem c4g_weighted_midpoint_error (a b p w t : ℝ)
 theorem c4g_completion_coefficient_norm :
     (1/2 : ℝ)^2+(1/2 : ℝ)^2=1/2 := by norm_num
 
+
+/-- The genuine third vertex of a square is separated from either
+    original diagonal endpoint by half the squared diagonal length. -/
+theorem c4g_triple_length_squared (u v : ℝ) :
+    (u+v)^2+(u-v)^2 = ((2*u)^2+(2*v)^2)/2 := by ring
+
+/-- A positive lower bound for the third-contact distance excludes
+    collapse of the diagonal. The geometric identification is separate. -/
+theorem c4g_triple_protected_length (b l : ℝ)
+    (hb : 0 < b) (hl : 0 ≤ l) (h : 2*b^2 ≤ l^2) :
+    0 < l := by
+  by_contra hn
+  have hz : l = 0 := by linarith
+  rw [hz] at h
+  nlinarith [sq_pos_of_pos hb]
+
 end SquarePeg
