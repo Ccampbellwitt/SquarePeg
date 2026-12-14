@@ -23,8 +23,8 @@ theorem c4c_action_identity (x y u v X Y U V : ℝ) :
 
 /-- Equal and opposite diagonal-completion Jacobians in endpoint coordinates. -/
 theorem c4c_diagonal_jacobians (u v x y : ℝ) :
-    ((u+v)*(y-x)-(v-u)*(x+y))/4 = (u*x+v*y)/2 ∧
-    ((u-v)*(y+x)-(v+u)*(x-y))/4 = -(u*x+v*y)/2 := by
+    ((u+v)*(y+x)-(v-u)*(x-y))/4 = (u*x+v*y)/2 ∧
+    ((u-v)*(y-x)-(v+u)*(x+y))/4 = -(u*x+v*y)/2 := by
   constructor <;> ring
 
 /-- Equal side-completion Jacobians. -/
@@ -50,7 +50,7 @@ theorem c4c_antipodal_separation (mu d R e f : ℝ)
   apply (div_le_iff₀ (by linarith : 0 < d+R)).2
   have h1 := mul_le_mul_of_nonneg_right h hd.le
   have h2 := mul_le_mul_of_nonneg_right hf hd.le
-  have he : R/d*e*d = R*e := by field_simp
+  have he : R/d*e*d = R*e := by field_simp [ne_of_gt hd] <;> ring
   rw [he] at h2
   linarith
 
