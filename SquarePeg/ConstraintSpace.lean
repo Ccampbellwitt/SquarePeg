@@ -1223,4 +1223,50 @@ theorem c4g_outward_budget (M mu D w n : ℝ)
     (hg : D < M+n*mu) (hl : M+n*mu ≤ w) (hd : w ≤ D) :
     False := by linarith
 
+
+/-- Twice the centered quadratic form of the explicit outside-sector
+    ellipse countermodel. The physical center is (3/5,2/5). -/
+def c4g_ellipse_form (x y : ℝ) : ℝ :=
+    2*x^2-x*y+2*y^2
+
+/-- The entire retained ellipse arc x >= 0, not merely its six named
+    contacts, excludes every noncollapsed Euclidean square.
+    Here p,q are the square-center coordinates relative to the ellipse
+    center, and a,b are one half diagonal; the other is its quarter turn. -/
+theorem c4g_ellipse_excursion_no_square
+    (p q a b : ℝ)
+    (hn : 0 < a^2+b^2)
+    (h1 : c4g_ellipse_form (p+a) (q+b) = 4/5)
+    (h2 : c4g_ellipse_form (p-a) (q-b) = 4/5)
+    (h3 : c4g_ellipse_form (p-b) (q+a) = 4/5)
+    (h4 : c4g_ellipse_form (p+b) (q-a) = 4/5)
+    (hxa : 0 ≤ p+3/5+a) (hxa' : 0 ≤ p+3/5-a)
+    (hxb : 0 ≤ p+3/5+b) (hxb' : 0 ≤ p+3/5-b) : False := by
+  unfold c4g_ellipse_form at h1 h2 h3 h4
+  have hA : (4*p-q)*a+(4*q-p)*b=0 := by
+    linear_combination (1/2 : ℝ)*h1-(1/2 : ℝ)*h2
+  have hB : -(4*p-q)*b+(4*q-p)*a=0 := by
+    linear_combination (1/2 : ℝ)*h3-(1/2 : ℝ)*h4
+  have hC : (4*p-q)*(a^2+b^2)=0 := by
+    linear_combination a*hA-b*hB
+  have hD : (4*q-p)*(a^2+b^2)=0 := by
+    linear_combination b*hA+a*hB
+  have hC0 := (mul_eq_zero.mp hC).resolve_right (ne_of_gt hn)
+  have hD0 := (mul_eq_zero.mp hD).resolve_right (ne_of_gt hn)
+  have hp : p=0 := by linarith
+  have hq : q=0 := by linarith
+  subst p
+  subst q
+  have hab : a*b=0 := by
+    linear_combination (1/2 : ℝ)*h3-(1/2 : ℝ)*h1
+  have hs : a^2+b^2=2/5 := by
+    linear_combination (1/4 : ℝ)*h1+(1/4 : ℝ)*h3
+  rcases mul_eq_zero.mp hab with ha | hb
+  · subst a
+    have hbnd := mul_nonneg hxb' hxb
+    nlinarith only [hbnd,hs]
+  · subst b
+    have habnd := mul_nonneg hxa' hxa
+    nlinarith only [habnd,hs]
+
 end SquarePeg
