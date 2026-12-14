@@ -303,4 +303,29 @@ theorem c4c_cap_depth_step (r m d0 d1 : ℤ)
   constructor <;> omega
 
 
+/-- The inverse of the anchored completion similarity doubles
+    squared distances; the other sign follows by reflection. -/
+theorem c4c_seam_inverse_radius (x y : ℝ) :
+    (x-y)^2+(x+y)^2=2*(x^2+y^2) := by ring
+
+/-- Perpendicular bisector identity in coordinates relative to q. -/
+theorem c4c_seam_bisector (p₁ p₂ b₁ b₂ t : ℝ) :
+    2*(( (p₁+b₁)/2+t*(p₂-b₂))*(b₁-p₁) +
+       ((p₂+b₂)/2+t*(b₁-p₁))*(b₂-p₂)) =
+      b₁^2+b₂^2-(p₁^2+p₂^2) := by ring
+
+/-- A seam hit on a completion segment confines the genuine endpoint
+    radius to within twice the seam radius of the fixed anchor radius. -/
+theorem c4c_seam_radial_gap (x r d L : ℝ)
+    (hx : 0 ≤ x) (hr : 0 < r) (hd : 0 ≤ d)
+    (hL : L ≤ x+r) (h : |x^2-r^2| ≤ 2*d*L) :
+    |x-r| ≤ 2*d := by
+  have hp : 0 < x+r := by linarith
+  have he : |x^2-r^2|=|x-r|*(x+r) := by
+    rw [show x^2-r^2=(x-r)*(x+r) by ring, abs_mul, abs_of_pos hp]
+  rw [he] at h
+  have hb := mul_le_mul_of_nonneg_left hL (show 0 ≤ 2*d by linarith)
+  exact le_of_mul_le_mul_right (h.trans hb) hp
+
+
 end SquarePeg
