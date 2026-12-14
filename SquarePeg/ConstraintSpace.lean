@@ -164,7 +164,8 @@ theorem c4c_exchange_zero (h : ℝ → ℝ)
       constructor <;> linarith
     obtain ⟨t, ht, he⟩ := intermediate_value_Icc
       (show (0 : ℝ) ≤ 1 by norm_num) hn.continuousOn hz
-    exact ⟨t, ht, by linarith⟩
+    change -h t = 0 at he
+    exact ⟨t, ht, by linarith only [he]⟩
 
 /-- If a continuous phase reaches zero and magnitude at least b, it
     attains every intervening magnitude on the intervening time interval. -/
@@ -186,7 +187,8 @@ theorem c4c_phase_levels (h : ℝ → ℝ) (s t b : ℝ)
     obtain ⟨z, hz', he⟩ := intermediate_value_Icc hts hn.continuousOn hz
     refine ⟨z, ?_, ?_⟩
     · simpa [min_eq_right hts, max_eq_left hts] using hz'
-    · linarith
+    · change -|h z| = -b at he
+      linarith only [he]
 
 
 end SquarePeg
