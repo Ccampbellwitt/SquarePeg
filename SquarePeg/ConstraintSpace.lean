@@ -556,4 +556,18 @@ theorem c4g_parallel_midpoint_fiber (x d k : ℂ) :
 theorem c4g_boundary_degree_parity (n : ℤ) : 2*n ≠ 1 := by omega
 
 
+/-- The finite parity support for the three-odd-piece alternative.
+    Actual local homological degree and its additivity are separate. -/
+theorem c4g_midpoint_three_odd (a b c : ℕ)
+    (ha : a % 2 = 1) (hb : b % 2 = 1)
+    (ht : (a+b+c) % 2 = 1) :
+    c % 2 = 1 := by omega
+
+/-- An odd local midpoint branch over an exterior point forces
+    an odd complementary branch when the total degree is even. -/
+theorem c4g_midpoint_exterior_pair (a b : ℕ)
+    (ha : a % 2 = 1) (ht : (a+b) % 2 = 0) :
+    b % 2 = 1 := by omega
+
+
 end SquarePeg
