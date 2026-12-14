@@ -686,4 +686,37 @@ theorem c4g_even_collection_odd_complement (n c : ℕ)
 theorem c4g_cubic_quarter_identity (x y : ℝ) :
     (x^3-3*x*y^2)^2 + (y^3-3*x^2*y)^2 = (x^2+y^2)^3 := by ring
 
+
+/-- A single cluster accounting for a loss of two odd groups
+    contains precisely two or three incoming labels. -/
+theorem c4g_loss_two_cluster_size (n : ℕ)
+    (h : 2 * (n / 2) = 2) : n = 2 ∨ n = 3 := by omega
+
+/-- An additional alternating pair above an odd finite multiplicity
+    forces at least two additional odd groups. -/
+theorem c4g_odd_max_amplification (m n : ℕ)
+    (hm : m % 2 = 1) (hn : n % 2 = 1)
+    (h : m + 1 ≤ n) : m + 2 ≤ n := by omega
+
+/-- Finite cyclic-word certificate: the block labels of the
+    five-group example, with positions indexed modulo ten. -/
+def c4g_resistant_word : List ℕ := [0,2,1,3,2,4,3,0,4,1]
+
+def c4g_cyclic_positions (s k : ℕ) : Finset ℕ :=
+  (Finset.range k).image (fun j => (s+j)%10)
+
+def c4g_cyclic_labels (s k : ℕ) : Finset ℕ :=
+  (c4g_cyclic_positions s k).image (fun j => c4g_resistant_word[j]!)
+
+/-- Exact finite certificate, not a geometric realizability theorem. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem c4g_resistant_word_no_paired_blocks :
+    ∀ (s t : Fin 10) (k : Fin 6), 2 ≤ k.val →
+      Disjoint (c4g_cyclic_positions s.val k.val)
+        (c4g_cyclic_positions t.val k.val) →
+      (c4g_cyclic_labels s.val k.val).card = k.val →
+      c4g_cyclic_labels s.val k.val ≠ c4g_cyclic_labels t.val k.val := by
+  decide
+
 end SquarePeg
