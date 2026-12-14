@@ -592,4 +592,26 @@ theorem c4g_boundary_defect_diameter (eta delta : ℝ)
     (h : eta ≤ 2*delta) : eta/2 ≤ delta := by linarith
 
 
+/-- The integer boundary defect is bounded by the two possible
+    endpoint-order offsets, once the geometric limit analysis is proved. -/
+theorem c4g_defect_order_bound (a b k : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 2) (hb : 0 ≤ b ∧ b ≤ 2)
+    (hk : k = a-b) : -2 ≤ k ∧ k ≤ 2 := by omega
+
+/-- A positive defect must exit at one of the two outward order values. -/
+theorem c4g_positive_defect_outward (a b : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 2) (hb : 0 ≤ b ∧ b ≤ 2)
+    (h : 0 < a-b) : a=2 ∨ b=0 := by omega
+
+/-- A two-unit defect forces both endpoint-order extremes. -/
+theorem c4g_double_defect_extremes (a b : ℤ)
+    (ha : 0 ≤ a ∧ a ≤ 2) (hb : 0 ≤ b ∧ b ≤ 2)
+    (h : a-b=2) : a=2 ∧ b=0 := by omega
+
+/-- The endpoint-order integer is the difference between the
+    constant ordered core lift and the collapsed boundary lift. -/
+theorem c4g_order_defect_identity (c na nb ha hb : ℝ)
+    (h₁ : ha=c-na) (h₂ : hb=c-nb) : nb-na=ha-hb := by linarith
+
+
 end SquarePeg
