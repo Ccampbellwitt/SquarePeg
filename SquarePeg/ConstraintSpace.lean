@@ -388,7 +388,10 @@ theorem c4c_fourth_root_collision (d e : ℂ)
   rcases mul_eq_zero.mp hf with h1 | h2
   · rcases mul_eq_zero.mp h1 with ha | hb
     · exact Or.inl (sub_eq_zero.mp ha)
-    · exact Or.inr (Or.inl (eq_neg_of_add_eq_zero_left hb))
+    · apply Or.inr; apply Or.inl
+      calc
+        e = (e+d)-d := by ring
+        _ = -d := by rw [hb, zero_sub]
   · have hi : (e-Complex.I*d)*(e+Complex.I*d)=0 := by
       calc
         (e-Complex.I*d)*(e+Complex.I*d)=e^2-(Complex.I*d)^2 := by ring
@@ -396,7 +399,10 @@ theorem c4c_fourth_root_collision (d e : ℂ)
         _=0 := h2
     rcases mul_eq_zero.mp hi with ha | hb
     · exact Or.inr (Or.inr (Or.inl (sub_eq_zero.mp ha)))
-    · exact Or.inr (Or.inr (Or.inr (eq_neg_of_add_eq_zero_left hb)))
+    · apply Or.inr; apply Or.inr; apply Or.inr
+      calc
+        e = (e+Complex.I*d)-Complex.I*d := by ring
+        _ = -(Complex.I*d) := by rw [hb, zero_sub]
 
 /-- The two parallel bases of the perpendicular-diagonal collision
     have squared length difference 8*l*r². -/
@@ -412,7 +418,10 @@ theorem c4c_trapezoid_completion_error (x y l : ℝ) :
 theorem c4c_trapezoid_asymmetry (r l mu : ℝ)
     (hr : 0 < r) (h : mu ≤ Real.sqrt 2 * r * l) :
     mu/(Real.sqrt 2*r) ≤ l := by
-  exact (div_le_iff₀ (mul_pos (Real.sqrt_pos.2 (by norm_num)) hr)).2 (by simpa [mul_comm] using h)
+  apply (div_le_iff₀ (mul_pos (Real.sqrt_pos.2 (by norm_num)) hr)).2
+  calc
+    mu ≤ Real.sqrt 2*r*l := h
+    _ = l*(Real.sqrt 2*r) := by ring
 
 
 end SquarePeg
