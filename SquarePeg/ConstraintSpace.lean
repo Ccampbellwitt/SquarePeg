@@ -950,4 +950,27 @@ theorem c4g_incidence_squared_length (x y r : ℝ)
   nlinarith [mul_nonneg (show 0 ≤ x+y-2*r by linarith)
     (show 0 ≤ x+y+2*r by linarith)]
 
+
+/-- The normalized far-ray circumcircle configuration has perpendicular
+    A and B radii. The opposite pair has the same orthogonality. -/
+theorem c4g_far_ray_orthogonal (x y u : ℝ) :
+    x * (-u*y - (-u*y)) = 0 ∧
+    (-u*y)*(x+u*y) + (-u*y)*(-(x+u*y)) = 0 := by
+  constructor <;> ring
+
+/-- Linear distance bound at the exact circumcircle angular target. -/
+theorem c4g_far_ray_distance_bound (x y r s : ℝ)
+    (hs : 0 ≤ s) (hx : r ≤ x) (hy : r ≤ y) :
+    (1+s)*r ≤ x+s*y ∧ (1+s)*r ≤ s*x+y := by
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left hy hs]
+  · linarith [mul_le_mul_of_nonneg_left hx hs]
+
+/-- The robust box-corridor separation inequality is equivalent
+    to a strict bound on the allowed boundary error. -/
+theorem c4g_box_corridor_separation (b e s : ℝ)
+    (h : (1+2*s)*e < b) :
+    s*(b+e) < (1+s)*(b-e) := by
+  nlinarith
+
 end SquarePeg
