@@ -897,4 +897,33 @@ theorem c4g_nested_length_descent (r l : ℝ)
     0 < r*l ∧ r*l < l := by
   exact ⟨mul_pos hr hl, by simpa using mul_lt_mul_of_pos_right hr' hl⟩
 
+
+/-- A leg passing through an interior point with both endpoint
+    distances at least r forces squared distance at least 5r^2
+    to the opposite genuine triangle vertex. -/
+theorem c4g_leg_eccentricity_bound (x y r : ℝ)
+    (hr : 0 ≤ r) (hx : r ≤ x) (hy : r ≤ y) :
+    5*r^2 ≤ y^2+(x+y)^2 := by
+  have hy' : r^2 ≤ y^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hy) (show 0 ≤ y+r by linarith)]
+  have hxy : (2*r)^2 ≤ (x+y)^2 := by
+    nlinarith [mul_nonneg (show 0 ≤ x+y-2*r by linarith)
+      (show 0 ≤ x+y+2*r by linarith)]
+  nlinarith
+
+/-- All crossing-side chords of the nested four-contact
+    configuration contract by a factor of at least sqrt(2). -/
+theorem c4g_crossing_side_strict_bound (a y : ℝ)
+    (ha : 0 < a) (hlo : -a < y) (hhi : y < a) :
+    2*(a^2+y^2) < (2*a)^2 := by
+  nlinarith [mul_pos (sub_pos.mpr hhi) (show 0 < a+y by linarith)]
+
+/-- The normalized opposite vertex distance bound is strictly
+    stronger than five when the crossing point is strictly between
+    the original perpendicular endpoints. -/
+theorem c4g_crossing_eccentricity_ratio (z : ℝ)
+    (hlo : -1 < z) (hhi : z < 1) :
+    5*(1+z^2) < 9+z^2 := by
+  nlinarith [mul_pos (sub_pos.mpr hhi) (show 0 < 1+z by linarith)]
+
 end SquarePeg
