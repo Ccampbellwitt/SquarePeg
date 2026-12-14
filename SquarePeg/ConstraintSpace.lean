@@ -1098,4 +1098,23 @@ theorem c4g_invariant_odd_partition (fixed paired total : ℤ)
     (h : total=fixed+2*paired) (ho : total % 2=1) :
     fixed % 2=1 := by omega
 
+
+/-- The two opposite side-phase increments cancel after exchanging
+    both perpendicular pairs. -/
+theorem c4g_exchange_completion_parity_identity
+    (ab ba cd dc ac bd : ℤ) :
+    (cd-ab-bd+ac)+(dc-ba-ac+bd) = (cd+dc)-(ab+ba) := by ring
+
+/-- Equal parity of the completion and original symmetry defects
+    when the difference is twice an integer. -/
+theorem c4g_exchange_completion_odd (s t n : ℤ)
+    (h : t-s=2*n) (ho : s % 2=1) : t % 2=1 := by omega
+
+/-- One protected exterior completion suffices for a strict
+    reduction after a small common exterior push-off. -/
+theorem c4g_exchange_strict_clearance_descent
+    (e m mu eps : ℝ)
+    (h : e ≤ m-mu+3*eps) (he : eps < mu/8) (hp : 0 < mu) :
+    e < m := by linarith
+
 end SquarePeg
