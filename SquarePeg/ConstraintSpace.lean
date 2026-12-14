@@ -842,4 +842,23 @@ theorem c4g_out_arc_offset_bound (u t e : ℝ)
 theorem c4g_fixed_type_length_identity (x y : ℝ) :
     (x-y)^2+(x+y)^2 = (x+y)^2+(y-x)^2 := by ring
 
+
+/-- Scalar winding identity after the three genuine arc increments
+    and signed interior triangle angles have been independently established.
+    Angles here are measured in units of pi. -/
+theorem c4g_three_arc_winding_sum (a b c x y z e : ℝ)
+    (hs : a+b+c=1) (ht : x+y+z=1) :
+    ((a-e*x)/2)+((b-e*y)/2)+((c-e*z)/2)=(1-e)/2 := by
+  nlinarith [congrArg (fun t : ℝ => e*t) ht]
+
+/-- A reversed cyclic triangle has nonzero total winding index. -/
+theorem c4g_reversed_triple_nonzero (a b c : ℤ)
+    (h : a+b+c=1) : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 := by omega
+
+/-- If all indices but the middle-vertex index vanish for each of
+    two distinct local middle labels, all three indices vanish. -/
+theorem c4g_distinct_middle_zero (a b c : ℤ)
+    (h₁ : b=0 ∧ c=0) (h₂ : a=0 ∧ c=0) :
+    a=0 ∧ b=0 ∧ c=0 := by omega
+
 end SquarePeg
