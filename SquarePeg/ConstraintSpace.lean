@@ -861,4 +861,21 @@ theorem c4g_distinct_middle_zero (a b c : ℤ)
     (h₁ : b=0 ∧ c=0) (h₂ : a=0 ∧ c=0) :
     a=0 ∧ b=0 ∧ c=0 := by omega
 
+
+/-- If every index transfer has only the closing-chord contribution,
+    the two orientation signs agree. The index calculation is separate. -/
+theorem c4g_winding_transfer_sign (a b c x y z e d : ℤ)
+    (hn : 2*(a+b+c)=1-e) (hw : 2*(x+y+z)=1+d)
+    (ha : x=a) (hb : y=b) (hc : z=c+e) : d=e := by omega
+
+/-- A nonzero zero-sum triple of integers cannot have both leg
+    entries zero. -/
+theorem c4g_zero_sum_leg_index (a b c : ℤ)
+    (h : a+b+c=0) (hne : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
+    a ≠ 0 ∨ b ≠ 0 := by omega
+
+/-- Unit total winding and zero leg indices fix the last index. -/
+theorem c4g_unit_winding_exception (a b c : ℤ)
+    (h : a+b+c=1) (ha : a=0) (hb : b=0) : c=1 := by omega
+
 end SquarePeg
