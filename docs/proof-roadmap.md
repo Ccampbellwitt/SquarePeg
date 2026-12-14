@@ -1,10 +1,10 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-13. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
+**Active objective (C4, fixed):** Force protected exact fourth contact or a valid contradiction to square exclusion on one arbitrary Jordan curve. Current C4-G priority: signed acute-anchor straddling geometry and noncollapse; see the final checkpoint. Preserve the earlier C4-A/B/C routes. No new conditional certificate replaces the missing geometric implication.
 
 ## Proof tree
 
@@ -530,3 +530,41 @@ Interpolate the original phase F to β_p(H)/β_p(A) by multiplying F by exp(2πi
 [Exact essential-descent countermodel](../research/2026-12-14-c4-essential-descent-countermodel.md) records two facts. On the same ordered compactified continuum from the proper-degree proof, F_A/F_B=exp(2 pi i t) with continuous real t, so both genuine leg phases are absolutely nonliftable (not a claim for arbitrary relative minimizers). An exact rational simple polygon and explicit piecewise linear connected triple family, closed by a collapsed diagonal arc, has both essential leg phases, fixed winding labels and strictly exterior fourth vertex at every noncollapsed configuration. Nevertheless the union of the two shorter completion-contact loci has a relative lift, because an interior configuration misses all three shorter completions. The polygon has an explicit actual square elsewhere, so this refutes only the shortcut from local family data, not an inference using global square exclusion. Exact coordinate arithmetic checked; no new Lean theorem or test-suite claim.
 
 **Current indispensable obligation:** use the global completion-phase lift on the entire ordered genuine chord cylinder to transfer the essential obstruction to actual shorter triple contacts or obtain a square directly. Do not infer descent from local triple-family data even when both legs are essential. Preserve existing branches. C4/ROOT OPEN.
+
+
+## 2026-12-14 — Current C4-G checkpoint: signed anchored straddling
+
+[Complete research ledger](../research/2026-12-14-c4-essential-descent-countermodel.md), sections 8–19; [Lean supporting algebra](../SquarePeg/AnchoredChargeTransfer.lean). **C4/ROOT OPEN.** The following is a paper-level dependency branch under square exclusion, with the stated literature input. The new Lean module formalizes only the algebraic implications of the signed degree identities, not their topological derivation. Exact-head CI must pass before labeling the new declarations machine-checked.
+
+```text
+C4-G  Global side/diagonal signed degree route
+├── G1  Odd side degree (Hugelmeyer, Lemma 1); zero diagonal degree [literature / paper]
+├── G2  Essential triples of both missing signs; exact-length transfer [paper]
+│   ├── Local acute-middle charges D_R=δm, D_C=−δm [paper; integer algebra in Lean]
+│   └── Aggregate signed charges alone force intersection [FAILED: consistent marginals]
+├── G3  Collapse localization [paper]
+│   ├── Persistent mixed-sign arc [excluded by first-exit crosscut]
+│   ├── Common opposite-sign collapse point [paper]
+│   ├── Common scale + shared genuine side/anchor alone [FAILED: two-ray wedge]
+│   └── One nonzero-charge collapse component; four synchronized acute-middle types [paper]
+├── G4  Contact-free boundary conditions [paper]
+│   ├── Forward/reverse side signs (+,+)/(−,−)
+│   ├── Forward/reverse diagonal signs (−,+)/(+,−)
+│   └── Angular contraction without intermediate contact [excluded; scalar algebra in Lean]
+├── G5  Charged component geometry [OPEN]
+│   ├── Isolated charged point with distinct nonzero one-sided first-order expansions
+│   │   ├── Nonzero vertical charge on a fixed arm; subscale escape [paper]
+│   │   ├── Divergent dyadic turning and positive length deficit [paper]
+│   │   ├── Two unit-speed one-sided arclength derivatives [excluded in this subcase]
+│   │   ├── Equal forward/backward side charge, zero diagonal charge [paper; algebra in Lean]
+│   │   └── Four acute-anchor straddling types at every anchor [paper; algebra in Lean]
+│   │       └── ACTIVE: force protected contact or incompatible actual crossing [OPEN]
+│   ├── Isolated point without distinct nonzero first-order expansions [OPEN]
+│   ├── Nonisolated singleton charged component [OPEN]
+│   └── Nonsingleton charged collapse arc, possibly all Γ [OPEN]
+└── G6  Exact nondegenerate square on the original Γ [NOT REACHED]
+```
+
+**Current concrete target.** In the isolated first-order-ray subcase of G5, fix an anchor P on the selected punctured arm. The nonzero side winding is m on both outward parameter arms, the opposite-side winding is −m, and diagonal winding vanishes. Localized crossing indices for exact side-to-diagonal straddling satisfy X_{+,-}−X_{-,+}=δm for each missing sign δ, and the opposite quarter-turn gives −δm. All four acute-anchor straddling types are forced, with genuine neighbors on opposite sides of P in parameter order. Their scales may differ and are o(distance to the isolated point). Prove an actual protected contact or a contradiction to these signed crossings using genuine Jordan geometry; do not infer a square from equal scales, a shared side, unsigned counts, or algebraic charge conservation. The integer marginals are consistent. In particular a homotopy through nonsquare completion maps cannot assume the missing sign remains fixed. The other G5 cases require their own argument: the all-anchor theorem is not established for them. Retain C4-A/B/C and the minimum-essential-scale route as alternatives, with their open extraction steps.
+
+**Formalization scope:** `AnchoredChargeTransfer.lean` contains 13 supporting declarations for strip charge equality, zero diagonal counts, middle-label marginals, anchored chart charge algebra, nonzero straddling and consistency witness, linear coordinate identities, clearance, angular contraction, and covering deficit. Jordan topology, the global/literature degree input, excision and orientation of the actual intersection charts, component selection, signed-distance convergence, and arclength interval covering remain paper-level and require independent audit. No full proof or new machine-checked topology is claimed.
