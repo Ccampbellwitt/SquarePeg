@@ -1016,4 +1016,16 @@ theorem c4g_quarter_arc_subedge_gap (a d s : ℝ)
     exact mul_pos (sub_pos.mpr hn) (by linarith)
   nlinarith [sq_nonneg d]
 
+
+/-- In the circular diameter example, every horizontal point of a
+    common lens with radius strictly less than the diameter lies
+    strictly inside the circle. This obstructs automatic connectivity
+    of the closed exterior lens. -/
+theorem c4g_lens_midline_strict (a d x : ℝ)
+    (hd : d < 2*a) (hl : |x+a| ≤ d) (hr : |x-a| ≤ d) :
+    |x| < a := by
+  obtain ⟨hl₁, hl₂⟩ := abs_le.mp hl
+  obtain ⟨hr₁, hr₂⟩ := abs_le.mp hr
+  exact abs_lt.mpr ⟨by linarith, by linarith⟩
+
 end SquarePeg
