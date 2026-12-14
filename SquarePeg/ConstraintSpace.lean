@@ -321,11 +321,39 @@ theorem c4c_seam_radial_gap (x r d L : ℝ)
     (hL : L ≤ x+r) (h : |x^2-r^2| ≤ 2*d*L) :
     |x-r| ≤ 2*d := by
   have hp : 0 < x+r := by linarith
-  have he : |x^2-r^2|=|x-r|*(x+r) := by
+  have he : |x^2-r^2|=|x-r| * (x+r) := by
     rw [show x^2-r^2=(x-r)*(x+r) by ring, abs_mul, abs_of_pos hp]
   rw [he] at h
   have hb := mul_le_mul_of_nonneg_left hL (show 0 ≤ 2*d by linarith)
-  exact le_of_mul_le_mul_right (h.trans hb) hp
+  exact (mul_le_mul_right₀ hp).mp (h.trans hb)
+
+
+/-- Two visits in the same target disk violate an inverse-continuity
+    lower bound if their total error is too small. -/
+theorem c4c_two_route_separation (b d e₁ e₂ : ℝ)
+    (h₁ : e₁ ≤ 2*d) (h₂ : e₂ ≤ 2*d)
+    (hsep : b ≤ e₁+e₂) (h : 4*d < b) : False := by
+  linarith
+
+/-- A point within d of both perpendicular supporting lines
+    is within squared distance 2d² of their common vertex. -/
+theorem c4c_edge_corner_bound (x y d : ℝ)
+    (hd : 0 ≤ d) (hx : |x| ≤ d) (hy : |y| ≤ d) :
+    x^2+y^2 ≤ 2*d^2 := by
+  have h1 := mul_nonneg (sub_nonneg.mpr hx)
+    (show 0 ≤ d+|x| by linarith [abs_nonneg x])
+  have h2 := mul_nonneg (sub_nonneg.mpr hy)
+    (show 0 ≤ d+|y| by linarith [abs_nonneg y])
+  nlinarith only [h1,h2,sq_abs x,sq_abs y]
+
+/-- The small-square bypass via the fixed anchor has clearance. -/
+theorem c4c_small_square_bypass (r s d : ℝ)
+    (hr : 3*d < r) (hs : s ≤ 2*d) : d < r-s := by linarith
+
+/-- A parameter budget of one excludes too many separated changes. -/
+theorem c4c_parameter_budget (k : ℕ) (eta : ℝ)
+    (h : (k : ℝ)*eta < 1) (hbad : 1 ≤ (k : ℝ)*eta) : False :=
+  (not_le_of_gt h) hbad
 
 
 end SquarePeg
