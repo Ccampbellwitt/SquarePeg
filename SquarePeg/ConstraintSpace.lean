@@ -191,4 +191,46 @@ theorem c4c_phase_levels (h : ℝ → ℝ) (s t b : ℝ)
       linarith only [he]
 
 
+/-- For exact triples of opposite fourth signs at a common scale,
+    the nonzero signed residual in each triple has magnitude at
+    least mu. Their squared residual separation is at least 2mu²,
+    even if the zero coordinates differ. -/
+theorem c4c_opposite_triple_residual (a b c d mu : ℝ)
+    (hm : 0 ≤ mu)
+    (hp : (a ≥ mu ∧ b = 0) ∨ (a = 0 ∧ b ≥ mu))
+    (hn : (c ≤ -mu ∧ d = 0) ∨ (c = 0 ∧ d ≤ -mu)) :
+    2*mu^2 ≤ (a-c)^2+(b-d)^2 := by
+  rcases hp with ⟨ha, rfl⟩ | ⟨rfl, hb⟩ <;>
+    rcases hn with ⟨hc, rfl⟩ | ⟨rfl, hd⟩
+  · have h := mul_nonneg (show 0 ≤ a-c-2*mu by linarith)
+        (show 0 ≤ a-c+2*mu by linarith)
+    nlinarith only [h, sq_nonneg mu]
+  · have h1 := mul_nonneg (sub_nonneg.mpr ha)
+        (show 0 ≤ a+mu by linarith)
+    have h2 := mul_nonneg (show 0 ≤ -d-mu by linarith)
+        (show 0 ≤ -d+mu by linarith)
+    nlinarith only [h1,h2]
+  · have h1 := mul_nonneg (sub_nonneg.mpr hb)
+        (show 0 ≤ b+mu by linarith)
+    have h2 := mul_nonneg (show 0 ≤ -c-mu by linarith)
+        (show 0 ≤ -c+mu by linarith)
+    nlinarith only [h1,h2]
+  · have h := mul_nonneg (show 0 ≤ b-d-2*mu by linarith)
+        (show 0 ≤ b-d+2*mu by linarith)
+    nlinarith only [h, sq_nonneg mu]
+
+/-- The residual separation transfers to the endpoint matching
+    metric when the completion map has the squared-distance bound. -/
+theorem c4c_opposite_triple_endpoint_gap (mu eA eB : ℝ)
+    (hm : 0 ≤ mu) (hA : 0 ≤ eA) (hB : 0 ≤ eB)
+    (h : 2*mu^2 ≤ eA^2+eB^2) :
+    mu ≤ max eA eB := by
+  by_contra hn
+  have ha : eA < mu := lt_of_le_of_lt (le_max_left _ _) (lt_of_not_ge hn)
+  have hb : eB < mu := lt_of_le_of_lt (le_max_right _ _) (lt_of_not_ge hn)
+  have ha' := mul_pos (sub_pos.mpr ha) (show 0 < mu+eA by linarith)
+  have hb' := mul_pos (sub_pos.mpr hb) (show 0 < mu+eB by linarith)
+  nlinarith only [ha',hb',h]
+
+
 end SquarePeg
