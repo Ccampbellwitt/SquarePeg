@@ -358,4 +358,14 @@ theorem c4c_parameter_budget (k : ℕ) (eta : ℝ)
   (not_le_of_gt h) hbad
 
 
+/-- Integer label incompatibility, once a genuine Jordan crosscut
+    has provided two labels with difference at most one turn. -/
+theorem c4c_turn_label_gap (a b : ℤ)
+    (hcross : |a-b| ≤ 1) (hgap : 2 ≤ |a-b|) : False := by omega
+
+/-- The common choice of angular branch cancels from the label difference. -/
+theorem c4c_turn_label_cancellation (a b x y T : ℝ)
+    (ha : a=x+T) (hb : b=y+T) : a-b=x-y := by linarith
+
+
 end SquarePeg
