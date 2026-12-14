@@ -424,4 +424,43 @@ theorem c4c_trapezoid_asymmetry (r l mu : ℝ)
     _ = l*(Real.sqrt 2*r) := by ring
 
 
+/-- A collision coefficient is determined by the chord pair. -/
+theorem c4g_coefficient_unique (m m' d d' k : ℂ)
+    (hd : d ≠ d') (h : m-k*d=m'-k*d') :
+    k=(m-m')/(d-d') := by
+  apply (eq_div_iff (sub_ne_zero.mpr hd)).2
+  linear_combination -h
+
+/-- First endpoint coincidence is precisely the coefficient one. -/
+theorem c4g_first_anchor_coefficient (x d e k : ℂ) (hne : d ≠ e) :
+    x-(1-k)*d=x-(1-k)*e ↔ k=1 := by
+  constructor
+  · intro h
+    have hz : (1-k)*(d-e)=0 := by linear_combination -h
+    rcases mul_eq_zero.mp hz with ha | hb
+    · exact (sub_eq_zero.mp ha).symm
+    · exact (hne (sub_eq_zero.mp hb)).elim
+  · rintro rfl
+    ring
+
+/-- Second endpoint coincidence is precisely the coefficient minus one. -/
+theorem c4g_second_anchor_coefficient (x d e k : ℂ) (hne : d ≠ e) :
+    x+(1+k)*d=x+(1+k)*e ↔ k = -1 := by
+  constructor
+  · intro h
+    have hz : (1+k)*(d-e)=0 := by linear_combination h
+    rcases mul_eq_zero.mp hz with ha | hb
+    · linear_combination ha
+    · exact (hne (sub_eq_zero.mp hb)).elim
+  · rintro rfl
+    ring
+
+/-- For oppositely directed chords the swapped endpoint discrepancies
+    coincide, including for complex rather than real deformation. -/
+theorem c4g_parallel_swap_error (x d k : ℂ) :
+    (x-(1-k)*d)-(x+(1+k)*(-d))=2*k*d ∧
+    (x+(1+k)*d)-(x-(1-k)*(-d))=2*k*d := by
+  constructor <;> ring
+
+
 end SquarePeg
