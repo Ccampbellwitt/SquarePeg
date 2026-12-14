@@ -708,9 +708,9 @@ def c4g_cyclic_positions (s k : ℕ) : Finset ℕ :=
 def c4g_cyclic_labels (s k : ℕ) : Finset ℕ :=
   (c4g_cyclic_positions s k).image (fun j => c4g_resistant_word[j]!)
 
-/-- Exact finite certificate, not a geometric realizability theorem. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 4000000 in
+/-- Exact finite certificate, not a geometric realizability theorem. -/
 theorem c4g_resistant_word_no_paired_blocks :
     ∀ (s t : Fin 10) (k : Fin 6), 2 ≤ k.val →
       Disjoint (c4g_cyclic_positions s.val k.val)
