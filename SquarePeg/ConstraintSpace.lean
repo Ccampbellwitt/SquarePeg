@@ -998,7 +998,9 @@ theorem c4g_missing_edge_subedge_bound (s x y r g : ℝ)
 theorem c4g_exterior_edge_conservation {G : Type*} [AddCommGroup G]
     (a b c d : G) (h : a+b+c+d=0) (hc : c=0) (hd : d=0) :
     b = -a := by
-  rw [hc, hd, add_zero, add_zero] at h
-  exact eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact h)
+  have h' : a+b=0 := by simpa [hc, hd] using h
+  calc
+    b = (a+b)+(-a) := by abel
+    _ = -a := by rw [h', zero_add]
 
 end SquarePeg
