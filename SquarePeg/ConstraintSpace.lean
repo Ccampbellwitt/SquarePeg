@@ -29,7 +29,7 @@ theorem c4c_diagonal_jacobians (u v x y : ℝ) :
 
 /-- Equal side-completion Jacobians. -/
 theorem c4c_side_jacobians (u v x y : ℝ) :
-    v*(x-y)-(-u)*(x+y) = (u+v)*x-(-u+v)*y := by ring
+    v*(y+x)-(-u)*(x-y) = (u+v)*x+(v-u)*y := by ring
 
 theorem c4c_covariance_lower (a b d : ℝ) (h : a+b=1) :
     1/2 ≤ a^2+b^2+2*d^2 := by
@@ -52,7 +52,7 @@ theorem c4c_antipodal_separation (mu d R e f : ℝ)
   have h2 := mul_le_mul_of_nonneg_right hf hd.le
   have he : R/d*e*d = R*e := by field_simp [ne_of_gt hd] <;> ring
   rw [he] at h2
-  linarith
+  nlinarith only [h1,h2]
 
 /-- K79: radial gaps in a localized exact triple family. The
     bound 1/6 is a rational sufficient bound below 3-2 sqrt(2). -/
@@ -78,7 +78,7 @@ theorem c4c_layer_quantization (S c a : ℝ)
   · rw [min_eq_right h]
     have h1 := mul_le_mul_of_nonneg_left (show c ≤ S-a by linarith) hS.le
     have h2 := mul_le_mul_of_nonneg_left (show a ≤ S by linarith) hc
-    exact h2.trans h1
+    nlinarith only [h1,h2]
 
 /-- K87: discrete second difference of an affine weight is zero. -/
 theorem c4c_affine_second_difference (m a b : ℝ) :
