@@ -878,4 +878,23 @@ theorem c4g_zero_sum_leg_index (a b c : ℤ)
 theorem c4g_unit_winding_exception (a b c : ℤ)
     (h : a+b+c=1) (ha : a=0) (hb : b=0) : c=1 := by omega
 
+
+/-- The affine completion formula commutes with a homothety.
+    Use on each perpendicular completion, in vector coordinates. -/
+theorem c4g_nested_completion_affine (h a b r : ℝ) :
+    (h+r*(a-h))+(h+r*(b-h))-(h+r*(a+b-2*h)) = h := by ring
+
+/-- Squared distance from a leg endpoint to a proper
+    contact on the other diagonal, in units of the half-length. -/
+theorem c4g_nested_short_chord_bound (r : ℝ)
+    (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    1+(1-2*r)^2 ≤ 2 := by
+  nlinarith [mul_nonneg hr (sub_nonneg.mpr hr')]
+
+/-- Uniformly protected contact ratios give strict descent in length. -/
+theorem c4g_nested_length_descent (r l : ℝ)
+    (hr : 0 < r) (hr' : r < 1) (hl : 0 < l) :
+    0 < r*l ∧ r*l < l := by
+  exact ⟨mul_pos hr hl, by simpa using mul_lt_mul_of_pos_right hr' hl⟩
+
 end SquarePeg
