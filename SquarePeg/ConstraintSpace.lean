@@ -1117,4 +1117,26 @@ theorem c4g_exchange_strict_clearance_descent
     (h : e ≤ m-mu+3*eps) (he : eps < mu/8) (hp : 0 < mu) :
     e < m := by linarith
 
+
+/-- The parity label of a common exterior point reverses
+    under exchange of an odd original chord. -/
+theorem c4g_critical_exchange_parity_flip (s n n' : ℤ)
+    (hs : s % 2 = 1) (h : n' = s-n) :
+    n' % 2 ≠ n % 2 := by omega
+
+/-- Antisymmetric genuine side lifts make the two lens jumps
+    exactly reciprocal. -/
+theorem c4g_antisymmetric_reciprocal_jump
+    (au av bu bv ua ub va vb : ℝ)
+    (h₁ : ua = -au) (h₂ : va = -av)
+    (h₃ : ub = -bu) (h₄ : vb = -bv) :
+    (ub-vb)-(ua-va) = -((av-bv)-(au-bu)) := by
+  rw [h₁, h₂, h₃, h₄]
+  ring
+
+/-- Reciprocal odd jumps preserve odd parity. -/
+theorem c4g_reciprocal_odd_charge (n m : ℤ)
+    (h : m = -n) (hn : n % 2 = 1) :
+    m % 2 = 1 := by omega
+
 end SquarePeg
