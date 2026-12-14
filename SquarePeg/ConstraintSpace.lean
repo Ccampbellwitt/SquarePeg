@@ -1269,4 +1269,27 @@ theorem c4g_ellipse_excursion_no_square
     have habnd := mul_nonneg hxa' hxa
     nlinarith only [habnd,hs]
 
+
+/-- The finite cocycle obstruction for the two opposed contracting rotations.
+    The maps are assumed to preserve the argument-lift domain, with the
+    indicated constant integer corrections in turns. Equal fourth iterates
+    are incompatible with these increments. The Jordan-domain inclusion and
+    the existence of a continuous argument are separate topological inputs. -/
+theorem c4g_opposed_contractions_no_lift {T : Type*} (x : T)
+    (F G : T → T) (a : T → ℝ) (m n : ℤ)
+    (hf : ∀ y, a (F y) - a y = (1 : ℝ)/8 + (m : ℝ))
+    (hg : ∀ y, a (G y) - a y = -(1 : ℝ)/8 + (n : ℝ))
+    (he : F (F (F (F x))) = G (G (G (G x)))) : False := by
+  have hp : a (F (F (F (F x)))) - a x =
+      4 * ((1 : ℝ)/8 + (m : ℝ)) := by
+    linarith [hf x, hf (F x), hf (F (F x)), hf (F (F (F x)))]
+  have hm : a (G (G (G (G x)))) - a x =
+      4 * (-(1 : ℝ)/8 + (n : ℝ)) := by
+    linarith [hg x, hg (G x), hg (G (G x)), hg (G (G (G x)))]
+  rw [he] at hp
+  have hr : (4 : ℝ) * (n : ℝ) - 4 * (m : ℝ) = 1 := by
+    linarith
+  have hz : 4 * n - 4 * m = 1 := by exact_mod_cast hr
+  omega
+
 end SquarePeg
