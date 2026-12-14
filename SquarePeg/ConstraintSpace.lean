@@ -1207,4 +1207,20 @@ theorem c4g_separating_return_saturation
   intro hs
   exact ⟨by linarith, by linarith, by linarith⟩
 
+
+/-- Outward perpendicular returns add the two genuine endpoint
+    extensions. One protected extension gives a uniform increase. -/
+theorem c4g_outward_transfer_gap (l x y mu w : ℝ)
+    (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hg : mu ≤ x ∨ mu ≤ y)
+    (hw : w = l+x+y) :
+    l+mu ≤ w := by
+  rcases hg with h | h <;> linarith
+
+/-- A finite sequence of outward returns cannot exceed the
+    diameter once its cumulative positive gap exceeds the budget. -/
+theorem c4g_outward_budget (M mu D w n : ℝ)
+    (hg : D < M+n*mu) (hl : M+n*mu ≤ w) (hd : w ≤ D) :
+    False := by linarith
+
 end SquarePeg
