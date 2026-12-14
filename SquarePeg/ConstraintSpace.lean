@@ -1003,4 +1003,17 @@ theorem c4g_exterior_edge_conservation {G : Type*} [AddCommGroup G]
     b = (a+b)+(-a) := by abel
     _ = -a := by rw [h', zero_add]
 
+
+/-- Quantitative shortening on a quarter-circle: a and s are the
+    subchord and full chord lengths, d is the remaining chord length
+    divided by sqrt(2). The law-of-cosines premise is separate. -/
+theorem c4g_quarter_arc_subedge_gap (a d s : ℝ)
+    (ha : 0 ≤ a) (hd : 0 ≤ d) (hs : 0 ≤ s)
+    (h : s^2=a^2+2*d^2+2*a*d) :
+    a+d ≤ s := by
+  by_contra! hn
+  have hp : 0 < (a+d-s)*(a+d+s) := by
+    exact mul_pos (sub_pos.mpr hn) (by linarith)
+  nlinarith [sq_nonneg d]
+
 end SquarePeg
