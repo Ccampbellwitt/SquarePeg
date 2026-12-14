@@ -490,4 +490,48 @@ theorem c4g_cross_coefficients (d : ℂ) :
       _=d+Complex.I*d := by rw [Complex.I_sq]; ring
 
 
+/-- Four root representatives have genuine endpoint offsets forming
+    quarter rotations about the common pushed midpoint. -/
+theorem c4g_four_root_endpoint_rotation (x d k : ℂ) :
+    (x+(1+k)*(Complex.I*d))-x=Complex.I*((x+(1+k)*d)-x) ∧
+    (x+(1+k)*(-d))-x=-((x+(1+k)*d)-x) ∧
+    (x+(1+k)*(-(Complex.I*d)))-x=-(Complex.I*((x+(1+k)*d)-x)) := by
+  constructor
+  · ring
+  constructor <;> ring
+
+/-- At least one of the two endpoint multipliers has squared norm
+    at least one. Coordinate version, independent of geometry. -/
+theorem c4g_endpoint_radius_choice (a b : ℝ) :
+    1 ≤ max ((1-a)^2+b^2) ((1+a)^2+b^2) := by
+  by_cases h : 0 ≤ a
+  · apply le_trans _ (le_max_right _ _)
+    nlinarith [sq_nonneg a, sq_nonneg b]
+  · apply le_trans _ (le_max_left _ _)
+    nlinarith [sq_nonneg a, sq_nonneg b]
+
+/-- For parallel collision witnesses, exchanging cross-pairs gives
+    the reciprocal collision coefficient when the forward orders agree. -/
+theorem c4g_reciprocal_collision (x d k : ℂ)
+    (hk : k ≠ 0) :
+    (x-d)-(1/k)*(-k*d)=(x+d)-(1/k)*(k*d) := by
+  field_simp [hk] <;> ring
+
+/-- The exact cross-pair midpoints and half-diagonals. -/
+theorem c4g_parallel_cross_pairs (x d k : ℂ) :
+    ((x+(k-1)*d)+(x-(k+1)*d))/2=x-d ∧
+    ((x-(k+1)*d)-(x+(k-1)*d))/2=-k*d ∧
+    ((x-(k-1)*d)+(x+(k+1)*d))/2=x+d ∧
+    ((x+(k+1)*d)-(x-(k-1)*d))/2=k*d := by
+  constructor
+  · ring
+  constructor
+  · ring
+  constructor <;> ring
+
+/-- Scalar form of complementary-pair midpoint repulsion. -/
+theorem c4g_complementary_pair_gap (mu sep : ℝ)
+    (h : mu ≤ sep/2) : 2*mu ≤ sep := by linarith
+
+
 end SquarePeg
