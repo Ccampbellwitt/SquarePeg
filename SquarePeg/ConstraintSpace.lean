@@ -149,4 +149,44 @@ theorem c4c_two_barriers (a b : ℝ)
     a=0 ∧ b=0 := by
   exact ⟨le_antisymm hn.1 hp.1, le_antisymm hn.2 hp.2⟩
 
+/-- A continuous real phase with swapped endpoint values has a zero.
+    The existence of the global real phase on chord space is separate. -/
+theorem c4c_exchange_zero (h : ℝ → ℝ)
+    (hc : Continuous h) (hs : h 1 = -h 0) :
+    ∃ t ∈ Set.Icc (0 : ℝ) 1, h t = 0 := by
+  by_cases hp : h 0 ≤ 0
+  · have hz : (0 : ℝ) ∈ Set.Icc (h 0) (h 1) := ⟨hp, by linarith⟩
+    obtain ⟨t, ht, he⟩ := intermediate_value_Icc
+      (show (0 : ℝ) ≤ 1 by norm_num) hc.continuousOn hz
+    exact ⟨t, ht, he⟩
+  · have hn : Continuous (fun t => -h t) := hc.neg
+    have hz : (0 : ℝ) ∈ Set.Icc (-h 0) (-h 1) := by
+      constructor <;> linarith
+    obtain ⟨t, ht, he⟩ := intermediate_value_Icc
+      (show (0 : ℝ) ≤ 1 by norm_num) hn.continuousOn hz
+    exact ⟨t, ht, by linarith⟩
+
+/-- If a continuous phase reaches zero and magnitude at least b, it
+    attains every intervening magnitude on the intervening time interval. -/
+theorem c4c_phase_levels (h : ℝ → ℝ) (s t b : ℝ)
+    (hc : Continuous h) (hs : h s = 0) (hb : 0 ≤ b)
+    (ht : b ≤ |h t|) :
+    ∃ z ∈ Set.Icc (min s t) (max s t), |h z| = b := by
+  have ha : Continuous (fun z => |h z|) := hc.abs
+  rcases le_total s t with hst | hts
+  · have hz : b ∈ Set.Icc (|h s|) (|h t|) := by
+      rw [hs, abs_zero]
+      exact ⟨hb, ht⟩
+    obtain ⟨z, hz', he⟩ := intermediate_value_Icc hst ha.continuousOn hz
+    exact ⟨z, by simpa [min_eq_left hst, max_eq_right hst] using hz', he⟩
+  · have hn : Continuous (fun z => -|h z|) := ha.neg
+    have hz : -b ∈ Set.Icc (-|h t|) (-|h s|) := by
+      rw [hs, abs_zero, neg_zero]
+      exact ⟨neg_le_neg ht, neg_nonpos.mpr hb⟩
+    obtain ⟨z, hz', he⟩ := intermediate_value_Icc hts hn.continuousOn hz
+    refine ⟨z, ?_, ?_⟩
+    · simpa [min_eq_right hts, max_eq_left hts] using hz'
+    · linarith
+
+
 end SquarePeg
