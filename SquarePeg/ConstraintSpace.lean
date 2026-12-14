@@ -926,4 +926,28 @@ theorem c4g_crossing_eccentricity_ratio (z : ℝ)
     5*(1+z^2) < 9+z^2 := by
   nlinarith [mul_pos (sub_pos.mpr hhi) (show 0 < 1+z by linarith)]
 
+
+/-- Scalar endpoint estimate for a moving phase crossing.
+    A common integer branch forces the endpoint difference. -/
+theorem c4g_moving_phase_endpoint_difference (a b e k : ℝ)
+    (ha : a-e=k) (hb : b-(1-e)=k) :
+    b-a=1-2*e := by linarith
+
+/-- A relative lift near collapse cannot span a protected
+    phase interval when both endpoint values are small. -/
+theorem c4g_moving_phase_gap_contradiction (a b e : ℝ)
+    (he : e < 1/4) (ha : |a| < 1/4) (hb : |b| < 1/4)
+    (h : b-a=1-2*e) : False := by
+  have ha' := abs_lt.mp ha
+  have hb' := abs_lt.mp hb
+  linarith
+
+/-- The square diagonal is sqrt(2) times the covering leg;
+    this scalar form records its squared protected length. -/
+theorem c4g_incidence_squared_length (x y r : ℝ)
+    (hr : 0 ≤ r) (hx : r ≤ x) (hy : r ≤ y) :
+    8*r^2 ≤ 2*(x+y)^2 := by
+  nlinarith [mul_nonneg (show 0 ≤ x+y-2*r by linarith)
+    (show 0 ≤ x+y+2*r by linarith)]
+
 end SquarePeg
