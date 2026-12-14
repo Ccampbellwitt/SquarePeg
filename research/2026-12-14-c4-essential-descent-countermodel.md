@@ -128,3 +128,35 @@ Thus at every sufficiently small prescribed side length and for EACH of the two 
 Furthermore for any compact interval of such lengths, each of the two odd middle strata for a fixed sign has a connected compact incidence component projecting onto the whole interval. Apply the clopen localization argument to the length-parameterized compact zero relation: the common local degree is locally constant for any clopen piece, by isolating its fiber, and additive; nested nonzero chain components give the covering component. Fix an upper lambda_0 in the small range and take Hausdorff limits of these components for intervals [epsilon,lambda_0] as epsilon tends to zero. In the compact physical triple space this gives a connected family for each (delta,acute-middle label), realizing every prescribed positive length <=lambda_0 and at least one collapsed point. At noncollapse the local order and missing sign persist. No common collapse point between these four families, no relative phase nonliftability of these particular small-scale families, and no continuous selection are asserted.
 
 Remaining obstruction: the parity marginals are mutually CONSISTENT; the middle-order result does not imply a nonzero-degree contractible loop. To obtain the desired contradiction, must show the odd acute-middle pieces for opposite missing signs cannot remain separated by global geometry, not simply count or match their lengths. This explicitly transfers the two winding constraints through the square side-to-diagonal transformation and identifies what is still missing. No Lean verification or C4 closure.
+
+
+## 9. Integer signed degree transfer: opposite acute-middle charges
+
+2026-12-14. This upgrades section 8 from mod-two counts to signed integer local intersection degrees. The oddness of the side generator degree d is independently checked in Hugelmeyer arXiv:2301.01340v1, Lemma 1, page 3 (https://arxiv.org/pdf/2301.01340). No extra geometric assumption, no closure of C4, no Lean verification.
+
+Retain P,R,C,Q, J counterclockwise, lambda, delta and T from section 8. Orient the ordered chord cylinder by ds wedge dt, where R=gamma(s+t), equivalently by the ordered endpoint parameters. Orient the ambient ordered pair space by the two usual plane orientations in order. Give the residual map (g(P),g(R),g(C),|R-P|-lambda) its indicated coordinate order, where g is the positive-interior Schoenflies defining function. Denote its integer localized degree on a clopen subset V of T by q(V). The same q is obtained in each of the genuine-pair charts as the degree of (length, remaining genuine-vertex residual), at (lambda or sqrt(2)lambda,0). To check signs, the collar coordinates (s_P,n_P,s_R,n_R) are positive because a positive tangent followed by the inward normal is positive (use an orientation-preserving Schoenflies chart). Moving the two normal coordinates to the front has sign -1; interchanging the final two equations (residual,length) also has sign -1. These cancel. The ambient pair changes (P,R)->(R,C) and (P,R)->(C,P) are invertible complex-linear maps, hence orientation preserving over R; cyclically permuting the first three equations is even. Positive rescaling of length by sqrt(2) preserves degree. The same compact isolator/product homotopy proof as section 8 applies with integer orientations. Use g rather than metric signed distance in the calculation; simultaneous straight interpolation preserves residual coordinate signs and exact zeros.
+
+On the lower ordered half-cylinder the signed degree of (L,e_S) in target coordinates (length, increasing angle) at any fixed length and direction is -d: homotope L to strictly increasing in t and e_S to a function of s, so the variable order (s,t) accounts for the minus sign. The upper half gives +d. For the diagonal map both are zero. For the side chart (P,R) the target direction is (0,delta), and the angle orientation relative to the remaining residual g(C) has sign -delta. For the side chart (C,P) it is (delta,0), and the angle orientation relative to g(R) has sign delta. These signs follow directly from the local angular coordinate of a nonzero vector with one coordinate vanishing. Thus the integer marginals of q are
+    q(a=0)=delta*d,  q(a=1)=-delta*d,
+    q(b'=0)=q(b'=1)=0,
+    q(c=0)=-delta*d, q(c=1)=delta*d.
+Here a,b',c are the forward half indicators from section 8; q(T)=0.
+
+Let eta=+1 if the local positive parameter order is a cyclic permutation of P,R,C, which is the positive geometric order, and -1 otherwise. For each middle label M define the orientation-weighted signed charge
+    D_M = q(M middle, eta=+1) - q(M middle, eta=-1).
+The six local orders and bits are:
+    P R C: (0,0,1), middle R, eta=+
+    C R P: (1,1,0), middle R, eta=-
+    R C P: (1,0,0), middle C, eta=+
+    P C R: (0,1,1), middle C, eta=-
+    C P R: (0,1,0), middle P, eta=+
+    R P C: (1,0,1), middle P, eta=-.
+Subtract the signed marginals in each pair to obtain the exact integer equations
+    D_R-D_C+D_P = 2 delta d,
+    D_R+D_C-D_P = 0,
+   -D_R+D_C+D_P = -2 delta d.
+Their unique solution is
+    D_R=delta*d, D_C=-delta*d, D_P=0.
+In particular the two acute-middle orientation-weighted charges are nonzero and have opposite signs, and reverse when the missing-vertex sign reverses. This is stronger than the earlier parity result; these are signed degrees, NOT unsigned counts. No individual local root or orientation stratum is asserted to have the indicated sign. All three equations hold on the same actual fixed-length zero set.
+
+These signed marginals admit a consistent integer assignment, e.g. assign q(P R C)=delta*d, q(P C R)=0, q(R C P)=-delta*d, q(C R P)=q(C P R)=q(R P C)=0. Therefore the integer constraints alone cannot force a contradiction. (This is an algebraic assignment, not a realization by a square-free Jordan curve.) The outstanding spatial issue remains: force a protected intersection or incompatible actual winding by using the geometric location of these signed pieces, not just their aggregate degrees. No universal location match inferred.
