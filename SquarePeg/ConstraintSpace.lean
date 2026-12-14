@@ -1,0 +1,152 @@
+import Mathlib
+
+namespace SquarePeg
+
+/-!
+Algebraic and order-theoretic support for C4-B K50–K96 and C4-C.
+These theorems do not assert the geometric extraction, Jordan topology,
+degree, area formula, or the emptiness of the feasibility space.
+-/
+
+/-- Equal sum of squared radii for the two diagonals. -/
+theorem c4c_radius_identity (x y u v : ℝ) :
+    (x+u)^2+(y+v)^2 + ((x-u)^2+(y-v)^2) =
+      (x-v)^2+(y+u)^2 + ((x+v)^2+(y-u)^2) := by ring
+
+/-- Pointwise square action identity, for position and derivative
+    coordinates of the midpoint and half diagonal. -/
+theorem c4c_action_identity (x y u v X Y U V : ℝ) :
+    ((x+u)*(Y+V)-(y+v)*(X+U)) +
+    ((x-u)*(Y-V)-(y-v)*(X-U)) =
+    ((x-v)*(Y+U)-(y+u)*(X-V)) +
+    ((x+v)*(Y-U)-(y-u)*(X+V)) := by ring
+
+/-- Equal and opposite diagonal-completion Jacobians in endpoint coordinates. -/
+theorem c4c_diagonal_jacobians (u v x y : ℝ) :
+    ((u+v)*(y-x)-(v-u)*(x+y))/4 = (u*x+v*y)/2 ∧
+    ((u-v)*(y+x)-(v+u)*(x-y))/4 = -(u*x+v*y)/2 := by
+  constructor <;> ring
+
+/-- Equal side-completion Jacobians. -/
+theorem c4c_side_jacobians (u v x y : ℝ) :
+    v*(x-y)-(-u)*(x+y) = (u+v)*x-(-u+v)*y := by ring
+
+theorem c4c_covariance_lower (a b d : ℝ) (h : a+b=1) :
+    1/2 ≤ a^2+b^2+2*d^2 := by
+  nlinarith [sq_nonneg (a-b), sq_nonneg d]
+
+/-- K65: cancellation bound for two indicator values. -/
+theorem c4c_indicator_difference (x y : ℝ)
+    (hx : 0 ≤ x) (hx' : x ≤ 1) (hy : 0 ≤ y) (hy' : y ≤ 1) :
+    |x-y| ≤ 1 := by
+  apply abs_le.mpr
+  constructor <;> linarith
+
+/-- K76: quantitative separation from an antipodal mismatch. -/
+theorem c4c_antipodal_separation (mu d R e f : ℝ)
+    (hd : 0 < d) (hR : 0 ≤ R)
+    (h : mu ≤ e+f) (hf : f ≤ R/d*e) :
+    mu*d/(d+R) ≤ e := by
+  apply (div_le_iff₀ (by linarith : 0 < d+R)).2
+  have h1 := mul_le_mul_of_nonneg_right h hd.le
+  have h2 := mul_le_mul_of_nonneg_right hf hd.le
+  have he : R/d*e*d = R*e := by field_simp
+  rw [he] at h2
+  linarith
+
+/-- K79: radial gaps in a localized exact triple family. The
+    bound 1/6 is a rational sufficient bound below 3-2 sqrt(2). -/
+theorem c4c_local_radial_gaps (m R e k : ℝ)
+    (hm : 0 < m) (hR : m ≤ R) (he : 0 ≤ e)
+    (he' : 6*e < m) (hk : 7/5 ≤ k) :
+    R+e < k*(R-e) ∧ m+e < k*(m-e) := by
+  have hm' : 0 ≤ m-e := by linarith
+  have hR' : 0 ≤ R-e := by linarith
+  have h1 := mul_le_mul_of_nonneg_right hk hm'
+  have h2 := mul_le_mul_of_nonneg_right hk hR'
+  constructor <;> linarith
+
+/-- K84/K88: an area separated from the next period pays a
+    proportional distance to either endpoint of the period. -/
+theorem c4c_layer_quantization (S c a : ℝ)
+    (hS : 0 < S) (hc : 0 ≤ c) (ha : 0 ≤ a) (ha' : a ≤ S-c) :
+    c*a ≤ S*min a (S-a) := by
+  have hcS : c ≤ S := by linarith
+  rcases le_total a (S-a) with h | h
+  · rw [min_eq_left h]
+    exact mul_le_mul_of_nonneg_right hcS ha
+  · rw [min_eq_right h]
+    have h1 := mul_le_mul_of_nonneg_left (show c ≤ S-a by linarith) hS.le
+    have h2 := mul_le_mul_of_nonneg_left (show a ≤ S by linarith) hc
+    exact h2.trans h1
+
+/-- K87: discrete second difference of an affine weight is zero. -/
+theorem c4c_affine_second_difference (m a b : ℝ) :
+    (a*m+b)+(a*(m+2)+b)-2*(a*(m+1)+b)=0 := by ring
+
+/-- K91: the signed layer rounding error less than one period
+    forces the exact integer difference. -/
+theorem c4c_integer_rounding (z : ℤ) (h : |z-1| < 1) : z=1 := by
+  have h₁ := (abs_lt.mp h).1
+  have h₂ := (abs_lt.mp h).2
+  omega
+
+/-- K93: the disk-envelope estimate from the square radial balance. -/
+theorem c4c_envelope (A B C D R m : ℝ)
+    (h : A+B=C+D) (hA : A ≤ R) (hB : B ≤ R) (hC : m ≤ C) :
+    D ≤ 2*R-m := by linarith
+
+/-- Finite metric profile example, with all error bounds squared. -/
+theorem c4c_four_point_rational_certificate :
+    let h : ℝ := ((72/100)^2-(69/100)^2)/2
+    h^2+(25/1000)^2 < (4/100)^2 ∧
+      (2*h)^2+(44/1000)^2 < (69/100)^2 ∧
+      (475/1000)^2 ≤ (69/100)^2-1/4-h^2 ∧
+      (72/100)^2-1/4 ≤ (519/1000)^2 := by
+  norm_num
+
+/-- The exact integer/rational checker margin 7a/4 is safe
+    for any completion displacement e with 2e² ≤ a². -/
+theorem c4c_checker_margin (a e : ℝ) (ha : 0 < a) (he : 0 ≤ e)
+    (h : 2*e^2 ≤ a^2) : a+e < 7*a/4 := by
+  by_contra hn
+  have hb : 3*a/4 ≤ e := by linarith
+  have hp := mul_nonneg (sub_nonneg.mpr hb) (show 0 ≤ e+3*a/4 by linarith)
+  nlinarith [mul_pos ha ha]
+
+/-- Local graph bound from the two endpoint Lipschitz estimates.
+    l and r are the nonnegative horizontal distances to the endpoints. -/
+theorem c4c_graph_strip (y y0 v k u l r : ℝ)
+    (hs : l+r=2*u) (h₁ : |y-(y0+v)| ≤ k*l)
+    (h₂ : |y-(y0-v)| ≤ k*r) :
+    |y-y0| ≤ k*u := by
+  obtain ⟨h₁a,h₁b⟩ := abs_le.mp h₁
+  obtain ⟨h₂a,h₂b⟩ := abs_le.mp h₂
+  have hsum : k*l+k*r=2*(k*u) := by
+    rw [← mul_add, hs]
+    ring
+  apply abs_le.mpr
+  constructor <;> linarith
+
+/-- The local graph strip puts the two perpendicular completions
+    on opposite sides whenever k<1. -/
+theorem c4c_graph_straddle (gC gD y0 k u : ℝ)
+    (hu : 0 < u) (hk : k < 1)
+    (hC : |gC-y0| ≤ k*u) (hD : |gD-y0| ≤ k*u) :
+    gC < y0+u ∧ y0-u < gD := by
+  have h := mul_lt_mul_of_pos_right hk hu
+  obtain ⟨hCa,hCb⟩ := abs_le.mp hC
+  obtain ⟨hDa,hDb⟩ := abs_le.mp hD
+  constructor <;> linarith
+
+/-- At slope one an upper completion contact requires a horizontal chord. -/
+theorem c4c_borderline_tent (u v : ℝ)
+    (h₁ : u-v ≤ u+v) (h₂ : u+v ≤ u-v) : v=0 := by linarith
+
+/-- The two weak same-side barriers intersect only at simultaneous zero. -/
+theorem c4c_two_barriers (a b : ℝ)
+    (hp : 0 ≤ a ∧ 0 ≤ b) (hn : a ≤ 0 ∧ b ≤ 0) :
+    a=0 ∧ b=0 := by
+  exact ⟨le_antisymm hn.1 hp.1, le_antisymm hn.2 hp.2⟩
+
+end SquarePeg
