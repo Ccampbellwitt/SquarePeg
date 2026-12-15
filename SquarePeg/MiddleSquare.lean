@@ -33,4 +33,33 @@ theorem count_mod_two :
       (count a b c d % 2 = 1 ↔ cyclic a b c d) := by
   decide
 
+/-- The two triangle tests in a diagonal chart. The positions a,b,q,c
+refer to consecutive counterclockwise geometric vertices, with a and q
+the two possible right vertices. -/
+def linked (a b q c : Fin 4) : Nat :=
+  if (a < b ∧ b < c) ∧ (b < q ∧ q < c) then 1 else 0
+
+/-- Indicator for the forward cyclic order, regardless of the first mark. -/
+def forward (a b q c : Fin 4) : Nat :=
+  if (b = a + 1 ∧ q = a + 2 ∧ c = a + 3) then 1 else 0
+
+private def countCheck (a b q c : Fin 4) : Prop :=
+  a ≠ b → a ≠ q → a ≠ c → b ≠ q → b ≠ c → q ≠ c →
+    linked a b q c + linked b q c a + linked q c a b + linked c a b q =
+      forward a b q c
+
+private instance (a b q c : Fin 4) : Decidable (countCheck a b q c) := by
+  unfold countCheck
+  infer_instance
+
+/-- Exactly one rotation passes both tests in the forward cyclic order.
+No other cyclic order contributes. -/
+theorem linked_count :
+    ∀ a b q c : Fin 4,
+      a ≠ b → a ≠ q → a ≠ c → b ≠ q → b ≠ c → q ≠ c →
+      linked a b q c + linked b q c a + linked q c a b + linked c a b q =
+        forward a b q c := by
+  change ∀ a b q c : Fin 4, countCheck a b q c
+  decide
+
 end SquarePeg.MiddleSquare

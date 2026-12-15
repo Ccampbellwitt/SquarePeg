@@ -5281,6 +5281,104 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_separating_band
+    title: "One connected region between barriers"
+    statement: "In a connected locally connected contractible metric space, connected endpoint barriers cutting every connection between two edges, with compact connected joins, yield one open connected region with a continuous test agreeing there and taking opposite constants on the edges. Strict transverse brackets force intersection of compact connected plane images."
+    status: lean
+    lean:
+      - {file: SquarePeg/BandLift.lean, symbol: contraction_lift}
+      - {file: SquarePeg/BandLift.lean, symbol: band_lift}
+      - {file: SquarePeg/BandChoice.lean, symbol: band_choice}
+      - {file: SquarePeg/BandEdges.lean, symbol: band_side}
+      - {file: SquarePeg/BandEdges.lean, symbol: Cuts}
+      - {file: SquarePeg/BandEdges.lean, symbol: separating_band}
+      - {file: SquarePeg/PlaneCrossing.lean, symbol: plane_crossing}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_level_passage
+    title: "A connected passage on one scale and actual frontier contact"
+    statement: "Under scale brackets and opposite edge values, a connected subset of one exact level attains all open test values and its closure recovers both true endpoints. Over a compact connected family of interpolations from a prescribed exterior side into the region, a compact connected set of frontier hits covers the family."
+    status: lean
+    lean:
+      - {file: SquarePeg/LevelPassage.lean, symbol: level_passage}
+      - {file: SquarePeg/LevelPassage.lean, symbol: cornerValue}
+      - {file: SquarePeg/LevelPassage.lean, symbol: corner_value_tests}
+      - {file: SquarePeg/BoundaryContact.lean, symbol: boundary_contact}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_matched_interval
+    title: "A matched interval with positive gain"
+    statement: "In a noncrossing matching with no change at outside letters and cancelling changes on inside pairs, positive total change forces a matched interval of positive change with exactly one endpoint inside."
+    status: lean
+    lean:
+      - {file: SquarePeg/MatchedInterval.lean, symbol: MatchedForest.positive_interval}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_linked_order_check
+    title: "Linked order count and alternation"
+    statement: "The two short orders select one rotation exactly in forward cyclic order. In a two-letter word with both counts even, an odd number of ordered unlike pairs in one direction forces a four-letter alternating subsequence."
+    status: lean
+    lean:
+      - {file: SquarePeg/MiddleSquare.lean, symbol: linked}
+      - {file: SquarePeg/MiddleSquare.lean, symbol: forward}
+      - {file: SquarePeg/MiddleSquare.lean, symbol: linked_count}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: beforeOpposite}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: beforeOpposite_sum}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: alternating_word}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-linked-diagonal-classes.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_linked_diagonal_classes
+    title: "Alternating contacts in two nested classes"
+    statement: "Under square exclusion the ordered degree of two diagonal equations gives alternating quartets in two nested classes of fixed orders and winding vectors converging to one position. Another selection retains opposite actual signs on one pair and a common class on the other pair at each stage. The degree argument is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-linked-diagonal-classes.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_connected_diagonal_region
+    title: "One diagonal region across gaps and physical scales"
+    statement: "On the hypothetical square-free Jordan curve, one connected region of fixed first completion sign carries degree of absolute value one for direction and gap. At sufficiently small physical legs or residual radii there is a component of absolute degree one after restriction. The degree proof is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_diagonal_quartet
+    title: "Ordered genuine triangles at one acute gap"
+    statement: "At each fixed localization stage under square exclusion, a connected family over compact positive gap intervals in range has four genuine triangles ordered in both acute parameters. The two complementary triangles share order, winding vector and middle bin. The other two have opposite missing signs. The crossing word and degree proof is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_duplicated_support_cuts
+    title: "Support restriction for duplicated collapse labels"
+    statement: "Under the third return alternative with no genuine return to distinct limiting positions and the enriched refining lists, supporting contacts on the chosen side are locally finite at every fixed positive radius inside the interval of limiting positions. This is a paper restriction."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-connected-diagonal-region.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

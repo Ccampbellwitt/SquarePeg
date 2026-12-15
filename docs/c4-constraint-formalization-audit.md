@@ -112,6 +112,39 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 15 · One diagonal region and ordered contacts
+
+[BandLift](../SquarePeg/BandLift.lean) lifts a circle map using a
+contraction and isolates one open component without assuming a compact
+ambient space. [BandChoice](../SquarePeg/BandChoice.lean) selects a
+component by a finite cover of the middle level on a compact connected
+joining set. [BandEdges](../SquarePeg/BandEdges.lean) proves that
+connected barriers meeting all connections between the two edges
+yield a connected open region with a continuous test taking opposite
+constants on the edges. [PlaneCrossing](../SquarePeg/PlaneCrossing.lean)
+proves the strict-bracket intersection used to check the barriers.
+
+[LevelPassage](../SquarePeg/LevelPassage.lean) verifies the normalized
+corner test and a connected passage on one scale level, with both
+endpoint values recovered in its closure. [BoundaryContact](../SquarePeg/BoundaryContact.lean)
+forces an actual frontier contact on a prescribed side throughout a
+compact connected family of interpolations. [MatchedInterval](../SquarePeg/MatchedInterval.lean)
+extracts a mixed pair of positive gain from a noncrossing matching
+with cancellation on inside pairs and zero change outside.
+
+[MiddleSquare.linked_count](../SquarePeg/MiddleSquare.lean) checks
+the rotation count for the two short orders. [AlternatingWord](../SquarePeg/AlternatingWord.lean)
+extracts four alternating letters when both multiplicities are even
+and the ordered pair count is odd. The [pair degree](../research/2026-12-15-c4-linked-diagonal-classes.md)
+supplying this parity, both nested classes and the separate actual
+sign selection remain paper arguments.
+
+The [application to one Jordan curve](../research/2026-12-15-c4-connected-diagonal-region.md)
+uses the earlier sign count, planar noncrossing, localized Brouwer
+degrees, reduction of labelled words, their edge assignments and
+disk support limits on paper. No formalized result identifies both
+acute parameters or excludes collapse. C4 and ROOT are open.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |

@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -285,6 +285,60 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · One diagonal region across scales (December 15)
+
+**Paper under square exclusion.** [One connected region](../research/2026-12-15-c4-connected-diagonal-region.md)
+starts with the [actual sign count, §9](../research/2026-12-15-c4-actual-sign-parity.md).
+Use increasing acute endpoints u,u+g and signed distances G,H of the
+two predicted right vertices. Near the same limiting position one
+component U of G≠0 carries degree ±1 for normalized direction and
+gap all the way down to zero. Imposing a sufficiently small physical
+leg or residual radius retains total degree ±1 and at least one
+component of absolute degree one. At each such leg a connected
+passage in U approaches both genuine G=0 signs and hits H=0.
+
+On each small gap row the total H degree in U has absolute value one.
+The full degree ignoring U vanishes separately by order, winding
+vector and middle bin. This gives paired inside and outside counts
+through nested bins. A separate ordered crossing argument in §7
+retains a common class at each fixed stage. It gives a connected
+family of four genuine triangles ordered in **both** acute parameters
+at equal gap over each compact interval in range. The H contacts
+share the class and the G contacts have opposite missing signs.
+Cancellation can change when bins split, so no nested choice of
+these ordered quartets has been proved. Section 8 restricts duplicated
+collapse labels to locally finite contacts at each fixed supporting
+radius on the selected side, with the specified refining lists and
+in the absence of a genuine family returning to distinct positions.
+
+**Further paper result.** [Linked diagonal classes](../research/2026-12-15-c4-linked-diagonal-classes.md)
+counts G before H on a row. A simultaneous contact of orders ABC and
+BQC on a smooth approximation contributes once per forward cyclic
+square orbit. Odd pair degree gives nested bins for **both** classes
+with fixed vectors and the same limiting position. Ordered contacts
+alternate G,H,G,H or H,G,H,G at a common gap in a connected family.
+In a second choice the G pair has opposite actual missing signs and
+the H pair shares a class at each stage. The first choice does not
+force the sign difference. The second has no fixed H vector across
+refinements. [Linked order](../SquarePeg/MiddleSquare.lean) and
+[alternation](../SquarePeg/AlternatingWord.lean) are verified in Lean.
+
+**Lean.** [Plane crossing](../SquarePeg/PlaneCrossing.lean),
+[component selection](../SquarePeg/BandEdges.lean),
+[exact levels](../SquarePeg/LevelPassage.lean),
+[boundary interpolation](../SquarePeg/BoundaryContact.lean) and
+[finite matching](../SquarePeg/MatchedInterval.lean) verify the
+topological and combinatorial steps listed in the [audit](c4-constraint-formalization-audit.md).
+The Jordan counts, scale degrees and crossing words remain on paper.
+
+**Remaining C4 step.** Force a common second acute endpoint or retain
+genuine triples through the sign change at a protected scale. The
+ordered equal-gap quartet and the fixed-leg passage are different
+selections. A plateau of the auxiliary function can lie off the
+genuine boundary, and the passage can traverse diagonals with neither
+completion genuine. Hollow concentration and uncontrolled radial
+returns are still possible. C4 and ROOT remain open.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 

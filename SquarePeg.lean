@@ -200,6 +200,14 @@ import SquarePeg.DiagonalInterpolation
 import SquarePeg.MiddleSquare
 import SquarePeg.ComponentHits
 import SquarePeg.OpenCrossing
+import SquarePeg.BandLift
+import SquarePeg.BandChoice
+import SquarePeg.BandEdges
+import SquarePeg.PlaneCrossing
+import SquarePeg.LevelPassage
+import SquarePeg.BoundaryContact
+import SquarePeg.MatchedInterval
+import SquarePeg.AlternatingWord
 import SquarePeg.CommonSeparator
 import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation
