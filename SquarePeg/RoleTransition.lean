@@ -80,24 +80,21 @@ private theorem high_lower {t c : ℝ} (hc : Axis c) (ht : t ∈ High f δ)
   · exact hm (.inl ⟨hi,x,hx,show c < f x t by linarith⟩)
   · exact hm (.inr ⟨ho,y,hy,show 5-c < f t y by linarith⟩)
 
-/-- The good chords need only land on one side or the other of the four
-levels. Under failure of the strict tests a single outgoing row cannot
-contain samples on both sides. -/
+/-- Whole extreme chords imply density of anchors with matching incoming
+and outgoing extremes. Mixed rows and columns are allowed. -/
 private theorem dense_anchors (h : Regular f δ)
     (hd : ∀ a b : ℝ, a < b → ∃ x y, a < x ∧ Gap δ x y ∧ y < b ∧
       (f x y < 1 ∨ 4 < f x y))
-    (hn : ∀ t, ∃ c, Axis c ∧ ¬ Cross f δ t c)
     (a b : ℝ) (hab : a < b) : ∃ t ∈ Ioo a b, t ∈ Low f δ ∨ t ∈ High f δ := by
-  have sep (u : ℝ) (hl : u ∈ OutBand f δ (Iio 1)) (hr : u ∈ OutBand f δ (Ioi 4)) :
-      False := by
-    obtain ⟨c,hc,hm⟩ := hn u
-    obtain ⟨v,hv,lv⟩ := hl
-    obtain ⟨w,hw,rw⟩ := hr
-    obtain ⟨_,_⟩ := axis_bounds hc
-    change f u v < 1 at lv
-    change 4 < f u w at rw
-    exact hm (.inr ⟨⟨v,hv,show f u v < 5-c by linarith⟩,
-      w,hw,show 5-c < f u w by linarith⟩)
+  have mix (u : ℝ) (hu : u ∈ Ioo a b) (hl : u ∈ OutBand f δ (Iio 1))
+      (hr : u ∈ OutBand f δ (Ioi 4)) :
+      ∃ t ∈ Ioo a b, t ∈ Low f δ ∨ t ∈ High f δ := by
+    obtain ⟨r,s,hrs,hs⟩ := (isOpen_Ioo.inter
+      ((bands_open h isOpen_Iio).2.inter (bands_open h isOpen_Ioi).2)).exists_Ioo_subset
+        ⟨u,hu,hl,hr⟩
+    obtain ⟨x,y,hx,hg,hy,he⟩ := hd r s hrs
+    have h' := hs (show y ∈ Ioo r s from ⟨hx.trans hg.1,hy⟩)
+    exact ⟨y,h'.1,he.imp (fun e => ⟨⟨x,hg,e⟩,h'.2.1⟩) (fun e => ⟨⟨x,hg,e⟩,h'.2.2⟩)⟩
   obtain ⟨x,y,hx,hg,hy,he⟩ := hd a b hab
   have hx' : x ∈ Ioo a b := ⟨hx,hg.1.trans hy⟩
   rcases he with he | he
@@ -107,14 +104,18 @@ private theorem dense_anchors (h : Regular f δ)
     obtain ⟨u,v,hu,hv,hs',e⟩ := hd r s hrs
     have h1 := hs (show u ∈ Ioo r s from ⟨hu,hv.1.trans hs'⟩)
     have h2 := hs (show v ∈ Ioo r s from ⟨hu.trans hv.1,hs'⟩)
-    exact ⟨v,h2.1,.inl ⟨⟨u,hv,e.resolve_right (fun q => sep _ h1.2 ⟨v,hv,q⟩)⟩,h2.2⟩⟩
+    rcases e with e | e
+    · exact ⟨v,h2.1,.inl ⟨⟨u,hv,e⟩,h2.2⟩⟩
+    · exact mix u h1.1 h1.2 ⟨v,hv,e⟩
   · obtain ⟨r,s,hrs,hs⟩ :=
       (isOpen_Ioo.inter (bands_open h (isOpen_Ioi (a := 4))).2).exists_Ioo_subset
         ⟨x,hx',y,hg,he⟩
     obtain ⟨u,v,hu,hv,hs',e⟩ := hd r s hrs
     have h1 := hs (show u ∈ Ioo r s from ⟨hu,hv.1.trans hs'⟩)
     have h2 := hs (show v ∈ Ioo r s from ⟨hu.trans hv.1,hs'⟩)
-    exact ⟨v,h2.1,.inr ⟨⟨u,hv,e.resolve_left (fun q => sep _ ⟨v,hv,q⟩ h1.2)⟩,h2.2⟩⟩
+    rcases e with e | e
+    · exact mix u h1.1 ⟨v,hv,e⟩ h1.2
+    · exact ⟨v,h2.1,.inr ⟨⟨u,hv,e⟩,h2.2⟩⟩
 
 private theorem split_boundary {L H : Set ℝ} (hl : IsOpen L) (hh : IsOpen H)
     (sep : ∀ t ∈ L, t ∉ H)
@@ -211,7 +212,7 @@ theorem four_roles_or_pinned (hδ : 0 < δ) (h : Regular f δ)
   have lo := bands_open h (isOpen_Iio (a := 1))
   have hi := bands_open h (isOpen_Ioi (a := 4))
   obtain ⟨p,hL,hH⟩ := split_boundary (lo.1.inter lo.2) (hi.1.inter hi.2)
-    sep (dense_anchors h hd all) ha hb hab
+    sep (dense_anchors h hd) ha hb hab
   obtain ⟨c,hc,hc'⟩ := extract (F := Upper f δ) hL (by
     intro t ht
     obtain ⟨c,hc,hm⟩ := all t
@@ -246,5 +247,85 @@ theorem four_roles_or_pinned (hδ : 0 < δ) (h : Regular f δ)
   exact ⟨p,c,hc,closure_mono lu hc',closure_mono hl hd',
     fun x hg => le_antisymm (col x hg).2 (col x hg).1,
     fun y hg => le_antisymm (row y hg).2 (row y hg).1⟩
+
+/-- The two acute roles use opposite orientations here. -/
+def Complementary (f : ℝ → ℝ → ℝ) (δ t : ℝ) : Prop :=
+  (t ∈ InBand f δ (Iio 1) ∧ t ∈ InBand f δ (Ioi 1) ∧
+    t ∈ OutBand f δ (Iio 2) ∧ t ∈ OutBand f δ (Ioi 2)) ∨
+  (t ∈ InBand f δ (Iio 3) ∧ t ∈ InBand f δ (Ioi 3) ∧
+    t ∈ OutBand f δ (Iio 4) ∧ t ∈ OutBand f δ (Ioi 4))
+
+/-- A mixed chord rules out the wrong order of the two limiting bounds.
+Unlike the four-role alternative, both acute signs on a single slice
+are compatible with the failure hypothesis. -/
+theorem complementary_or_split (hδ : 0 < δ) (h : Regular f δ)
+    (hs : ∀ x y, Gap δ x y → f x y + 1 ≤ f (x+1) (y+1))
+    (hd : ∀ a b : ℝ, a < b → ∃ x y, a < x ∧ Gap δ x y ∧ y < b ∧
+      (f x y < 1 ∨ 4 < f x y)) :
+    (∃ t, Complementary f δ t) ∨
+    ∃ p, p ∈ closure (Iio p ∩ (InBand f δ (Ioi 1))ᶜ) ∧
+      p ∈ closure (Ioi p ∩ (OutBand f δ (Iio 4))ᶜ) ∧
+      (∀ x, Gap δ x p → f x p ≤ 1) ∧ ∀ y, Gap δ p y → 4 ≤ f p y := by
+  by_cases pair : ∃ t, Complementary f δ t
+  · exact .inl pair
+  right
+  push_neg at pair
+  have low (t) (ht : t ∈ Low f δ) :
+      t ∈ (InBand f δ (Ioi 1))ᶜ ∨ t ∈ (OutBand f δ (Ioi 2))ᶜ := by
+    by_cases he : t ∈ InBand f δ (Ioi 1)
+    · obtain ⟨y,g,hy⟩ := ht.2
+      exact .inr (fun ho => pair t (.inl ⟨ht.1,he,⟨y,g,lt_trans hy (show (1 : ℝ) < 2 by norm_num)⟩,ho⟩))
+    exact .inl he
+  have high (t) (ht : t ∈ High f δ) :
+      t ∈ (OutBand f δ (Iio 4))ᶜ ∨ t ∈ (InBand f δ (Iio 3))ᶜ := by
+    by_cases he : t ∈ OutBand f δ (Iio 4)
+    · obtain ⟨x,g,hx⟩ := ht.1
+      exact .inr (fun hi => pair t (.inr ⟨hi,⟨x,g,lt_trans (show (3 : ℝ) < 4 by norm_num) hx⟩,he,ht.2⟩))
+    exact .inl he
+  have sep (t : ℝ) (hl : t ∈ Low f δ) (hr : t ∈ High f δ) : False := by
+    obtain ⟨⟨x,hx,he⟩,y,hy,he'⟩ := hr
+    rcases low t hl with h1 | h2
+    · exact h1 ⟨x,hx,lt_trans (show (1 : ℝ) < 4 by norm_num) he⟩
+    · exact h2 ⟨y,hy,lt_trans (show (2 : ℝ) < 4 by norm_num) he'⟩
+  obtain ⟨a,b,hab,ha,hb⟩ := extreme_samples hδ hs
+  have lo := bands_open h (isOpen_Iio (a := 1))
+  have hi := bands_open h (isOpen_Ioi (a := 4))
+  obtain ⟨p,hL,hH⟩ := split_boundary (lo.1.inter lo.2) (hi.1.inter hi.2)
+    sep (dense_anchors h hd) ha hb hab
+  have left : p ∈ closure (Iio p ∩ (InBand f δ (Ioi 1))ᶜ) ∨
+      p ∈ closure (Iio p ∩ (OutBand f δ (Ioi 2))ᶜ) := by
+    rw [← mem_union, ← closure_union]
+    exact closure_mono (fun t ht =>
+      (low t ht.2).imp (fun m => ⟨ht.1,m⟩) (fun m => ⟨ht.1,m⟩)) hL
+  have right : p ∈ closure (Ioi p ∩ (OutBand f δ (Iio 4))ᶜ) ∨
+      p ∈ closure (Ioi p ∩ (InBand f δ (Iio 3))ᶜ) := by
+    rw [← mem_union, ← closure_union]
+    exact closure_mono (fun t ht =>
+      (high t ht.2).imp (fun m => ⟨ht.1,m⟩) (fun m => ⟨ht.1,m⟩)) hH
+  have closedBound {S B : Set ℝ} (ho : IsOpen B) (hm : p ∈ closure (S ∩ Bᶜ)) :
+      p ∉ B := closure_minimal inter_subset_right ho.isClosed_compl hm
+  have L (hl : p ∈ closure (Iio p ∩ (InBand f δ (Ioi 1))ᶜ)) (x)
+      (hg : Gap δ x p) : f x p ≤ 1 :=
+    le_of_not_gt fun hv => closedBound (bands_open h isOpen_Ioi).1 hl ⟨x,hg,hv⟩
+  have R (hr : p ∈ closure (Ioi p ∩ (OutBand f δ (Iio 4))ᶜ)) (y)
+      (hg : Gap δ p y) : 4 ≤ f p y :=
+    le_of_not_gt fun hv => closedBound (bands_open h isOpen_Iio).2 hr ⟨y,hg,hv⟩
+  rcases left with hl | hl <;> rcases right with hr | hr
+  · exact ⟨p,hl,hr,L hl,R hr⟩
+  · have hg : Gap δ (p-δ/2) p := ⟨by linarith,by linarith⟩
+    exact (closedBound (bands_open h isOpen_Iio).1 hr
+      ⟨_,hg,lt_of_le_of_lt (L hl _ hg) (by norm_num)⟩).elim
+  · have hg : Gap δ p (p+δ/2) := ⟨by linarith,by linarith⟩
+    exact (closedBound (bands_open h isOpen_Ioi).2 hl
+      ⟨_,hg,lt_of_lt_of_le (by norm_num) (R hr _ hg)⟩).elim
+  · obtain ⟨x,hx,hxp,hx'⟩ := mem_closure_iff.mp hl _ isOpen_Ioi
+      (show p-δ/2 < p by linarith)
+    obtain ⟨y,hy,hpy,hy'⟩ := mem_closure_iff.mp hr _ isOpen_Iio
+      (show p < p+δ/2 by linarith)
+    change p-δ/2 < x at hx
+    change y < p+δ/2 at hy
+    have hg : Gap δ x y := ⟨lt_trans hxp hpy,by linarith⟩
+    have le : f x y ≤ 2 := le_of_not_gt (fun he => hx' ⟨y,hg,he⟩)
+    exact (hy' ⟨x,hg,lt_of_le_of_lt le (by norm_num)⟩).elim
 
 end SquarePeg.RoleTransition

@@ -5,7 +5,9 @@ December 15, 2026. **Paper theorem under square exclusion.** The
 intervals for the two triples of roles. Here all four tests are strict
 on one interval. On that same interval we can also move the second
 endpoint of each acute diagonal through a strict crossing. The two
-second endpoints remain separate. C4 and ROOT are open.
+second endpoints remain separate. [Section 8](2026-12-15-c4-complementary-acute.md)
+forces opposite multipliers at a possibly different shared anchor.
+C4 and ROOT are open.
 
 ## 1. Precise conclusion
 

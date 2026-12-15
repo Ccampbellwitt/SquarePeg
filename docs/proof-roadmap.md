@@ -220,9 +220,19 @@ on a fixed compact subarc excludes all four pairs on paper.
 [RootProjection](../SquarePeg/RootProjection.lean) proves connected
 projection for the successive scalar equations.
 
+**Complementary acute orientations, paper result.** The
+[second argument](../research/2026-12-15-c4-complementary-acute.md)
+obtains opposite signs at one acute vertex with the two different
+square completions tested. Both legs can be made arbitrarily small
+simultaneously. This may use a different interval from the four-role
+family. The new transition allows both signs on a single slice.
+[CornerExchange](../SquarePeg/CornerExchange.lean) checks the
+identities when the other acute vertex becomes the anchor.
+
 **Remaining C4 step.** Swapping intersection degree gives strict tests
-on actual diagonal endpoints W for each acute sign. Even with the same
-first endpoint P throughout, the two W intervals can stay disjoint.
+on actual diagonal endpoints W for each acute sign. The two tests
+can now use complementary coordinates, so a common W would give
+a square. Their W intervals can still be disjoint.
 [ReverseCrossing](../SquarePeg/ReverseCrossing.lean) gives a reverse test
 or a common root. In the exceptional case an entire arc maps into Γ
 by a similarity of ratio 1/√2 and has a monotone linear projection.

@@ -5140,6 +5140,41 @@ results:
     source: research/2026-12-15-c4-four-roles.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_complementary_transition
+    title: "Transition for opposite acute orientations"
+    statement: "For a separately continuous phase with a positive shift of at least one and whole extreme chords in every interval, either two complementary acute levels are crossed strictly at one anchor, or one incoming slice is at most one and its outgoing slice at least four, with approximating bounds on the respective sides."
+    status: lean
+    lean:
+      - {file: SquarePeg/RoleTransition.lean, symbol: complementary_or_split}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-complementary-acute.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_corner_exchange
+    title: "Exchange of acute vertices and inverse completion"
+    statement: "Exchanging the acute vertices reverses the multiplier sign and preserves the missing point. The inverse similarity recovers the right vertex. On a connected set of other endpoints avoiding inverse contact the missing sign is constant."
+    status: lean
+    lean:
+      - {file: SquarePeg/CornerExchange.lean, symbol: exchange_difference}
+      - {file: SquarePeg/CornerExchange.lean, symbol: exchange}
+      - {file: SquarePeg/CornerExchange.lean, symbol: inverse_iff}
+      - {file: SquarePeg/CornerExchange.lean, symbol: inverse_sign}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-complementary-acute.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_complementary_acute
+    title: "Small opposite signs on complementary acute orientations"
+    statement: "On paper under square exclusion, a compact connected family of genuine triangle pairs covers a nontrivial arc of shared acute vertices. The two signs are opposite, the two right vertices are tested by complementary diagonal coordinates, and both legs lie below any requested upper bound with a positive family minimum. The second acute vertices can differ."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-complementary-acute.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

@@ -194,6 +194,7 @@ import SquarePeg.RoleTransition
 import SquarePeg.GermTranslation
 import SquarePeg.RootProjection
 import SquarePeg.ReverseCrossing
+import SquarePeg.CornerExchange
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace

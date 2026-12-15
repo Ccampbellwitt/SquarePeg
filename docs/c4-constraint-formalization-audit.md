@@ -69,6 +69,15 @@ compact connected metric bases. [ReverseCrossing](../SquarePeg/ReverseCrossing.l
 proves the reverse crossing or common root alternative and obtains
 approximating nonpositive slices when strict reversal fails.
 
+The [complementary acute argument](../research/2026-12-15-c4-complementary-acute.md)
+uses `complementary_or_split` from RoleTransition. This transition
+permits both acute signs on one slice and bounds the column and row
+from only one side each. [CornerExchange](../SquarePeg/CornerExchange.lean)
+proves the two inverse formulas, orientation reversal, preservation of
+the missing point and sign persistence in a connected inverse test.
+The passage from strict tests to arbitrarily small opposite orientations
+on the same curve uses intersection degree and planar topology on paper.
+
 The [preserved PR #225 arguments](../research/2026-12-15-c4-shared-vertices.md)
 and [four-role proof](../research/2026-12-15-c4-four-roles.md) still use
 Jordan separation, odd degree, the disk construction, the capped strip
