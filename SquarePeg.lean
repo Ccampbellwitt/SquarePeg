@@ -183,4 +183,5 @@ import SquarePeg.ExchangeLevel
 import SquarePeg.ExchangeChord
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
+import SquarePeg.MarkedKite
 import SquarePeg.ConstraintSpace
