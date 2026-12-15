@@ -4,7 +4,7 @@
 of the marked diagonal contact route in PR #224, the exact exchange
 theorem in PR #223, and the minimal essential triple route. The new Lean
 source supplies proofs for an end-sweep certificate, gap algebra and midpoint
-face bookkeeping (exact-head CI pending at submission); the specific Jordan geometry and degree extraction
+face bookkeeping; the specific Jordan geometry and degree extraction
 remain paper-level. Do not equate a certified scalar implication with
 the existence of its geometric input.
 
@@ -200,7 +200,7 @@ There is no general upper bound m≤e. A shorter triple existing at one
 point (even at the critical carrier) does not imply an essential
 shorter continuum, and a globally minimal parent need not be inward.
 
-**Active next obligation:** construct a connected exact smaller
+**Earlier objective, continued in [K105–K110](2026-12-15-c4-paired-angular-transfer.md).** construct a connected exact smaller
 triangle sweep, or transfer the true relative angular obstruction
 across the collinear locus with controlled boundary contributions.
 Equivalently, on a minimal essential family try to rule out the

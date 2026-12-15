@@ -8,7 +8,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Paired angular transfer K105–K110](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -76,7 +76,11 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── K100–K101 Midpoint recut transfers only a spanning family [paper / Lean source]
     │   │   ├── K102–K103 Reverse lift and restricted inball-axis test [paper-level]
     │   │   ├── Isolated collinear point implies essential descent [FAILED inference]
-    │   │   └── K104 ACTIVE: transfer relative angular degree or exact essential descent [OPEN]
+    │   │   ├── K104 Minimum scale lower bound [paper]
+    │   │   ├── K105–K107 Relative phase transfer and paired crossing [Lean / paper application]
+    │   │   ├── K108–K109 Noncollinear angular sector and inward lens [paper]
+    │   │   ├── K110 Connectedness gives M≤e [REFUTED by convex pentagon]
+    │   │   └── ACTIVE: force a shorter essential triangle from actual contacts [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -99,6 +103,34 @@ ROOT  Arbitrary planar Jordan curve
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
 
+## C4-G · Paired angular transfer (December 15)
+
+[The argument and counterexample](../research/2026-12-15-c4-paired-angular-transfer.md) extend
+the [ledger](c4-marked-kite-constraints.md) through K110.
+[AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) proves relative
+phase transfer on a separating level, localization with boundary values,
+and the alternative between a spanning component of a compact test set
+and a connected crossing that avoids simultaneous membership.
+
+**Paper application.** In a triangle family spanning the AB gap, mark X
+on the actual B-to-C arc. Test AX and BX with the same function w on
+ordered chords. The forward offsets differ by the AB gap even at a
+hypotenuse collapse. For M/√2 ≤ d < M, either the indicated triangles
+of leg at most d already span, or w(AX)−w(BX)=1/2 includes a connected
+crossing with no midpoint contacts. A narrower angular sector retains
+a relative turn and is uniformly separated from the line BC. This
+part needs no inward marking. Odd inward parity additionally locates
+a sector on the positive diagonal. A separate exact AX carrier result
+requires the stated leg-collapse restriction.
+
+**Remaining step.** The angular sector ends at distinct configurations.
+A smaller triangle needs an obstruction normalized at its own collapse
+faces. Show that at least one shorter-leg obstruction survives, or rule
+out the alternative with genuine geometry on the same curve. The
+pentagon in K110 refutes a general upper bound M≤e from connectedness
+alone. It has squares, so the square-free case remains unresolved.
+C4 and ROOT remain open.
+
 ## C4-G · Marked kite constraints and essential descent (December 15)
 
 The new [constraint ledger K97–K104](c4-marked-kite-constraints.md)
@@ -120,8 +152,8 @@ smaller triangle continuum. All three chords from X are subcritical
 when L<√2 e, ruling out that entire midpoint-supported escape.
 An isolated midpoint contact does not transfer essentiality.
 [MarkedKite.lean](../SquarePeg/MarkedKite.lean) supplies the projected
-connected-sweep, protected gap and recut bookkeeping proofs; exact-head
-Lean CI is required before treating the new declarations as verified.
+connected-sweep, protected gap and recut bookkeeping proofs. The build, axiom audit and replay passed on the original
+PR 225 revision 92a7a13.
 
 The reverse marked lift uses the localized odd degree of the actual
 inward class; if the parent has more than two collapsed types, the lift
@@ -131,7 +163,7 @@ the restricted case e=2r and D<2e. A unique axis would force a square
 or a diameter violation. None of these extra geometric hypotheses is
 established for all Jordan curves.
 
-**Next obligation:** transfer the relative angular obstruction across
+**Earlier obligation (updated by K105–K110 above).** Transfer the relative angular obstruction across
 the collinear locus including its integer boundary terms, or produce
 a genuinely smaller connected exact triangle sweep. The strict scale
 gaps are lower bounds; no upper bound m≤e or global minimum inward-label

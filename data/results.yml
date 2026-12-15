@@ -5056,8 +5056,8 @@ results:
 
   - id: c4_marked_kite_constraints
     title: "Connected sweep and strict marked-kite scale gap"
-    statement: "Lean source supplies connected projected carrier crossing, subcritical exclusion, squared deficit, clearance gap, midpoint face injectivity and protected sweep excess. Exact-head build pending at submission. Jordan-specific extraction remains separate."
-    status: conditional
+    statement: "Connected projected carrier crossing, subcritical exclusion, squared deficit, clearance gap, midpoint face injectivity and protected sweep excess. Jordan geometry is recorded separately."
+    status: lean
     lean:
       - {file: SquarePeg/MarkedKite.lean, symbol: projected_sweep_attains}
       - {file: SquarePeg/MarkedKite.lean, symbol: subcritical_no_sweep}
@@ -5085,10 +5085,48 @@ results:
 
   - id: c4_marked_kite_remaining
     title: "Relative angular degree transfer at collinearity"
-    statement: "Produce a connected smaller exact triangle sweep or transfer the true relative obstruction with its boundary corrections and force same-curve contact compatibility. Upper bound m≤e and unrestricted essential descent remain open."
+    statement: "The paired level carries a relative marked-arc turn. Forcing essentiality on an actual smaller triangle family or ruling out the remaining branch on a square-free curve is open."
     status: open
     lean: []
     python: []
     tests: []
     source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_angular_transfer
+    title: "Relative phase on separating levels and paired projections"
+    statement: "A relative obstruction transfers to a separating level. For a compact test set containing both ends, either a component spans or paired projections with the given end data admit a connected crossing avoiding simultaneous membership."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularTransfer.lean, symbol: transfer_on_overlap}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: localize_support}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: supported_rays}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: spanning_or_switch}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: transfer_on_level}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: on_level}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: level_crossing}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: paired_crossing}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_angular_geometry
+    title: "A marked angular sector away from collinearity"
+    statement: "On a fixed handed spanning family, either a smaller directed leg family spans or one connected sector avoids collinearity with a relative angular turn. The inward lens refinement uses the marked parity hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_pentagon_scale_obstruction
+    title: "The exchange length need not bound the minimum spanning leg from above"
+    statement: "A convex pentagon has e=2 and optimal spanning leg 2√10/3. This paper counterexample rules out the comparison under connectedness alone. It contains a square."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
     slide: ZeroSizeCollapseScene

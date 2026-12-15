@@ -1,6 +1,22 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Paired angular transfer (K105–K110)
+
+[AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) and the
+[paper application](../research/2026-12-15-c4-paired-angular-transfer.md) separate the following steps.
+
+| Lean statements | Inputs and remaining work |
+|---|---|
+| transfer_on_overlap, transfer_on_level, on_level | A relative obstruction on one slice, fixed rows, continuity and separation of two slices. |
+| localize_support, supported_rays | Fixed lift values on the support boundary and the angular formula. The inward parity calculation is on paper. |
+| spanning_or_switch, level_crossing, paired_crossing | Closed test set containing both ends, continuous paired projections with the specified values on two slices. |
+| Jordan interpretation | The compact triangle family, shorter completion formulas, choice of sector, and the pentagon example are paper arguments. The sector's relative turn still needs to yield a shorter essential family. |
+
+The paired cutting function and the exact exchange carrier give
+different conclusions. No argument identifies their witnesses.
+C4 and ROOT remain open.
+
 ## December 15 · Marked kite continuation (K97–K104)
 
 See [constraint ledger](c4-marked-kite-constraints.md) and
@@ -8,8 +24,8 @@ See [constraint ledger](c4-marked-kite-constraints.md) and
 [MarkedKite.lean](../SquarePeg/MarkedKite.lean) adds projected exact
 exchange crossing for a connected set, subcritical exclusion, kite
 deficit and protected gap, midpoint face injectivity, and scale excess
-at a short-side carrier crossing. The exact-head build is pending at
-submission. The geometric input (marked fiber degree, no partial
+at a short-side carrier crossing. The original PR 225 revision 92a7a13 passed the Lean build,
+axiom audit and replay. The geometric input (marked fiber degree, no partial
 collision and uniform clearance, compactified chord projections,
 midpoint recuts and inball incidence) is paper-level. Transfer from
 an isolated midpoint, compatibility of distinct fiber witnesses and

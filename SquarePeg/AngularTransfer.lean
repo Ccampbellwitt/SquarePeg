@@ -272,6 +272,7 @@ theorem level_crossing [CompactSpace T] {w : T × unitInterval → ℝ}
       rcases gb _ p.property with h|h <;>
         simp [H,Circle.exp_sub,h,Circle.exp_two_pi]
     · intro p h
+      change f p.val.2 - 2 * Real.pi * g p.val = 0
       rcases h with h|h
       · have e : p.val.2 = 0 := h
         rw [gl _ ⟨p.property,e⟩,e,h0,mul_zero,sub_zero]
