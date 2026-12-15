@@ -107,4 +107,81 @@ theorem supported_rays {Z P U : Set X} {F : X → Circle}
   rintro ⟨l,hl,el,zl⟩
   exact h ⟨l,hl,fun p => (el p).trans (phase p).symm,fun p hp' => zl p (edge p hp')⟩
 
+/-- For a compact test set P, either one component joins the two
+prescribed end sets or a continuous real function on the ambient space
+separates the ends and takes only the values zero and one on P.
+In the chord application P includes both end circles. -/
+theorem spanning_or_switch {P L R : Set X}
+    (hp : IsClosed P) (hl : IsClosed L) (hr : IsClosed R)
+    (hlp : L ⊆ P) (hrp : R ⊆ P) :
+    (∃ a b : ↥P, b ∈ connectedComponent a ∧ a.val ∈ L ∧ b.val ∈ R) ∨
+    ∃ w : X → ℝ, Continuous w ∧ (∀ x ∈ L, w x = 0) ∧
+      (∀ x ∈ R, w x = 1) ∧ ∀ x ∈ P, w x = 0 ∨ w x = 1 := by
+  classical
+  letI : CompactSpace ↥P := isCompact_iff_compactSpace.mp hp.isCompact
+  let A : Set ↥P := {x | x.val ∈ L}
+  let B : Set ↥P := {x | x.val ∈ R}
+  have ha : IsClosed A := hl.preimage continuous_subtype_val
+  have hb : IsClosed B := hr.preimage continuous_subtype_val
+  by_cases h : ∀ a ∈ A, Disjoint (connectedComponent a) B
+  · right
+    obtain ⟨V,hv,hi,hd⟩ := (OuterArc.clopen_separation_iff ha hb).mpr h
+    let f := V.piecewise (fun _ => (0 : ℝ)) (fun _ => (1 : ℝ))
+    have hf : Continuous f := Continuous.piecewise (by simp [hv.frontier_eq])
+      continuous_const continuous_const
+    obtain ⟨w,hw⟩ := ContinuousMap.exists_restrict_eq hp (⟨f,hf⟩ : C(↥P, ℝ))
+    have eq (x : X) (hx : x ∈ P) : w x = f ⟨x,hx⟩ :=
+      DFunLike.congr_fun hw ⟨x,hx⟩
+    refine ⟨w,w.continuous,?_,?_,?_⟩
+    · intro x hx
+      have hvx : (⟨x,hlp hx⟩ : P) ∈ V := hi (show (⟨x,hlp hx⟩ : P) ∈ A from hx)
+      rw [eq x (hlp hx)]
+      simp only [f,Set.piecewise,if_pos hvx]
+    · intro x hx
+      have hvx : (⟨x,hrp hx⟩ : P) ∉ V := fun h' => Set.disjoint_left.mp hd h' hx
+      rw [eq x (hrp hx)]
+      simp only [f,Set.piecewise,if_neg hvx]
+    · intro x hx
+      rw [eq x hx]
+      by_cases hvx : (⟨x,hx⟩ : P) ∈ V <;> simp [f,Set.piecewise,hvx]
+  · left
+    by_contra hn
+    apply h
+    intro a ha'
+    exact Set.disjoint_left.mpr (fun b hba hb' => hn ⟨a,b,hba,ha',hb'⟩)
+
+/-- Transfer on a scalar level, retaining the fixed rows in the domain.
+Only inequalities on the first and last slices are required. -/
+theorem transfer_on_level {Z : Set X} {H : T × X → Circle}
+    {w : T × X → ℝ} {a b : T} {c : ℝ}
+    (hz : IsClosed Z) (hw : Continuous w) (hc : Continuous H)
+    (ha : ∀ x, w (a,x) ≤ c) (hb : ∀ x, c ≤ w (b,x))
+    (hfix : ∀ t, ∀ z ∈ Z, H (t,z) = 1)
+    (he : Essential Z (fun x => H (a,x))) :
+    Essential {p : ↥({p | w p = c} ∪ (univ ×ˢ Z)) | p.val.2 ∈ Z}
+      (fun p => H p.val) := by
+  let E := {p | w p ≤ c} ∪ (univ ×ˢ Z)
+  let D := {p | c ≤ w p} ∪ (univ ×ˢ Z)
+  have hE : IsClosed E := (isClosed_le hw continuous_const).union (isClosed_univ.prod hz)
+  have hD : IsClosed D := (isClosed_le continuous_const hw).union (isClosed_univ.prod hz)
+  have eq : {p | w p = c} ∪ (univ ×ˢ Z) = E ∩ D := by
+    ext p
+    change w p = c ∨ p ∈ univ ×ˢ Z ↔
+      (w p ≤ c ∨ p ∈ univ ×ˢ Z) ∧ (c ≤ w p ∨ p ∈ univ ×ˢ Z)
+    constructor
+    · rintro (h|h)
+      · exact ⟨Or.inl h.le, Or.inl h.ge⟩
+      · exact ⟨Or.inr h, Or.inr h⟩
+    · rintro ⟨h₁,h₂⟩
+      by_cases h : p ∈ univ ×ˢ Z
+      · exact Or.inr h
+      · exact Or.inl (le_antisymm (h₁.resolve_right h) (h₂.resolve_right h))
+  rw [eq]
+  refine transfer_on_overlap hE hD ?_ (fun x => Or.inl (ha x))
+    (fun x => Or.inl (hb x)) hc ?_ he
+  · intro p
+    exact (le_total (w p) c).imp Or.inl Or.inl
+  · intro t z h
+    exact ⟨⟨Or.inr ⟨mem_univ _,h⟩,Or.inr ⟨mem_univ _,h⟩⟩,hfix t z h⟩
+
 end SquarePeg.AngularTransfer
