@@ -176,4 +176,9 @@ import SquarePeg.ContactPasting
 import SquarePeg.PhaseLocalization
 import SquarePeg.MovingContact
 
+import SquarePeg.CyclicTurn
+import SquarePeg.SwapSelector
+import SquarePeg.ExchangeIntersection
+import SquarePeg.ExchangeLevel
+import SquarePeg.ExchangeChord
 import SquarePeg.ConstraintSpace

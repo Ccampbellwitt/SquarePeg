@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -88,6 +88,42 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · One exchange length and ordered four-contact families (December 15)
+
+**Lean.** For any continuous injection of the circle into the plane,
+[exact_chord_length](../SquarePeg/ExchangeChord.lean) gives a positive
+length e and a compact connected family K of ordered chords, invariant
+under exchange, all of length e. Every other such invariant family
+attains e somewhere. Every connected sweep between the ends of the
+ordered cylinder meets K. The proof uses [intersection by a circle
+phase](../SquarePeg/ExchangeIntersection.lean), [clopen separation](../SquarePeg/SwapSelector.lean)
+and [an exact level argument](../SquarePeg/ExchangeLevel.lean).
+No smoothness, path selection or square exclusion is required.
+
+**Paper under square exclusion.** The [exchange transfers](../research/2026-12-15-c4-exchange-length.md)
+use the exterior lift from #216 below e. Outward rays exclude uniformly
+closed-interior completions on K. Shortening the exterior pair before
+lifting excludes uniformly closed-exterior completions. This forces a
+right-isosceles triple of diagonal e with the missing vertex on the
+globally selected side. Essential leg sweeps hit K at original diagonal √2 e.
+
+Independently, [cyclic localization](../research/2026-12-15-c4-cyclic-charges.md)
+uses the odd side degree and #221 §28 to separate the actual cyclic
+orders. [Lifted turns](../research/2026-12-15-c4-lifted-side-turns.md)
+isolate the forward zero tuple by [verified rotation arithmetic](../SquarePeg/CyclicTurn.lean).
+The degree argument gives a genuine strictly tall rectangle with
+directed short side in K, and rhombi of side e on both angular ranges.
+The paper dependencies are linked at pinned revisions. The geometric
+degree claims remain outside Lean.
+
+**Open.** Force a square coefficient at protected scale or make the
+shorter triple family essential. Coincidence of length does not identify
+the chord or coefficient. The fixed positive length locus itself admits
+the forward offset lift. Prescribed offsets approaching one allow total
+collapse even with all four turns controlled. The hollow concentration
+and uncontrolled return branches therefore remain live. C4 and ROOT
+remain open.
 
 ## C4-G · Moving contacts and separated returns (December 14–15)
 
