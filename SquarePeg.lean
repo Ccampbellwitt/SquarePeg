@@ -169,4 +169,11 @@ import SquarePeg.PassageTransfer
 import SquarePeg.RelativeCaps
 import SquarePeg.NestedCap
 
+import SquarePeg.RelativePhase
+import SquarePeg.AlignedGeometry
+import SquarePeg.AlignedIncidence
+import SquarePeg.ContactPasting
+import SquarePeg.PhaseLocalization
+import SquarePeg.MovingContact
+
 import SquarePeg.ConstraintSpace

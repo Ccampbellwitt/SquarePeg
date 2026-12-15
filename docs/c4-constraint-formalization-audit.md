@@ -1,6 +1,26 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 14–15 · Phase and contact verification
+
+The [moving-reference argument](../research/2026-12-14-c4-aligned-incidence.md)
+uses the following Lean modules in the default library.
+
+| Verified scope | Inputs still required for the Jordan application |
+|---|---|
+| [RelativePhase](../SquarePeg/RelativePhase.lean) and [PhaseLocalization](../SquarePeg/PhaseLocalization.lean) prove homotopy invariance, branch cuts and connected localization via clopen splitting. | A phase essential on one slice and a normalized lift off the exceptional set. |
+| [AlignedGeometry](../SquarePeg/AlignedGeometry.lean) and [AlignedIncidence](../SquarePeg/AlignedIncidence.lean) prove moving physical essentiality and synchronized angle and length identities. | A continuous injection, norm inequalities, relative obstruction and the indicated quarter-turn relation. |
+| [ContactPasting](../SquarePeg/ContactPasting.lean) proves absolute nonliftability on contacts and connected physical image extraction. [MovingContact](../SquarePeg/MovingContact.lean) proves connected angular coverage by genuine returns. | The exterior endpoint phase must be essential and the paths fixed on collapse. The chosen chart must identify the genuine boundary with the unit level. |
+
+The [farthest-disk lift](../research/2026-12-15-c4-farthest-returns.md)
+and [signed strip winding](../research/2026-12-15-c4-separated-band.md)
+are paper arguments. Applying them requires separate checks of the
+exterior and winding inputs. No formal Jordan extraction or strict
+essential triple descent follows from the earlier ConstraintSpace
+algebra. The registry now lists that earlier supporting algebra by topic.
+
+## Earlier ledger
+
 | Ledger / framework | Formalization scope | Remaining obligation |
 |---|---|---|
 | K01–K07 | Existing geometry/compactness/limit modules and fourth-power algebra; new same-side zero lemma | Full arbitrary Jordan chord-space embedding, square-free null-area translation proof and exact global clearance in common definitions |

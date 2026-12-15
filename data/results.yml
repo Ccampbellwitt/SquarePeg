@@ -4556,6 +4556,372 @@ results:
     source: research/2026-12-13-relative-caps.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_constraints
+    title: "Constraint ledger and quantitative barriers"
+    statement: "Lean supplies square and action identities, scalar layer bounds, and finite barrier estimates. The winding, area and gate arguments remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_radius_identity}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_action_identity}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_diagonal_jacobians}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_side_jacobians}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_covariance_lower}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_indicator_difference}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_antipodal_separation}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_local_radial_gaps}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_layer_quantization}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_affine_second_difference}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_integer_rounding}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_envelope}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_four_point_rational_certificate}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_checker_margin}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_graph_strip}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_graph_straddle}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_borderline_tent}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_two_barriers}
+    python: []
+    tests: []
+    source: docs/c4-constraint-formalization-audit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exchange_phase
+    title: "Exchange and connected phase levels"
+    statement: "Lean derives intermediate levels and connected-image bounds under the stated phase hypotheses. The global geometric lift remains a paper argument."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_exchange_zero}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_phase_levels}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_opposite_triple_residual}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_opposite_triple_endpoint_gap}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_connected_absolute_level_no_opposite}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_connected_phase_range}
+    python: []
+    tests: []
+    source: research/2026-12-13-c4-c-phase-spectrum.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_seam_contacts
+    title: "Cap depth and turn-label exclusions"
+    statement: "Lean records displacement, seam, corner and label arithmetic. The existence of suitable routes and the interpretation of labels require the planar arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_local_completion_displacement}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_local_connector_cost}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_different_contact_labels}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_cap_depth_step}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_seam_inverse_radius}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_seam_bisector}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_seam_radial_gap}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_two_route_separation}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_edge_corner_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_small_square_bypass}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_parameter_budget}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_turn_label_gap}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_turn_label_cancellation}
+    python: []
+    tests: []
+    source: research/2026-12-13-c4-c-turn-label-seam-exclusion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_coefficient_bounds
+    title: "Midpoint and complex coefficient constraints"
+    statement: "Lean supplies collision and coefficient identities and trapezoid errors. An actual compatible family still requires geometric extraction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_pushed_midpoint_normal_form}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_fourth_root_collision}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_trapezoid_base_gap}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_trapezoid_completion_error}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4c_trapezoid_asymmetry}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_coefficient_unique}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_first_anchor_coefficient}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_second_anchor_coefficient}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_parallel_swap_error}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_same_endpoint_factors}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cross_endpoint_factors}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cross_coefficients}
+    python: []
+    tests: []
+    source: research/2026-12-13-c4-complex-coefficient-separation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_root_repulsion
+    title: "Four-root and midpoint restrictions"
+    statement: "Lean supplies rotation, reciprocal and midpoint identities and pair separation bounds. The continuation of actual fibers remains paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_four_root_endpoint_rotation}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_endpoint_radius_choice}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_reciprocal_collision}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_parallel_cross_pairs}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_complementary_pair_gap}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_midpoint_quarter_match}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_parallel_midpoint_fiber}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-four-root-repulsion.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_boundary_defect
+    title: "Boundary defects and endpoint order"
+    statement: "Lean checks degree parity, reflection errors and defect arithmetic. The boundary and ordering hypotheses rely on planar topology."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_boundary_degree_parity}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_midpoint_three_odd}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_midpoint_exterior_pair}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_boundary_reflection_error}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_boundary_reflection_error_sq}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_boundary_phase_defect}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_boundary_defect_diameter}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_defect_order_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_positive_defect_outward}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_double_defect_extremes}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_order_defect_identity}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-boundary-defect-endpoint-order.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_reflection_cut
+    title: "Reflected domains and cut degrees"
+    statement: "Lean gives cut-degree identities, parity implications and reflection algebra. No topological degree calculation is certified here."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cut_degree_difference}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cut_opposite_sign_odd}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cut_third_odd}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_midpoint_reflection_equiv}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_reflection_type_even_defect}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_type_b_zero_defect}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_inward_reflection}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-reflected-domain-cut-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_odd_banks
+    title: "Odd groups and planar bank matchings"
+    statement: "Lean gives finite merger, multiplicity and face-count bounds and a cyclic word obstruction. Their application to geometric banks remains conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_odd_merge_count}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_even_collection_odd_complement}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_cubic_quarter_identity}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_loss_two_cluster_size}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_odd_max_amplification}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_resistant_word_no_paired_blocks}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_planar_fixed_face_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_planar_nonfixed_bigons}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_odd_class_not_paired}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-planar-bank-matchings.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sheet_transport
+    title: "Signed transport and four-sheet monodromy"
+    statement: "Lean checks cancellation, signed counts and finite sheet permutations. The geometric transport and sheet assignments remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_even_cut_difference_zero}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_signed_pair_cancellation}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_signed_count_positive}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_inner_sheet_double}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_outer_sheet_double}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_outer_double_no_fixed}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_outer_fourth}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_quarter_fold_pair_identity}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-four-sheet-direction-monodromy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_collar_degree
+    title: "Collar sweeps and opposite-domain degree"
+    statement: "Lean checks index arithmetic, coefficient and length estimates. The collar sweep and degree argument remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_sweep_sign_index}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_weighted_midpoint_error}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_completion_coefficient_norm}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_triple_length_squared}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_triple_protected_length}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-collar-sweep-opposite-domain-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_triples
+    title: "Fixed triple type and ordered collapse"
+    statement: "Lean checks arc offset bounds and a length identity. The essential fixed-type continuum depends on the boundary-phase argument."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_in_arc_offset_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_out_arc_offset_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_fixed_type_length_identity}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-fixed-triple-type-ordered-collapse.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_triple_labels
+    title: "Winding labels and missing-vertex crossings"
+    statement: "Lean checks winding sums and integer restrictions. Extraction of a labeled continuum and the genuine crossing argument remain paper-level."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_three_arc_winding_sum}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_reversed_triple_nonzero}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_distinct_middle_zero}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_winding_transfer_sign}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_zero_sum_leg_index}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_unit_winding_exception}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-missing-vertex-winding-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_transport
+    title: "Odd crossings and shorter diagonals"
+    statement: "Lean supplies completion identities and conditional shortening bounds. An additional contact on the perpendicular chord need not be the center."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_nested_completion_affine}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_nested_short_chord_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_nested_length_descent}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-odd-crossing-nested-square-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_leg_incidence
+    title: "Short-leg incidence and eccentricity"
+    statement: "Lean checks scalar eccentricity and crossing bounds. Interior coverage uses the paper-level relative lifting obstruction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_leg_eccentricity_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_crossing_side_strict_bound}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_crossing_eccentricity_ratio}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-short-leg-global-incidence.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_moving_incidence
+    title: "Minimum essential scale and moving leg incidence"
+    statement: "Lean gives the endpoint difference, small-lift contradiction and squared length bound. Minimum attainment, connected incidence and the uniform gap are paper-level. A smaller essential family remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_moving_phase_endpoint_difference}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_moving_phase_gap_contradiction}
+      - {file: SquarePeg/ConstraintSpace.lean, symbol: c4g_incidence_squared_length}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-connected-leg-incidence-sweep.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_relative_phase_localization
+    title: "Connected localization of a relative phase obstruction"
+    statement: "For a continuous circle family on compact metric spaces, a normalized lift off a closed exceptional set and an essential slice force one component of that set to meet every slice of the connected parameter space."
+    status: lean
+    lean:
+      - {file: SquarePeg/RelativePhase.lean, symbol: Essential}
+      - {file: SquarePeg/RelativePhase.lean, symbol: essential_iff_of_correction}
+      - {file: SquarePeg/RelativePhase.lean, symbol: lift_off}
+      - {file: SquarePeg/RelativePhase.lean, symbol: hit}
+      - {file: SquarePeg/RelativePhase.lean, symbol: essential_homotopy}
+      - {file: SquarePeg/RelativePhase.lean, symbol: hit_of_homotopy}
+      - {file: SquarePeg/PhaseLocalization.lean, symbol: spanning_component}
+      - {file: SquarePeg/PhaseLocalization.lean, symbol: spanning_level}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-aligned-incidence.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_moving_reference
+    title: "Moving interior references and synchronized incidence"
+    statement: "A continuous injection separating endpoints and moving centers by the unit circle transfers relative essentiality to physical directions. A quarter-turn leg relation then forces one common incidence parameter and strict diagonal bounds."
+    status: lean
+    lean:
+      - {file: SquarePeg/AlignedGeometry.lean, symbol: synchronized}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: bearing}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: continuous_bearing}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: phase}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: continuous_phase}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: moving_essential}
+      - {file: SquarePeg/AlignedIncidence.lean, symbol: moving_incidence}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-aligned-incidence.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_contact_pasting
+    title: "Absolute obstruction on the genuine contact relation"
+    statement: "Relative nonliftability at the exterior end of a path family fixed on collapse forces absolute nonliftability on one compact connected family of contact chords."
+    status: lean
+    lean:
+      - {file: SquarePeg/ContactPasting.lean, symbol: contact_pasting}
+      - {file: SquarePeg/ContactPasting.lean, symbol: essential_image}
+      - {file: SquarePeg/ContactPasting.lean, symbol: clopen_neighborhood}
+      - {file: SquarePeg/ContactPasting.lean, symbol: essential_component}
+      - {file: SquarePeg/ContactPasting.lean, symbol: contact_chords}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-aligned-incidence.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_connected_moving_contact
+    title: "Connected angular incidence at actual returns"
+    statement: "With the explicit chart and relative phase hypotheses, one compact connected family of genuine returns realizes a fixed nonidentity angle across all parameters of a compact connected moving reference family."
+    status: lean
+    lean:
+      - {file: SquarePeg/MovingContact.lean, symbol: moving_family}
+      - {file: SquarePeg/MovingContact.lean, symbol: moving_contact}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-aligned-incidence.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_farthest_returns
+    title: "Simultaneous returns with common farthest points"
+    statement: "An essential exterior edge forces separated configurations over moving disks. Straight and circular last contacts on one square share two farthest boundary points. The exterior geometry remains paper-level."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-farthest-returns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_separated_band
+    title: "A protected connected family across three phase cuts"
+    statement: "Assuming the signed exterior-band winding comparison, one family of separated configurations meets all three cuts with a positive lower diagonal bound. Intermediate completions can both be missing."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-separated-band.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_twisted_exterior
+    title: "Four open quarter arcs from the physical exterior index"
+    statement: "Nonzero physical exterior index yields four separate quarter-arc covers and two genuine far directions in the missing-near cases. The index comparison and geometry remain paper-level."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-twisted-physical-degree.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_aligned_loops
+    title: "Blocking loops with nonzero boundary degree"
+    statement: "An essential connected fixed-handedness family with collapse meets every moving loop of nonzero boundary degree in the aligned relation. Fold cancellation allows backtracking. A liftable cusp branch shows the converse fails."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-aligned-loops.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_nested_cap
     title: "Nested whole returns and paired endpoint trapping"
     statement: "Lean checks safe windows, comparison alternation, the combined block count and orientation budget. The planar nesting, end-crosscut selection and whole-return transfer are paper-level."

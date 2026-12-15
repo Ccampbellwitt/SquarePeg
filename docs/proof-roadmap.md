@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-13. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -88,6 +88,37 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · Moving contacts and separated returns (December 14–15)
+
+**Lean.** [Moving incidence and contacts](../research/2026-12-14-c4-aligned-incidence.md)
+proves relative phase transport for a configuration-dependent interior reference,
+connected localization over compact connected parameter spaces, and transfer from
+a relative exterior endpoint obstruction to an absolute obstruction on actual
+contact chords. The [audit](c4-constraint-formalization-audit.md) identifies
+the chart, sign and essentiality hypotheses. The proper degree and the existence
+of the initial essential family on an arbitrary hypothetical counterexample
+remain paper-level.
+
+**Paper.** [Farthest disks](../research/2026-12-15-c4-farthest-returns.md)
+force simultaneous straight and circular returns on one exterior configuration.
+The two returns share a boundary arc with the same two farthest endpoints.
+Using the signed strip winding of [PR 216](https://github.com/Ccampbellwitt/SquarePeg/pull/216),
+[one connected family](../research/2026-12-15-c4-separated-band.md) stays
+separated at positive scale across the three relevant cuts. The end cuts
+have opposite missing signs. The middle has at least five distinct genuine
+points. [Twisting the exterior index](../research/2026-12-14-c4-twisted-physical-degree.md)
+also gives two far genuine directions when the missing vertex is nearer.
+
+**Failed shortcut and remaining objective.** A [liftable cusp branch](../research/2026-12-14-c4-aligned-obstructions.md)
+can [block every avoiding loop](../research/2026-12-14-c4-aligned-loops.md)
+of nonzero boundary degree and exhibit both returns. The closing edge
+supplies a square elsewhere. Between the three cuts, neither completion
+need be genuine. The next step is to retain a genuine perpendicular
+completion on an essential family of shortened chords, or rule out
+collapse at the large center shifts on the same winding flanks. Neither
+the hollow nor folded-return estimates provide that matching. C4 and ROOT
+remain open.
 
 ## 2026-12-12 — Local returns and the remaining global step
 
