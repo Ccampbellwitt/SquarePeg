@@ -8,7 +8,7 @@ Last substantive update: 2026-12-14. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Exact exchange length and ordered four-contact families](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -90,6 +90,35 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · Marked diagonal contacts (December 15)
+
+[Two marked arc families](../research/2026-12-15-c4-marked-diagonal-arcs.md)
+give an independent route from smooth square parity. In the notation
+A,B,C with right angle at A and Q missing, the positive arc B to C
+has separate mod-two intersection counts before and beyond Q on ray
+AQ, restricted to contacts isotopic to their model polygon fixing
+all four marks. The counts sum to one. On a hypothetical square-free
+curve, **each** of the two disjoint parity classes carries odd
+triangle degree on each fixed AB offset. Each spans compact offset
+intervals and meets every exact carrier at |AB|=e. This is a paper
+argument. It uses the one long gap of an approximating square and
+keeps the prescribed fourth mark in the degree calculation.
+
+One class forces contact on the open diagonal AQ. The other forces
+a single genuine subarc beyond the line through Q parallel to BC,
+joining the line on opposite sides of Q. [ArcSeparation](../SquarePeg/ArcSeparation.lean)
+and [OuterArc](../SquarePeg/OuterArc.lean) verify the component and
+relative phase criterion and the resulting simultaneous coverage of
+outward directions. Changing the marked gap to BX also forces an
+actual X on the open square edge BQ with BX in the exact carrier
+and a strictly longer parallel AC. At X=B the longer chord can
+survive collapse of BX. Recutting at AC leaves this boundary
+contribution uncontrolled. The fourth contact can still miss Q in both
+classes. The next issue is to control the return geometry of the
+outward subarc or force the center on a shorter essential family.
+The two spanning families need not coincide at any noncollapsed
+triangle. C4 and ROOT remain open.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 

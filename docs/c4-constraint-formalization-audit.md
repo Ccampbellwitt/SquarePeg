@@ -1,6 +1,19 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Marked arc parity and outward contacts
+
+[ArcSeparation](../SquarePeg/ArcSeparation.lean) characterizes disjoint
+closed sets admitting a clopen separator by connected components of
+a compact metric space. [OuterArc](../SquarePeg/OuterArc.lean) proves
+the equivalence between a relative phase obstruction and a component
+joining opposite boundary rays in a closed half-plane missing the
+origin. It obtains every intermediate ray on that same component.
+The [marked contact proof](../research/2026-12-15-c4-marked-diagonal-arcs.md)
+uses a smooth square count, degree on the long-gap region, projection
+to triangle classes and a one-dimensional arc degree to supply that
+component. These geometric steps are paper-level.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |

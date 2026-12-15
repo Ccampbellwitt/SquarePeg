@@ -181,4 +181,6 @@ import SquarePeg.SwapSelector
 import SquarePeg.ExchangeIntersection
 import SquarePeg.ExchangeLevel
 import SquarePeg.ExchangeChord
+import SquarePeg.ArcSeparation
+import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace

@@ -4922,6 +4922,32 @@ results:
     source: research/2026-12-14-c4-aligned-loops.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_outward_arc
+    title: "Relative phase and outward ray coverage"
+    statement: "For compact metric parameters in a closed half-plane avoiding its origin, the specified phase is relatively essential exactly when a connected component joins the opposite boundary rays. That component meets all intermediate rays."
+    status: lean
+    lean:
+      - {file: SquarePeg/ArcSeparation.lean, symbol: clopen_separation_iff}
+      - {file: SquarePeg/OuterArc.lean, symbol: angle}
+      - {file: SquarePeg/OuterArc.lean, symbol: angle_left}
+      - {file: SquarePeg/OuterArc.lean, symbol: angle_right}
+      - {file: SquarePeg/OuterArc.lean, symbol: outer_arc_iff}
+      - {file: SquarePeg/OuterArc.lean, symbol: outward_rays}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-diagonal-arcs.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_diagonal_contacts
+    title: "Two disjoint triangle classes from the marked diagonal"
+    statement: "Under square exclusion the paper cobordism and degree argument gives two triangle families spanning offsets. One has a genuine contact between the right angle and the missing vertex. The other has an outward subarc spanning both boundary rays. A separate gap count forces a contact on an open square edge with a strictly longer parallel chord."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-diagonal-arcs.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."
