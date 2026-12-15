@@ -213,6 +213,9 @@ import SquarePeg.PinOverlap
 import SquarePeg.SpiralPins
 import SquarePeg.CutSynchronization
 import SquarePeg.AcuteTests
+import SquarePeg.MarkedWall
+import SquarePeg.AvoidingLift
+import SquarePeg.TerminalPinBlock
 import SquarePeg.ArcGauge
 import SquarePeg.MarkedAlternation
 import SquarePeg.CommonSeparator
