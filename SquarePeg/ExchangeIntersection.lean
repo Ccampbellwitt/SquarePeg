@@ -139,10 +139,10 @@ theorem test_zero {x y : Cylinder} (h : test x y = 0) :
     rw [neg_one_mul] at hh
     exact Prod.ext (Circle.ext hh) (by simpa [swap,h'] using sub_eq_zero.mp hr)
 
-private theorem radial (z : ℂ) : (‖z‖ : ℂ) * (bearing z : ℂ) = z :=
+theorem radial (z : ℂ) : (‖z‖ : ℂ) * (bearing z : ℂ) = z :=
   Complex.norm_mul_exp_arg_mul_I z
 
-private theorem bearing_conj {z : ℂ} (hz : z ≠ 0) : bearing (conj z) = (bearing z)⁻¹ := by
+theorem bearing_conj {z : ℂ} (hz : z ≠ 0) : bearing (conj z) = (bearing z)⁻¹ := by
   apply Circle.ext
   rw [Circle.coe_inv_eq_conj]
   apply mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz))
@@ -156,6 +156,15 @@ theorem bearing_neg_ne {z : ℂ} (hz : z ≠ 0) : bearing (-z) ≠ bearing z := 
   have h' := radial (-z)
   rw [h,norm_neg,radial] at h'
   exact hz ((neg_eq_self ℝ ℂ).mp h'.symm)
+
+theorem continuous_complex_pair : Continuous (fun z : ℝ × ℝ => (⟨z.1,z.2⟩ : ℂ)) := by
+  have eq : (fun z : ℝ × ℝ => (⟨z.1,z.2⟩ : ℂ)) =
+      fun z => (z.1 : ℂ) + (z.2 : ℂ) * Complex.I := by
+    funext z
+    exact (Complex.re_add_im (⟨z.1,z.2⟩ : ℂ)).symm
+  rw [eq]
+  exact (Complex.continuous_ofReal.comp continuous_fst).add
+    ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const)
 
 /-- Two connected exchange-invariant families in the midpoint cylinder
 intersect. Only the second needs to be compact. -/
@@ -187,15 +196,7 @@ theorem exchange_intersection {K L : Set Cylinder} (hk : IsConnected K) (hl : Is
     let r := fun p : K × L => (p.2.val.1 : ℂ) / (p.1.val.1 : ℂ)
     have hh : Continuous r := (hv.comp hy.fst).div (hv.comp hx.fst)
       (fun p => p.1.val.1.coe_ne_zero)
-    have mk : Continuous (fun z : ℝ × ℝ => (⟨z.1,z.2⟩ : ℂ)) := by
-      have eq : (fun z : ℝ × ℝ => (⟨z.1,z.2⟩ : ℂ)) =
-          fun z => (z.1 : ℂ) + (z.2 : ℂ) * Complex.I := by
-        funext z
-        exact (Complex.re_add_im (⟨z.1,z.2⟩ : ℂ)).symm
-      rw [eq]
-      exact (Complex.continuous_ofReal.comp continuous_fst).add
-        ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const)
-    exact mk.comp ((hy.snd.sub (hx.snd.mul (Complex.continuous_re.comp hh))).prodMk
+    exact continuous_complex_pair.comp ((hy.snd.sub (hx.snd.mul (Complex.continuous_re.comp hh))).prodMk
       (Complex.continuous_im.comp hh))
   obtain ⟨x⟩ := (inferInstance : Nonempty K)
   apply no_inversion s hs hi F hF x ⟨swap x, sk _ x.property⟩

@@ -4948,6 +4948,68 @@ results:
     source: research/2026-12-15-c4-marked-diagonal-arcs.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_paired_level
+    title: "Simultaneous zeros on exchanged marks"
+    statement: "Opposite strict signs on two slices force a common zero on an exchanged pair over one parameter. One positive distance on an embedded circle works for all such sweeps."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: bearing_conj}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: radial}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: continuous_complex_pair}
+      - {file: SquarePeg/OddLift.lean, symbol: no_odd_homotopy}
+      - {file: SquarePeg/PairLevel.lean, symbol: paired_zero}
+      - {file: SquarePeg/PairLevel.lean, symbol: carrier_pair}
+      - {file: SquarePeg/PairLevel.lean, symbol: uniform_pair_distance}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-level.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mark_sweep
+    title: "Equal heights and a full turn of mark pairs"
+    statement: "Two lifted arcs from a common minimum to a common maximum with angular difference changing from zero to one turn give a connected equal-height sweep. A full turn of mark pairs obstructs a common lift and forces joint coverage. Admissibility about a single fixed anchor forces a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/EqualHeight.lean, symbol: equal_height}
+      - {file: SquarePeg/StripCrossing.lean, symbol: strip_crossing}
+      - {file: SquarePeg/MarkSweep.lean, symbol: paired_arc_sweep}
+      - {file: SquarePeg/MarkSweep.lean, symbol: pair_essential}
+      - {file: SquarePeg/MarkSweep.lean, symbol: pair_covers}
+      - {file: SquarePeg/AnchorRotation.lean, symbol: square_of_fixed_anchor}
+      - {file: SquarePeg/MarkSweep.lean, symbol: square_of_fixed_pair}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-level.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_support_winding
+    title: "Agreement of winding tests at supporting disks"
+    statement: "A nonobtuse closing chord with endpoints short compared to a supporting radius misses the ray toward the center. The two support tests on one preconnected long-arc family have equivalent relative lift obstructions."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportRay.lean, symbol: segment_ne_support_ray}
+      - {file: SquarePeg/SupportRay.lean, symbol: mix}
+      - {file: SquarePeg/SupportRay.lean, symbol: mix_ne_zero}
+      - {file: SquarePeg/SupportRay.lean, symbol: norm_mix_lt}
+      - {file: SquarePeg/SupportRay.lean, symbol: support_center_ne}
+      - {file: SquarePeg/SupportWinding.lean, symbol: ArcTurn}
+      - {file: SquarePeg/SupportWinding.lean, symbol: turn_at_support}
+      - {file: SquarePeg/SupportWinding.lean, symbol: supports_agree}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-level.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_escape
+    title: "Uniform protection of separated marks and their parent"
+    statement: "On paper, finite sets of interior and exterior tangencies confine connected families of small inscribed right-isosceles triangles. Under square exclusion and the minimum-family input, distance-ratio cuts yield a connected family with both mark separation and parent leg uniformly positive as the threshold rises."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-level.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

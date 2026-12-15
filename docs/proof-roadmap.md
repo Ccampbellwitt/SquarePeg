@@ -120,6 +120,39 @@ outward subarc or force the center on a shorter essential family.
 The two spanning families need not coincide at any noncollapsed
 triangle. C4 and ROOT remain open.
 
+## C4-G · Connected pairs on the full marked level (December 15)
+
+[Two marks on one parent triangle](../research/2026-12-15-c4-paired-level.md)
+strengthens [K111 in PR 225](https://github.com/Ccampbellwitt/SquarePeg/pull/225).
+One connected family of pairs on the same parent crosses every ordered
+mark offset. Its projections together retain the mark winding. It reaches
+the fixed exchange length e and has a return to B above d, possibly at
+different parents. Lean proves the simultaneous-zero theorem, fixed
+distance, equal-height matching, connected strip crossing, angular
+sweep from two lifted arcs, and the fixed-anchor square. The polygonal
+approximation and the application to the minimum family are paper proofs.
+
+**Scale protection for both marks and parent.** On any Jordan curve,
+a connected family of uniformly small genuine right-isosceles triangles
+cannot travel across a fixed parameter arc. At the local middle vertex,
+an interior supporting disk forces nonzero winding of the opposite
+long arc closed by a chord, and an exterior disk forces zero. Finite
+sets of such contacts confine each small family. Lean verifies the
+[ray exclusion](../SquarePeg/SupportRay.lean) and [winding comparison](../SquarePeg/SupportWinding.lean).
+The tangent nets and their Jordan application are paper-level.
+
+Using the specified distance-ratio extensions, this rules out losing
+all separated pairs to collapse. A fixed forbidden mark interval on
+each small part allows a change of angular coordinates. One connected
+crossing retains a uniform positive lower bound on the parent leg
+and on mark separation, independent of the threshold d approaching M.
+Only the modified offset is known to cross the stated interval there.
+
+**Open.** Obtain the missing vertex or strict essential descent from
+these contacts. The marks can include old vertices. The exact original
+distance e and the B return need not lie on the protected crossing.
+C4 and ROOT remain open.
+
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 
 **Lean.** For any continuous injection of the circle into the plane,

@@ -181,6 +181,14 @@ import SquarePeg.SwapSelector
 import SquarePeg.ExchangeIntersection
 import SquarePeg.ExchangeLevel
 import SquarePeg.ExchangeChord
+import SquarePeg.OddLift
+import SquarePeg.PairLevel
+import SquarePeg.EqualHeight
+import SquarePeg.AnchorRotation
+import SquarePeg.StripCrossing
+import SquarePeg.MarkSweep
+import SquarePeg.SupportRay
+import SquarePeg.SupportWinding
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace
