@@ -189,6 +189,7 @@ import SquarePeg.StripCrossing
 import SquarePeg.MarkSweep
 import SquarePeg.SupportRay
 import SquarePeg.SupportWinding
+import SquarePeg.ArcEscape
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace
