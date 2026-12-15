@@ -131,6 +131,11 @@ pushes in a chart and a clockwise exchange. It handles coincident
 corners by direct displacement identities, outside the edge lemma.
 Those geometric steps, the iteration over shrinking radii and the
 application to accumulating label changes remain outside Lean.
+The five-face localization and prescribed right vertices in §8
+are also paper results. They use a lift on the union of faces
+and a relative closure there, allowing uncontrolled interior zeros.
+The cylinder lift, nonzero degree and Hausdorff limit giving a
+single connected family in §9 are paper arguments as well.
 
 ## December 15 · Moving terminal anchors
 

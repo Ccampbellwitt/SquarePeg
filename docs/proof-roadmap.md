@@ -299,6 +299,21 @@ Comparing the same two backward first hits in two difference maps
 then costs at least 45° per factor of √2 within a strict half-plane.
 Four steps are impossible. The argument permits arbitrary returns.
 
+[The scale refinement](../research/2026-12-15-c4-record-labels.md#8-a-physical-scale-or-exact-triangles-at-prescribed-right-vertices)
+gives a genuine contact of each kind at every sufficiently small
+radius r, before or at the first hits, retaining an acute endpoint
+farther than r/4 from the anchor. More precisely, for 0<c<1−1/√2,
+either a strict H<0 sample has chord length at least cr or every
+nonzero boundary point on the initial arms up to radius r/2
+occurs as the right vertex of an exact triangle with acute
+endpoints on the two arms and chord length at most cr. Reflection
+gives the G>0 alternative separately. In the short-chord case
+[integer degree on the side cylinder](../research/2026-12-15-c4-record-labels.md#9-a-connected-family-at-prescribed-right-vertices)
+gives one compact connected family over any prescribed compact
+subarc of these vertices avoiding the anchor. The family is
+protected but has only one missing sign. Distance from the anchor
+does not bound the physical leg below across radial returns.
+
 Under square exclusion, near the actual-sign limit, one acute
 endpoint now carries **either** strict G and H tests with opposite
 missing signs **or** a strict alternating triple of the same sign.

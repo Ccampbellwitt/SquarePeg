@@ -5313,6 +5313,16 @@ results:
     source: research/2026-12-15-c4-record-labels.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_first_hit_scale
+    title: "Contact at each radius and a prescribed right-vertex alternative"
+    statement: "Paper result under weak reversed signs on both axes. At each small radius r, each kind of genuine contact can retain an acute endpoint farther than r/4 from the anchor within the first-hit rectangle. For 0<c<1−1/√2, absence of strict H<0 samples on chords of length at least cr forces exact right triangles at every nonzero boundary point on both initial arms through radius r/2, with one compact connected family over each compact subarc avoiding the anchor. The G>0 statement is separate."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-record-labels.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_marked_wall
     title: "Strict crossing on a side of a marked rectangle"
     statement: "A continuous residual changes sign along the bottom. An open isolator contains every bottom zero, misses the top and has zero-free frontier. A strict crossing interval on one vertical side lies entirely in the isolator."

@@ -19,6 +19,8 @@ Suppose G≤0≤H on both axes, i.e. when at least one parameter
 is zero. Then on every sufficiently small positive parameter
 rectangle 0<u,v<b there is a point with G>0 and a point with H<0.
 The points can differ. This local statement needs no square exclusion.
+[Section 8](#8-a-physical-scale-or-exact-triangles-at-prescribed-right-vertices)
+gives a scale estimate and a prescribed-vertex alternative.
 
 Here is the application under square exclusion. At the limit of
 the **actual-sign** selection in [§5](2026-12-15-c4-moving-acute-anchors.md#5-recovering-signs-without-identifying-the-two-selections),
@@ -332,3 +334,154 @@ positive missing sign. Nor does a positive scale for each strict
 list give one uniform scale along a sequence approaching collapse.
 Finding a full diagonal match or a connected family of genuine
 triples with a change of missing sign away from collapse remains open.
+
+## 8. A physical scale or exact triangles at prescribed right vertices
+
+The proof gives more than existence in a small rectangle. Keep just
+the reversed axis hypotheses of §1. Fix **any** sufficiently small
+r and make the choice of arms in §2, including conjugation and
+parameter reversal if needed. Put r′=r/√2 and keep the first times
+U,V at radii r,r′ respectively. In this section write
+
+    A(u,v) = αE(u)+βF(v),     Δ = E(u)−F(v),     H = ρ(A).
+
+Fix a number 0<c<1−1/√2. At least one of the following holds.
+
+1. Some u≤U, v≤V have H<0 and |Δ|≥cr.
+2. For **every** point M reachable from zero in the closed right
+   domain by a path in the closed disk of radius r/2, there are
+   u≤U, v≤V in the closure of the strict H<0 samples in this
+   rectangle with
+
+       A(u,v)=M,     |Δ|≤cr,
+       E(u)=M+βΔ,    F(v)=M−αΔ.
+
+   In particular both initial arms approach every such M within
+   cr/√2. For M on Γ other than zero this gives a **genuine right
+   triangle with prescribed right vertex M**. Indeed Δ cannot vanish
+   by injectivity. One acute endpoint may be zero. This conclusion
+   covers every nonzero point on both initial arms through their
+   first hits at r/2, since travel along Γ is allowed.
+
+The same alternative for G>0 follows by reflection, with the closed
+left domain and the corresponding choice of arms. These choices
+need not match. In particular for each of the two strict signs and
+every small r there are samples before both first hits at r
+(including the hits) with at least one endpoint at distance >r/4
+from the anchor. The proof below establishes this even when
+the two alternatives overlap. This gives a **genuine contact of
+each kind** retaining an acute endpoint farther than r/4 from the
+anchor. Keep that endpoint fixed and move the other one back to
+zero. The weak sign on the axis and the strict sample give a
+zero by continuity, possibly at the axis itself. The two arms
+are disjoint off zero so the resulting triangle is nondegenerate.
+The retained endpoints for the two contacts may differ.
+
+**Proof.** Use the three-variable map of §3 but continue its second
+image past V. Start with Z(t)=αF(t) up to V, retrace to zero, then
+take the prescribed path to M. Denote the new terminal time by W.
+Thus |Z|≤r/2 and Z stays in the closed right domain. Compare
+
+    (A(u,v)−Z(t))/α
+
+on **five faces** of the parameter box [0,U] × [0,V] × [0,W],
+namely u=0,U or v=0,V or t=W. This union is contractible, by first
+moving t to W. Every path used for D in §§3–4 is on these faces
+with one adjustment. In v=0 go from X to −P first with u=U as t
+increases to V, then with t=V as u decreases to 0. This has the
+same argument change as before by the lift of E−F off the origin.
+
+There must be a zero in the closure **on the five faces** of
+the face points with H<0. Otherwise H≥0 on a neighborhood of
+the compact zero set there. Push A slightly up and Z slightly
+down throughout in the Jordan chart. This avoids equality in that
+neighborhood and also on the remaining compact set by uniform
+closeness. The argument comparisons of §§3–4 then apply verbatim.
+They force X=(1+i)P, then the first backward angle inequality.
+Sections 5–6 use only the axes for the remaining inequality. This
+is impossible. The faces u=0 and v=0 have no strict samples, so
+the required closure lies in the other three closed faces.
+
+At such a zero,
+
+    |Δ|/√2 = |E(u)−Z(t)| = |F(v)−Z(t)|.
+
+On u=U this gives |Δ|≥√2(r−r/2)=r′. On v=V it gives
+|Δ|≥√2(r′−r/2)=r−r′. Since both exceed cr, approximation on
+the corresponding face yields the first alternative. More
+precisely if the zero is on more than one face, take a subsequence
+on a single face carrying the strict samples and use that face
+for the comparison. If there is no such outer-face sequence,
+the zero is on t=W and yields the displayed equations in the
+second alternative. In the absence of the first alternative the
+bound |Δ|≤cr follows by continuity there. The choice of M was
+arbitrary.
+
+For the scale statement, if an outer face carries such a sequence
+for any M, use that sequence. Otherwise take |M|=r/2 on Γ. At
+the top-face zero, |E|+|F|≥r/√2 by the triangle inequality,
+irrespective of |Δ|. This yields the strict r/4 bound nearby.
+
+## 9. A connected family at prescribed right vertices
+
+In §8 suppose the first alternative fails. Let K be any nonempty
+compact connected set of the reachable targets there. There is a
+**single compact connected family** of solutions of the second
+alternative projecting onto K. In particular we can prescribe
+a compact subarc of either initial arm avoiding zero, through its
+first hit at r/2. For such an arc these are genuine triangles with
+a strictly positive minimum leg. Under square exclusion the missing
+sign is constant on that family.
+
+To prove this strengthen the argument on the four side faces
+u=0,U or v=0,V. Push A upward and each target downward by ε>0 in
+the same oriented chart as in §3. Write A⁺ and Z⁻ for the resulting
+physical points. On the sides there is no equality for sufficiently
+small ε, uniformly over all targets in the closed right domain
+with modulus at most r/2. Indeed equality requires H<0 even before
+the push, excluding both axes. On either outer side, uniform
+closeness gives
+
+    |Δ|/√2 ≥ r′−r/2−o(1) > cr/√2,
+
+also impossible. This argument applies to the entire reference
+path in §8, for any chosen M in K.
+
+Fix one M and use this path. The integer degree of A⁺ on the
+open rectangle at the downward push of M is nonzero for all
+sufficiently small ε. Otherwise take a sequence of pushes tending
+to zero with degree zero. On the four side faces the difference
+(A⁺−Z⁻)/α admits a common argument for each of these pushes.
+Indeed the faces form a cylinder retracting to its terminal rim,
+where the winding equals the degree. Every comparison path for D
+used in §8 lies on this cylinder, including the adjusted path
+in v=0. On any fixed pair of zero-free test paths with the same
+endpoints, uniform convergence then gives equal unpushed changes.
+As in §8 this first forces the corner coincidence and then the
+impossible backward iteration. The proof never needs a lift on
+the interior of the terminal face.
+
+At fixed sufficiently small ε the same degree works at every
+pushed target in K by connectedness and boundary avoidance.
+On the compact set of solutions in K times the closed rectangle
+assign each clopen part its localized integer degree in a fiber.
+This is locally constant in the target by compact separation,
+excision and stability, hence constant on K. It is additive, has
+nonzero total and vanishes on any clopen part missing any one
+fiber. Consequently a connected component meets every fiber.
+Indeed if none did, each component would have a clopen neighborhood
+missing some fiber by compact quasicomponent separation. A finite
+subcover and disjoint refinement would give zero total degree.
+
+Pass to a Hausdorff convergent subsequence of these components as
+ε tends to zero. Its limit is connected, still projects onto K
+and satisfies the exact equation by uniform convergence. Each
+approximating solution has H<0 and hence |Δ|<cr, so the closure
+and weak length conditions of §8 hold. Over a boundary arc avoiding
+zero a collapsed limit is impossible by injectivity and the equation
+A=M. This gives the claimed protection by compactness.
+
+There is no lower bound here proportional to r on the chord in
+the second alternative. Both arms may return close to M. The
+argument does not force opposite missing signs in the same genuine
+family or identify the acute endpoints with those of another family.
