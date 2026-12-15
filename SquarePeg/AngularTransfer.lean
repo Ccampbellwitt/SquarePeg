@@ -184,4 +184,130 @@ theorem transfer_on_level {Z : Set X} {H : T × X → Circle}
   · intro t z h
     exact ⟨⟨Or.inr ⟨mem_univ _,h⟩,Or.inr ⟨mem_univ _,h⟩⟩,hfix t z h⟩
 
+/-- The level itself inherits the relative obstruction, after deleting
+the auxiliary fixed rows away from the level. -/
+theorem on_level [CompactSpace T] {Z : Set X} {H : T × X → Circle}
+    {w : T × X → ℝ} {a b : T} {c : ℝ}
+    (hz : IsClosed Z) (hw : Continuous w) (hc : Continuous H)
+    (ha : ∀ x, w (a,x) ≤ c) (hb : ∀ x, c ≤ w (b,x))
+    (hfix : ∀ t, ∀ z ∈ Z, H (t,z) = 1)
+    (he : Essential Z (fun x => H (a,x))) :
+    Essential {p : ↥{p | w p = c} | p.val.2 ∈ Z} (fun p => H p.val) := by
+  let L := {p | w p = c}
+  let J := L ∪ (univ ×ˢ Z)
+  have hL : IsClosed L := isClosed_eq hw continuous_const
+  have hJ : IsClosed J := hL.union (isClosed_univ.prod hz)
+  letI : CompactSpace ↥J := isCompact_iff_compactSpace.mp hJ.isCompact
+  let P : Set ↥J := {p | p.val ∈ L}
+  let U : Set ↥J := {p | p.val.2 ∉ Z}
+  have hp : IsClosed P := hL.preimage continuous_subtype_val
+  have hu : IsOpen U := hz.isOpen_compl.preimage (continuous_snd.comp continuous_subtype_val)
+  have hs : U ⊆ P := fun p h => p.property.resolve_right (fun h' => h h'.2)
+  have hd : Disjoint {p : ↥J | p.val.2 ∈ Z} U :=
+    disjoint_left.mpr (fun _ h h' => h' h)
+  have hoff (p : ↥J) (h : p ∉ U) : H p.val = 1 :=
+    hfix _ _ (not_not.mp h)
+  have h := localize_support (transfer_on_level hz hw hc ha hb hfix he) hp hu hs hd hoff
+  let f : ↥P → ↥L := fun p => ⟨p.val.val,p.property⟩
+  have hval : Continuous (fun p : ↥P => p.val.val) := continuous_subtype_val.comp continuous_subtype_val
+  have hf : Continuous f := hval.subtype_mk _
+  rintro ⟨l,hl,el,zl⟩
+  exact h ⟨fun p => l (f p),hl.comp hf,fun p => el (f p),
+    fun p h' => zl (f p) (not_not.mp h')⟩
+
+/-- A scalar level separating two vertical fibers in a product with an
+interval contains a continuum joining the two horizontal faces. -/
+theorem level_crossing [CompactSpace T] {w : T × unitInterval → ℝ}
+    {a b : T} {c : ℝ} (hw : Continuous w)
+    (ha : ∀ x, w (a,x) ≤ c) (hb : ∀ x, c ≤ w (b,x)) :
+    ∃ C : Set (T × unitInterval), IsCompact C ∧ IsConnected C ∧
+      (∀ p ∈ C, w p = c) ∧ (∃ p ∈ C, p.2 = 0) ∧ (∃ q ∈ C, q.2 = 1) := by
+  let Z : Set unitInterval := {0} ∪ {1}
+  have hz : IsClosed Z := isClosed_singleton.union isClosed_singleton
+  let f : unitInterval → ℝ := fun x => 2 * Real.pi * x.val
+  have hf : Continuous f := continuous_const.mul continuous_subtype_val
+  let H := fun p : T × unitInterval => Circle.exp (f p.2)
+  have hc : Continuous H := Circle.exp.continuous.comp (hf.comp continuous_snd)
+  have h0 : f 0 = 0 := mul_zero _
+  have h1 : f 1 = 2 * Real.pi := mul_one _
+  have fix (t : T) (z : unitInterval) (h : z ∈ Z) : H (t,z) = 1 := by
+    rcases h with h|h
+    · have : z = 0 := h
+      simp [H,this,h0]
+    · have : z = 1 := h
+      simp [H,this,h1,Circle.exp_two_pi]
+  have he : Essential Z (fun x => H (a,x)) := by
+    rintro ⟨l,hl,el,zl⟩
+    have hlow : f 0 - l 0 = 0 := by rw [h0,zl 0 (Or.inl rfl),sub_zero]
+    have hhigh : f 1 - l 1 = 2 * Real.pi := by rw [h1,zl 1 (Or.inr rfl),sub_zero]
+    obtain ⟨p,_,hp⟩ := isPreconnected_univ.intermediate_value
+      (mem_univ (0 : unitInterval)) (mem_univ 1) (hf.sub hl).continuousOn
+      (show Real.pi ∈ Icc (f 0 - l 0) (f 1 - l 1) by
+        rw [hlow,hhigh]; constructor <;> linarith [Real.pi_pos])
+    apply Circle.exp_pi_ne_one
+    rw [← hp,Circle.exp_sub,el]
+    exact div_self' _
+  have bad := on_level hz hw hc ha hb fix he
+  let P := {p | w p = c}
+  let L := P ∩ {p : T × unitInterval | p.2 = 0}
+  let R := P ∩ {p : T × unitInterval | p.2 = 1}
+  have hp : IsClosed P := isClosed_eq hw continuous_const
+  have hl : IsClosed L := hp.inter (isClosed_eq continuous_snd continuous_const)
+  have hr : IsClosed R := hp.inter (isClosed_eq continuous_snd continuous_const)
+  rcases spanning_or_switch hp hl hr inter_subset_left inter_subset_left with h|h
+  · obtain ⟨p,q,hq,hp0,hq1⟩ := h
+    letI : CompactSpace ↥P := isCompact_iff_compactSpace.mp hp.isCompact
+    refine ⟨Subtype.val '' connectedComponent p,
+      isClosed_connectedComponent.isCompact.image continuous_subtype_val,
+      isConnected_connectedComponent.image _ continuous_subtype_val.continuousOn,?_,
+      ⟨p.val,⟨p,mem_connectedComponent,rfl⟩,hp0.2⟩,⟨q.val,⟨q,hq,rfl⟩,hq1.2⟩⟩
+    rintro _ ⟨x,_,rfl⟩
+    exact x.property
+  · obtain ⟨g,hg,gl,gr,gb⟩ := h
+    exfalso
+    refine bad ⟨fun p => f p.val.2 - 2 * Real.pi * g p.val,
+      (hf.comp (continuous_snd.comp continuous_subtype_val)).sub
+        (continuous_const.mul (hg.comp continuous_subtype_val)),?_,?_⟩
+    · intro p
+      rcases gb _ p.property with h|h <;>
+        simp [H,Circle.exp_sub,h,Circle.exp_two_pi]
+    · intro p h
+      rcases h with h|h
+      · have e : p.val.2 = 0 := h
+        rw [gl _ ⟨p.property,e⟩,e,h0,mul_zero,sub_zero]
+      · have e : p.val.2 = 1 := h
+        rw [gr _ ⟨p.property,e⟩,e,h1,mul_one,sub_self]
+
+/-- Either the test set spans the ends, or a single compact connected
+family crosses the whole interval away from simultaneous test membership.
+The same switch is evaluated at both projections. -/
+theorem paired_crossing [CompactSpace T] {P L R : Set X}
+    (hp : IsClosed P) (hl : IsClosed L) (hr : IsClosed R)
+    (hlp : L ⊆ P) (hrp : R ⊆ P)
+    {f g : T × unitInterval → X} (hf : Continuous f) (hg : Continuous g)
+    {a b : T} (ha : ∀ x, f (a,x) = g (a,x))
+    (hb : ∀ x, f (b,x) ∈ R ∧ g (b,x) ∈ L) :
+    (∃ p q : ↥P, q ∈ connectedComponent p ∧ p.val ∈ L ∧ q.val ∈ R) ∨
+    ∃ C : Set (T × unitInterval), IsCompact C ∧ IsConnected C ∧
+      (∀ p ∈ C, ¬ (f p ∈ P ∧ g p ∈ P)) ∧
+      (∃ p ∈ C, p.2 = 0) ∧ (∃ q ∈ C, q.2 = 1) := by
+  rcases spanning_or_switch hp hl hr hlp hrp with h|⟨w,hw,h0,h1,hp'⟩
+  · exact Or.inl h
+  right
+  let d := fun p => w (f p) - w (g p)
+  have hd : Continuous d := (hw.comp hf).sub (hw.comp hg)
+  have hlo (x : unitInterval) : d (a,x) ≤ 1/2 := by
+    unfold d
+    rw [ha x]
+    linarith
+  have hhi (x : unitInterval) : 1/2 ≤ d (b,x) := by
+    unfold d
+    rw [h1 _ (hb x).1,h0 _ (hb x).2]
+    norm_num
+  obtain ⟨C,hc,hcon,hval,hleft,hright⟩ := level_crossing hd hlo hhi
+  refine ⟨C,hc,hcon,?_,hleft,hright⟩
+  rintro p h ⟨hfp,hgp⟩
+  have eq : w (f p) - w (g p) = 1/2 := hval p h
+  rcases hp' _ hfp with h₁|h₁ <;> rcases hp' _ hgp with h₂|h₂ <;> linarith
+
 end SquarePeg.AngularTransfer
