@@ -1,6 +1,20 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Marked kite continuation (K97–K104)
+
+See [constraint ledger](c4-marked-kite-constraints.md) and
+[research derivations](../research/2026-12-15-c4-marked-kite-constraints.md).
+[MarkedKite.lean](../SquarePeg/MarkedKite.lean) adds projected exact
+exchange crossing for a connected set, subcritical exclusion, kite
+deficit and protected gap, midpoint face injectivity, and scale excess
+at a short-side carrier crossing. The exact-head build is pending at
+submission. The geometric input (marked fiber degree, no partial
+collision and uniform clearance, compactified chord projections,
+midpoint recuts and inball incidence) is paper-level. Transfer from
+an isolated midpoint, compatibility of distinct fiber witnesses and
+unrestricted essential descent are explicitly open.
+
 ## December 15 · Marked arc parity and outward contacts
 
 [ArcSeparation](../SquarePeg/ArcSeparation.lean) characterizes disjoint
