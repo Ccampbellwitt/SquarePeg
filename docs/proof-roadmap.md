@@ -1,12 +1,14 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
 ## Proof tree
+
+**Latest C4 research, 2026-12-15** · [Exact exchange length and ordered four-contact families](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
