@@ -1,5 +1,17 @@
 # Codex handoff — C4 (2026-12-14)
 
+## Current checkpoint — PR #221
+
+Start from `research/c4-essential-descent-countermodel`, [draft PR #221](https://github.com/Ccampbellwitt/SquarePeg/pull/221). The latest research checkpoint is 14fd5089a59122378528f3a59923bf8cc39714ed or a descendant. Read the final C4-G section of the living roadmap, [research sections 8–19](../research/2026-12-14-c4-essential-descent-countermodel.md), the formalization audit, and [AnchoredChargeTransfer.lean](../SquarePeg/AnchoredChargeTransfer.lean). Check the exact current CI head; new algebra is not a proof of the geometric degree transfer. The older handoff below is preserved as an alternative route, not the current active objective.
+
+**Priority:** Under square exclusion, odd side degree and zero diagonal degree give localized signed acute-middle charges for both missing signs. In the isolated charged-point subcase with distinct nonzero one-sided first-order expansions, the paper chain forces a fixed punctured arm with nonzero side charge on both directions, zero diagonal charge, and all four sign/rotation acute-anchor straddling types at every sufficiently near anchor. Their sizes are subscale, not protected. Prove incompatibility of actual straddling geometry or force a protected nondegenerate square. Algebra alone is consistent; do not assume signs persist under nonsquare homotopies. Independently audit the paper-level chain. The nonconical isolated point, nonisolated singleton charged component and nonsingleton collapse arc remain open and require independent arguments.
+
+Use only included/free resources. Keep C4/ROOT OPEN until the full proof is established. Do not merge before checks pass.
+
+---
+
+## Preserved earlier minimum-scale route
+
 Start from the latest `research/c4-constraint-compatibility` branch, open PR #215 (https://github.com/Ccampbellwitt/SquarePeg/pull/215), checkpoint dad7815ce35c3f9edadee0bfe815ad2c871ce33a or a descendant. Main alone may lack the latest research. This supersedes the December 12 handoff, which is retained as history.
 
 ## Mission
