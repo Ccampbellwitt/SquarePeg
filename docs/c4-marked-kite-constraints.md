@@ -6,7 +6,7 @@
 curve and one exact carrier unless noted. See the
 [full derivations](../research/2026-12-15-c4-marked-kite-constraints.md).
 The [paired angular transfer](../research/2026-12-15-c4-paired-angular-transfer.md) develops
-K105–K110. C4/ROOT remain open.
+K105–K112. C4/ROOT remain open.
 
 | ID | Constraint | Scope / status |
 |---|---|---|
@@ -24,6 +24,8 @@ K105–K110. C4/ROOT remain open.
 | K108 | A connected subfamily retains a nonzero turn across a sector uniformly separated from collinearity. | Paper application. This phase records the marked arc. Shorter triangle essentiality remains open. |
 | K109 | With odd inward parity the sector lies on the inward ray. With only leg collapses a separate exact AX carrier family spans both lens faces. | Paper transfer under the stated marking and collapse hypotheses, using the Lean ray criterion. |
 | K110 | For a convex pentagon the optimal spanning leg is 2√10/3 while e=2. | Exact paper counterexample to M≤e from connectedness alone. The curve has a square. |
+| K111 | At the global minimum the full-circle cut retains absolute mark winding on one component. Every X=B return on it has L>d for the chosen M/√2≤d<M. | Paper application of on_level and essential_component. Both same-side completions are included in the shorter contact test under square exclusion. |
+| K112 | The same component contains an actual B-to-C crossing and a noncollinear sector. | Paper localization. The full-circle winding and the sector turn have different domains. |
 
 ## Active compatibility problem
 

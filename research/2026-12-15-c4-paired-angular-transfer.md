@@ -293,7 +293,93 @@ Their union is the required connected family.
 In particular, connectedness and exact exchange alone cannot give
 M≤e. This pentagon contains the square with corners (−2,±1),(0,±1).
 The example makes no assertion about the stronger hypothesis of
-square exclusion.
+square exclusion. The [symbolic tests](../tests/test_paired_angular_transfer.py)
+check the three vertices against all five half-planes on every path
+piece, the slope identity, the length bound, and attainment.
+
+## K111. Use the full marked circle to retain its original winding
+
+There is a stronger version of K107 on a minimum family. Let M be
+the **global** minimum of the maximum leg over essential physical
+triangle continua as in K106. Assume square exclusion and fix
+M/√2 ≤ d < M. For a directed chord (Y,X) of length at most d, enlarge
+the test set to include either of the two contacts
+
+    X+J(X−Y) ∈ Γ     or     Y+J(X−Y) ∈ Γ.
+
+At positive length both contacts together would form a square.
+The enlarged set still admits a function w as in K106. Here is the
+justification for allowing either right angle. On all ordered triples
+of leg at most d, the leg phase has a real lift zero on collapse by
+[the compact sublevel argument](2026-12-14-c4-minimal-essential-triple-scale.md),
+§2, using leg units. On the first closed piece use that lift with X
+the right angle and Y the initial endpoint. On the second use its
+negative with Y the right angle and X the initial endpoint. They agree
+at collapse and give a normalized lift of α(X)/α(Y) on the union.
+A component spanning the cylinder ends would contradict this lift.
+Clopen separation now applies to the enlarged set.
+
+Write w(Y,X) using the forward offset r of the ordered chord. The
+difference w(Y,X)−r descends to a continuous real function φ on Γ²
+with φ(Y,Y)=0. Indeed the band is compact, the target is Hausdorff,
+and the difference agrees on the identified end fibers. For an
+independent mark X anywhere on Γ set
+
+    W₀(Triangle,X) = u + φ(A,X) − φ(B,X).
+
+At collapsed parents this is u, even when the mark is far away.
+It equals W of K107 over the actual B-to-C arc, including its endpoints.
+For arbitrary X, W₀ agrees with w(A,X)−w(B,X) modulo an integer.
+Consequently W₀=1/2 excludes simultaneous membership in the enlarged
+test set and still excludes X=(B+C)/2.
+
+Use `on_level` with parameter space T, fiber Γ, empty fixed set and
+phase α(X)/α(B). On every fiber this phase has degree one. On
+W₀=1/2 it therefore has no absolute real lift. By
+[essential_component](../SquarePeg/ContactPasting.lean) a single
+compact connected component S carries this obstruction. The phases
+relative to A and C have the same property on S, since they differ
+from the B phase by exponentials of the real gaps u and −k in turns.
+In particular all three coincidences X=A, X=B, X=C occur on S,
+possibly over different triangles. The reason is that an omitted
+circle value supplies a branch of the argument.
+
+The return X=B has an additional constraint. There W₀=w(A,B)=1/2.
+If L≤d then C=A+J(B−A) puts AB in the enlarged test set, a contradiction.
+Thus **every B return on this level satisfies L>d**. This holds for
+every d strictly below M in the indicated range. The level and S can
+change with d. No statement about all points of a limiting level follows.
+
+## K112. Keep the B-to-C crossing on the same component
+
+Every parent on S is genuine and k is bounded away from 0 and 1 there.
+On S define a circle phase equal to exp(2πih) on the closed B-to-C arc
+and 1 on the complementary arc. Here h is the fraction of the B-to-C
+parameter gap. It differs from α(X)/α(B) by an exponential with real
+lift, in turns,
+
+    h − r       for 0 ≤ r ≤ k,
+    1 − r       for k ≤ r ≤ 1,
+
+where r is the forward B-to-X offset. The formulas agree at k and take
+value zero at both representatives of B. Thus the new phase is still
+absolutely nonliftable on S.
+
+Localize to the closed B-to-C part of S using `localize_support` with
+the open arc as U. A relative lift there must vanish at both endpoints.
+If no component joined the two endpoint sets, clopen separation would
+give such a lift from h and h−1. Hence a single compact connected
+subset of S runs from X=B to X=C. Its B end satisfies L>d. On that
+same crossing K108 supplies a smaller connected sector of distinct
+marks separated from collinearity. The B return and the sector can
+occur at different parent triangles, and the sector itself need not
+carry the absolute winding of S.
+
+This argument transfers the original **mark** winding on the full
+circle and controls the return to B. It does not identify a mark
+return with a fourth square vertex or prove a smaller triangle family
+has nonliftable leg phase. These last distinctions are essential to
+the interpretation of the two transfers.
 
 ## What remains
 

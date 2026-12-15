@@ -8,7 +8,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Paired angular transfer K105–K110](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -80,6 +80,7 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── K105–K107 Relative phase transfer and paired crossing [Lean / paper application]
     │   │   ├── K108–K109 Noncollinear angular sector and inward lens [paper]
     │   │   ├── K110 Connectedness gives M≤e [REFUTED by convex pentagon]
+    │   │   ├── K111–K112 Absolute mark winding and near-maximum B return [paper]
     │   │   └── ACTIVE: force a shorter essential triangle from actual contacts [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
@@ -106,7 +107,7 @@ The tree represents alternative sufficient routes, not a requirement that every 
 ## C4-G · Paired angular transfer (December 15)
 
 [The argument and counterexample](../research/2026-12-15-c4-paired-angular-transfer.md) extend
-the [ledger](c4-marked-kite-constraints.md) through K110.
+the [ledger](c4-marked-kite-constraints.md) through K112.
 [AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) proves relative
 phase transfer on a separating level, localization with boundary values,
 and the alternative between a spanning component of a compact test set
@@ -122,6 +123,13 @@ a relative turn and is uniformly separated from the line BC. This
 part needs no inward marking. Odd inward parity additionally locates
 a sector on the positive diagonal. A separate exact AX carrier result
 requires the stated leg-collapse restriction.
+
+**Full marked circle.** At the global minimum M under square exclusion,
+test both same-side completions up to a chosen d in [M/√2,M).
+The full-circle construction retains the original mark winding on
+one component. Every return X=B there has L>d. A B-to-C crossing
+and a noncollinear sector occur on that same component. The component
+can change with d, and a B return is a repeated vertex.
 
 **Remaining step.** The angular sector ends at distinct configurations.
 A smaller triangle needs an obstruction normalized at its own collapse
@@ -163,7 +171,7 @@ the restricted case e=2r and D<2e. A unique axis would force a square
 or a diameter violation. None of these extra geometric hypotheses is
 established for all Jordan curves.
 
-**Earlier obligation (updated by K105–K110 above).** Transfer the relative angular obstruction across
+**Earlier obligation (updated by K105–K112 above).** Transfer the relative angular obstruction across
 the collinear locus including its integer boundary terms, or produce
 a genuinely smaller connected exact triangle sweep. The strict scale
 gaps are lower bounds; no upper bound m≤e or global minimum inward-label

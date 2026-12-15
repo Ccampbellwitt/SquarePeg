@@ -5127,6 +5127,16 @@ results:
     status: conditional
     lean: []
     python: []
+    tests: [tests/test_paired_angular_transfer.py]
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_full_mark_circle
+    title: "Original mark winding and returns above a chosen leg threshold"
+    statement: "Under square exclusion at the unrestricted essential minimum M, for every d in [M/√2,M) a connected cut component retains the full mark winding, with every B return above d, and contains a noncollinear sector. The leg obstruction of a smaller genuine triangle remains open."
+    status: conditional
+    lean: []
+    python: []
     tests: []
     source: research/2026-12-15-c4-paired-angular-transfer.md
     slide: ZeroSizeCollapseScene
