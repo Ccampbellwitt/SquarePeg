@@ -112,6 +112,34 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 15 · Nested acute endpoints
+
+[TerminalGerm](../SquarePeg/TerminalGerm.lean) excludes the earlier
+contracted point at all small terminal gaps by a tail minimum.
+[PinOverlap](../SquarePeg/PinOverlap.lean) excludes an injective
+similarity mapping both incident germs into the preceding one.
+[SpiralPins](../SquarePeg/SpiralPins.lean) constructs the secant
+lift and proves incompatibility of the two opposite contracting
+rotations, deriving parameter maps from the actual hits.
+[AcuteTests](../SquarePeg/AcuteTests.lean) gives a common testing
+direction on a continuous locally injective arc with the specified
+chart bounds. Its `nested_tests` also uses the binary marginal and
+cut identities in [CutSynchronization](../SquarePeg/CutSynchronization.lean).
+The two lists need not have common points.
+
+[MarkedAlternation](../SquarePeg/MarkedAlternation.lean) inserts two
+positions of opposite colors in an alternating quartet.
+[ArcGauge](../SquarePeg/ArcGauge.lean) proves continuity of moving
+arc diameter, strict inclusion after perturbing by a positive gap
+term, connected limit selection under the stated compactness and
+coverage hypotheses, and the chord inequality at an order reversal.
+
+The [Jordan application](../research/2026-12-15-c4-nested-acute-endpoints.md)
+supplies the binary degrees, upper-cut separations, shared-endpoint
+incidences, larger contact counts, edge assignments and perturbed
+families on paper. No joint zero on one positive diagonal follows.
+C4 and ROOT remain open.
+
 ## December 15 · One diagonal region and ordered contacts
 
 [BandLift](../SquarePeg/BandLift.lean) lifts a circle map using a

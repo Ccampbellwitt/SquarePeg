@@ -208,6 +208,13 @@ import SquarePeg.LevelPassage
 import SquarePeg.BoundaryContact
 import SquarePeg.MatchedInterval
 import SquarePeg.AlternatingWord
+import SquarePeg.TerminalGerm
+import SquarePeg.PinOverlap
+import SquarePeg.SpiralPins
+import SquarePeg.CutSynchronization
+import SquarePeg.AcuteTests
+import SquarePeg.ArcGauge
+import SquarePeg.MarkedAlternation
 import SquarePeg.CommonSeparator
 import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation
