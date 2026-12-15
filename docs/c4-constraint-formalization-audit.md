@@ -14,6 +14,22 @@ uses a smooth square count, degree on the long-gap region, projection
 to triangle classes and a one-dimensional arc degree to supply that
 component. These geometric steps are paper-level.
 
+## December 15 · Connected ordered mark pairs
+
+[OddLift](../SquarePeg/OddLift.lean) and [PairLevel](../SquarePeg/PairLevel.lean)
+prove simultaneous zeros on involution pairs and a single positive
+mark distance for all sign-changing sweeps on an embedded circle.
+[EqualHeight](../SquarePeg/EqualHeight.lean), [StripCrossing](../SquarePeg/StripCrossing.lean)
+and [MarkSweep](../SquarePeg/MarkSweep.lean) verify connected matching
+and trimming for a loop given by two angular lifts, the obstruction
+to a common lift, and joint coverage. [AnchorRotation](../SquarePeg/AnchorRotation.lean)
+and MarkSweep turn admissibility at a fixed anchor into four square
+vertices. The [paper proof](../research/2026-12-15-c4-paired-level.md)
+still supplies the essential polygonal loop, chain and Hausdorff
+limits, the distance-ratio test on the minimizing triangle family,
+and the geometric consequences of escape. A nontrivial arc of anchors
+remains possible.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |

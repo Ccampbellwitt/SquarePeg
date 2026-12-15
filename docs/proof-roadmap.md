@@ -120,6 +120,32 @@ outward subarc or force the center on a shorter essential family.
 The two spanning families need not coincide at any noncollapsed
 triangle. C4 and ROOT remain open.
 
+## C4-G · Connected pairs on the full marked level (December 15)
+
+[Two marks on one parent triangle](../research/2026-12-15-c4-paired-level.md)
+strengthens [K111 in PR 225](https://github.com/Ccampbellwitt/SquarePeg/pull/225).
+One connected family of pairs on the same parent crosses every ordered
+mark offset. Its projections together retain the mark winding. It reaches
+the fixed exchange length e and has a return to B above d, possibly at
+different parents. Lean proves the simultaneous-zero theorem, fixed
+distance, equal-height matching, connected strip crossing, angular
+sweep from two lifted arcs, and the fixed-anchor square. The polygonal
+approximation and the application to the minimum family are paper proofs.
+
+As d increases to the minimum M in leg units, either some pairs retain
+both positive parent scale and positive mark separation, or a new
+minimum family has one endpoint confined to a nontrivial connected
+part of the original collapse set. With the specified distance-ratio
+extensions, the latter case forces connected passages of uniformly
+shrinking genuine triangles across a fixed open arc. A singleton
+would give a square by rotation at a farthest point. Connectedness
+of the limit alone would not justify the passage assertion.
+
+**Open.** Force fourth contact from the separated pairs, or exclude
+the simultaneous small-triangle passages and new minimum family in
+the collapse case. The test does not force marks to be square vertices
+and re-extraction need not lower M. C4 and ROOT remain open.
+
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 
 **Lean.** For any continuous injection of the circle into the plane,
