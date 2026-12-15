@@ -24,11 +24,15 @@ and [MarkSweep](../SquarePeg/MarkSweep.lean) verify connected matching
 and trimming for a loop given by two angular lifts, the obstruction
 to a common lift, and joint coverage. [AnchorRotation](../SquarePeg/AnchorRotation.lean)
 and MarkSweep turn admissibility at a fixed anchor into four square
-vertices. The [paper proof](../research/2026-12-15-c4-paired-level.md)
-still supplies the essential polygonal loop, chain and Hausdorff
-limits, the distance-ratio test on the minimizing triangle family,
-and the geometric consequences of escape. A nontrivial arc of anchors
-remains possible.
+vertices. [SupportRay](../SquarePeg/SupportRay.lean) proves disjointness
+of the closing chord and the ray toward the supporting center.
+[SupportWinding](../SquarePeg/SupportWinding.lean) proves agreement of
+relative lift obstructions for two support tests on a preconnected
+family. The [paper proof](../research/2026-12-15-c4-paired-level.md)
+supplies the essential polygonal loop, chain and Hausdorff limits,
+the Jordan winding interpretation, finite sets of tangencies and
+uniform protection of both scales by a change of angular coordinates.
+This does not prove contact at the missing vertex.
 
 ## December 15 · Exact exchange length and rotation
 

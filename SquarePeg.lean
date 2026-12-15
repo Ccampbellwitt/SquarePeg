@@ -187,6 +187,8 @@ import SquarePeg.EqualHeight
 import SquarePeg.AnchorRotation
 import SquarePeg.StripCrossing
 import SquarePeg.MarkSweep
+import SquarePeg.SupportRay
+import SquarePeg.SupportWinding
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace

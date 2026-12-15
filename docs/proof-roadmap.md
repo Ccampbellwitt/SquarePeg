@@ -132,19 +132,26 @@ distance, equal-height matching, connected strip crossing, angular
 sweep from two lifted arcs, and the fixed-anchor square. The polygonal
 approximation and the application to the minimum family are paper proofs.
 
-As d increases to the minimum M in leg units, either some pairs retain
-both positive parent scale and positive mark separation, or a new
-minimum family has one endpoint confined to a nontrivial connected
-part of the original collapse set. With the specified distance-ratio
-extensions, the latter case forces connected passages of uniformly
-shrinking genuine triangles across a fixed open arc. A singleton
-would give a square by rotation at a farthest point. Connectedness
-of the limit alone would not justify the passage assertion.
+**Scale protection for both marks and parent.** On any Jordan curve,
+a connected family of uniformly small genuine right-isosceles triangles
+cannot travel across a fixed parameter arc. At the local middle vertex,
+an interior supporting disk forces nonzero winding of the opposite
+long arc closed by a chord, and an exterior disk forces zero. Finite
+sets of such contacts confine each small family. Lean verifies the
+[ray exclusion](../SquarePeg/SupportRay.lean) and [winding comparison](../SquarePeg/SupportWinding.lean).
+The tangent nets and their Jordan application are paper-level.
 
-**Open.** Force fourth contact from the separated pairs, or exclude
-the simultaneous small-triangle passages and new minimum family in
-the collapse case. The test does not force marks to be square vertices
-and re-extraction need not lower M. C4 and ROOT remain open.
+Using the specified distance-ratio extensions, this rules out losing
+all separated pairs to collapse. A fixed forbidden mark interval on
+each small part allows a change of angular coordinates. One connected
+crossing retains a uniform positive lower bound on the parent leg
+and on mark separation, independent of the threshold d approaching M.
+Only the modified offset is known to cross the stated interval there.
+
+**Open.** Obtain the missing vertex or strict essential descent from
+these contacts. The marks can include old vertices. The exact original
+distance e and the B return need not lie on the protected crossing.
+C4 and ROOT remain open.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 

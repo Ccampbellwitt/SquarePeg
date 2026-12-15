@@ -9,12 +9,13 @@ runs from offset zero to offset one.** In particular it attains the
 [exchange distance](2026-12-15-c4-exchange-length.md) of the fixed
 Jordan curve. No radial order or bound on returns is needed.
 
-There is a restriction on losing all separated pairs to parent collapse
-as the subcritical threshold tends to the minimum. In that event a
-new minimum family must have one specified endpoint confined to an
-arc traced out in the limit by connected passages of arbitrarily small
-genuine triangles. A fixed endpoint would give a square. Section 5
-gives the precise alternatives.
+**Parent collapse can be excluded on a whole connected family of
+separated mark pairs.** The positive lower bounds on the parent leg
+and on the distance between the marks are independent of the subcritical
+threshold d. The proof uses distance-ratio extensions of the two cut
+labels. Its main geometric step, a bound on the travel of connected
+families of small inscribed triangles, holds on any Jordan curve.
+A separated pair of marks need not contain the missing square vertex.
 
 ## 1. Two simultaneous zeros
 
@@ -169,125 +170,183 @@ pair sweep** P_d with these restrictions on both marks. It reaches
 L>d and reaches mark distance e. Compactness gives a positive minimum
 L on each P_d, potentially depending on d.
 
-## 5. The cost of losing all separated pairs
+## 5. Small genuine triangles cannot travel across a fixed arc
 
-Take d_n increasing to M, with any such partitions and pair sweeps.
-Either some subsequence has pairs with **both L and |X−Y| bounded
-below by the same positive constant**, or the maximum of
-min(L,|X−Y|) on the sweeps tends to zero. We analyze the latter case.
+Here Γ can be any Jordan curve. A family means a connected set of
+ordered, noncollapsed right-isosceles triangles inscribed in Γ. For
+every η>0 there is a cutoff λ>0 such that on any family with legs
+at most λ each vertex projection lies in a parameter arc of length
+less than η. No path in the family is required.
 
-For each j≥3 trim a late P_d to a connected compact crossing of
-1/j ≤ r ≤ 1−1/j. At fixed j the mark separation on this strip has
-a positive minimum by injectivity of γ. Choose increasing indices so
-the entire trimmed crossing has L<1/j. The parents are still genuine.
-Take a Hausdorff limit R of these crossings, and along that subsequence
-limits D⁰,D¹ of the two compact partition pieces. Thus R is connected,
-meets both end offsets, and every parent has A=B=C and one fixed u
-in {0,1}.
+For sufficiently small legs the three parameters lie in a common
+short arc, by uniform continuity of the inverse parametrization.
+There is a unique gap larger than half a turn. Starting just after
+that gap, write the three vertices in local order as U,P,V. The
+order is locally constant. Let f be the long positive arc from V
+to U, and g the short arc from V to U through P, both parametrized
+on the unit interval by linear interpolation of the appropriate
+parameter offsets. Translate P to zero. Write v=V−P and w=U−P.
+The straight segment h from v to w avoids zero since v,w are
+nonzero with nonnegative dot product.
 
-**Two genuine limiting tests.** On R, both AX and AY belong to D_M
-in physical coordinates. In fact if X≠A, the ordered AX chord belongs
-to D⁰ ∩ D¹. Otherwise the limiting distance denominator there is
-positive. Distances to the two pieces converge uniformly to distances
-to their limits. The AX and BX band points along approximants converge
-to the same interior point, so both w values tend to the same number
-and their offsets do too. This would give W_d → u ∈ {0,1}. The same
-reasoning applies to Y. Coincidences with A are already admissible.
-The compactness and closed equations of D_M ensure genuine contacts
-at every noncollapsed limit chord.
+Use the winding about zero of f followed by the reverse of h.
+It is locally constant on this ordered family. In detail, the arcs
+depend continuously on the triangle, by the gap description, and
+the loop stays clear of zero at each triangle. Uniformly close loops
+are homotopic by straight interpolation off zero. Equivalently, the
+quotient of the unit directions on f and h has value 1 at both
+endpoints. It has a real lift zero on both endpoints exactly when
+the winding is zero, by subtracting arguments of the two paths.
+This binary distinction suffices.
 
-**A new minimum family.** Let H be the union of the physical AX and
-AY images of R, with A varying. It is compact connected. The leg
-phase on H has no absolute lift by Section 3, using α(A) as reference.
-Assign the unique third vertex as above. If both right-angle roles
-occur, the leg lifts on their two closed pieces, if available with
-zero on collapse, would glue after sign correction. Thus one role
-alone retains a relative obstruction. To extract a sweep, take all band
-representatives of H. Some component spans the ends, since a clopen
-separator would produce a lift by subtracting 1 from the offset on
-the upper piece, descending through equality. Trim this component
-to connected crossings of [ε,1−ε]. On each the right-angle role
-is fixed. Their Hausdorff limit along one role still spans. Its
-maximum length is exactly M by minimality. All its first endpoints
-are confined to the connected projection I of the collapsed A's
-of R. In particular this argument preserves the specified first
-endpoint even if the right angle switches to the other endpoint.
+**Test at a supporting disk.** Take an open disk of center P+c and
+radius R=|c|>0 disjoint from Γ. Suppose the short arc after translation
+lies in the open ball of radius R about zero. The winding just defined
+equals the winding of Γ about P+c, as follows.
 
-**The projection cannot shrink to a point.** If I={a}, every X∈Γ
-occurs as one of the marks by Section 3. At a point farthest from a
-the second candidate X+J(X−a) multiplies the radius by √2, hence
-only a+J(X−a) is possible. Repeat at the same maximum radius to
-get the four vertices of a square. See [AnchorRotation](../SquarePeg/AnchorRotation.lean)
-and [square_of_fixed_pair](../SquarePeg/MarkSweep.lean).
-Indeed the diameters of such I have a uniform positive lower bound
-on the fixed square-free curve. Otherwise take a further Hausdorff
-limit of the R's with diameters tending to zero, keeping the same J
-on a subsequence. The closed admissibility tests and both offsets
-survive, giving the singleton contradiction.
+* The long arc avoids the segment from zero to c, since it misses zero
+  and the remaining points lie in the open supporting disk.
+* The closing chord even avoids the entire ray toward c. If
+  av+bw=rc with nonnegative coefficients, a+b=1 and r≥0, then
+  |v−c|≥|c| gives 2 v·c≤|v|². Dot the equation with v to obtain
+  2a≤r, using v·w≥0. Likewise 2b≤r. Hence r≥1, impossible since
+  |v|,|w|<R.
+* Move the reference point to c. There replace the closing chord by
+  the short arc using straight interpolation, which stays inside the
+  open ball about zero of radius R. This gives exactly the original
+  curve as a loop.
 
-**Actual small triangles along an arc.** The set I is a nontrivial
-closed arc or the whole curve. It is approached by the first endpoint
-images of the connected trimmed families with 0<L<1/j. The other
-two images have the same limit. On a proper arc I, every compact
-subarc of its relative interior is covered by each of the three
-images for all sufficiently large j. Cut the parameter circle outside
-I and use connectedness and convergence of the image intervals. If
-I is the whole curve, each image is either the circle or omits one
-open interval of vanishing length. Pass to a subsequence and choose
-a common open arc avoiding the at most three limiting gap locations.
-On a further subsequence the local order of A,B,C is fixed, by
-connectedness. Indeed injectivity and uniform smallness give one
-unique parameter gap larger than half a turn, whose label is locally
-constant, and the vertices never coincide on a trimmed family. At each point of this open arc, arbitrarily small triangles
-occur with that point first in local order and also with it last.
-Thus on **each** side of the point there are arbitrarily short pairs
-of secants from it making angle at least π/4, or π/2 on the side where
-it is the right angle. This conclusion uses the actual connected
-approximating families, beyond mere connectedness of a limit set.
+[SupportRay](../SquarePeg/SupportRay.lean) verifies the inequalities.
+[SupportWinding](../SquarePeg/SupportWinding.lean) proves the transfer
+for the quotient of directions and agreement on whether winding
+vanishes at the two support tests on any preconnected family. The application of Jordan winding
+to the two genuine arcs is a paper step.
 
-## 6. Choosing the first projection as small as possible
+**Finite barriers.** Both interior and exterior tangencies are dense
+on Γ. Approach any boundary point from the chosen domain and take
+a nearest point of Γ. These nearest points converge to the specified
+point, and the open distance disks lie in the chosen domain. Choose
+finite sets of each kind with parameter gaps less than η/3. Make
+λ small enough that every short arc has parameter length less than
+η/3 and physical diameter less than the minimum of the finitely
+many radii. The latter is possible by uniform continuity in both
+directions. Take η<1/2 without loss of generality.
 
-The argument also applies with the right angle at B, namely
-C=B+J(B−A). The chord AB is again in D_d when L≤d, which is all
-the B-return argument needs. Use the same two tests and omit the
-midpoint conclusion for this role.
+At a middle vertex in the interior set the test gives nonzero
+winding. At one in the exterior set it gives zero. Connectedness
+therefore excludes an entire one of the two finite sets from the
+middle projection. That projection lies in a single complementary
+interval, and adding the short arc bounds gives the claim for all
+vertices. In fact there is a **finite relatively clopen partition**
+of the whole genuine small-triangle space with this control. Partition
+first by local order and zero versus nonzero winding, then by the open
+interval of the avoided finite set containing the middle vertex.
+The partition need not extend to collapsed triangles.
 
-Among all spanning leg families at bound M with either fixed role
-and either fixed quarter turn, minimize the parameter length of a
-closed arc containing the first projection. This minimum exists by
-compactness of the hyperspace of continua in the closed band and
-compactness of the arcs, allowing a point and the whole circle.
-The spanning condition and each fixed contact equation are closed.
-In the escape case, I of Section 5 lies inside the chosen arc and
-supports a new spanning family as first projection constraint.
-Minimality forces I to be the whole chosen arc. Thus one collapsed
-end of the original minimizing sweep projects over this entire arc.
+## 6. Uniform protection on the actual marked level
 
-There is an explicit physical bound when the new family has right
-angle at its **second** endpoint. Every V outside I must occur as
-second endpoint. Otherwise both endpoints avoid V, so cutting the
-circle at V gives a real lift of their ratio, by subtraction, zero
-on equality. This contradicts spanning. For V in I one can use
-the trivial pair U=V. Consequently
+Fix the hypothetical square-free curve and the tests of Section 4.
+For every anchor a∈Γ, some mark Z fails **both** directed contact
+tests for (a,Z) even without any length bound. Otherwise, at a point
+farthest from a the candidate Z+J(Z−a) multiplies the radius by √2,
+so a+J(Z−a) must be genuine. Repeat at the same maximum radius to get
+four square vertices. See [AnchorRotation](../SquarePeg/AnchorRotation.lean)
+and the full-turn consequence [square_of_fixed_pair](../SquarePeg/MarkSweep.lean).
 
-    (1+J) Γ ⊆ Γ + J I,      diam I ≥ (√2−1) diam Γ.
+The two candidate points depend continuously on a,Z. Choose finitely
+many open neighborhoods U_i covering Γ and nontrivial closed parameter
+arcs G_i so both tests fail on the product of the closure of U_i
+with G_i. These products avoid equality. Choose the neighborhoods
+and arcs small enough to have positive clearance, and take a Lebesgue
+number of the cover in parameter coordinates.
 
-Indeed the tested point is (1+J)V−JU. The diameter inequality
-follows by taking differences. For the first role the analogous
-inclusion is J Γ ⊆ Γ + (J−1) I. It gives the weaker estimate
-|width_Γ(v)−width_Γ(Jv)| ≤ √2 diam I for unit v by projecting,
-then interchanging the two orthogonal directions.
+**Uniformly omitted arcs.** For all sufficiently small positive
+parent lengths, A∈U_i implies W_d(t,X)≠1/2 throughout G_i, uniformly
+in d and in the partitions of Section 4. Indeed the band points AX
+on this compact product have positive distance from the full closed
+test set, hence from both partition pieces. For B close to A the BX
+points are uniformly close to the AX points in the band. Both
+distance functions are 1-Lipschitz and their sum is bounded away
+from zero here. Thus w_d(A,X)−w_d(B,X) tends uniformly to zero,
+as does the difference of the two forward offsets. Consequently
+W_d−u tends uniformly to zero, and the distance of u to {0,1} tends
+uniformly to zero. This argument makes no equicontinuity assertion
+near a chord satisfying a contact test.
+
+Fix ℓ>0 so this omission and the finite partition in Section 5 apply
+for 0<L≤2ℓ, with the first projection of each part contained in one
+U_i. Assign such an i to each part. There is ε>0 with 4ε less than
+the length of every G_i and ε<1/4. On **every** connected crossing
+of ε≤r≤1−ε in P_d from one face to the other, some parent has
+L>2ℓ. Otherwise the crossing would use a single part, and both
+marks would avoid the same G_i. In a common coordinate interval of
+length at most 1−4ε their real difference would differ from r by
+a constant integer. At the two faces the only possible integers
+are different. This is impossible.
+
+By compactness and injectivity, separation of the two physical marks
+has a positive minimum on this angular strip. This already excludes
+total loss of the separated pairs, without taking d to a limit.
+
+**A connected family with both lower bounds everywhere.** For each i
+take a continuous nondecreasing lift F_i on the real line increasing
+by 1 per turn, constant across the complement of G_i and affine across
+G_i, extended by integer translation. At a genuine parent in part i
+put F_t=F_i for L≤ℓ. Interpolate linearly between F_i and the identity
+as L increases from ℓ to 2ℓ. Use the identity above that. This is a
+continuous family on genuine parents, since the partition is relatively
+clopen and at 2ℓ every formula gives the identity. There is a common
+Lipschitz bound H≥1 independent of d. On P_d set
+
+    r′ = F_t(s+r) − F_t(s),      x = E(s).
+
+The difference is independent of the chosen lift s, continuous, in
+[0,1], and preserves the values at r=0,1. For L≤ℓ it is either 0
+or 1 since both marks are outside G_i.
+
+At fixed d take compact connected crossings of 1/j ≤ r′ ≤ 1−1/j
+for j≥3. They stay in L>ℓ. A Hausdorff limit inside P_d gives
+one compact connected family K_d with L≥ℓ and r′ spanning [0,1].
+Thus the **modified** pair (E(F_t(s)),E(F_t(s+r))) meets every
+carrier avoiding the ends. Now trim K_d to a crossing of r′
+between 1/4 and 3/4. The whole resulting connected family has
+
+    L > ℓ,       r ≥ 1/(4H),       1−r ≥ 1/(4H).
+
+The offset bounds follow by applying the Lipschitz estimate to
+both complementary intervals. In particular |X−Y| has a uniform
+positive lower bound there. The full variation of r′ on the family
+also survives Hausdorff limits as d increases to M since F_t is
+fixed on the compact protected region. The modified offset can vary
+through changes of parent. It need not equal the original offset.
+In particular we have not put the original distance e or the
+B return on this last crossing.
+
+**Where a B return can be lost.** Either K_d has an original mark
+equal to B, forcing L>d, or an entire end fiber of K_d has L=ℓ
+and the marks strictly straddle B in the complementary interval of
+G_i. Indeed if B never occurs, let h_X,h_Y in (0,1) be the continuous
+forward offsets from B. The integer h_Y−h_X−r is constant on K_d,
+either 0 or −1. If it is 0, at every r′=1 point one has r<1, so
+the complementary interval from Y to X has positive length and is
+flattened. This requires L=ℓ, and B is strictly inside that interval
+since h_X<h_Y. If the integer is −1, at every r′=0 point one has
+r>0 and the flattened interval from X to Y contains B strictly.
+Both marks miss G_i there, as required. This accounts for a new
+endpoint in modified coordinates without identifying it with an
+actual coincidence.
 
 ## 7. Remaining implication
 
-The first alternative of Section 5 supplies separated marks at
-protected parent scale. They can coincide with known vertices and
-neither need be Q=B+J(B−A). The second alternative forces a large
-arc of shrinking triangles along with another minimum family, with
-no strict reduction of M. We have neither excluded these passages on
-arbitrary Jordan arcs nor promoted the mark equation to a fourth
-square contact. No graph assumption, uniform radial variation,
-local flatness, or comparison of the shrinking scales was used.
+The two separated marks lie on Γ over a common genuine triangle.
+Each fails at least one of the two directed shorter-contact tests
+from Section 4, with length included in the test. They may include
+known triangle vertices. The scalar level does not identify either
+mark with Q=B+J(B−A). Passing to a limit preserves the lower bounds
+but can lose strict failure of contact tests. The remaining step is
+to use the actual geometry to obtain fourth contact or a strictly
+smaller essential triangle family. No regularity of the rapidly
+returning arcs, radial graph or uniform multiplicity bound is assumed.
 
 [K111]: https://github.com/Ccampbellwitt/SquarePeg/blob/a18dcdd7daac3b03a16f00db486c3096292d3cc6/research/2026-12-15-c4-paired-angular-transfer.md
 [minimum]: 2026-12-14-c4-minimal-essential-triple-scale.md
