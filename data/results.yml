@@ -5281,6 +5281,80 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_acute_tests
+    title: "Common direction for two acute endpoint tests"
+    statement: "On a continuous injective lifted arc, both specified right-vertex orders have a missing contact test at a shared endpoint direction, at possibly different gaps. Dense-list binary identities yield the marginal transition or fixed-cut alternative."
+    status: lean
+    lean:
+      - {file: SquarePeg/TerminalGerm.lean, symbol: tail_minimum}
+      - {file: SquarePeg/TerminalGerm.lean, symbol: terminal_germ}
+      - {file: SquarePeg/PinOverlap.lean, symbol: pin_overlap}
+      - {file: SquarePeg/SpiralPins.lean, symbol: punctured}
+      - {file: SquarePeg/SpiralPins.lean, symbol: no_opposite_pins}
+      - {file: SquarePeg/SpiralPins.lean, symbol: no_opposite_hits}
+      - {file: SquarePeg/CutSynchronization.lean, symbol: CutChange}
+      - {file: SquarePeg/CutSynchronization.lean, symbol: cut_change}
+      - {file: SquarePeg/CutSynchronization.lean, symbol: cut_change_transfer}
+      - {file: SquarePeg/AcuteTests.lean, symbol: beforeAcute}
+      - {file: SquarePeg/AcuteTests.lean, symbol: betweenAcute}
+      - {file: SquarePeg/AcuteTests.lean, symbol: before_terminal}
+      - {file: SquarePeg/AcuteTests.lean, symbol: acute_tests}
+      - {file: SquarePeg/AcuteTests.lean, symbol: synchronized_or_split}
+      - {file: SquarePeg/AcuteTests.lean, symbol: nested_tests}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-nested-acute-endpoints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_alternation
+    title: "Include two prescribed positions in an alternating quartet"
+    statement: "In a linearly ordered set with two colors and a four-term alternating subsequence, another such subsequence contains any prescribed two positions of opposite colors."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedAlternation.lean, symbol: AlternatingFour}
+      - {file: SquarePeg/MarkedAlternation.lean, symbol: contains}
+      - {file: SquarePeg/MarkedAlternation.lean, symbol: insert}
+      - {file: SquarePeg/MarkedAlternation.lean, symbol: marked_alternation}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-nested-acute-endpoints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_arc_gauge
+    title: "Continuous diameter of moving subarcs and limit of ordered families"
+    statement: "Moving subarc diameter is continuous. Adding a positive multiple of the gap makes it strictly increasing under proper inclusion. Given compact protected families at arbitrarily small perturbations, one connected limit retains equal diameters and weak endpoint order."
+    status: lean
+    lean:
+      - {file: SquarePeg/ArcGauge.lean, symbol: limit_crossing}
+      - {file: SquarePeg/ArcGauge.lean, symbol: strict_arc_gauge}
+      - {file: SquarePeg/ArcGauge.lean, symbol: matched_arc_diameters}
+      - {file: SquarePeg/ArcGauge.lean, symbol: reversed_order}
+      - {file: SquarePeg/ArcGauge.lean, symbol: continuous_arc_diameter}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-nested-acute-endpoints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_acute_endpoints
+    title: "Both gap orders on one alternating quartet"
+    statement: "On a hypothetical square-free Jordan curve, a connected family over each sufficiently small compact positive gap interval has four alternating contacts at a common gap. Two carry genuine complementary contacts at larger gaps sharing the same kind of acute endpoint at different anchors. The projection and degree proof is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-nested-acute-endpoints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_acute_scales
+    title: "Physical scales on nested acute contacts"
+    statement: "Under square exclusion the four inner legs can be matched with two attached contacts without requiring order. Equal subarc diameter retains weak endpoint order and permits a plateau. This application uses paper degree arguments."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-nested-acute-endpoints.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_separating_band
     title: "One connected region between barriers"
     statement: "In a connected locally connected contractible metric space, connected endpoint barriers cutting every connection between two edges, with compact connected joins, yield one open connected region with a continuous test agreeing there and taking opposite constants on the edges. Strict transverse brackets force intersection of compact connected plane images."

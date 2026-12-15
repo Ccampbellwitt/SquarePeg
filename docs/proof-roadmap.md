@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -285,6 +285,46 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Nested acute endpoints (December 15)
+
+**Paper under square exclusion.** [Two gap orders on one quartet](../research/2026-12-15-c4-nested-acute-endpoints.md)
+uses the first [linked pair count](../research/2026-12-15-c4-linked-diagonal-classes.md)
+of #230. Vary just one gap and compute the boundary degree for
+equality of one acute endpoint. A transition of the other class
+localizes its roots near a fixed position while the larger-gap test
+retains a positive upper cut. Synchronization works even for
+disjoint dense lists of cuts.
+
+At one common small gap the four alternating triangles can now
+carry two additional genuine triangles on a single connected family.
+One G diagonal and one H diagonal each share an acute endpoint with
+a strictly larger-gap complementary diagonal. Both coincidences use
+initial endpoints or both use terminal endpoints. The smaller
+diagonals are strictly ordered in both parameters, so the two
+anchors are different. Each compact positive gap interval in range
+has its own positive protection. Inner legs can also be matched
+without the order requirement. Equal inner subarc diameter retains
+weak order but allows plateaus.
+
+**Lean.** [AcuteTests](../SquarePeg/AcuteTests.lean) combines the
+two geometric endpoint tests with [cut synchronization](../SquarePeg/CutSynchronization.lean).
+The proof uses an [earlier-point minimum](../SquarePeg/TerminalGerm.lean),
+[incident arc overlap](../SquarePeg/PinOverlap.lean) and
+[opposite spiral exclusion](../SquarePeg/SpiralPins.lean).
+[Marked alternation](../SquarePeg/MarkedAlternation.lean) and
+[moving subarc diameter](../SquarePeg/ArcGauge.lean) supply the
+selection and limit steps. The degree constructions and the existence
+of the six-contact family remain on paper. See the [audit](c4-constraint-formalization-audit.md).
+
+**Open.** Move between the two nestings on a connected family
+preserving the same endpoint equality away from collapse, or force
+the second endpoint directly. The two extra contacts have larger
+parameter gaps, with no corresponding strict length comparison.
+Their missing signs are constant individually and may agree. The
+separate actual-sign choice of #230 does not supply signs on this
+family. Hollow concentration and arbitrary radial returns are still
+unresolved. C4 and ROOT remain open.
 
 ## C4-G · One diagonal region across scales (December 15)
 
