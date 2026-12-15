@@ -312,6 +312,18 @@ collapse labels to locally finite contacts at each fixed supporting
 radius on the selected side, with the specified refining lists and
 in the absence of a genuine family returning to distinct positions.
 
+**Further paper result.** [Linked diagonal classes](../research/2026-12-15-c4-linked-diagonal-classes.md)
+counts G before H on a row. A simultaneous contact of orders ABC and
+BQC on a smooth approximation contributes once per forward cyclic
+square orbit. Odd pair degree gives nested bins for **both** classes
+with fixed vectors and the same limiting position. Ordered contacts
+alternate G,H,G,H or H,G,H,G at a common gap in a connected family.
+In a second choice the G pair has opposite actual missing signs and
+the H pair shares a class at each stage. The first choice does not
+force the sign difference. The second has no fixed H vector across
+refinements. [Linked order](../SquarePeg/MiddleSquare.lean) and
+[alternation](../SquarePeg/AlternatingWord.lean) are verified in Lean.
+
 **Lean.** [Plane crossing](../SquarePeg/PlaneCrossing.lean),
 [component selection](../SquarePeg/BandEdges.lean),
 [exact levels](../SquarePeg/LevelPassage.lean),

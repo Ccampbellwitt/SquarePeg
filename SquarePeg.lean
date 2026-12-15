@@ -207,6 +207,7 @@ import SquarePeg.PlaneCrossing
 import SquarePeg.LevelPassage
 import SquarePeg.BoundaryContact
 import SquarePeg.MatchedInterval
+import SquarePeg.AlternatingWord
 import SquarePeg.CommonSeparator
 import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation

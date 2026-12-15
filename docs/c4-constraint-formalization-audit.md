@@ -132,6 +132,13 @@ compact connected family of interpolations. [MatchedInterval](../SquarePeg/Match
 extracts a mixed pair of positive gain from a noncrossing matching
 with cancellation on inside pairs and zero change outside.
 
+[MiddleSquare.linked_count](../SquarePeg/MiddleSquare.lean) checks
+the rotation count for the two short orders. [AlternatingWord](../SquarePeg/AlternatingWord.lean)
+extracts four alternating letters when both multiplicities are even
+and the ordered pair count is odd. The [pair degree](../research/2026-12-15-c4-linked-diagonal-classes.md)
+supplying this parity, both nested classes and the separate actual
+sign selection remain paper arguments.
+
 The [application to one Jordan curve](../research/2026-12-15-c4-connected-diagonal-region.md)
 uses the earlier sign count, planar noncrossing, localized Brouwer
 degrees, reduction of labelled words, their edge assignments and

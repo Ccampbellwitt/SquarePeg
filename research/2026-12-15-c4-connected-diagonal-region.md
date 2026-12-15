@@ -3,7 +3,9 @@
 **Paper theorem under square exclusion.** We use the [actual missing-sign
 count](2026-12-15-c4-actual-sign-parity.md), including its order and
 supporting-disk restrictions. The [four-role tests](2026-12-15-c4-four-roles.md)
-and a minimizing family are unnecessary here. C4 and ROOT remain open.
+and a minimizing family are unnecessary here. A [second count](2026-12-15-c4-linked-diagonal-classes.md)
+retains both classes under refinement in a separate selection.
+C4 and ROOT remain open.
 
 ## 1. Conclusion
 

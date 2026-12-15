@@ -5323,6 +5323,32 @@ results:
     source: research/2026-12-15-c4-connected-diagonal-region.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_linked_order_check
+    title: "Linked order count and alternation"
+    statement: "The two short orders select one rotation exactly in forward cyclic order. In a two-letter word with both counts even, an odd number of ordered unlike pairs in one direction forces a four-letter alternating subsequence."
+    status: lean
+    lean:
+      - {file: SquarePeg/MiddleSquare.lean, symbol: linked}
+      - {file: SquarePeg/MiddleSquare.lean, symbol: forward}
+      - {file: SquarePeg/MiddleSquare.lean, symbol: linked_count}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: beforeOpposite}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: beforeOpposite_sum}
+      - {file: SquarePeg/AlternatingWord.lean, symbol: alternating_word}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-linked-diagonal-classes.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_linked_diagonal_classes
+    title: "Alternating contacts in two nested classes"
+    statement: "Under square exclusion the ordered degree of two diagonal equations gives alternating quartets in two nested classes of fixed orders and winding vectors converging to one position. Another selection retains opposite actual signs on one pair and a common class on the other pair at each stage. The degree argument is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-linked-diagonal-classes.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_connected_diagonal_region
     title: "One diagonal region across gaps and physical scales"
     statement: "On the hypothetical square-free Jordan curve, one connected region of fixed first completion sign carries degree of absolute value one for direction and gap. At sufficiently small physical legs or residual radii there is a component of absolute degree one after restriction. The degree proof is on paper."
