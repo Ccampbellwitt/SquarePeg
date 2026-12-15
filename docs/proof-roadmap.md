@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -8,7 +8,7 @@ Last substantive update: 2026-12-14. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -69,6 +69,14 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Ordered crosscut Hausdorff clustering and protected degree transfer [paper-level conditional]
     │   │   ├── Same-side cusp + separated wound references + slow outer ray alone [FAILED: local obstruction]
     │   │   └── ACTIVE: genuine global connectors force protected contact or winding budget [OPEN]
+    │   ├── C4-G  Exact carrier + marked kite [ACTIVE alternative]
+    │   │   ├── Positive exchange length, connected sweep crossing [Lean]
+    │   │   ├── Marked inward/outward contact degree [paper-level]
+    │   │   ├── K97–K99 Protected kite + strict short-side sweep gap [paper / Lean source]
+    │   │   ├── K100–K101 Midpoint recut transfers only a spanning family [paper / Lean source]
+    │   │   ├── K102–K103 Reverse lift and restricted inball-axis test [paper-level]
+    │   │   ├── Isolated collinear point implies essential descent [FAILED inference]
+    │   │   └── K104 ACTIVE: transfer relative angular degree or exact essential descent [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -90,6 +98,45 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · Marked kite constraints and essential descent (December 15)
+
+The new [constraint ledger K97–K104](c4-marked-kite-constraints.md)
+and [research note](../research/2026-12-15-c4-marked-kite-constraints.md)
+keep the same exact exchange carrier K and all contacts on the same
+hypothetical square-free Jordan curve. In an inward kite with extra
+contact X=tQ, 0<t<1, leg L and short sides s=BX=XC, the deficit is
+L²−s²=AX·QX. For protected positive L, both factors have a positive
+lower bound ρ by compactness and cyclic Jordan order; hence
+L−s≥ρ²/(2D). Any marked spanning family connecting a short-side
+collapse face to another face has max L≥e+ρ²/(2D). If max L≤e, the
+only possible distinct pair of faces is F1/F4, and AX crosses K at
+t≥1/√2, strictly beyond the collinear midpoint.
+
+At t=1/2, the two recut triangles XAB, XCA have legs L/√2.
+The pair of collapse-face labels is injective: a **connected**
+midpoint family joining different collapse faces yields an essential
+smaller triangle continuum. All three chords from X are subcritical
+when L<√2 e, ruling out that entire midpoint-supported escape.
+An isolated midpoint contact does not transfer essentiality.
+[MarkedKite.lean](../SquarePeg/MarkedKite.lean) supplies the projected
+connected-sweep, protected gap and recut bookkeeping proofs; exact-head
+Lean CI is required before treating the new declarations as verified.
+
+The reverse marked lift uses the localized odd degree of the actual
+inward class; if the parent has more than two collapsed types, the lift
+may reach a different type than the desired one. Separately the
+critical LL inball-incidence test forces different contact axes in
+the restricted case e=2r and D<2e. A unique axis would force a square
+or a diameter violation. None of these extra geometric hypotheses is
+established for all Jordan curves.
+
+**Next obligation:** transfer the relative angular obstruction across
+the collinear locus including its integer boundary terms, or produce
+a genuinely smaller connected exact triangle sweep. The strict scale
+gaps are lower bounds; no upper bound m≤e or global minimum inward-label
+assumption follows. Keep the previous outward geometry and winding
+branches intact. C4/ROOT OPEN.
 
 ## C4-G · Marked diagonal contacts (December 15)
 
