@@ -4,11 +4,13 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
+**New C4 results** · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) · [Exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
