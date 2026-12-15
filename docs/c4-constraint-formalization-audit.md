@@ -34,6 +34,26 @@ the Jordan winding interpretation, finite sets of tangencies and
 uniform protection of both scales by a change of angular coordinates.
 This does not prove contact at the missing vertex.
 
+## December 15 · Local parity and protected contacts
+
+[EqualHeight](../SquarePeg/EqualHeight.lean) proves `match_continua`
+for continuous real functions on two compact connected metric spaces
+with a common range. One compact connected set of equal-value pairs
+contains the specified pairs of extrema and projects onto both
+spaces. The interval theorem `equal_height` follows with the
+same statement as before. [ArcEscape](../SquarePeg/ArcEscape.lean)
+proves that two paths with equal endpoints and nonzero relative
+turn about a point hit every open ray from it between them. When
+one path is real and the point lies above the axis, the other hits
+the continuation of the radius strictly beyond the point.
+
+The [localized smooth count and infinite matching](../research/2026-12-15-c4-local-parity.md),
+[ordered contacts in the exterior case](../research/2026-12-15-c4-ordered-ray-contacts.md)
+and [vertex clearance on a modified sweep](../research/2026-12-15-c4-vertex-clearance.md)
+are paper arguments. In particular the Lean proofs do not supply
+the Jordan degree calculations, the lifted disk selection, the
+nonzero turn of the selected arc, or an exact missing vertex.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |

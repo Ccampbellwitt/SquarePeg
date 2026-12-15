@@ -5010,6 +5010,61 @@ results:
     source: research/2026-12-15-c4-paired-level.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_match_continua
+    title: "Connected scale matching over the full first family"
+    statement: "For equal ranges on compact connected metric spaces, one compact connected set of equal-value pairs contains the specified extremal pairs and projects onto both spaces."
+    status: lean
+    lean:
+      - {file: SquarePeg/EqualHeight.lean, symbol: match_continua}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-local-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_local_marked_parity
+    title: "Local odd degree and marked triangles approaching one parameter"
+    statement: "On paper under square exclusion, both diagonal classes have odd degree in the same nested intervals at one long-leg end. Alternating two scale matches gives a connected family of infinite sequences of marked triangles converging uniformly to one parameter."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-local-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_arc_escape
+    title: "Ray hits forced by relative winding"
+    statement: "Two paths with common endpoints and a relative winding obstruction hit every ray from the reference point between them. If one path is real and the point lies above the axis, the other hits the radial continuation strictly beyond that point."
+    status: lean
+    lean:
+      - {file: SquarePeg/ArcEscape.lean, symbol: arcTurn_ray}
+      - {file: SquarePeg/ArcEscape.lean, symbol: arcTurn_escape_real}
+      - {file: SquarePeg/ArcEscape.lean, symbol: arcTurn_escape}
+      - {file: SquarePeg/ArcEscape.lean, symbol: arcTurn_escape_rev}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-ordered-ray-contacts.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_ray_contacts
+    title: "Ordered outward contacts and an inward hit on a second arc"
+    statement: "On paper for an elegant outward triangle with exterior missing vertex, a second arc has odd selected degree. Each selected outward hit on that arc precedes a selected BC hit on the ray. The second arc also hits an open square side."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-ordered-ray-contacts.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_vertex_clearance
+    title: "Uniform clearance from the three known vertices"
+    statement: "On paper under square exclusion and the minimum-family input, a modified sweep contains a connected family with uniform lower bounds on diameter, leg, mark separation and distance of one mark from all three vertices. One or both marks satisfy the original level equation."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-vertex-clearance.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

@@ -1,6 +1,6 @@
 # Living proof roadmap — Square Peg conjecture
 
-Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -8,7 +8,7 @@ Last substantive update: 2026-12-14. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) · [Exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -152,6 +152,50 @@ Only the modified offset is known to cross the stated interval there.
 these contacts. The marks can include old vertices. The exact original
 distance e and the B return need not lie on the protected crossing.
 C4 and ROOT remain open.
+
+## C4-G · Local parity and protected contacts (December 15)
+
+**Common limiting location.** Under square exclusion the two marked
+diagonal classes have the same mod-two count in each sufficiently
+small region cut out by interior support points, for a specified
+long leg and sufficiently small complementary gap. [Local parity](../research/2026-12-15-c4-local-parity.md)
+finds nested regions with odd counts and a common limiting parameter.
+There are connected families of genuine marked triangles of each
+class throughout every sufficiently small closed interval of positive
+leg lengths there. The alternative scale R=|AX|/√2 also works.
+
+[EqualHeight](../SquarePeg/EqualHeight.lean) now proves matching of
+continuous scales on arbitrary compact connected metric spaces with
+equal ranges. The matched component covers both spaces.
+On paper, alternating matches of R and leg length preserve every
+selected prefix. This gives a connected family of infinite sequences
+converging uniformly to the common parameter. The strict decrease
+in leg length permits total collapse. The two classes can still use
+different parents, and matching one length does not match both.
+
+**Control on a single parent.** For the outward class with Q exterior,
+[ordered ray contacts](../research/2026-12-15-c4-ordered-ray-contacts.md)
+gives a second arc with odd degree and a fixed radial order. If that
+arc is AB, the line CQ meets genuine points in order C,Y,X,Z with Q
+strictly between Y and X, both on AB, and Z on BC. Reflect for CA.
+A winding computation traps the selected upper half-plane AB marks
+in the convex hull of the complementary arc. [ArcEscape](../SquarePeg/ArcEscape.lean)
+proves ray intersection and strict continuation from the winding
+obstruction. The selection in a covering space and its degree are
+paper arguments. The sign of Q on the localized outward class is open.
+
+**Control on the minimum family.** The [modified paired level](../research/2026-12-15-c4-vertex-clearance.md)
+gives a connected subfamily of uniform positive diameter with protected
+leg length, separated marks and one mark separated from A,B,C. That
+mark is either on the original scalar level or its AX chord stays a
+positive distance from the full threshold test while the other mark
+is on the original level. This paper argument changes the scalar near
+A. The original equation need not hold for both marks.
+
+**Open.** Force a hit at Q, or an essential family of strictly smaller
+right triangles. Points on opposite sides of Q on a single arc can
+be joined off the line. A shorter chord need not have a perpendicular
+completion. None of the three arguments establishes C4 or ROOT.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 
