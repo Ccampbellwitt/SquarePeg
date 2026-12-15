@@ -233,7 +233,8 @@ r by its positive linear coordinate in G identifies the selected
 degree with the mod-two degree of d on the open arc portions b>0.
 Only finitely many components of that open set meet d=0. In fact the
 selected zero set is compact inside it and its components are open
-intervals, with elegance constant on each. The endpoints of each
+intervals, with elegance constant on each. Infinitely many contacts within
+one interval are allowed. The endpoints of each
 interval are on b=0 since B and C have b<0. Their d values are
 nonzero. The one-dimensional degree on an interval is odd exactly
 when these signs differ. At least one such closed subarc therefore
@@ -291,7 +292,12 @@ clearance on genuine right-isosceles triples of leg at least e.
 This minimum is positive by compactness and square exclusion. Thus
 there is a strictly longer parallel chord even at the exchange
 length. The existence of this extension on a spanning set does
-not allow its iteration at the resulting AC chord. Compare the
+not allow its iteration at the resulting AC chord. At the opposite
+end of the BX sweep, r can tend to zero and X can merge with B
+while A,B,C stay distinct. Fixing the AC gap instead leaves that
+face in the count. It is both a parameter collision and a shape
+endpoint, so the triangle count by itself does not compute its
+contribution. Compare the
 [finite-rank obstruction](2026-12-09-exact-completion-propagation-audit.md).
 
 ## 7. Limit of the argument

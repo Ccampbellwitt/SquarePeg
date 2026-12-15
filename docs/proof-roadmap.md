@@ -112,8 +112,9 @@ and [OuterArc](../SquarePeg/OuterArc.lean) verify the component and
 relative phase criterion and the resulting simultaneous coverage of
 outward directions. Changing the marked gap to BX also forces an
 actual X on the open square edge BQ with BX in the exact carrier
-and a strictly longer parallel AC. This extension cannot yet be
-iterated. The fourth contact can still miss Q in both
+and a strictly longer parallel AC. At X=B the longer chord can
+survive collapse of BX. Recutting at AC leaves this boundary
+contribution uncontrolled. The fourth contact can still miss Q in both
 classes. The next issue is to control the return geometry of the
 outward subarc or force the center on a shorter essential family.
 The two spanning families need not coincide at any noncollapsed
