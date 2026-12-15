@@ -5053,3 +5053,42 @@ results:
     tests: []
     source: research/2026-12-13-nested-caps.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_kite_constraints
+    title: "Connected sweep and strict marked-kite scale gap"
+    statement: "Lean source supplies connected projected carrier crossing, subcritical exclusion, squared deficit, clearance gap, midpoint face injectivity and protected sweep excess. Exact-head build pending at submission. Jordan-specific extraction remains separate."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MarkedKite.lean, symbol: projected_sweep_attains}
+      - {file: SquarePeg/MarkedKite.lean, symbol: subcritical_no_sweep}
+      - {file: SquarePeg/MarkedKite.lean, symbol: kite_square_identity}
+      - {file: SquarePeg/MarkedKite.lean, symbol: kite_diagonal_identity}
+      - {file: SquarePeg/MarkedKite.lean, symbol: protected_kite_gap}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpoint_subcritical}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpointFace}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpoint_face_injective}
+      - {file: SquarePeg/MarkedKite.lean, symbol: protected_sweep_excess}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_kite_geometric_transfer
+    title: "Marked collapse types and midpoint descent"
+    statement: "On the paper marked locus, short-side sweeps have a strict excess over e; a connected midpoint family joining distinct faces transfers to a smaller essential triangle and is impossible strictly below sqrt(2)e. Reverse lift and the critical inball-axis obstruction require the stated extra hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_kite_remaining
+    title: "Relative angular degree transfer at collinearity"
+    statement: "Produce a connected smaller exact triangle sweep or transfer the true relative obstruction with its boundary corrections and force same-curve contact compatibility. Upper bound m≤e and unrestricted essential descent remain open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
