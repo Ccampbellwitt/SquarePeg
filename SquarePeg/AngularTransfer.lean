@@ -311,4 +311,62 @@ theorem paired_crossing [CompactSpace T] {P L R : Set X}
   have eq : w (f p) - w (g p) = 1/2 := hval p h
   rcases hp' _ hfp with h₁|h₁ <;> rcases hp' _ hgp with h₂|h₂ <;> linarith
 
+/-- A continuous label that is binary below and at d, with both values
+attained there, switches on one component of the closed superlevel.
+The two witnesses have exactly the same height d. -/
+theorem matched_level [CompactSpace T] {L f : T → ℝ} {d : ℝ}
+    (hL : Continuous L) (hf : Continuous f)
+    (hbin : ∀ t, L t ≤ d → f t = 0 ∨ f t = 1)
+    {a b : T} (ha : L a ≤ d) (hb : L b ≤ d) (h0 : f a = 0) (h1 : f b = 1) :
+    ∃ p q : ↥{t | d ≤ L t}, q ∈ connectedComponent p ∧
+      L p.val = d ∧ f p.val = 0 ∧ L q.val = d ∧ f q.val = 1 := by
+  classical
+  let P := {t | d ≤ L t}
+  let A := {t | L t = d} ∩ {t | f t = 0}
+  let B := {t | L t = d} ∩ {t | f t = 1}
+  have hp : IsClosed P := isClosed_le continuous_const hL
+  have hA : IsClosed A := (isClosed_eq hL continuous_const).inter
+    (isClosed_eq hf continuous_const)
+  have hB : IsClosed B := (isClosed_eq hL continuous_const).inter
+    (isClosed_eq hf continuous_const)
+  have hAP : A ⊆ P := fun _ h => le_of_eq (Eq.symm h.1)
+  have hBP : B ⊆ P := fun _ h => le_of_eq (Eq.symm h.1)
+  rcases spanning_or_switch hp hA hB hAP hBP with h|⟨g,hg,ga,gb,gg⟩
+  · obtain ⟨p,q,hq,u,v⟩ := h
+    exact ⟨p,q,hq,u.1,u.2,v.1,v.2⟩
+  have agree (t : T) (ht : L t = d) : g t = f t := by
+    rcases hbin t ht.le with z|z
+    · exact (ga t ⟨ht,z⟩).trans z.symm
+    · exact (gb t ⟨ht,z⟩).trans z.symm
+  let F := P.piecewise g f
+  have hc : Continuous F := by
+    apply continuous_piecewise
+    · intro t ht
+      rw [frontier_eq_closure_inter_closure,hp.closure_eq] at ht
+      have sub : Pᶜ ⊆ {t | L t ≤ d} :=
+        fun x hx => (lt_of_not_ge (show ¬ d ≤ L x from hx)).le
+      have le : L t ≤ d := closure_minimal sub (isClosed_le hL continuous_const) ht.2
+      exact agree t (le_antisymm le ht.1)
+    · exact hg.continuousOn
+    · exact hf.continuousOn
+  have low (t : T) (ht : L t ≤ d) : F t = f t := by
+    by_cases h : t ∈ P
+    · simp only [F,Set.piecewise,if_pos h]
+      exact agree t (le_antisymm ht h)
+    · simp only [F,Set.piecewise,if_neg h]
+  obtain ⟨t,_,ht⟩ := isPreconnected_univ.intermediate_value
+    (mem_univ a) (mem_univ b) hc.continuousOn
+    (show (1/2 : ℝ) ∈ Icc (F a) (F b) by
+      rw [low a ha,low b hb,h0,h1]
+      constructor <;> norm_num)
+  have bin : F t = 0 ∨ F t = 1 := by
+    by_cases h : t ∈ P
+    · simp only [F,Set.piecewise,if_pos h]
+      exact gg t h
+    · have lt : L t < d := lt_of_not_ge (show ¬ d ≤ L t from h)
+      rw [low t lt.le]
+      exact hbin t lt.le
+  exfalso
+  rcases bin with z|z <;> linarith
+
 end SquarePeg.AngularTransfer

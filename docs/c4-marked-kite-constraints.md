@@ -6,7 +6,7 @@
 curve and one exact carrier unless noted. See the
 [full derivations](../research/2026-12-15-c4-marked-kite-constraints.md).
 The [paired angular transfer](../research/2026-12-15-c4-paired-angular-transfer.md) develops
-K105–K112. C4/ROOT remain open.
+K105–K112. [Critical returns](../research/2026-12-15-c4-critical-returns.md) cover K113–K115. C4/ROOT remain open.
 
 | ID | Constraint | Scope / status |
 |---|---|---|
@@ -26,6 +26,9 @@ K105–K112. C4/ROOT remain open.
 | K110 | For a convex pentagon the optimal spanning leg is 2√10/3 while e=2. | Exact paper counterexample to M≤e from connectedness alone. The curve has a square. |
 | K111 | At the global minimum the full-circle cut retains absolute mark winding on one component. Every X=B return on it has L>d for the chosen M/√2≤d<M. | Paper application of on_level and essential_component. Both same-side completions are included in the shorter contact test under square exclusion. |
 | K112 | The same component contains an actual B-to-C crossing and a noncollinear sector. | Paper localization. The full-circle winding and the sector turn have different domains. |
+| K113 | One connected family with L≥d reaches L=d with both shorter-chord labels. | Lean matched_level for continuous functions. Triangle application on paper. |
+| K114 | A globally minimizing family with M=√5 can keep Q exterior and admit a continuous inward mark throughout its genuine part. | Exact polygon and rational tests. A square occurs elsewhere. |
+| K115 | That same family has only one B return on the full marked cut for a bearing switch. Both sides approach the same triangle. | Paper refutation of a local inference. Global square exclusion remains essential. |
 
 ## Active compatibility problem
 

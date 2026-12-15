@@ -8,7 +8,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -81,7 +81,9 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── K108–K109 Noncollinear angular sector and inward lens [paper]
     │   │   ├── K110 Connectedness gives M≤e [REFUTED by convex pentagon]
     │   │   ├── K111–K112 Absolute mark winding and near-maximum B return [paper]
-    │   │   └── ACTIVE: force a shorter essential triangle from actual contacts [OPEN]
+    │   │   ├── K113 Two equal lengths on a connected superlevel [Lean topology]
+    │   │   ├── K114–K115 One minimizing family can avoid every square [paper example]
+    │   │   └── ACTIVE: compare opposite missing signs on the same curve [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -103,6 +105,24 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · Critical returns (December 15)
+
+[Equal lengths and the polygon example](../research/2026-12-15-c4-critical-returns.md) extend the
+[ledger](c4-marked-kite-constraints.md) through K115. The separation theorem
+[matched_level](../SquarePeg/AngularTransfer.lean) places two opposite labels
+at exactly the same length d on one connected family of length at least d.
+Its application to real triangles is on paper.
+
+**Failed shortcut.** One polygon has an entire globally minimizing family
+with exterior missing vertices, continuous inward marks and a unique B
+return on the full marked level. A square exists elsewhere. Even if both
+approaches converge to the same triangle, these data alone do not yield
+a fourth contact or an essential family at smaller scale.
+
+**Next objective.** Use global square exclusion to compare the different
+missing signs and anchor choices on the same space of ordered chords.
+Keep the actual angular and leg obstructions separate. C4 and ROOT remain open.
 
 ## C4-G · Paired angular transfer (December 15)
 

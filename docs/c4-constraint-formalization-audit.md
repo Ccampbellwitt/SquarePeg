@@ -1,6 +1,15 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Critical returns (K113–K115)
+
+[matched_level](../SquarePeg/AngularTransfer.lean) takes a compact connected
+metric space and continuous functions with both binary labels on a sublevel.
+It locates the two labels together at exact equality on one superlevel component.
+The [triangle application and polygon example](../research/2026-12-15-c4-critical-returns.md) are on paper.
+[Tests](../tests/test_critical_returns.py) check the affine pieces and radial bound
+using exact fractions. They do not certify degree transfer or the global conjecture.
+
 ## December 15 · Paired angular transfer (K105–K112)
 
 [AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) and the

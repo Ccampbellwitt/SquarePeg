@@ -5140,3 +5140,24 @@ results:
     tests: []
     source: research/2026-12-15-c4-paired-angular-transfer.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_matched_level
+    title: "Equal lengths on one connected superlevel"
+    statement: "A continuous label binary on a closed sublevel and attaining both values there takes both at exact equality on one component of the closed superlevel in a compact connected metric space."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularTransfer.lean, symbol: matched_level}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-critical-returns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_critical_return_obstruction
+    title: "A complete minimizing family with no fourth contact on that family"
+    statement: "A Jordan polygon admits a globally minimizing family of maximum leg √5 with an exterior missing corner, an inward mark and a unique B return on the bearing cut. A square occurs outside the family. The geometric argument is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_critical_returns.py]
+    source: research/2026-12-15-c4-critical-returns.md
+    slide: ZeroSizeCollapseScene
