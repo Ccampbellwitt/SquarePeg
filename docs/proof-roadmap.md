@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -240,6 +240,51 @@ The polygon in §7 checks this failure of strict reversal locally.
 Force both completions on one diagonal, or a change of missing sign
 along a connected family of genuine triangles away from collapse.
 The common anchor alone supplies neither. C4 and ROOT remain open.
+
+## C4-G · Actual signs at matched scales (December 15)
+
+**Paper result under square exclusion.** The [local count](../research/2026-12-15-c4-actual-sign-parity.md)
+distinguishes the acute vertex B by its middle position in a short
+triangle. Counting all orders of small smooth squares gives odd local
+degree separately for each **actual missing sign**. The integer degrees
+cancel. Both signs persist for one order and winding vector in the
+same nested intervals, at every sufficiently small span. The cut
+degree also transfers to physical length and to the acute parameter gap.
+
+For increasing diagonal parameters write G and H for the two signed
+completion distances, with G testing the selected right vertex.
+One compact connected family in H=0 separates the G=0 families of
+opposite H signs in a protected rectangle. At matched gaps its
+diagonals strictly interleave the parents. At matched physical leg
+one can obtain all three triangles on one connected level component.
+The two matchings may differ. Near one limiting parameter the values
+of G+iH cover a punctured half-disk of some positive radius in each
+neighborhood. Its radius may shrink to zero.
+
+[Section 9](../research/2026-12-15-c4-actual-sign-parity.md#9-one-component-carrying-both-signs-through-the-collapse-set)
+places both signs on one component after adding labelled collapse
+points. [OpenCrossing](../SquarePeg/OpenCrossing.lean) gives connected
+genuine branches for each sign separately. Either both run to the
+same position, one sign has a return between distinct positions,
+or an interval of collapse positions has returns across the two
+labels at every internal barrier. Different labels can represent
+the same point. The sign change can still occur solely at collapse.
+
+**Lean scope.** [MiddleSquare](../SquarePeg/MiddleSquare.lean) checks
+the incidence table. [DegreeComponent](../SquarePeg/DegreeComponent.lean),
+[CommonSeparator](../SquarePeg/CommonSeparator.lean), [RootProjection](../SquarePeg/RootProjection.lean)
+and [PhaseBand](../SquarePeg/PhaseBand.lean) prove the abstract
+component, separator and fixed-scale results. [DiagonalInterpolation](../SquarePeg/DiagonalInterpolation.lean)
+checks the labels and interpolation. The Jordan degree argument is on paper.
+
+**Remaining C4 step.** Force the origin at a positive gap, or derive
+a contradiction from the repeated phase sweep as the scale shrinks.
+A connected scale level can pass through diagonals where neither
+completion lies on the curve. The [square-free arc](../research/2026-12-15-c4-separated-acute-windows.md)
+with [270 exact checks](../tests/test_acute_arc.py) also rules out
+identifying diagonals from complementary anchor tests and a common
+accumulation point alone. Its Jordan closure may have squares elsewhere.
+C4 and ROOT remain open.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 

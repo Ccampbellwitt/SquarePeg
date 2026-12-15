@@ -85,6 +85,33 @@ and the transfer between intersection degrees on paper. A strict
 crossing over W for each sign leaves the two W positions independent.
 No unrestricted fourth contact is certified.
 
+## December 15 · Actual missing signs at matched scales
+
+[MiddleSquare](../SquarePeg/MiddleSquare.lean) verifies the order
+count. [DegreeComponent](../SquarePeg/DegreeComponent.lean) extracts
+a component from an additive index on clopen sets, including full
+projection when a missed fiber forces zero index.
+[ComponentHits](../SquarePeg/ComponentHits.lean) and
+[CommonSeparator](../SquarePeg/CommonSeparator.lean) obtain a single
+connected zero set for all paths deformable to a common path with
+the required endpoint signs. [RootProjection](../SquarePeg/RootProjection.lean)
+now handles a compact connected fiber with two fixed strict witnesses.
+[DiagonalInterpolation](../SquarePeg/DiagonalInterpolation.lean)
+verifies the oriented completions, strict parameter gap and connected
+interpolation with uniform clearance. [PhaseBand](../SquarePeg/PhaseBand.lean)
+proves a connected level sweep and polar inclusion given a lift.
+[OpenCrossing](../SquarePeg/OpenCrossing.lean) proves that one
+connected subset traverses an open interval without touching
+either endpoint level. The cancellation on clopen parts of the
+compactification and the return alternatives in §9 are on paper.
+
+The [Jordan application](../research/2026-12-15-c4-actual-sign-parity.md)
+uses smooth approximation, transverse counting, localized degree,
+barrier contacts and a lifted argument on the rectangle. These steps
+remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute-windows.md)
+uses an exact [Python check](../tests/test_acute_arc.py). None of these
+results gives a positive-gap joint zero. C4 and ROOT remain open.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |
