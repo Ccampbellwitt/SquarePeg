@@ -54,6 +54,37 @@ are paper arguments. In particular the Lean proofs do not supply
 the Jordan degree calculations, the lifted disk selection, the
 nonzero turn of the selected arc, or an exact missing vertex.
 
+## December 15 · Four roles and diagonal tests
+
+[RoleTransition](../SquarePeg/RoleTransition.lean) proves
+`four_roles_or_pinned` for a separately continuous scalar phase on
+an open strip with positive shift at least one and whole chords
+outside [1,4] in every interval. It returns simultaneous bounds on
+the approximating slices as well as exact complementary values.
+[GermTranslation](../SquarePeg/GermTranslation.lean) verifies the
+direction subsequence, corner determinants, finite rotations and
+ordered secants. [RootProjection](../SquarePeg/RootProjection.lean)
+proves connected projection for weak endpoint inequalities over
+compact connected metric bases. [ReverseCrossing](../SquarePeg/ReverseCrossing.lean)
+proves the reverse crossing or common root alternative and obtains
+approximating nonpositive slices when strict reversal fails.
+
+The [complementary acute argument](../research/2026-12-15-c4-complementary-acute.md)
+uses `complementary_or_split` from RoleTransition. This transition
+permits both acute signs on one slice and bounds the column and row
+from only one side each. [CornerExchange](../SquarePeg/CornerExchange.lean)
+proves the two inverse formulas, orientation reversal, preservation of
+the missing point and sign persistence in a connected inverse test.
+The passage from strict tests to arbitrarily small opposite orientations
+on the same curve uses intersection degree and planar topology on paper.
+
+The [preserved PR #225 arguments](../research/2026-12-15-c4-shared-vertices.md)
+and [four-role proof](../research/2026-12-15-c4-four-roles.md) still use
+Jordan separation, odd degree, the disk construction, the capped strip
+and the transfer between intersection degrees on paper. A strict
+crossing over W for each sign leaves the two W positions independent.
+No unrestricted fourth contact is certified.
+
 ## December 15 · Exact exchange length and rotation
 
 | Lean conclusion | Scope of the remaining paper argument |
