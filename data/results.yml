@@ -5065,6 +5065,81 @@ results:
     source: research/2026-12-15-c4-vertex-clearance.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_shared_vertex_followups
+    title: "Critical mark returns and shared vertices"
+    statement: "On paper under square exclusion, the global minimum construction retains the mark obstruction through critical returns. Independently there are connected families of pairs and triples of triangles with a common anchor and prescribed roles."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-shared-vertices.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_role_transition
+    title: "Complementary levels at a transition"
+    statement: "For a separately continuous strip phase with shift at least one and extreme chords in each interval, either one anchor passes four strict tests or two entire slices are pinned at complementary levels with simultaneous bounds from either side."
+    status: lean
+    lean:
+      - {file: SquarePeg/RoleTransition.lean, symbol: four_roles_or_pinned}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-four-roles.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_germ_secants
+    title: "Ordered secants for translated arcs"
+    statement: "The two corner multipliers give positive determinants for forward directions. Finite rotations in an invariant preceding germ and directional limits on a forward germ give oriented secants with positive determinant against the specified translation."
+    status: lean
+    lean:
+      - {file: SquarePeg/GermTranslation.lean, symbol: det_corner}
+      - {file: SquarePeg/GermTranslation.lean, symbol: orbit_det}
+      - {file: SquarePeg/GermTranslation.lean, symbol: direction_subseq}
+      - {file: SquarePeg/GermTranslation.lean, symbol: inward_rays}
+      - {file: SquarePeg/GermTranslation.lean, symbol: preceding_secant}
+      - {file: SquarePeg/GermTranslation.lean, symbol: forward_secant}
+      - {file: SquarePeg/GermTranslation.lean, symbol: eventual_translation_det}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-four-roles.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_root_projection
+    title: "Connected projection of interval roots"
+    statement: "Weak opposite endpoint inequalities for a continuous scalar test on a compact connected metric base times a unit interval give a compact connected family of zeros projecting onto the full base."
+    status: lean
+    lean:
+      - {file: SquarePeg/RootProjection.lean, symbol: strict_root_component}
+      - {file: SquarePeg/RootProjection.lean, symbol: root_component}
+      - {file: SquarePeg/RootProjection.lean, symbol: root_projection}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-four-roles.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_reverse_crossing
+    title: "Reverse crossings and common roots"
+    statement: "A strict crossing across a connected parameter space gives either a stable strict reverse crossing or a root shared by the full first parameter space in the closure of nonpositive slices with a negative value."
+    status: lean
+    lean:
+      - {file: SquarePeg/ReverseCrossing.lean, symbol: common_root_closure}
+      - {file: SquarePeg/ReverseCrossing.lean, symbol: reverse_crossing}
+      - {file: SquarePeg/ReverseCrossing.lean, symbol: common_root_sequence}
+      - {file: SquarePeg/ReverseCrossing.lean, symbol: reverse_root_projection}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-four-roles.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_four_anchor_roles
+    title: "Four strict tests over one arc of anchors"
+    statement: "On paper under square exclusion, a connected family of quadruples realizes both missing signs in both angle roles at one common vertex over an arc, with arbitrarily small upper leg bound and positive family minimum. Each acute crossing transfers to a strict test on its own diagonal interval."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-four-roles.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

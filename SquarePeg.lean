@@ -190,6 +190,10 @@ import SquarePeg.MarkSweep
 import SquarePeg.SupportRay
 import SquarePeg.SupportWinding
 import SquarePeg.ArcEscape
+import SquarePeg.RoleTransition
+import SquarePeg.GermTranslation
+import SquarePeg.RootProjection
+import SquarePeg.ReverseCrossing
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace

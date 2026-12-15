@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -198,6 +198,38 @@ A. The original equation need not hold for both marks.
 right triangles. Points on opposite sides of Q on a single arc can
 be joined off the line. A shorter chord need not have a perpendicular
 completion. None of the three arguments establishes C4 or ROOT.
+
+## C4-G · Four strict tests at one vertex (December 15)
+
+**Paper result under square exclusion.** The [PR #225 follow-ups](../research/2026-12-15-c4-shared-vertices.md)
+give critical mark returns under the minimum hypothesis, then global,
+acute, right-angle and three-triangle arguments independent of that
+hypothesis. The [simultaneous proof](../research/2026-12-15-c4-four-roles.md)
+now gives **all four** strict tests on a common arc of anchors.
+A compact connected family of quadruples of genuine triangles covers
+that arc. Each anchor occurs as both a right and an acute vertex with
+each missing sign. All legs are bounded below within the family and
+can be requested below any positive upper bound.
+
+[RoleTransition](../SquarePeg/RoleTransition.lean) forces complementary
+constant phases under failure. In turns the incoming and outgoing
+possibilities are (¼,1), (½,¾), (¾,½), (1,¼).
+[GermTranslation](../SquarePeg/GermTranslation.lean) supplies the
+ordered secants for both rotated images. A planar strip argument
+on a fixed compact subarc excludes all four pairs on paper.
+[RootProjection](../SquarePeg/RootProjection.lean) proves connected
+projection for the successive scalar equations.
+
+**Remaining C4 step.** Swapping intersection degree gives strict tests
+on actual diagonal endpoints W for each acute sign. Even with the same
+first endpoint P throughout, the two W intervals can stay disjoint.
+[ReverseCrossing](../SquarePeg/ReverseCrossing.lean) gives a reverse test
+or a common root. In the exceptional case an entire arc maps into Γ
+by a similarity of ratio 1/√2 and has a monotone linear projection.
+The polygon in §7 checks this failure of strict reversal locally.
+Force both completions on one diagonal, or a change of missing sign
+along a connected family of genuine triangles away from collapse.
+The common anchor alone supplies neither. C4 and ROOT remain open.
 
 ## C4-G · One exchange length and ordered four-contact families (December 15)
 
