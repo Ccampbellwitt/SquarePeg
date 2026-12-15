@@ -100,6 +100,10 @@ now handles a compact connected fiber with two fixed strict witnesses.
 verifies the oriented completions, strict parameter gap and connected
 interpolation with uniform clearance. [PhaseBand](../SquarePeg/PhaseBand.lean)
 proves a connected level sweep and polar inclusion given a lift.
+[OpenCrossing](../SquarePeg/OpenCrossing.lean) proves that one
+connected subset traverses an open interval without touching
+either endpoint level. The cancellation on clopen parts of the
+compactification and the return alternatives in §9 are on paper.
 
 The [Jordan application](../research/2026-12-15-c4-actual-sign-parity.md)
 uses smooth approximation, transverse counting, localized degree,

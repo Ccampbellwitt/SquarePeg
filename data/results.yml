@@ -5204,6 +5204,7 @@ results:
     statement: "In a compact metric space one connected zero set meets all the paths of a family deformable to a common path through paths with opposite weak endpoint signs."
     status: lean
     lean:
+      - {file: SquarePeg/ComponentHits.lean, symbol: component_meets_closed}
       - {file: SquarePeg/ComponentHits.lean, symbol: component_hits}
       - {file: SquarePeg/CommonSeparator.lean, symbol: common_path_zero}
     python: []
@@ -5242,6 +5243,27 @@ results:
   - id: c4_actual_sign_parity
     title: "Actual opposite missing signs in nested intervals"
     statement: "On paper under square exclusion, one short triangle order and winding vector have odd local degree for each actual missing sign in the same nested intervals. A connected family of complementary triangles separates the two signs. All three can be matched in physical leg. The two signed residuals cover a punctured half-disk locally. A protected joint zero remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_open_strip_crossing
+    title: "Connected crossing avoiding both boundary levels"
+    statement: "For a continuous real function on a compact connected metric space with values at or beyond both ends of the unit interval, one connected subset has image exactly the open unit interval."
+    status: lean
+    lean:
+      - {file: SquarePeg/OpenCrossing.lean, symbol: open_strip_crossing}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_actual_sign_returns
+    title: "Both signs in one component after adding collapse"
+    statement: "Under square exclusion, the paper count places both signs on one compactified component. Genuine branches reach a common limiting position or one sign returns between distinct positions or between different labels at the same internal barrier throughout an interval. Collapse still permits the sign change."
     status: conditional
     lean: []
     python: []

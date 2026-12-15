@@ -406,3 +406,104 @@ origin is omitted and the lower scale bound depends on the chosen
 band. Neither the half-disk nor the common physical length makes
 both completions genuine on one protected diagonal. C4 and ROOT
 remain open.
+
+## 9. One component carrying both signs through the collapse set
+
+The two families in §5 might appear to approach unrelated collapsed
+sets at a fixed n. Here is a stronger conclusion about their degree.
+Keep n, the selected order, vector and Jₙ fixed. There is a **single**
+compact connected component of the following compactification meeting
+the outer cut for both signs. On that component each sign separately
+has a connected family of genuine triangles reaching from arbitrarily
+small spans to the outer cut. The component has at least one collapse
+point approached by both signs. It does not follow that the two
+specified genuine families reach the same collapse point.
+
+**Compactification.** Include both signs together at spans 0<h≤hₙ.
+Keep the three parameter positions in the short lifted chart, dropping
+the ratio t at collapse. For each finer list m≥n, attach a finite
+vector. When h<hₘ its only nonzero entry is 1−h/hₘ in the interval
+containing b. For h≥hₘ put the vector equal to zero. This is continuous
+by §3. Take the graph closure X in the compact countable product,
+as in [local parity](2026-12-15-c4-local-parity.md). At positive span
+the labels and sign are stable and t is recovered, so no new points
+occur there. At h=0 the nested interval choices determine the common
+position. The collapse set embeds in the product of the finite lists
+and is totally disconnected. At a cut point there can be two distinct
+labels for a single position.
+
+**Degree on clopen sets.** Let W be clopen in X. At any positive cut
+each of the two integer F degrees on W is independent of span by §4.
+Their sum is zero even after this localization. Indeed on the collapse
+set, membership in W is determined by a single finite stage m. This
+follows from compactness, the finite cylinder basis and nesting of
+the lists. Assign arbitrary membership to the unused bins at that
+stage. For all sufficiently small positive spans the membership rule
+then holds throughout X. A sequence of exceptions would have a
+collapsed limit with the same stage label on a subsequence, contrary
+to clopenness. Thus at a sufficiently small cut W is a union of full
+stage-m bins of the fixed order and vector. Each has zero total
+degree by §4, including the bins with even sign degrees.
+
+The positive degree on W is therefore an additive index with odd
+total, also equal to the negative of the degree of the negative part.
+By [hits_all_closed](../SquarePeg/DegreeComponent.lean) there is one
+component T meeting both sign parts of **every** positive cut. Each
+part is closed, and a clopen W missing it has index zero. In
+particular T contains collapse points. The two relative closures of
+the genuine sign parts in T cover T. Otherwise a nonempty open part
+of T lies in the totally disconnected collapse set. Such a part
+contains a nonempty relatively clopen subset of the collapse set
+inside it, by the finite cylinder basis. This subset would also be
+open and closed in T, a contradiction. Connectedness now gives a
+common point of the two closures, necessarily at collapse.
+
+**Genuine crossings.** On T assign h/hₙ to the positive part, −h/hₙ
+to the negative part and 0 at collapse. This is continuous. Apply
+[open_strip_crossing](../SquarePeg/OpenCrossing.lean) to this function
+and to its negative. Each yields a connected set on which the image
+is the full open interval (0,1). Taking its closure and retaining
+positive spans adds at least one point on the outer cut and preserves
+connectedness. All members have the same actual sign within each
+such set. The Lean proof selects crossings of finitely many nested
+closed strips by successive trimming, then uses compactness to find
+one point on crossings of all strips. Merely taking a limit of
+closed crossings could join components through endpoint levels.
+
+### What can separate the two genuine families?
+
+Write E for the collapse set in T, and P for its compact set of
+positions on the lifted parameter line. At least one of the following
+holds at this fixed n.
+
+1. The two genuine families from the outer cut approach the same
+   position, with no other limiting position for either at collapse.
+2. A connected set of genuine triangles of one sign has two distinct
+   limiting positions at collapse.
+3. P is a nondegenerate closed interval. At **every internal cut**
+   of the refining lists in P there is a connected set of genuine
+   triangles of one sign approaching the two different labels at
+   that same position. Its b projection crosses the cut and the
+   span rises above the positive exclusion threshold for that cut.
+   Different cuts may use different families or signs.
+
+For the proof, a singleton P gives the first case. For any partition
+of E into two nonempty clopen sets E₀,E₁, use on T the function
+
+    dist(x,E₀) / (dist(x,E₀)+dist(x,E₁)).
+
+The open crossing theorem gives a connected genuine set of one sign
+whose closure meets both parts. If P has a gap between its extrema,
+split at that gap to get the second case. Otherwise take an internal
+cut at stage m and split the labels according to their side of the
+cut. If the second case fails, the two limiting positions have to
+agree, hence equal that cut. The approaching b values lie strictly
+on the respective sides by barrier avoidance. The intermediate value
+theorem gives a member with b at the cut, necessarily at h>hₘ.
+This proves the third alternative. One cannot simply partition
+distinct labels and infer distinct physical limits.
+
+The common component still permits a sign change at zero span only.
+In particular the component does not give a protected change of the
+missing sign. The alternatives concern one localization at a time,
+without an identification of its component with those at later n.

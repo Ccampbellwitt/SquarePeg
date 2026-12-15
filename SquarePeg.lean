@@ -199,6 +199,7 @@ import SquarePeg.DegreeComponent
 import SquarePeg.DiagonalInterpolation
 import SquarePeg.MiddleSquare
 import SquarePeg.ComponentHits
+import SquarePeg.OpenCrossing
 import SquarePeg.CommonSeparator
 import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation

@@ -261,6 +261,15 @@ The two matchings may differ. Near one limiting parameter the values
 of G+iH cover a punctured half-disk of some positive radius in each
 neighborhood. Its radius may shrink to zero.
 
+[Section 9](../research/2026-12-15-c4-actual-sign-parity.md#9-one-component-carrying-both-signs-through-the-collapse-set)
+places both signs on one component after adding labelled collapse
+points. [OpenCrossing](../SquarePeg/OpenCrossing.lean) gives connected
+genuine branches for each sign separately. Either both run to the
+same position, one sign has a return between distinct positions,
+or an interval of collapse positions has returns across the two
+labels at every internal barrier. Different labels can represent
+the same point. The sign change can still occur solely at collapse.
+
 **Lean scope.** [MiddleSquare](../SquarePeg/MiddleSquare.lean) checks
 the incidence table. [DegreeComponent](../SquarePeg/DegreeComponent.lean),
 [CommonSeparator](../SquarePeg/CommonSeparator.lean), [RootProjection](../SquarePeg/RootProjection.lean)
