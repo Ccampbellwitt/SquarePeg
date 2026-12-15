@@ -1,3 +1,4 @@
+import Mathlib
 import SquarePeg.OuterArc
 
 /-!
@@ -51,12 +52,14 @@ theorem transfer_on_overlap {E D : Set (T × X)} {Z : Set X}
     · simp only [P,Set.piecewise,if_neg h]
   have rel (t : T) (z : X) (h : z ∈ Z) : P (t,z) = H (a,z) :=
     (left _ (hz t z h).1.1).trans ((hz t z h).2.trans (hz a z h).2.symm)
-  have bad := essential_homotopy he P hp a b (fun x => left _ (ha x)) right rel
+  have bad : Essential Z (fun x => Circle.exp (g (b,x))) :=
+    essential_homotopy he P hp a b (fun x => left _ (ha x)) right rel
   refine bad ⟨fun x => g (b,x), g.continuous.comp (continuous_const.prodMk continuous_id),
     fun _ => rfl, ?_⟩
   intro z h
   exact (eq _ (hz b z h).1).trans (zl ⟨(b,z),(hz b z h).1⟩ h)
 
+omit [CompactSpace X] in
 /-- Keep all integer boundary corrections. The support can be restricted
 to any closed set P containing U, with zero normalization on P outside U. -/
 theorem localize_support {Z P U : Set X} {F : X → Circle}
