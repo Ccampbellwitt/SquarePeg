@@ -112,6 +112,26 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 15 · Accumulating changes of label
+
+[approximation_lift](../SquarePeg/AvoidingLift.lean) proves the
+common argument result from arbitrarily close continuous maps
+missing zero on the whole contractible space. The perturbations
+may vary with the point. The old constant translation result is
+a corollary with unchanged statement.
+[first_hit_angle](../SquarePeg/FirstHitAngle.lean) bounds the
+argument change along two outer edges by strictly less than π
+in absolute value, given the norm bounds and continuous lifts
+agreeing at the corner. Their exponential identities require
+nonvanishing there.
+
+The [paper argument](../research/2026-12-15-c4-record-labels.md)
+uses Jordan caps, the choice of a lifted comparison, a pair of
+pushes in a chart and a clockwise exchange. It handles coincident
+corners by direct displacement identities, outside the edge lemma.
+Those geometric steps, the iteration over shrinking radii and the
+application to accumulating label changes remain outside Lean.
+
 ## December 15 · Moving terminal anchors
 
 [MarkedWall](../SquarePeg/MarkedWall.lean) proves a strict vertical

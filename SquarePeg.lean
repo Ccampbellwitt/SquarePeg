@@ -215,6 +215,7 @@ import SquarePeg.CutSynchronization
 import SquarePeg.AcuteTests
 import SquarePeg.MarkedWall
 import SquarePeg.AvoidingLift
+import SquarePeg.FirstHitAngle
 import SquarePeg.TerminalPinBlock
 import SquarePeg.ArcGauge
 import SquarePeg.MarkedAlternation
