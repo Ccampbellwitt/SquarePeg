@@ -1,6 +1,17 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Exact exchange length and rotation
+
+| Lean conclusion | Scope of the remaining paper argument |
+|---|---|
+| [ExchangeIntersection](../SquarePeg/ExchangeIntersection.lean) and [SwapSelector](../SquarePeg/SwapSelector.lean) prove intersection for invariant connected families with one compact and an odd selector on compact sets without invariant components. | The inputs here are topological. No smoothness or paths in the families are assumed. |
+| [ExchangeLevel](../SquarePeg/ExchangeLevel.lean) and [ExchangeChord](../SquarePeg/ExchangeChord.lean) prove a common positive level, a whole carrier on it, and crossing by connected sweeps. The chord version takes a continuous injection from Circle to ℂ. | [Ray extension, exterior transfer, and exact triple](../research/2026-12-15-c4-exchange-length.md) require paper topology and square exclusion for the triple conclusion. |
+| [CyclicTurn](../SquarePeg/CyclicTurn.lean) proves the finite orbit parity and forward zero tuple under the stated balance, rotation and sum conditions. | [Incidence degrees](../research/2026-12-15-c4-cyclic-charges.md), [labelled path independence and ordered rectangle and rhombus extraction](../research/2026-12-15-c4-lifted-side-turns.md) remain paper-level. |
+
+Neither an essential descent through the fixed-length triple nor a
+fourth vertex at the square coefficient has been obtained.
+
 ## December 14–15 · Phase and contact verification
 
 The [moving-reference argument](../research/2026-12-14-c4-aligned-incidence.md)

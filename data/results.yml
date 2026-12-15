@@ -4922,6 +4922,97 @@ results:
     source: research/2026-12-14-c4-aligned-loops.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_exact_exchange
+    title: "Exact exchange length for Jordan chords"
+    statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: equalize}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: inverse_square_essential}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: no_inversion}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: Cylinder}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: antipode}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: antipode_val}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: swap}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: continuous_swap}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: swap_swap}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: test}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: test_swap_left}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: test_swap_right}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: test_zero}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: bearing_neg_ne}
+      - {file: SquarePeg/ExchangeIntersection.lean, symbol: exchange_intersection}
+      - {file: SquarePeg/SwapSelector.lean, symbol: swap_selector}
+      - {file: SquarePeg/SwapSelector.lean, symbol: swap_selector_closed}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: Band}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: flip}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: flip_flip}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: continuous_flip}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: Carrier}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: band_intersection}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: carrier_intersection}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: carrier_or_sign}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: mid}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: zero_carrier}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: height}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: continuous_height}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: height_flip}
+      - {file: SquarePeg/ExchangeLevel.lean, symbol: exact_exchange_level}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: endpoint}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: continuous_endpoint}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: chordLength}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: chordLength_flip}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: chordLength_zero}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: chordLength_middle}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: exact_chord_length}
+      - {file: SquarePeg/ExchangeChord.lean, symbol: sweep_meets_carrier}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-exchange-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exchange_triple
+    title: "Completion transfer at the exact length"
+    statement: "On the hypothetical square-free curve, the paper exterior lift and ray transfer force a genuine right-isosceles triple of diagonal e with the missing completion on the selected side. Essential descent remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-exchange-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cyclic_charges
+    title: "Cyclic orders of marked side incidences"
+    statement: "Under square exclusion and the paper odd side degree calculation, both aligned orders have odd alternating charges from i to −i. Exactly one has odd charge from i to either real merger."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-cyclic-charges.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cyclic_turn
+    title: "Parity of finite rotation orbits"
+    statement: "On finite rotation-closed labels with alternating balance and odd total, some fixed label has odd weight. Given the stated turn and rotation identities this forces the forward zero tuple."
+    status: lean
+    lean:
+      - {file: SquarePeg/CyclicTurn.lean, symbol: odd_fixed}
+      - {file: SquarePeg/CyclicTurn.lean, symbol: forward_zero}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-lifted-side-turns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exchange_four_contacts
+    title: "Ordered rectangles and rhombi on each exact carrier"
+    statement: "Under the paper side degree and square exclusion, a strictly tall rectangle has its directed short side in K and all four lifted side turns equal to π/2. Separate rhombi have side e on both angular ranges."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-lifted-side-turns.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_nested_cap
     title: "Nested whole returns and paired endpoint trapping"
     statement: "Lean checks safe windows, comparison alternation, the combined block count and orientation budget. The planar nesting, end-crosscut selection and whole-return transfer are paper-level."
