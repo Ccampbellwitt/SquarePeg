@@ -5175,6 +5175,90 @@ results:
     source: research/2026-12-15-c4-complementary-acute.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_middle_square_count
+    title: "Parity of middle acute vertices"
+    statement: "Over the four rotations of a geometrically labelled square, the number of triangles having B between A and C in parameter order is odd exactly for either cyclic order."
+    status: lean
+    lean:
+      - {file: SquarePeg/MiddleSquare.lean, symbol: count_mod_two}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clopen_index_component
+    title: "Components detected by additive indices"
+    statement: "On a compact metric space with an additive clopen index of nonzero total, one component meets every closed set whose avoidance forces zero index. This gives projection onto all fibers under the missed-fiber hypothesis."
+    status: lean
+    lean:
+      - {file: SquarePeg/DegreeComponent.lean, symbol: detected_component}
+      - {file: SquarePeg/DegreeComponent.lean, symbol: hits_all_closed}
+      - {file: SquarePeg/DegreeComponent.lean, symbol: full_projection}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_common_path_zero
+    title: "One connected separator for a family of paths"
+    statement: "In a compact metric space one connected zero set meets all the paths of a family deformable to a common path through paths with opposite weak endpoint signs."
+    status: lean
+    lean:
+      - {file: SquarePeg/ComponentHits.lean, symbol: component_hits}
+      - {file: SquarePeg/CommonSeparator.lean, symbol: common_path_zero}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_continuum_sweep
+    title: "Connected scalar projection and polar coverage"
+    statement: "A continuous scalar test with two fixed strict witnesses on a compact connected fiber admits a connected root family covering a compact connected base. Interpolation with bracketed scales and a continuous angle gives a connected level sweep and polar sector coverage."
+    status: lean
+    lean:
+      - {file: SquarePeg/RootProjection.lean, symbol: continuum_root_component}
+      - {file: SquarePeg/RootProjection.lean, symbol: continuum_projection}
+      - {file: SquarePeg/PhaseBand.lean, symbol: level_phase_sweep}
+      - {file: SquarePeg/PhaseBand.lean, symbol: polar_band}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_interpolation
+    title: "Interpolate ordered diagonals with complementary clearance"
+    statement: "Two ordered diagonal families over a compact connected base with strict opposite signs of one completion give a connected interpolated zero family with uniform other clearance when joint zeros are excluded."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalInterpolation.lean, symbol: diagMix_gap}
+      - {file: SquarePeg/DiagonalInterpolation.lean, symbol: diagMix_lt}
+      - {file: SquarePeg/DiagonalInterpolation.lean, symbol: diagonal_labels}
+      - {file: SquarePeg/DiagonalInterpolation.lean, symbol: diagonal_interpolation}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_actual_sign_parity
+    title: "Actual opposite missing signs in nested intervals"
+    statement: "On paper under square exclusion, one short triangle order and winding vector have odd local degree for each actual missing sign in the same nested intervals. A connected family of complementary triangles separates the two signs. All three can be matched in physical leg. The two signed residuals cover a punctured half-disk locally. A protected joint zero remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-actual-sign-parity.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_acute_arc_check
+    title: "Exact polynomial checks for separated acute tests"
+    statement: "For the specified arc block, the 270 cyclic assignments to at least three edges are excluded by integer coefficient tests for all real L at least two. Simplicity, the shrinking arc construction and the boundary signs are paper arguments. The Jordan closure may have squares."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_acute_arc.py]
+    source: research/2026-12-15-c4-separated-acute-windows.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exact_exchange
     title: "Exact exchange length for Jordan chords"
     statement: "For a continuous injection from Circle to ℂ, an invariant compact connected family consists entirely of chords of one positive length. Every carrier attains that length and every connected end-to-end sweep meets the exact family."

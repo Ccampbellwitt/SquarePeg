@@ -9,15 +9,18 @@ open scoped Real unitInterval
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
 
-private theorem turn_interval :
-    Essential ({0,1} : Set I) (fun s => Circle.exp (2 * π * s.val)) := by
+variable {Y : Type*} [MetricSpace Y] [ConnectedSpace Y]
+
+private theorem turn_between (u : Y → ℝ) (hu : Continuous u) (c d : Y)
+    (hc : u c = 0) (hd : u d = 1) :
+    Essential ({c,d} : Set Y) (fun s => Circle.exp (2 * π * u s)) := by
   rintro ⟨l, hl, he, hz⟩
-  let v : I → ℝ := fun s => 2 * π * s.val - l s
-  have hv : Continuous v := (continuous_const.mul continuous_subtype_val).sub hl
-  have h0 : v 0 = 0 := by simp [v, hz 0 (by simp)]
-  have h1 : v 1 = 2 * π := by simp [v, hz 1 (by simp)]
-  obtain ⟨s, _, hs⟩ := isPreconnected_univ.intermediate_value (mem_univ (0 : I))
-    (mem_univ (1 : I)) hv.continuousOn (show π ∈ Icc (v 0) (v 1) by
+  let v : Y → ℝ := fun s => 2 * π * u s - l s
+  have hv : Continuous v := (continuous_const.mul hu).sub hl
+  have h0 : v c = 0 := by simp [v, hc, hz c (by simp)]
+  have h1 : v d = 2 * π := by simp [v, hd, hz d (by simp)]
+  obtain ⟨s, _, hs⟩ := isPreconnected_univ.intermediate_value (mem_univ c)
+    (mem_univ d) hv.continuousOn (show π ∈ Icc (v c) (v d) by
       rw [h0, h1]; constructor <;> linarith [Real.pi_pos])
   apply Circle.exp_pi_ne_one
   rw [← hs]
@@ -26,22 +29,27 @@ private theorem turn_interval :
 
 /-- A strict crossing supports the relative turn, since the two branches
 of the argument can switch precisely on the zero set. -/
-theorem strict_root_component (G : X × I → ℝ) (hc : Continuous G)
-    (h0 : ∀ x, G (x,0) < 0) (h1 : ∀ x, 0 < G (x,1)) :
+theorem continuum_root_component [CompactSpace Y] (G : X × Y → ℝ) (hc : Continuous G)
+    (c d : Y) (h0 : ∀ x, G (x,c) < 0) (h1 : ∀ x, 0 < G (x,d)) :
     ∃ b : {p | G p = 0}, ∀ x : X, ∃ y ∈ connectedComponent b, y.val.1 = x := by
   let B := {p | G p = 0}
-  let θ := fun p : X × I => 2 * π * p.2.val
-  have hθ : Continuous θ := continuous_const.mul (continuous_subtype_val.comp continuous_snd)
+  obtain ⟨a⟩ := (inferInstance : Nonempty X)
+  let u := fun y => (G (a,y) - G (a,c)) / (G (a,d) - G (a,c))
+  have hu : Continuous u :=
+    ((hc.comp (continuous_const.prodMk continuous_id)).sub continuous_const).div_const _
+  have huc : u c = 0 := by simp [u]
+  have hud : u d = 1 := div_self (sub_pos.mpr ((h0 a).trans (h1 a))).ne'
+  let θ := fun p : X × Y => 2 * π * u p.2
+  have hθ : Continuous θ := continuous_const.mul (hu.comp continuous_snd)
   let f := fun p => if G p ≤ 0 then θ p else θ p - 2 * π
   have hf : ContinuousOn f Bᶜ := by
     apply continuousOn_iff_continuous_restrict.mpr
     have hv : Continuous (fun p : ↥(Bᶜ) => θ p.val) := hθ.comp continuous_subtype_val
     exact continuous_if_le (hc.comp continuous_subtype_val) continuous_const hv.continuousOn
       (hv.sub continuous_const).continuousOn (fun p he => (p.property he).elim)
-  obtain ⟨a⟩ := (inferInstance : Nonempty X)
-  refine spanning_component (a := a) (Z := {0,1}) (B := B)
-    ((finite_singleton (1 : I)).insert 0).isClosed (isClosed_eq hc continuous_const)
-    (Circle.exp.continuous.comp hθ) turn_interval f hf ?_ ?_
+  refine spanning_component (a := a) (Z := {c,d}) (B := B)
+    ((finite_singleton d).insert c).isClosed (isClosed_eq hc continuous_const)
+    (Circle.exp.continuous.comp hθ) (turn_between u hu c d huc hud) f hf ?_ ?_
   · intro p _
     unfold f
     split
@@ -49,11 +57,36 @@ theorem strict_root_component (G : X × I → ℝ) (hc : Continuous G)
     · rw [Circle.exp_sub, Circle.exp_two_pi, div_one]
       rfl
   · rintro ⟨x,s⟩ hs
-    change s ∈ ({0,1} : Set I) at hs
+    change s ∈ ({c,d} : Set Y) at hs
     rcases hs with rfl | h
-    · exact ⟨(h0 x).ne, by simp [f, θ, (h0 x).le]⟩
-    · rw [show s = 1 from h]
-      exact ⟨(h1 x).ne', by simp [f, θ, not_le.mpr (h1 x)]⟩
+    · exact ⟨(h0 x).ne, by simp [f, θ, huc, (h0 x).le]⟩
+    · rw [show s = d from h]
+      exact ⟨(h1 x).ne', by simp [f, θ, hud, not_le.mpr (h1 x)]⟩
+
+/-- A parameter-dependent scalar test on any compact connected fiber.
+Two fixed witnesses of strict opposite signs suffice, even if no path
+in the fiber connects them. -/
+theorem continuum_projection [CompactSpace Y] (G : X × Y → ℝ) (hc : Continuous G)
+    (c d : Y) (h0 : ∀ x, G (x,c) < 0) (h1 : ∀ x, 0 < G (x,d)) :
+    ∃ S : Set (X × Y), IsCompact S ∧ IsConnected S ∧
+      (∀ p ∈ S, G p = 0) ∧ ∀ x : X, ∃ y : Y, (x,y) ∈ S := by
+  obtain ⟨b,hb⟩ := continuum_root_component G hc c d h0 h1
+  letI : CompactSpace {p | G p = 0} :=
+    isCompact_iff_compactSpace.mp (isClosed_eq hc continuous_const).isCompact
+  refine ⟨Subtype.val '' connectedComponent b,
+    isClosed_connectedComponent.isCompact.image continuous_subtype_val,
+    isConnected_connectedComponent.image _ continuous_subtype_val.continuousOn, ?_, ?_⟩
+  · rintro _ ⟨p,_,rfl⟩
+    exact p.property
+  · intro x
+    obtain ⟨p,hp,rfl⟩ := hb x
+    exact ⟨p.val.2,p,hp,rfl⟩
+
+/-- Strict crossing on intervals. -/
+theorem strict_root_component (G : X × I → ℝ) (hc : Continuous G)
+    (h0 : ∀ x, G (x,0) < 0) (h1 : ∀ x, 0 < G (x,1)) :
+    ∃ b : {p | G p = 0}, ∀ x : X, ∃ y ∈ connectedComponent b, y.val.1 = x :=
+  continuum_root_component G hc 0 1 h0 h1
 
 /-- Weak endpoint inequalities suffice. Extend the interval by two collars,
 then project the extended roots back to the original zero set. -/
