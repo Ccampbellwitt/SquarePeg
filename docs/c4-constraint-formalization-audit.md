@@ -112,6 +112,38 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 15 · Moving terminal anchors
+
+[MarkedWall](../SquarePeg/MarkedWall.lean) proves a strict vertical
+crossing in an open isolator of a continuous scalar residual on
+the closed unit square. Its frontier misses zero, the isolator
+misses the top and contains all bottom zeros, and the bottom
+corners have opposite strict signs. The proof selects one open
+band component and transfers a strict interval to a side. It
+does not assume isolated roots or a degree axiom.
+
+[TerminalPinBlock](../SquarePeg/TerminalPinBlock.lean) derives a
+single compact positive block with secants testing every nonzero
+direction from the between-acute pin on an injective lifted arc.
+For a pin mapping to the other arm, the second theorem uses an
+approaching sequence, its limiting direction and the explicit
+inverse coefficients to obtain an ordered secant with the required
+determinant signs.
+
+[AvoidingLift](../SquarePeg/AvoidingLift.lean) lifts the argument
+on compact zero-free subsets of a contractible metric space
+when the map omits arbitrarily small complex values. The
+[application to two radii](../research/2026-12-15-c4-straddling-diagonals.md)
+uses the actual image in a closed Jordan domain to give the
+omitted values. Cap orientation, first-hit angle bounds and
+the exclusion of an isolated change of label are on paper.
+
+The [paper proof](../research/2026-12-15-c4-moving-acute-anchors.md)
+supplies the earlier degree counts, their clopen marks, the
+selection of the bottom isolator, the Jordan translation argument
+and the density of disk samples. The two selections and their
+geometric consequences remain outside the Lean build.
+
 ## December 15 · Nested acute endpoints
 
 [TerminalGerm](../SquarePeg/TerminalGerm.lean) excludes the earlier

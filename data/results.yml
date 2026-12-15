@@ -5281,6 +5281,60 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_marked_wall
+    title: "Strict crossing on a side of a marked rectangle"
+    statement: "A continuous residual changes sign along the bottom. An open isolator contains every bottom zero, misses the top and has zero-free frontier. A strict crossing interval on one vertical side lies entirely in the isolator."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedWall.lean, symbol: marked_wall}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-moving-acute-anchors.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_terminal_pin_block
+    title: "Ordered secants for pinned diagonal completions"
+    statement: "A between-acute contact at every short terminal gap yields a single compact positive block with rotated secants testing every direction. For a pin onto the other arm, a sequence with the stated inverse coefficient and direction gives an outward secant testing the two conjugate rotations with opposite determinant signs."
+    status: lean
+    lean:
+      - {file: SquarePeg/TerminalPinBlock.lean, symbol: terminal_pin_block}
+      - {file: SquarePeg/TerminalPinBlock.lean, symbol: pin_outgoing_secant}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-moving-acute-anchors.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_moving_acute_anchors
+    title: "Strict nested tests over terminal intervals"
+    statement: "Paper result under square exclusion. Both linked gap orders occur on terminal intervals near one limit, with arbitrarily many outer H tests in the pinned case. Separately, failure of both an opposite-sign terminal pair and a strict alternating triple forces reversed weak sides on the incoming germ of the actual-sign selection. A shared second endpoint remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-moving-acute-anchors.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_avoiding_lift
+    title: "One argument on compact tests despite intervening zeros"
+    statement: "A continuous complex map on a contractible metric space that omits arbitrarily small values has a continuous argument on every nonempty compact zero-free subset."
+    status: lean
+    lean:
+      - {file: SquarePeg/AvoidingLift.lean, symbol: avoiding_lift}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-straddling-diagonals.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_straddling_diagonals
+    title: "First-hit obstruction to reversed sides on all straddling chords"
+    statement: "Paper result for an oriented Jordan curve. The two complementary diagonal predictions cannot stay respectively on the closed right and left sides for every chord straddling an anchor. This excludes an isolated label change under the stated absence of strict test configurations, leaving accumulating changes open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-straddling-diagonals.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_acute_tests
     title: "Common direction for two acute endpoint tests"
     statement: "On a continuous injective lifted arc, both specified right-vertex orders have a missing contact test at a shared endpoint direction, at possibly different gaps. Dense-list binary identities yield the marginal transition or fixed-cut alternative."

@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -284,6 +284,50 @@ completion lies on the curve. The [square-free arc](../research/2026-12-15-c4-se
 with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
+C4 and ROOT remain open.
+
+## C4-G · Moving terminal anchors (December 15)
+
+**Paper under square exclusion.** [Strict nested tests](../research/2026-12-15-c4-moving-acute-anchors.md)
+strengthens the linked-class conclusion of #231. Both gap orders
+now occur with terminal sharing, each on an interval of anchors
+with two strict tests. They accumulate at the same linked limit
+and keep the two parent classes. If every small terminal gap at
+the limit gives the selected H contact, one interval carries H,G
+and arbitrarily many additional outer H tests, chosen finitely in
+advance. These tests are not asserted to be on the alternating
+quartet of #231.
+
+The separate actual-sign selection of #229 gives strict terminal
+G tests of both signs near its limit, after orienting the order
+as ABC. Unless a common terminal admits an opposite-sign G,H pair
+or three alternating strict tests, both predicted corners have
+reversed weak sides on an entire incoming germ, simultaneously
+strict at arbitrarily small gaps. Then H+,G+ and G−,H− occur on
+possibly different nearby intervals. If neither endpoint direction
+admits an opposite-sign pair or alternating triple, the same
+reversal holds for every short chord
+incident to that limit. [First-hit caps](../research/2026-12-15-c4-straddling-diagonals.md)
+exclude this reversal on **all** straddling chords, even with
+uncontrolled returns. An isolated change of label is impossible.
+Accumulating changes leave chords between points of the same
+label uncontrolled. The logarithmic spiral in
+[§8](../research/2026-12-15-c4-moving-acute-anchors.md#8-limits-of-these-implications)
+shows why the reversed signs alone are insufficient.
+
+**Lean.** [MarkedWall](../SquarePeg/MarkedWall.lean) transfers a
+selected strict test from the bottom to one vertical side even
+with unselected zeros on top. [TerminalPinBlock](../SquarePeg/TerminalPinBlock.lean)
+gives the directed secants for the two possible image arms.
+[AvoidingLift](../SquarePeg/AvoidingLift.lean) obtains a single
+argument on compact tests by a small avoiding translation.
+The Jordan application and degree counts are on paper.
+
+**Open.** Force a common second acute endpoint on the same
+configuration, or exclude the remaining concentration. Neither
+three alternating tests at one terminal nor two lists approaching
+the same position supply that endpoint. No connected passage
+between the two orders away from collapse has been proved.
 C4 and ROOT remain open.
 
 ## C4-G · Nested acute endpoints (December 15)
