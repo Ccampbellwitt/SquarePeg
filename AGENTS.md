@@ -46,3 +46,24 @@ from paper-level results; do not treat conditional extraction as proved.
 ## Current Codex research handoff
 
 For C4 on this branch, start with `docs/codex-c4-handoff-2026-12-14.md` and the linked roadmap and audit. Pursue the stated missing geometric implication, preserve earlier research, and keep C4/ROOT open until the full proof is established. Use only included/free resources; do not purchase credits or incur additional charges.
+
+## Euclid and the six-agent research team
+
+For team proof sessions, keep all six existing roles and include Euclid as a
+seventh researcher. The coordinator should invoke `euclid` using
+[the project profile](.codex/agents/euclid.toml). If custom roles are unavailable,
+give those instructions to a general research subagent. If concurrency is
+limited, run Euclid in a second pass using the team's written findings.
+
+- The coordinator shares the current objective, definitions, branch or commit,
+  and the six assignments. Give Euclid one unresolved implication or a
+  deliberate independent proof attempt. Avoid duplicating other work by default.
+- Euclid sends the team a precise lemma, its dependencies, a proof or the first
+  unproved step, and a test that could falsify it. Flag assumptions that differ
+  from those used by the other researchers.
+- A different team member checks the argument independently. Euclid responds
+  to objections before the coordinator integrates the result. Record unresolved
+  disagreements as open and preserve counterexamples and failed attempts.
+- Use the shared roadmap and linked research notes for continuity. The
+  coordinator merges overlapping edits and records the review outcome and
+  next assignment. Identify any team member or review that did not run.
