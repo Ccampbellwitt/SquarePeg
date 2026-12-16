@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,67 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Matching the sides of one triangle (December 16)
+
+**What a local jump can do.** The [signed window formula](../research/2026-12-16-c4-window-jump.md)
+identifies the side winding jump with the inside degree of the two
+middle orders combined, and the negative outside degree. The
+diagonal jump is zero. This uses regular end neighborhoods and
+exclusion of small local squares. The circle version needs no
+regularity. These are paper results.
+
+The [spiral calculation](../research/2026-12-16-c4-spiral-degrees.md)
+now realizes a combined odd jump, strict reversed axes and the
+overlapping middle class of the two-slit test **without a square
+anywhere on the two arms**. At negative pitch times log√2 equal to
+−π and opening 4π/5, ABC in the zero winding vector has 17 outside
+and three inside roots. Four outside and one inside straddle the
+pivot in their acute endpoints. Dilation preserves the configurations
+and all actual missing signs. This rules out deducing contact from
+that local selection alone. It gives no square-free closed curve.
+
+**Use the rest of the same curve.** On the whole chord cylinder
+square exclusion preserves the cyclic order of crossings after
+adjacent inverse cancellations. The [diagonal word](../research/2026-12-16-c4-diagonal-word.md)
+must repeat with the predictions and the two endpoint arcs exchanged.
+The full-pitch example fails this test with 164 crossings reducing to
+ten letters. If a nonempty word passes, a [connected family of tuples](../research/2026-12-16-c4-ordered-contacts.md)
+carries its ordered contacts through all gaps and has nested tails
+with finitely many limiting positions for that choice of tails.
+The fixed pairing at half a turn exchanges the acute endpoints but
+repeats the **same** physical right vertex.
+
+A half-pitch example passes both this and the [side word test](../research/2026-12-16-c4-side-word.md)
+even with all three arc windings. We now compare the side residual
+angles on the two successive legs **of that very triangle**. Their
+[relative integer](../research/2026-12-16-c4-side-index.md) survives
+the diagonal swap and can label either side hit. At a regular cut
+the signed degree also fixes the backward angle offset to (m−1)/2
+for odd global side winding m. The [exact checks](../tests/test_spiral_degrees.py)
+allow both parities of the offset and of m. At opening 4π/5 and
+either half-pitch sign the marked positive-cyclic, positive-missing
+side words have lengths ten forward and two backward. Forward joins
+do not cancel. Even one such window therefore forces a compensating
+strict passage on the complement at every sufficiently short span.
+The argument allows an arbitrary rough complement and independently
+chosen offsets at different windows. The [full-pitch tests](../tests/test_spiral_words.py)
+likewise retain information lost by all single-edge signed totals.
+
+**Scope and review.** [Four Lean modules](c4-constraint-formalization-audit.md#december-16--matching-side-angles)
+verify the local determinants and order sums, the unit-span reduction,
+the strip lift and integer contact label, and a free-group obstruction.
+The interval checks, planar topology, degree transfer and application
+to curves remain separate. All six roles and Euclid participated.
+Cusp and turn compared the diagonal orders, side lifts and both offset
+parities. Euclid and turn independently checked the word calculations.
+Degree and the lead reviewed the signs, invariant components and cuts.
+Connector checked the fixed-vertex interpretation. Scale tested the
+relative label on a far mark. The next task is to constrain the
+compensating passages without assuming isolated model windows, or
+keep both marks on an exact carrier through a geometric continuation.
+A compensating passage may use an entirely different diagonal.
+**C4 and ROOT remain open.**
 
 ## C4-G · Opposite tests and marked diagonals (December 16)
 

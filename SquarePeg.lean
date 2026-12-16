@@ -233,6 +233,10 @@ import SquarePeg.SlitMarks
 import SquarePeg.LongSign
 import SquarePeg.ProductSigns
 import SquarePeg.SpiralRank
+import SquarePeg.SpiralSection
+import SquarePeg.OrientedWindow
+import SquarePeg.SideWord
+import SquarePeg.SideIndex
 import SquarePeg.ProjectionLimit
 import SquarePeg.RotatedContacts
 import SquarePeg.TerminalPinBlock

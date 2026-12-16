@@ -112,6 +112,33 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Matching side angles
+
+[OrientedWindow](../SquarePeg/OrientedWindow.lean) proves the local
+scaled Jacobian identities and the alternating sum for every linear
+order on four distinct positions. The [window identity](../research/2026-12-16-c4-window-jump.md)
+also uses smoothing, excision, degree and control of end collars on
+paper. [SpiralSection](../SquarePeg/SpiralSection.lean) verifies
+positive dilation, reflected parameter reversal and exclusion of
+every oriented square assuming both unit-span middle tests. The
+[bounds on the four sections](../research/2026-12-16-c4-spiral-degrees.md)
+use an [integer interval library](../tests/spiral_intervals.py)
+and [root checks](../tests/test_spiral_degrees.py) outside Lean.
+
+[SideIndex](../SquarePeg/SideIndex.lean) lifts the nonzero side map on
+the whole open strip, obtains the common deck increment, and verifies
+the residual rotation and continuity of the integer on continuously
+parametrized lifted triangles. [SideWord](../SquarePeg/SideWord.lean)
+bounds the trace of a mixed product by 2+pq from below and excludes
+conjugacy to any backward power in the indicated free group.
+The [side paths](../research/2026-12-16-c4-side-word.md),
+[diagonal pairing](../research/2026-12-16-c4-diagonal-word.md),
+[simultaneous contacts](../research/2026-12-16-c4-ordered-contacts.md)
+and [relative-label argument](../research/2026-12-16-c4-side-index.md)
+use paper topology and degree. The [based words](../tests/test_spiral_words.py)
+and two-leg matching are computational checks of specified examples.
+No verification of the universal fourth-contact implication is claimed.
+
 ## December 16 · Slits and shared endpoints
 
 [BandLift](../SquarePeg/BandLift.lean) extracts a family of
