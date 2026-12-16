@@ -129,6 +129,31 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Shared limits and diagonal marks
+
+The [common interval](../research/2026-12-16-c4-outer-gap.md)
+uses `Outer.gap` on an arbitrary connected parameter space. The
+angular implication `Frame.neutral` uses only the chart, genuine
+ordered square predictions, integer identities and the two limiting
+parameters (possibly on different sequences). It does not assume
+nonzero index implies the desired contradiction.
+
+For [the shared limit](../research/2026-12-16-c4-projected-tips.md),
+`Apart` requires disjoint paths for each pair of translates with
+disjoint prescribed endpoints. Paths may depend on both translates
+and on the chosen projection pair. Lean checks the planar
+intersections and all endpoint alternatives. Building these paths
+using finite clopen partitions is a paper argument.
+
+[The acute proof](../research/2026-12-16-c4-acute-exposure.md)
+combines the formal signed incidence arithmetic with paper degree
+transfer, floor separation and component selection. The open PD
+contact and two-parent results use b before c in Lean. The
+hypothesis `LongBC` includes the normalized phase limit. A
+physical distinction of parents uses a single-valued parameter
+lift on genuine triples. The swap identities need no global
+choice of contacts. No simultaneous quarter-turn is forced.
+
 ## December 16 · Direct support and access tests
 
 [Frame.access_zero and Frame.support_D](../SquarePeg/HullAccess.lean)
