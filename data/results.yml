@@ -5444,6 +5444,71 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_depth_branches
+    title: "Order and simultaneous depth matches on both complementary arcs"
+    statement: "For an embedded support gap the two complementary branches have ordered returns on the opposite support. At interior gap parameters a connected selection of equal-depth pairs keeps both strict signs above the entire compact connected base."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportBranches.lean, symbol: Frame.branches}
+      - {file: SquarePeg/BranchOrder.lean, symbol: branch_order}
+      - {file: SquarePeg/BranchOrder.lean, symbol: branch_order_lower}
+      - {file: SquarePeg/HeightClip.lean, symbol: height_clip}
+      - {file: SquarePeg/HeightClip.lean, symbol: higher_at_interior}
+      - {file: SquarePeg/ChosenBranch.lean, symbol: Frame.branch_for}
+      - {file: SquarePeg/HeightMatch.lean, symbol: height_match}
+      - {file: SquarePeg/HeightReturn.lean, symbol: height_pair}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-equal-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_depth_track
+    title: "Connected collinearities with two genuine returns"
+    statement: "On a marked barrier one compact connected family covers all controls with two actual points bracketing the moving C at its depth. The line through P and Q meets that depth at a prescribed continuous ordinate depending on both returns and the control."
+    status: lean
+    lean:
+      - {file: SquarePeg/HeightReturn.lean, symbol: height_track}
+      - {file: SquarePeg/DepthTrack.lean, symbol: Barrier.ends}
+      - {file: SquarePeg/DepthTrack.lean, symbol: Frame.return_branch}
+      - {file: SquarePeg/DepthTrack.lean, symbol: Barrier.track}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-equal-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_depth_five
+    title: "Five distinct actual marks at one barrier configuration"
+    statement: "For the signed upper return X there is a single barrier member with Q strictly between P and X, the other return below C, and pairwise distinct actual Q,X,C,B,M. The prospective corner P is still exterior."
+    status: lean
+    lean:
+      - {file: SquarePeg/FiveMarks.lean, symbol: five_marks}
+      - {file: SquarePeg/EqualDepth.lean, symbol: Barrier.equal_depth}
+      - {file: SquarePeg/EqualDepth.lean, symbol: Barrier.five}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-equal-depth.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_depth_sheet
+    title: "Odd degree using actual ordered adjacent vertices"
+    statement: "Given the odd support gap for a hypothetical square-free Jordan curve, the actual marks B,M determine a connected open domain with proper map (P−Q)/dist(C,Γ) of odd degree onto the outward half-plane. A cap extension reaches real part greater than −1. Paper proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-joint.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_depth_layers
+    title: "Four ordered returns while both missing corners move"
+    statement: "For the odd exterior pocket calculation one connected family spans all displacement ratios with actual B,M and, at finite positive ratios, four ordered actual points bracketing the missing C at its depth. The two actual-triple limits can differ. Paper proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-depth-layers.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_grid_passage
     title: "A connected zero set from winding along one edge"
     statement: "For a continuous complex test on a cube, nonzero lift change at the base and ray exclusion on the other three edges force a connected zero set meeting both limiting faces. The mark endpoint exclusions are needed only at interior angles."

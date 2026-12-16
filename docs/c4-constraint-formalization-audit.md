@@ -129,6 +129,30 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Two returns at one support depth
+
+[SupportBranches](../SquarePeg/SupportBranches.lean) and
+[BranchOrder](../SquarePeg/BranchOrder.lean) keep the two
+complementary arcs apart. The proof permits other support hits.
+[HeightClip](../SquarePeg/HeightClip.lean) keeps any clamped
+determinant zero at the original index.
+[ChosenBranch](../SquarePeg/ChosenBranch.lean) obtains strict
+reference comparisons. [HeightMatch](../SquarePeg/HeightMatch.lean)
+and [HeightReturn](../SquarePeg/HeightReturn.lean) project
+the matches onto the whole base consecutively. Taking two
+independent existential witnesses would lose the shared member.
+
+[DepthTrack](../SquarePeg/DepthTrack.lean) applies a final
+connected projection to the line determinant, preserving both
+returns. [FiveMarks](../SquarePeg/FiveMarks.lean) and
+[EqualDepth](../SquarePeg/EqualDepth.lean) specialize this
+to the signed upper point. The
+[proper map](../research/2026-12-16-c4-exterior-joint.md)
+and [ordered layers](../research/2026-12-16-c4-depth-layers.md)
+use additional paper degree arguments. Neither the exterior
+transfer nor a fourth vertex on Γ is certified by the Lean
+depth equalities.
+
 ## December 16 · A connected exterior barrier
 
 [GridFlux](../SquarePeg/GridFlux.lean) verifies the weighted

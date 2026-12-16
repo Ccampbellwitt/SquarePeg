@@ -310,3 +310,12 @@ import SquarePeg.ExteriorBarrier
 import SquarePeg.AnchorArc
 import SquarePeg.BarrierSpokes
 import SquarePeg.AnchorSweep
+import SquarePeg.SupportBranches
+import SquarePeg.BranchOrder
+import SquarePeg.HeightClip
+import SquarePeg.HeightMatch
+import SquarePeg.HeightReturn
+import SquarePeg.ChosenBranch
+import SquarePeg.FiveMarks
+import SquarePeg.DepthTrack
+import SquarePeg.EqualDepth
