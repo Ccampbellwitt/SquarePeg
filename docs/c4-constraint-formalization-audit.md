@@ -112,6 +112,36 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Ordered kite and chord degree
+
+[StripLift](../SquarePeg/StripLift.lean) proves existence of a
+continuous real chord angle on s<t<s+2π and constancy of its
+forward swap increment. [FirstLastAngle](../SquarePeg/FirstLastAngle.lean)
+computes the increment at a supporting point without assuming a
+unique support or monotone projection. [DirectedChordDegree](../SquarePeg/DirectedChordDegree.lean)
+proves the half-turn conclusion from a continuous injection
+γ of the circle into ℂ. Its real correction on genuine chords
+has the exact swap law, for either orientation.
+
+[OrderedSector](../SquarePeg/OrderedSector.lean) now requires
+nonvanishing only where all four increments are positive.
+[OrderedPerpendicular](../SquarePeg/OrderedPerpendicular.lean)
+constructs them on the actual family. Its alternative yields a
+centered pair in cyclic order or a connected sector in that order.
+[OrderedKite](../SquarePeg/OrderedKite.lean) verifies all six
+inequalities between parameters, the physical coordinates in the
+diagonal frame, the same connected family for all open slopes,
+and the ordered kite theorem. The only inputs to `ordered_kite`
+are continuity and injectivity. It allows a straight angle and a
+concave kite. The displacement parameter has no proved upper bound
+forcing zero.
+
+The five new modules and the strengthened sector proof passed the
+pinned Lean build. The targeted audit with the counterexample
+covered 26 modules, 155 declarations and 126 theorems. All 26 named
+axiom checks used only propext, Classical.choice and Quot.sound.
+C4 and ROOT remain open.
+
 ## December 16 · Perpendicular pairs on one exact carrier
 
 [QuarterLift](../SquarePeg/QuarterLift.lean) proves the diagonal
@@ -134,7 +164,7 @@ open half-plane crossing for an alternating reading.
 [OrderedSector](../SquarePeg/OrderedSector.lean) uses this to keep
 four real increments strictly positive during one sector sweep.
 The [construction of the increments](../research/2026-12-16-c4-perpendicular-carrier.md#4-obtaining-real-increments-from-the-curve)
-uses an elementary chord degree calculation on paper. The eight
+is now checked in Lean as described above. The original eight
 new modules passed the pinned build and the targeted audit of
 21 modules, 114 declarations and 92 theorems with only standard
 axioms. The common midpoint is still missing. C4 and ROOT are open.

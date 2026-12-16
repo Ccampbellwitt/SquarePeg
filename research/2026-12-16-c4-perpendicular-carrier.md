@@ -19,15 +19,23 @@ The two chords may share an endpoint. Define the complex displacement
     z = (B+C−M−Q)/(M−Q).
 
 If z vanishes anywhere we have an actual square of side e/√2.
-Otherwise the family meets all displacement directions. Moreover
-one connected subfamily has strict positive order Q,C,M,B on the
-curve, Re z > |Im z|, and realizes **all** slopes Im z / Re z in
-(−1,1). Its quarter rotations supply the other three sectors.
+There is a sharper alternative retaining order. For one choice
+of orientation, either some member in strict cyclic order Q,C,M,B
+has z=0, or a connected subfamily in that order has Re z > |Im z|
+and realizes **all** slopes Im z / Re z in (−1,1). Its quarter
+rotations supply the other three sectors. In the second case
+z=0 elsewhere on S is harmless.
 
-The pair theorem, the harmonic identity, the unrestricted ray
-conclusion, the sector argument from real increments and the
-counterexample are formalized. The construction of the increments
-from the Jordan parametrization in §4 is a paper argument here.
+The direct argument through the sector alternative is now checked
+in Lean, including construction of the real increments from the
+Jordan parametrization. In particular **every Jordan image** has
+the ordered configuration
+
+    Q=Z−V,    C=Z+(a−i)V,    M=Z+V,    B=Z+(a+i)V,
+    V≠0,      a≥0.
+
+This is an equal-diagonal kite, allowing a straight angle or a
+concave vertex. The square requires the extra equality a=0.
 
 ## 1. The quarter-step
 
@@ -108,7 +116,9 @@ facts, allowing z=0 as a successful hit.
 
 ## 4. Obtaining real increments from the curve
 
-Here is an elementary proof of the needed chord degree. Use radians
+[StripLift](../SquarePeg/StripLift.lean) and
+[FirstLastAngle](../SquarePeg/FirstLastAngle.lean) give an elementary
+proof of the needed chord degree. Use radians
 on the parameter circle. Choose a nonconstant linear projection and
 start the curve at a minimum. Work on the convex strip s<t<s+2π
 and lift the direction of γ(t)−γ(s) to a real angle T(s,t).
@@ -118,7 +128,10 @@ Choose a level strictly between the minimum and maximum and take its
 first and last parameters a<b. On (0,t), a≤t≤b, chords have
 nonnegative projection, as on (s,b), 0≤s≤a, by the first hit.
 On (a,t), b≤t≤2π, they have nonpositive projection by the last hit.
-After rotating axes and normalizing T(0,a) to the right semicircle
+The real coordinate suffices. If it were constant, the imaginary
+coordinate would agree at two antipodal parameters by the intermediate
+value theorem, violating injectivity. After normalizing T(0,a)
+to the right semicircle
 [−π/2,π/2], the first two segments keep T in that interval.
 The third segment keeps it within π/2 of mπ, starting from
 T(a,2π)=T(0,a)+mπ. At (a,b) both bounds apply. Thus m=±1,
@@ -139,10 +152,22 @@ positive cyclic order. If d₀=0 then Q=C, so z=−1+i and z²=−2i.
 No assumption that a nonzero real increment is always positive
 has been made.
 
+[DirectedChordDegree](../SquarePeg/DirectedChordDegree.lean) works
+directly with both signs m. In radians it descends T(s,t)−ms,
+periodic under simultaneous translation, to a real correction on
+the open cylinder. Near any starting parameter use that parameter
+as a local argument reference, so the principal-argument cut makes
+no discontinuity. Its swap difference is m(π−g) with g in radians.
+The two-step increment sum is g if m=1 and 2π−g if m=−1.
+[OrderedPerpendicular](../SquarePeg/OrderedPerpendicular.lean)
+checks the four exponential relations, total angle, positivity of
+adjacent sums and the exact collision rule on S.
+
 ## 5. Keeping the entire sector in the positive order
 
 Put a=min(d₀,d₂), b=min(d₁,d₃). Then a+b>0 and R switches a,b.
-Assume z never vanishes on S. Use the reading
+Assume z never vanishes where all four increments are positive.
+Use the reading
 
     F = (a+b) z²        when min(a,b)>0,
         2i(a−b)         when min(a,b)≤0.
@@ -167,6 +192,17 @@ factor Re z+k Im z cannot vanish. See
 [QuarterSector](../SquarePeg/QuarterSector.lean) and
 [OrderedSector](../SquarePeg/OrderedSector.lean). The statement
 concerns one connected set, with no continuous selection in k.
+
+[OrderedKite](../SquarePeg/OrderedKite.lean) proves the six parameter
+inequalities and reconstructs the actual four points. In the frame
+Z=(Q+M)/2 and V=(M−Q)/2 they are Z−V, Z+(z−i)V, Z+V, Z+(z+i)V.
+The theorem `exact_ordered_family` keeps the length, carrier, cyclic
+orientation and connected subset fixed while k varies. It gives
+z=a(1+ki) for some a≥0 for each k. A singleton suffices in the
+ordered centered case. Setting k=0 proves `ordered_kite`.
+The two lengths from Q to C,B agree, as do the two from M to C,B.
+The midpoint mismatch is aV. The sign convention picks a≥0
+without swapping to a different parameter order.
 
 ## 6. The obstruction at a fixed carrier
 

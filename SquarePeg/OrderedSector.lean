@@ -44,7 +44,8 @@ private theorem changeOrder_step (a b : ℝ) (w : ℂ) :
   · rw [mul_pow,Complex.I_sq,add_comm b a]
     ring
 
-private theorem changeOrder_ne {a b : ℝ} {w : ℂ} (ab : 0 < a+b) (ne : w ≠ 0) :
+private theorem changeOrder_ne {a b : ℝ} {w : ℂ} (ab : 0 < a+b)
+    (ne : 0 < min a b → w ≠ 0) :
     changeOrder a b w ≠ 0 := by
   unfold changeOrder
   split_ifs with e
@@ -52,15 +53,17 @@ private theorem changeOrder_ne {a b : ℝ} {w : ℂ} (ab : 0 < a+b) (ne : w ≠ 
       intro hh
       rcases min_le_iff.mp e with h|h <;> linarith
     exact mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr h)) Complex.I_ne_zero
-  · exact mul_ne_zero (Complex.ofReal_ne_zero.mpr ab.ne') (pow_ne_zero 2 ne)
+  · exact mul_ne_zero (Complex.ofReal_ne_zero.mpr ab.ne') (pow_ne_zero 2 (ne (not_le.mp e)))
 
 /-- Positive adjacent sums and the specified collision rule place the
 entire connected sweep in the strict four-mark chamber. The first
 coordinate can be chosen positive on it, and every slope in (-1,1)
-is realized. -/
+is realized. Only the strictly ordered chamber needs to miss zero. -/
 theorem ordered_sweep (hr : Continuous r) (four : ∀ p, r (r (r (r p))) = p)
     (hz : Continuous z) (rot : ∀ p, z (r p) = Complex.I * z p)
-    (nz : ∀ p, z p ≠ 0) (d : X → ℝ) (hd : Continuous d)
+    (d : X → ℝ) (hd : Continuous d)
+    (nz : ∀ p, 0 < d p → 0 < d (r p) → 0 < d (r (r p)) →
+      0 < d (r (r (r p))) → z p ≠ 0)
     (adj : ∀ p, 0 < d p + d (r p))
     (corner : ∀ p, d p = 0 → z p ^ 2 = -2 * Complex.I) :
     ∃ S : Set X, IsConnected S ∧
@@ -108,10 +111,15 @@ theorem ordered_sweep (hr : Continuous r) (four : ∀ p, r (r (r (r p))) = p)
   have fstep (p) : F (r p) = -F p := by
     unfold F
     rw [aa,rot,changeOrder_step]
+  have safe (p) (h : 0 < min (a p) (a (r p))) : z p ≠ 0 := by
+    obtain ⟨u,v⟩ := lt_min_iff.mp h
+    obtain ⟨s,t⟩ := lt_min_iff.mp u
+    obtain ⟨k,l⟩ := lt_min_iff.mp v
+    exact nz _ s k t l
   obtain ⟨T,ct,pos,all⟩ := open_half hr (Complex.continuous_re.comp hf)
     (Complex.continuous_im.comp hf) (fun p => by simp [fstep])
     (fun p => by simp [fstep]) (fun p e b =>
-      changeOrder_ne (ab p) (nz p) (Complex.ext e b))
+      changeOrder_ne (ab p) (safe p) (Complex.ext e b))
   have data (p) (hp : p ∈ T) :
       0 < a p ∧ 0 < a (r p) ∧ (z p).im^2 < (z p).re^2 ∧
       F p = (↑(a p + a (r p)) : ℂ) * (z p)^2 := by

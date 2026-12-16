@@ -268,3 +268,8 @@ import SquarePeg.OffsetRay
 import SquarePeg.AntipodalOffset
 import SquarePeg.QuarterSector
 import SquarePeg.OrderedSector
+import SquarePeg.StripLift
+import SquarePeg.FirstLastAngle
+import SquarePeg.DirectedChordDegree
+import SquarePeg.OrderedPerpendicular
+import SquarePeg.OrderedKite

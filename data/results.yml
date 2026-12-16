@@ -5362,11 +5362,55 @@ results:
 
   - id: c4_ordered_offset_sector
     title: "A connected open sector in the strict four-mark order"
-    statement: "For a quarter-rotating nonzero displacement and continuous real increments with positive adjacent sums and the collision identity, one connected subset has all increments positive and covers the entire open right sector. Constructing the increments for Jordan chords is paper-level here."
+    statement: "For a quarter-rotating displacement and real increments with positive adjacent sums and the collision identity, absence of zero in the strict chamber gives a connected subset there covering the entire open right sector."
     status: lean
     lean:
       - {file: SquarePeg/QuarterSector.lean, symbol: open_half}
       - {file: SquarePeg/OrderedSector.lean, symbol: ordered_sweep}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_chord_degree
+    title: "The real direction change under chord exchange"
+    statement: "For every continuous injection of the circle into the plane the real chord angle on the strip gains exactly π or exactly −π at each forward swap. After subtracting the signed starting angle the correction descends continuously to the whole open cylinder."
+    status: lean
+    lean:
+      - {file: SquarePeg/StripLift.lean, symbol: terminal_lift}
+      - {file: SquarePeg/StripLift.lean, symbol: strip_lift}
+      - {file: SquarePeg/StripLift.lean, symbol: swap_constant}
+      - {file: SquarePeg/FirstLastAngle.lean, symbol: outer_hits}
+      - {file: SquarePeg/FirstLastAngle.lean, symbol: half_turn}
+      - {file: SquarePeg/DirectedChordDegree.lean, symbol: directed_degree}
+      - {file: SquarePeg/DirectedChordDegree.lean, symbol: angle_correction}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_perpendicular_cyclic
+    title: "A common midpoint or a connected sector in strict order"
+    statement: "For a Jordan parametrization and a specified invariant perpendicular family of genuine chords, some orientation gives either a centered pair in strict cyclic order or a connected family in that order traversing every slope in (−1,1) in the right sector."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrderedPerpendicular.lean, symbol: CyclicMarks}
+      - {file: SquarePeg/OrderedPerpendicular.lean, symbol: offset_step}
+      - {file: SquarePeg/OrderedPerpendicular.lean, symbol: Perpendicular.center_or_sector}
+      - {file: SquarePeg/OrderedKite.lean, symbol: CyclicMarks.distinct}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_kite
+    title: "An equal-diagonal kite on every Jordan curve"
+    statement: "Every continuous injection of the circle into the plane realizes the cyclically ordered points Z−V, Z+(a−i)V, Z+V, Z+(a+i)V with V nonzero and a nonnegative. A flat or concave angle is allowed. The square would require a=0."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrderedKite.lean, symbol: pair_frame}
+      - {file: SquarePeg/OrderedKite.lean, symbol: exact_ordered_family}
+      - {file: SquarePeg/OrderedKite.lean, symbol: ordered_kite}
     python: []
     tests: []
     source: research/2026-12-16-c4-perpendicular-carrier.md
