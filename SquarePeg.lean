@@ -268,3 +268,4 @@ import SquarePeg.OffsetRay
 import SquarePeg.AntipodalOffset
 import SquarePeg.QuarterSector
 import SquarePeg.OrderedSector
+import SquarePeg.ProtectedMidpoint
