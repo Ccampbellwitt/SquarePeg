@@ -7,7 +7,51 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **New C4 results** · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
-**Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
+**Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
+
+## Active midpoint route — proof to completion (December 15, local time)
+
+This is the current short dependency path to ROOT. The original
+C4-A/B/C/G research tree below remains intact as the fallback and
+source of geometric constraints.
+
+```text
+ROOT: every Jordan curve contains a positive-size square [OPEN]
+  ├─ Positive exact exchange length e and carrier [Lean, PR #241 merged]
+  ├─ Same-carrier equal perpendicular chords [Lean, PR #241 merged]
+  ├─ Four genuine marks in strict order, offset sector sweep
+  │    [paper input + Lean consequences, PR #241 merged]
+  ├─ Square criterion: E=iD, D≠0, B+C=M+Q
+  │    [Lean source, protected-midpoint PR; check exact-head CI]
+  ├─ All-carrier positive-scale mismatch bound under square exclusion
+  │    [Lean source, protected-midpoint PR; check exact-head CI]
+  ├─ FIXED-CARRIER winding ⇒ zero midpoint offset [REFUTED, PR #241]
+  └─ ACTIVE GLOBAL GEOMETRIC OBLIGATION [OPEN]
+       ├─ Force arbitrarily small normalized midpoint mismatch
+       │    on one positive-scale slice of actual orthogonal equal chords
+       │    OR prove a protected centered-pair length reversal.
+       ├─ Obtain exact common midpoint and positive equal diagonals.
+       │    [algebra/compactness finish once actual geometry is supplied]
+       └─ Contradict square exclusion → C4 closed → ROOT proved [NOT REACHED]
+```
+
+[Protected midpoint note](../research/2026-12-15-c4-protected-midpoint.md)
+and [Lean module](../SquarePeg/ProtectedMidpoint.lean) record the
+global necessary constraint precisely. With p=(QM,CB),
+D=M−Q, E=B−C and z=(B+C−M−Q)/D, square exclusion implies:
+for every δ>0 there exists η(γ,δ)>0 such that every actual ordered pair
+with E=iD and |D|≥δ has |z|≥η(γ,δ). This holds across ALL carriers,
+including pairs not on any selected carrier. The bound depends on
+the fixed curve and the floor, and need not survive δ→0.
+
+**Next research priority:** use genuine global Jordan contacts and
+all existing constraints to contradict this protected gap, or establish
+a sign reversal of the length comparison in one connected family of
+centered perpendicular chord pairs with positive lengths. Neither is
+proved. Do not infer a zero from winding alone, combine pairs from
+different families, assume a path exists in a continuum, or allow a
+sequence of increasingly small chords to substitute for a fixed
+positive scale. No completion percentage is asserted.
 
 ## Proof tree
 
