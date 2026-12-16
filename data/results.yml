@@ -5444,6 +5444,99 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_hull_clamp
+    title: "Open chord contacts at a fixed parameter"
+    statement: "In a connected family of moving arc windows with genuine bearing lifts, readings on opposite sides of the half-turn threshold in absolute value force the exact tested point onto the open chord and the open arc."
+    status: lean
+    lean:
+      - {file: SquarePeg/HullWindow.lean, symbol: continuous_read}
+      - {file: SquarePeg/HullWindow.lean, symbol: crossing}
+      - {file: SquarePeg/ClampedChord.lean, symbol: chord_lift}
+      - {file: SquarePeg/ClampedChord.lean, symbol: half_segment}
+      - {file: SquarePeg/ChordEighth.lean, symbol: ratio_C}
+      - {file: SquarePeg/ChordEighth.lean, symbol: ratio_B}
+      - {file: SquarePeg/HullChart.lean, symbol: angle_lift}
+      - {file: SquarePeg/HullHalf.lean, symbol: Window.locked}
+      - {file: SquarePeg/HullHalf.lean, symbol: Locked.same}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hull_span
+    title: "Incompatible directed support improvements"
+    statement: "On a periodic curve embedded on every shorter interval, strict projection improvements toward a common cut are impossible even with the second representative of the cut exempted and with no tests at the endpoints."
+    status: lean
+    lean:
+      - {file: SquarePeg/HullTail.lean, symbol: tail_max}
+      - {file: SquarePeg/HullTail.lean, symbol: head_max}
+      - {file: SquarePeg/HullTail.lean, symbol: Behind.segment}
+      - {file: SquarePeg/HullSpan.lean, symbol: short_span}
+      - {file: SquarePeg/HullPeriod.lean, symbol: full_turn}
+      - {file: SquarePeg/HullPeriod.lean, symbol: incompatible}
+      - {file: SquarePeg/HullArc.lean, symbol: Turns.behind}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hull_one_end
+    title: "One long gap excludes simultaneous signed crossings"
+    statement: "Given a continuous exterior lift, ordered genuine triples, nontrivial B to C relative turn at the missing point, constant integer labels and a D-to-B-long limit of zero C-access, at least one signed crossing label vanishes."
+    status: lean
+    lean:
+      - {file: SquarePeg/HullCoverage.lean, symbol: before}
+      - {file: SquarePeg/HullCoverage.lean, symbol: after}
+      - {file: SquarePeg/HullExclusion.lean, symbol: lower}
+      - {file: SquarePeg/HullExclusion.lean, symbol: upper}
+      - {file: SquarePeg/HullExclusion.lean, symbol: exclusion}
+      - {file: SquarePeg/HullFrame.lean, symbol: one_zero}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hull_access
+    title: "A support forces the common access to vanish"
+    statement: "For two specified long-gap limits of the same genuine family, nontrivial relative turn, fixed labels with nonzero sum and equal limiting integer access, the limit vanishes, the tip span is below one, D attains each off-tip support, and one label vanishes."
+    status: lean
+    lean:
+      - {file: SquarePeg/HullSupport.lean, symbol: supporting}
+      - {file: SquarePeg/HullLocked.lean, symbol: fixed}
+      - {file: SquarePeg/HullEnds.lean, symbol: first_limit}
+      - {file: SquarePeg/HullEnds.lean, symbol: second_limit}
+      - {file: SquarePeg/HullAccess.lean, symbol: at_support}
+      - {file: SquarePeg/HullAccess.lean, symbol: support_D}
+      - {file: SquarePeg/HullAccess.lean, symbol: access_zero}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hull_readings
+    title: "Cancellation at two support readings and strict projection overlap"
+    statement: "The swap and integrality identities plus two acute support semicircles give zero closed turn at D. Separate support readings with P behind their arcs force the strict projected midpoint and width bounds."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportReading.lean, symbol: support_cancellation}
+      - {file: SquarePeg/HullProjection.lean, symbol: ArcReading.strict_bounds}
+      - {file: SquarePeg/HullProjection.lean, symbol: projection_estimates}
+      - {file: SquarePeg/HullProjection.lean, symbol: projection_overlap}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hull_shortening
+    title: "Shorter generating subarc and moving ratio tests"
+    statement: "On the zero-access diagonal family with x nonzero, either a further acute phase change occurs or a final arc of span strictly between zero and one generates its hull. Separate moving circle tests give additional genuine marks."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-hull.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_exterior_chart
     title: "Crossing labels and floor carries at a positive deletion"
     statement: "From the swap and gap identities, the crossing sum equals the sum of the neighboring angular labels. The three lift floors differ by the two stated gap carries."
