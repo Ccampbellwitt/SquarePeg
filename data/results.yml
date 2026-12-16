@@ -5444,6 +5444,81 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_support_gap_lift
+    title: "One support gap must carry a nonzero change of lift"
+    statement: "On the cylinder of distinct endpoints, a circle test with nonzero winding that avoids a closed quarter at every pair of opposite supports traverses that quarter on one open gap. A single endpoint stays fixed. Projection along the chosen normal is strictly positive on the closed gap."
+    status: lean
+    lean:
+      - {file: SquarePeg/NormalPhase.lean, symbol: chord_gap}
+      - {file: SquarePeg/NormalPhase.lean, symbol: direction_adjustment}
+      - {file: SquarePeg/NormalPhase.lean, symbol: halfTest}
+      - {file: SquarePeg/NormalPhase.lean, symbol: normal_phase}
+      - {file: SquarePeg/SupportPairs.lean, symbol: Allowed}
+      - {file: SquarePeg/SupportPairs.lean, symbol: Pivots}
+      - {file: SquarePeg/SupportPairs.lean, symbol: compact_pivots}
+      - {file: SquarePeg/SupportPairs.lean, symbol: unequal_pivots}
+      - {file: SquarePeg/SupportCut.lean, symbol: cut}
+      - {file: SquarePeg/SupportCut.lean, symbol: quarter_hit}
+      - {file: SquarePeg/SupportCut.lean, symbol: one_gap}
+      - {file: SquarePeg/SupportMotion.lean, symbol: Motion}
+      - {file: SquarePeg/SupportMotion.lean, symbol: move_support}
+      - {file: SquarePeg/SupportSweep.lean, symbol: Gap}
+      - {file: SquarePeg/SupportSweep.lean, symbol: Changes}
+      - {file: SquarePeg/SupportSweep.lean, symbol: support_sweep}
+      - {file: SquarePeg/SupportSweep.lean, symbol: Gap.hit}
+      - {file: SquarePeg/SupportDepth.lean, symbol: Gap.positive}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_inside_support_roles
+    title: "Two inside-contact roles on the same support gap"
+    statement: "Under square exclusion, for a continuous defining function with compact nonnegative region, nonzero half-turn winding forces two genuine right triangles on one support gap. The remaining corner has strictly positive sign for both roles. There is one positive side floor."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportContacts.lean, symbol: Defining}
+      - {file: SquarePeg/SupportContacts.lean, symbol: Defining.bounds}
+      - {file: SquarePeg/SupportContacts.lean, symbol: Defining.no_both}
+      - {file: SquarePeg/SupportContacts.lean, symbol: Defining.avoid}
+      - {file: SquarePeg/SupportContacts.lean, symbol: InsideRoles}
+      - {file: SquarePeg/SupportContacts.lean, symbol: Gap.inside}
+      - {file: SquarePeg/SupportContacts.lean, symbol: Defining.support_contacts}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_support_parities
+    title: "The two endpoint orders have opposite parities on a single gap"
+    statement: "Given odd half-turn winding, square exclusion forces one odd and one even lift change on the same support gap. Both actual inside-contact roles occur for the odd orientation. The odd winding input is external."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportOdd.lean, symbol: OddDegree}
+      - {file: SquarePeg/SupportOdd.lean, symbol: OddDegree.obstruction}
+      - {file: SquarePeg/SupportOdd.lean, symbol: OddDegree.essential}
+      - {file: SquarePeg/OppositePivots.lean, symbol: flip}
+      - {file: SquarePeg/OppositePivots.lean, symbol: paired_pivots}
+      - {file: SquarePeg/OppositePivots.lean, symbol: paired_gap}
+      - {file: SquarePeg/PairedSweep.lean, symbol: Jump}
+      - {file: SquarePeg/PairedSweep.lean, symbol: Jump.unique}
+      - {file: SquarePeg/PairedSweep.lean, symbol: paired_sweep}
+      - {file: SquarePeg/PairedSweep.lean, symbol: Defining.paired_contacts}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-winding.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_support_pocket_contacts
+    title: "A right-angle contact across a gap and a contact in the exterior pocket"
+    statement: "Paper consequences under square exclusion using signed distance and odd winding. Cancellation leaves an inside fourth-corner test with exactly one acute vertex on the gap. Filling the pocket gives a square with one vertex off the curve. The three genuine marks need not match."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-winding.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_perpendicular_shape_sweep
     title: "Perpendicular diagonals from one centered length order to the other"
     statement: "Under square exclusion, an odd positive rhombus degree continues over a region of shape directions on one fixed side cut. The strictly convex version sweeps all positive ratios of the two hyperbolic angle coordinates. At limiting ratios a diagonal endpoint may lie inside the other diagonal."

@@ -129,6 +129,28 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Both orders on one support gap
+
+[NormalPhase](../SquarePeg/NormalPhase.lean) transports any
+continuous circle test on distinct ordered pairs to one indexed
+by the normal up to a real argument. [SupportPairs](../SquarePeg/SupportPairs.lean),
+[SupportMotion](../SquarePeg/SupportMotion.lean) and
+[SupportCut](../SquarePeg/SupportCut.lean) give the compact
+quotient, the fixed-end motion and isolation of one gap.
+[SupportSweep](../SquarePeg/SupportSweep.lean) proves the angular
+crossing and [SupportContacts](../SquarePeg/SupportContacts.lean)
+supplies the sign interpretation under square exclusion.
+[SupportDepth](../SquarePeg/SupportDepth.lean) proves strict
+projection on the closed gap.
+
+[SupportOdd](../SquarePeg/SupportOdd.lean),
+[OppositePivots](../SquarePeg/OppositePivots.lean) and
+[PairedSweep](../SquarePeg/PairedSweep.lean) check the stronger
+parity conclusion. The `OddDegree` input is explicit. The
+[paper note](../research/2026-12-16-c4-support-winding.md)
+also uses signed distance, Jordan collars, mod-two excision and
+pocket separation. Those parts are outside these Lean statements.
+
 ## December 16 · Kites and a support gap
 
 [SupportKite](../SquarePeg/SupportKite.lean) works on a circle cut at
