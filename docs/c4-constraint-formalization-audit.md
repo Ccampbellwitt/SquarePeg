@@ -1,6 +1,22 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 (local time) · Global positive-scale midpoint gap
+
+[ProtectedMidpoint](../SquarePeg/ProtectedMidpoint.lean) introduces
+`HasCenteredSquare` as centre plus nonzero complex radius, extracts it
+from equal perpendicular diagonals and midpoint agreement, and proves
+compactness of the positive-scale pair set across the entire chord band.
+`protected_offset_gap` gives a uniform positive normalized midpoint
+mismatch under square exclusion on each curve-dependent fixed
+positive length floor. `square_of_protected_small_offsets` is the
+contradiction criterion. These are submitted Lean sources; assign
+verified status only after the exact-head Lean build and axiom audit pass.
+The [research note](../research/2026-12-15-c4-protected-midpoint.md)
+records the genuine geometric supply/reversal as open. It is not
+established by compactness, by the fixed-carrier direction sweep,
+or by this module. C4 and ROOT remain OPEN.
+
 ## December 15 · Marked arc parity and outward contacts
 
 [ArcSeparation](../SquarePeg/ArcSeparation.lean) characterizes disjoint
