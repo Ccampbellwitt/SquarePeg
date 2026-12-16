@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,34 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Perpendicular pairs on one exact carrier (December 16)
+
+**Simultaneous constraints.** [The pair theorem](../research/2026-12-16-c4-perpendicular-carrier.md)
+works for every Jordan curve. On any exact exchange carrier of length
+e>0 one compact connected family has **both** directed chords QM,CB
+in the carrier and B−C=i(M−Q). The family is invariant under shifting
+the four marks. For any choice of circle parameter a member has four
+distinct harmonic parameters. These assertions are proved in Lean.
+
+With z=(B+C−M−Q)/(M−Q), the target is z=0. If the family misses
+zero, its directions wind. One connected subset in strict positive
+order Q,C,M,B has Re z>|Im z| and spans every slope between −1 and 1.
+The real increments come from a paper proof using the first and last
+hits of one projection level. Lean verifies the sector argument from
+those increments. See the [formal audit](c4-constraint-formalization-audit.md#december-16--perpendicular-pairs-on-one-exact-carrier).
+
+**Failed inference.** On the Jordan example γ(w)=w+εw², 0<2|ε|<1,
+Lean verifies that every perpendicular pair on the antipodal carrier
+has |z|=2|ε|. The curve has squares elsewhere. A contradiction must
+use more than the data on this one carrier.
+
+**Review and next step.** Euclid found a separate approximation
+argument and checked the lead's direct proof. Turn checked the
+first-hit argument. Connector, cusp, degree and scale are testing
+centered chords on opposite arcs and the effect of moving the
+anchors. Seek equal lengths on the **same** centered pair while
+retaining a positive lower bound. **C4 and ROOT remain open.**
 
 ## C4-G · Fixed chords and changing the base (December 16)
 
