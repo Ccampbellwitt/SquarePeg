@@ -5444,6 +5444,88 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_grid_passage
+    title: "A connected zero set from winding along one edge"
+    statement: "For a continuous complex test on a cube, nonzero lift change at the base and ray exclusion on the other three edges force a connected zero set meeting both limiting faces. The mark endpoint exclusions are needed only at interior angles."
+    status: lean
+    lean:
+      - {file: SquarePeg/GridFlux.lean, symbol: div_curl}
+      - {file: SquarePeg/GridFlux.lean, symbol: face_sum}
+      - {file: SquarePeg/GridFlux.lean, symbol: masked_flux}
+      - {file: SquarePeg/GridAngle.lean, symbol: delta_lift}
+      - {file: SquarePeg/GridAngle.lean, symbol: delta_curl}
+      - {file: SquarePeg/GridCube.lean, symbol: CubeLocal}
+      - {file: SquarePeg/GridCube.lean, symbol: cube_flux}
+      - {file: SquarePeg/GridLocal.lean, symbol: uniform_local}
+      - {file: SquarePeg/GridEdges.lean, symbol: cube_edges}
+      - {file: SquarePeg/GridSeparation.lean, symbol: Spans}
+      - {file: SquarePeg/GridSeparation.lean, symbol: grid_separation}
+      - {file: SquarePeg/GridSeparation.lean, symbol: spans_of_interior}
+      - {file: SquarePeg/GridPassage.lean, symbol: OffRay}
+      - {file: SquarePeg/GridPassage.lean, symbol: span}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-barrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exterior_marked_barrier
+    title: "One marked barrier of exterior fourth corners"
+    statement: "From nonzero signed side winding under square exclusion, a compact connected family of genuine triples retains the gap mark, has a common positive side floor and reaches both tangents of the supporting line. Its exterior missing point blocks every path in the closed half-plane from the support point to outward depth at least the strip width."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorFrame.lean, symbol: Frame}
+      - {file: SquarePeg/ExteriorFrame.lean, symbol: test}
+      - {file: SquarePeg/ExteriorFrame.lean, symbol: cornerB}
+      - {file: SquarePeg/ExteriorFrame.lean, symbol: cornerM}
+      - {file: SquarePeg/ExteriorGap.lean, symbol: Gap.frame}
+      - {file: SquarePeg/ExteriorFan.lean, symbol: fan}
+      - {file: SquarePeg/ExteriorFan.lean, symbol: fan_far}
+      - {file: SquarePeg/ExteriorFan.lean, symbol: fan_strict}
+      - {file: SquarePeg/ExteriorBounds.lean, symbol: corner_depth}
+      - {file: SquarePeg/ExteriorBounds.lean, symbol: Frame.end_avoid}
+      - {file: SquarePeg/ExteriorBounds.lean, symbol: Frame.far_avoid}
+      - {file: SquarePeg/ExteriorZeros.lean, symbol: MarkedZeros}
+      - {file: SquarePeg/ExteriorZeros.lean, symbol: Frame.fan_spans}
+      - {file: SquarePeg/ExteriorZeros.lean, symbol: Frame.marked_zeros}
+      - {file: SquarePeg/HalfPlaneCrossing.lean, symbol: moving_zero}
+      - {file: SquarePeg/HalfPlaneCrossing.lean, symbol: crossing}
+      - {file: SquarePeg/HalfPlaneCrossing.lean, symbol: ratio_contact}
+      - {file: SquarePeg/ExteriorBarrier.lean, symbol: Barrier}
+      - {file: SquarePeg/ExteriorBarrier.lean, symbol: Frame.protect}
+      - {file: SquarePeg/ExteriorBarrier.lean, symbol: Frame.barrier}
+      - {file: SquarePeg/ExteriorBarrier.lean, symbol: Defining.exterior_barrier}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-barrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_restricted_exterior_barrier
+    title: "An exterior barrier with the second acute mark off the gap"
+    statement: "Paper strengthening under odd winding and square exclusion using marked degree. One acute vertex stays on the closed gap while the other stays off it. A tangent limit can put the first acute vertex at an endpoint."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-barrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_anchor_spokes
+    title: "A whole arc of extra contacts on one connected family"
+    statement: "For each interval of weights from ε to 1 with 0 < ε ≤ 1, the marked exterior barrier admits an embedded arc about the fixed support point. A compact connected family realizes every pair of a mark on that arc and a weight, strictly between the missing vertex P and the corresponding weighted mean of C and B."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorArc.lean, symbol: anchor_arc}
+      - {file: SquarePeg/BarrierSpokes.lean, symbol: target}
+      - {file: SquarePeg/BarrierSpokes.lean, symbol: joint}
+      - {file: SquarePeg/BarrierSpokes.lean, symbol: at_support}
+      - {file: SquarePeg/BarrierSpokes.lean, symbol: near_support}
+      - {file: SquarePeg/AnchorSweep.lean, symbol: Window}
+      - {file: SquarePeg/AnchorSweep.lean, symbol: Barrier.anchor_sweep}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-barrier-spokes.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_support_gap_lift
     title: "One support gap must carry a nonzero change of lift"
     statement: "On the cylinder of distinct endpoints, a circle test with nonzero winding that avoids a closed quarter at every pair of opposite supports traverses that quarter on one open gap. A single endpoint stays fixed. Projection along the chosen normal is strictly positive on the closed gap."

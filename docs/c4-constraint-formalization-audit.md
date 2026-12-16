@@ -129,6 +129,33 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · A connected exterior barrier
+
+[GridFlux](../SquarePeg/GridFlux.lean) verifies the weighted
+finite identity. [GridAngle](../SquarePeg/GridAngle.lean),
+[GridLocal](../SquarePeg/GridLocal.lean),
+[GridCube](../SquarePeg/GridCube.lean) and
+[GridEdges](../SquarePeg/GridEdges.lean) apply it to a continuous
+test. [GridSeparation](../SquarePeg/GridSeparation.lean) and
+[GridPassage](../SquarePeg/GridPassage.lean) force one connected
+zero set meeting both limiting faces.
+
+[ExteriorFrame](../SquarePeg/ExteriorFrame.lean) and
+[ExteriorGap](../SquarePeg/ExteriorGap.lean) preserve the test
+coordinates in either endpoint order. The
+[boundary inequalities](../SquarePeg/ExteriorBounds.lean),
+[fan](../SquarePeg/ExteriorFan.lean),
+[marked zero theorem](../SquarePeg/ExteriorZeros.lean) and
+[half-plane crossing](../SquarePeg/HalfPlaneCrossing.lean)
+give [Defining.exterior_barrier](../SquarePeg/ExteriorBarrier.lean)
+from a nonliftable signed test under square exclusion.
+[BarrierSpokes](../SquarePeg/BarrierSpokes.lean),
+[AnchorArc](../SquarePeg/AnchorArc.lean) and
+[AnchorSweep](../SquarePeg/AnchorSweep.lean) verify the extra
+contact and joint coverage. The odd winding input, the
+restriction on the other acute mark and the endpoint at
+weight zero remain paper arguments.
+
 ## December 16 · Both orders on one support gap
 
 [NormalPhase](../SquarePeg/NormalPhase.lean) transports any
