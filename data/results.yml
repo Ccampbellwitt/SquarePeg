@@ -5315,6 +5315,76 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_quarter_family
+    title: "One invariant family of exact quarter-turn pairs"
+    statement: "For a continuous odd unit direction on a nonempty compact connected metric space with a continuous involution s, some compact connected family satisfies v(y)=i v(x) and is invariant under (x,y)↦(y,sx)."
+    status: lean
+    lean:
+      - {file: SquarePeg/QuarterLift.lean, symbol: joint_lift}
+      - {file: SquarePeg/QuarterLift.lean, symbol: multiplier_one}
+      - {file: SquarePeg/QuarterSelector.lean, symbol: invariant_continuum}
+      - {file: SquarePeg/QuarterPair.lean, symbol: quarter_zero}
+      - {file: SquarePeg/QuarterPair.lean, symbol: quarter_pairs}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_perpendicular_carrier
+    title: "Equal perpendicular chords on one exact carrier"
+    statement: "Every continuous injection of the circle into the plane has one invariant connected family of pairs of perpendicular chords on the same exact positive length carrier. For each change of circle parameter, a member has four distinct harmonic parameters."
+    status: lean
+    lean:
+      - {file: SquarePeg/PerpendicularCarrier.lean, symbol: Perpendicular}
+      - {file: SquarePeg/PerpendicularCarrier.lean, symbol: perpendicular_on}
+      - {file: SquarePeg/PerpendicularCarrier.lean, symbol: exact_perpendicular_carrier}
+      - {file: SquarePeg/PerpendicularCarrier.lean, symbol: harmonic_identity}
+      - {file: SquarePeg/PerpendicularCarrier.lean, symbol: Perpendicular.harmonic}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_perpendicular_offset
+    title: "All rays of the normalized midpoint displacement"
+    statement: "On the invariant perpendicular family of nonzero chords every ray is hit, allowing the origin. Directions away from the four corner rays give four distinct curve points. With no common midpoint the phase admits no real lift."
+    status: lean
+    lean:
+      - {file: SquarePeg/OffsetRay.lean, symbol: offset}
+      - {file: SquarePeg/OffsetRay.lean, symbol: Perpendicular.offset_essential}
+      - {file: SquarePeg/OffsetRay.lean, symbol: Perpendicular.offset_ray}
+      - {file: SquarePeg/OffsetRay.lean, symbol: corner_offset}
+      - {file: SquarePeg/OffsetRay.lean, symbol: Perpendicular.genuine_ray}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_offset_sector
+    title: "A connected open sector in the strict four-mark order"
+    statement: "For a quarter-rotating nonzero displacement and continuous real increments with positive adjacent sums and the collision identity, one connected subset has all increments positive and covers the entire open right sector. Constructing the increments for Jordan chords is paper-level here."
+    status: lean
+    lean:
+      - {file: SquarePeg/QuarterSector.lean, symbol: open_half}
+      - {file: SquarePeg/OrderedSector.lean, symbol: ordered_sweep}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_antipodal_offset
+    title: "A whole carrier with no centered perpendicular pair"
+    statement: "For γ(w)=w+εw² with 0<2|ε|<1, an exact exchange carrier has length 2 and every perpendicular pair there has normalized midpoint separation 2|ε|. This does not exclude squares elsewhere on the curve."
+    status: lean
+    lean:
+      - {file: SquarePeg/AntipodalOffset.lean, symbol: twoMode}
+      - {file: SquarePeg/AntipodalOffset.lean, symbol: twoMode_inj}
+      - {file: SquarePeg/AntipodalOffset.lean, symbol: antipodal_offset}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-perpendicular-carrier.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_fixed_fan_crosscuts
     title: "Two ordered crosscuts on a fixed complementary arc"
     statement: "For a compact space of strictly ordered times avoiding the two tips, connected coverage of every finite set of open direction pairs gives one component covering both closed direction intervals. The projected arc has two disjoint ordered crosscuts with strict half-plane interiors."

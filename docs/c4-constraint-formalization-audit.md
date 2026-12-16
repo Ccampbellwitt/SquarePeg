@@ -112,6 +112,33 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Perpendicular pairs on one exact carrier
+
+[QuarterLift](../SquarePeg/QuarterLift.lean) proves the diagonal
+normalization and multiplier obstruction.
+[QuarterSelector](../SquarePeg/QuarterSelector.lean) and
+[QuarterPair](../SquarePeg/QuarterPair.lean) extract one invariant
+continuum of pairs at a positive quarter-turn. The proof does not
+require a loop in the input space.
+[PerpendicularCarrier](../SquarePeg/PerpendicularCarrier.lean)
+specializes to **any** continuous injection of the circle into ℂ
+and proves the harmonic parameter test.
+[OffsetRay](../SquarePeg/OffsetRay.lean) proves the phase and ray
+statements and the shared-point exclusions.
+[AntipodalOffset](../SquarePeg/AntipodalOffset.lean) gives a
+nonzero constant displacement magnitude on an entire perpendicular
+relation of one exact carrier.
+
+[QuarterSector](../SquarePeg/QuarterSector.lean) proves a connected
+open half-plane crossing for an alternating reading.
+[OrderedSector](../SquarePeg/OrderedSector.lean) uses this to keep
+four real increments strictly positive during one sector sweep.
+The [construction of the increments](../research/2026-12-16-c4-perpendicular-carrier.md#4-obtaining-real-increments-from-the-curve)
+uses an elementary chord degree calculation on paper. The eight
+new modules passed the pinned build and the targeted audit of
+21 modules, 114 declarations and 92 theorems with only standard
+axioms. The common midpoint is still missing. C4 and ROOT are open.
+
 ## December 16 · Fixed chords and changing the base
 
 [FanCrosscut](../SquarePeg/FanCrosscut.lean) proves closed direction

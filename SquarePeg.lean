@@ -260,3 +260,11 @@ import SquarePeg.FanCrosscut
 import SquarePeg.RayWord
 import SquarePeg.RadialRecut
 import SquarePeg.RecutPhase
+import SquarePeg.QuarterLift
+import SquarePeg.QuarterSelector
+import SquarePeg.QuarterPair
+import SquarePeg.PerpendicularCarrier
+import SquarePeg.OffsetRay
+import SquarePeg.AntipodalOffset
+import SquarePeg.QuarterSector
+import SquarePeg.OrderedSector
