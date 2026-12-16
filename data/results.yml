@@ -5444,6 +5444,120 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_outer_gap
+    title: "A protected interval across all pairs of outer marks"
+    statement: "For continuous ordered real parameters on a connected family with both outer points strictly behind their arc in every projection, sup c < inf b. Even separate sequences cannot approach a common real endpoint."
+    status: lean
+    lean:
+      - {file: SquarePeg/OuterGap.lean, symbol: gap}
+      - {file: SquarePeg/OuterGap.lean, symbol: common_interval}
+      - {file: SquarePeg/OuterGap.lean, symbol: no_common}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-outer-gap.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_outer_neutral
+    title: "A single long gap forces neutral crossing numbers"
+    statement: "For the genuine positive frame with angular labels n=p,q,x,y, a common limit of c and b+1 forces p−q−x=0 or q−y=0. If p=q=x+y=0, both x and y vanish."
+    status: lean
+    lean:
+      - {file: SquarePeg/OuterTurns.lean, symbol: Chart.behind}
+      - {file: SquarePeg/OuterTurns.lean, symbol: Chart.outer}
+      - {file: SquarePeg/OuterTurns.lean, symbol: outer}
+      - {file: SquarePeg/OuterTurns.lean, symbol: long_BC}
+      - {file: SquarePeg/OuterTurns.lean, symbol: neutral}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-outer-gap.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shared_limits
+    title: "Common tips from disjoint projected paths"
+    statement: "Given the access tests for a pair of equal, two acute or mixed types, the two sets of limiting points meet on the periodic curve. Separate choices of paths are allowed for each comparison."
+    status: lean
+    lean:
+      - {file: SquarePeg/StripReturns.lean, symbol: returns}
+      - {file: SquarePeg/StripPair.lean, symbol: Apart.order}
+      - {file: SquarePeg/StripPair.lean, symbol: Apart.straddle}
+      - {file: SquarePeg/StripPair.lean, symbol: Apart.interlace}
+      - {file: SquarePeg/StripPair.lean, symbol: Apart.span}
+      - {file: SquarePeg/TipOrder.lean, symbol: end_order}
+      - {file: SquarePeg/TipOrder.lean, symbol: Opposed.overlap}
+      - {file: SquarePeg/SharedTip.lean, symbol: same_type}
+      - {file: SquarePeg/SharedTip.lean, symbol: two_acute}
+      - {file: SquarePeg/SharedTip.lean, symbol: acute_diagonal}
+      - {file: SquarePeg/SharedTip.lean, symbol: shared_tip}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-projected-tips.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_projected_access
+    title: "The two D-only exterior families have a shared limiting point"
+    statement: "On paper, the relative closures of the exact D-only families at levels −1 and 0 with different q give the projected access tests by finite clopen partitions. Their tips intersect, possibly only at zero scale."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-projected-tips.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_signed_orbit
+    title: "Signed incidence at each exact orbit"
+    statement: "Every invariant integer weight satisfies the signed balance at each vertex in all three order types and the alternating initial ellipse sum vanishes."
+    status: lean
+    lean:
+      - {file: SquarePeg/SignedOrbit.lean, symbol: signed_positive}
+      - {file: SquarePeg/SignedOrbit.lean, symbol: signed_mixed}
+      - {file: SquarePeg/SignedOrbit.lean, symbol: signed_reversed}
+      - {file: SquarePeg/SignedOrbit.lean, symbol: signed_ellipse}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-exposure.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_acute_exposure
+    title: "Exact acute levels and the long B to C contribution"
+    statement: "On paper under square exclusion, an acute contribution at t=0 with (p,q) nonzero forces n=p. The signed selector difference isolates a specified B-to-C-long end. A single neutral orbit can still carry both acute contributions."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-exposure.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_clamp
+    title: "Two lifted parents over one prescribed open diagonal mark"
+    statement: "On a connected zero-sum frame with long BC phase limits 0,1 and H<z<A≤H+1, the same curve point at z is on two actual open PD segments with the parent parameters on opposite sides of z."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalWindow.lean, symbol: left}
+      - {file: SquarePeg/DiagonalWindow.lean, symbol: right}
+      - {file: SquarePeg/DiagonalWindow.lean, symbol: phase_lift}
+      - {file: SquarePeg/DiagonalClamp.lean, symbol: contact}
+      - {file: SquarePeg/DiagonalClamp.lean, symbol: two_parents}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-exposure.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_swap_marks
+    title: "The exact missing quarter-turn for exchanged diagonal marks"
+    statement: "For exchanged C,Z positions each quarter-turn relation of the two ratios gives an actual missing vertex of the other triangle. On open PD both ratios are unit and orthogonality is excluded for exterior parents."
+    status: lean
+    lean:
+      - {file: SquarePeg/SwapMarks.lean, symbol: mark_transform}
+      - {file: SquarePeg/SwapMarks.lean, symbol: open_mark}
+      - {file: SquarePeg/SwapMarks.lean, symbol: swap_difference}
+      - {file: SquarePeg/SwapMarks.lean, symbol: swap_iff}
+      - {file: SquarePeg/SwapMarks.lean, symbol: Frame.excludes_swap}
+      - {file: SquarePeg/SwapMarks.lean, symbol: swap_nonorthogonal}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-exposure.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_hull_clamp
     title: "Open chord contacts at a fixed parameter"
     statement: "In a connected family of moving arc windows with genuine bearing lifts, readings on opposite sides of the half-turn threshold in absolute value force the exact tested point onto the open chord and the open arc."

@@ -345,3 +345,13 @@ import SquarePeg.HullHalf
 import SquarePeg.HullLocked
 import SquarePeg.HullEnds
 import SquarePeg.HullAccess
+import SquarePeg.StripReturns
+import SquarePeg.StripPair
+import SquarePeg.TipOrder
+import SquarePeg.SharedTip
+import SquarePeg.SignedOrbit
+import SquarePeg.DiagonalWindow
+import SquarePeg.DiagonalClamp
+import SquarePeg.SwapMarks
+import SquarePeg.OuterGap
+import SquarePeg.OuterTurns
