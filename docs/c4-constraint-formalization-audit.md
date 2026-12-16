@@ -129,6 +129,32 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Exact crossing sums and ten ordered contacts
+
+The [exact-selector note](../research/2026-12-16-c4-exact-selector.md)
+separates paper degree calculations from the Lean checks.
+[ExteriorChart](../SquarePeg/ExteriorChart.lean) starts with
+real lifts and their swap equations. [ExteriorFlags](../SquarePeg/ExteriorFlags.lean)
+checks the finite parity calculation for arbitrary integer
+labels with their correct sum. [ExteriorOrbit](../SquarePeg/ExteriorOrbit.lean)
+uses a function complemented by a quarter turn and includes the
+two choices isolating −1 and 0 when p=−1. No axiom for degree,
+Schoenflies, the existence of a parent or the vanishing of the
+access integers is added. These steps remain on paper.
+
+[OrderedAxes](../SquarePeg/OrderedAxes.lean) lifts an actual
+nonvanishing residual path. [SixRows](../SquarePeg/SixRows.lean)
+proves the endpoint and unit-circle tests.
+[JointRows](../SquarePeg/JointRows.lean) iterates the selections
+and [TenMarks](../SquarePeg/TenMarks.lean) checks the order
+and distinctness on one parametrized family. [LongSector](../SquarePeg/LongSector.lean)
+continues the first two rows separately, with the circumcircle
+conclusion in the long alternative. The Lean selections may
+differ from the signed degree selections. A connected selection
+over a product need not have connected fibers.
+[Polygon tests](../tests/test_ordered_circle.py) use exact
+arithmetic on a local example. C4 and ROOT remain open.
+
 ## December 16 · Two returns at one support depth
 
 [SupportBranches](../SquarePeg/SupportBranches.lean) and
