@@ -112,6 +112,48 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Long genuine contacts
+
+[Long contact](../research/2026-12-16-c4-long-contact.md) and
+[strict passage](../research/2026-12-16-c4-long-crossing.md) use
+the following Lean results.
+
+* [MovingCut](../SquarePeg/MovingCut.lean) proves that the first
+  nonnegative point after the joint corner has the required radius
+  and prefix bounds, and gives both outer signs.
+* [EdgeStraightening](../SquarePeg/EdgeStraightening.lean) proves
+  finite selection, disjoint interiors, continuous pasting and
+  short chords under the short-root assumption.
+* [ExcursionTargets](../SquarePeg/ExcursionTargets.lean) proves
+  existence of the three argument lifts for the stated pointwise
+  excursion and closing data, with a tolerance on the right push.
+* [LiftedCaps](../SquarePeg/LiftedCaps.lean) derives the common
+  drift from four lifted inequalities with fixed integer shifts.
+  Its second theorem derives exact repeated ray hits by continuity.
+* [LongSign](../SquarePeg/LongSign.lean) assigns a sign on long
+  components when no component has both strict signs. It constructs
+  continuous residuals for every larger threshold and a continuous
+  displacement on the original parameter space.
+* [ProductSigns](../SquarePeg/ProductSigns.lean) obtains either
+  a fixed-coordinate test on an open interval of anchors or a
+  whole open rectangle of zeros from strict samples on a connected
+  open set. The existing [root projection](../SquarePeg/RootProjection.lean)
+  supplies a connected cover of the varying coordinate.
+
+The cap and chart lifts, Jordan disk samples, the geometry of
+the weakly displaced loop, equality of winding under replacement,
+the mixed cylinder and strip computations and the application to
+the fixed curve remain paper-level.
+
+For the [spiral test](../research/2026-12-16-c4-spiral-test.md),
+[SpiralRank](../SquarePeg/SpiralRank.lean) proves the logarithmic
+inequality and triviality of the explicit derivative kernel off
+the singular circle. The Jacobian formula, implicit function and
+countability steps, the singular case, the mixed-arm exclusion
+and the symmetry argument are on paper. The [rational endpoint
+test](../tests/test_spiral_bounds.py) verifies the eight bounds of
+§4. None of these checks proves the unrestricted C4 implication.
+
 ## December 16 · First-hit length
 
 [MixedIndex](../SquarePeg/MixedIndex.lean) gives the two integer

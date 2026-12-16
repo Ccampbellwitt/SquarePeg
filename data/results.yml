@@ -5281,6 +5281,137 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_moving_cut
+    title: "Radius control after moving the inner cut"
+    statement: "For first hits at radii r and s, axis signs and short roots with 2h<r−s, the first nonnegative cut has radius above s−h and prefix bounded by s+h. Both required outer edges have strict positive signs."
+    status: lean
+    lean:
+      - {file: SquarePeg/MovingCut.lean, symbol: moving_cut}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-contact.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_straighten_edge
+    title: "Replacing whole negative excursions on a parameter edge"
+    statement: "Under the short-root inequality and nonnegative endpoint values, finitely many whole negative intervals with disjoint interiors suffice to cover all long negative samples. Their chord replacements paste continuously and satisfy the stated distance bounds."
+    status: lean
+    lean:
+      - {file: SquarePeg/EdgeStraightening.lean, symbol: straighten_edge}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-contact.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_excursion_targets
+    title: "Three argument lifts for one closed excursion"
+    statement: "For the specified pointwise alternatives, radius, axis and avoidance data the excursion has argument lifts at the two rotated targets and a pushed target. The tolerance permits all sufficiently small right pushes satisfying the stated bounds."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExcursionTargets.lean, symbol: excursion_targets}
+      - {file: SquarePeg/ExcursionTargets.lean, symbol: push_tolerance}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-contact.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_long_contact
+    title: "Genuine triangles at a fraction of the first-hit radius"
+    statement: "Paper theorem under G≤0≤H on both axes of one oriented Jordan germ. For every sufficiently small r the first-hit box contains an H zero and a G zero separately at acute chord lengths at least (r−r/√2)/(3+√2). No bound on radial returns is assumed."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-contact.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_lifted_caps
+    title: "Repeated directions on both first-hit arms"
+    statement: "Four lifted cap inequalities with fixed integer shifts and a gap strictly between zero and one turn force common angular drift. Continuous arguments with divergent samples tending to the tip give exact hits on every ray arbitrarily close to it."
+    status: lean
+    lean:
+      - {file: SquarePeg/LiftedCaps.lean, symbol: lifted_caps}
+      - {file: SquarePeg/LiftedCaps.lean, symbol: recurring_ray}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_long_sign
+    title: "A consistent displacement over long chords"
+    statement: "In a locally connected space, absence of a long component containing both signs yields a common sign assignment positive at limits of positive samples. It gives continuous residuals with only short roots and a continuous shift agreeing with the assignment beyond a second threshold."
+    status: lean
+    lean:
+      - {file: SquarePeg/LongSign.lean, symbol: long_sign}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_product_signs
+    title: "Strict tests across a whole interval of anchors"
+    statement: "On a connected open subset of the real plane a continuous residual taking both strict signs has either a product interval of zeros or one pair of strict sample coordinates valid over an open interval of the other coordinate."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProductSigns.lean, symbol: product_signs}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_long_crossing
+    title: "A sign change on long diagonals and an interval of genuine triangles"
+    statement: "Paper result under the reversed weak axis signs. For any threshold strictly between zero and (r−r/√2)/(3+√2), each residual separately has a strict passage in the interior of the first-hit box above that chord length and a compact connected set of zeros covering an interval of acute endpoints. The two sets can differ."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-long-crossing.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_rank
+    title: "The four real rows of the logarithmic spiral test"
+    statement: "For the explicit squared radii of four unit offsets at a center off the unit circle, positivity and the specified unequal radii imply that the four scaled phase differential equations have trivial kernel."
+    status: lean
+    lean:
+      - {file: SquarePeg/SpiralRank.lean, symbol: alternating_ne}
+      - {file: SquarePeg/SpiralRank.lean, symbol: kernel_trivial}
+      - {file: SquarePeg/SpiralRank.lean, symbol: center_kernel}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-spiral-test.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_sign_bounds
+    title: "Rational bounds for spiral phase tests"
+    statement: "Exact Taylor enclosures check the eight endpoint bounds for two strict tests in the indicated pitch range. The phase identities and monotonicity are paper steps."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_bounds.py]
+    source: research/2026-12-16-c4-spiral-test.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_reversed_spiral
+    title: "Strict reversed axes and opposite tests without a local square"
+    statement: "Paper exclusion of a local inference. Two logarithmic arms with pitch and phase in the stated ranges and outside the successive countable exceptional sets admit opposite tests sharing an acute endpoint and both long passages, but contain no square. A square using the outer connector remains possible."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-spiral-test.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_symmetric_axes
+    title: "Different lifted axis indices force opposite tests"
+    statement: "Paper theorem under local square exclusion and reversed weak axes. Different lifted quadrant indices force opposite strict tests at each sufficiently close fixed endpoint on either arm. Central symmetry forces distinct indices. This gives no common second endpoint."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-spiral-test.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_mixed_index
     title: "Degrees at interchanged first-hit radii"
     statement: "The cap bounds and lifted angle comparisons at two radii force the two integer degrees to sum to minus one and differ, including the alternative of coincident corners at either radius."
