@@ -112,6 +112,32 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Fixed chords and changing the base
+
+[FanCrosscut](../SquarePeg/FanCrosscut.lean) proves closed direction
+coverage and two disjoint ordered crosscuts from the compact space,
+order, tip avoidance and finite simultaneous tests. No continuous
+selection of first hits is assumed. [RayWord](../SquarePeg/RayWord.lean)
+proves the signed XY coefficient is well defined on the free group
+and that a nonzero coefficient forces an ordered occurrence. The
+[geometric fiber degree](../research/2026-12-16-c4-ray-fiber.md)
+and [active endpoint selection](../research/2026-12-16-c4-ray-word.md)
+including the isotopy and deletion tests are paper arguments.
+
+[RadialRecut](../SquarePeg/RadialRecut.lean) proves the physical
+residual identities, quarter-turn change of base, midpoint
+factorization and strict diagonal bounds.
+[RecutPhase](../SquarePeg/RecutPhase.lean) proves that a conserved
+integer index vanishes across a single jump of a continuous
+integer potential. With a full-turn jump and a nonzero localized
+index, it gives a component through that part of the cut meeting
+either the other part or the obstruction to a real phase lift.
+The [signed degree and rectangle argument](../research/2026-12-16-c4-ray-cycle.md)
+supplies the hypotheses on paper. The [example](../research/2026-12-16-c4-recut-example.md)
+is a paper calculation on a curve containing a square.
+All four modules passed the pinned build and the targeted axiom
+audit (64 modules, 411 declarations, 298 theorems). C4 and ROOT remain open.
+
 ## December 16 · Three equal sides and moving probes
 
 [ThreeSides](../SquarePeg/ThreeSides.lean) verifies the normalized

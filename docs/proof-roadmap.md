@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,52 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Fixed chords and changing the base (December 16)
+
+**What can stay fixed.** On the hypothetical square-free Jordan
+curve take B=0,M=1 and write h_Q,h_C for the distances of −i,1−i
+to the curve. The [paper degree on each chord](../research/2026-12-16-c4-ray-fiber.md)
+gives one strict sign pair working for every interior ratio
+h_C/(h_Q+h_C). At each ratio a connected family spans all open
+MB gaps. At **each fixed chord** in that family every choice of
+left and right rays from the two predictions gives genuine Q,C
+in order B,Q,C,M with the transported comparison. Even the two
+vertical limits give ordered crosscuts. Equal clearance gives
+a whole interval of trapezoid depths on this same chord.
+
+**What can move.** A [separate selection](../research/2026-12-16-c4-ray-word.md)
+on any specified exact carrier K gives a connected family
+joining the two active sets. At one end C is exact and the
+remaining Q degree is odd. At the other end Q is exact and
+the remaining C degree is odd. This selection permits other
+predicted hits and drops the fixed signs. Changing base at an
+active contact preserves length and exchanges the active sets.
+Membership in K can change. The two endpoint contacts still
+need not use the same diagonal.
+
+**Following the physical marks.** For every e/√2<h<e the
+[recut calculation](../research/2026-12-16-c4-ray-cycle.md)
+tracks all four marks on orthogonal rays with two neighboring
+minimal radii h/√2. Either a canonical side meets K or one
+component has no real lift of the angle of the diagonal
+midpoint difference relative to the vertex frame. A
+[Jordan example](../research/2026-12-16-c4-recut-example.md)
+realizes this latter phase and an odd local count near a
+transverse square. Thus the winding itself is compatible
+with the actual order and side signs. Separately, genuine
+rectangles span all short lengths in (0,e) with their two
+short sides in the specified opposite sublevel components.
+
+**Review and next step.** Degree obtained the ordered count and
+checked turn's change of base. Cusp and scale checked the ray
+tests. The lead and connector checked the signed cycle, and
+degree and the lead checked connector's local example. Euclid
+is testing simultaneous carrier incidence on both diagonals.
+See the [formal audit](c4-constraint-formalization-audit.md#december-16--fixed-chords-and-changing-the-base)
+for the exact Lean boundary. Seek a single configuration with
+equal perpendicular diagonals and a common midpoint, retaining
+a positive scale. **C4 and ROOT remain open.**
 
 ## C4-G · Three equal sides and moving probes (December 16)
 
