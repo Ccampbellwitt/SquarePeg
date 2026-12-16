@@ -5315,6 +5315,97 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_carrier_cut
+    title: "A continuous equation for the exact carrier"
+    statement: "On the closed cylinder a compact connected exchange-invariant K missing both ends admits a continuous signed distance vanishing precisely on K. Connected sweeps admit connected covering sets of hits. A common limit of both short end components belongs to every exact carrier."
+    status: lean
+    lean:
+      - {file: SquarePeg/CarrierCut.lean, symbol: band_locally_connected}
+      - {file: SquarePeg/CarrierCut.lean, symbol: chamber_mem}
+      - {file: SquarePeg/CarrierCut.lean, symbol: separates_chambers}
+      - {file: SquarePeg/CarrierCut.lean, symbol: carrier_cut}
+      - {file: SquarePeg/CarrierCut.lean, symbol: carrier_partners}
+      - {file: SquarePeg/CarrierCut.lean, symbol: common_limit}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-carrier-marks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_carrier_angle
+    title: "The reverse arc from a triangle vertex to a carrier mark"
+    statement: "Lean constructs the continuous normalized lift on reverse subarcs, identifies the edge ray and, given a localized nonzero boundary index, retains a connected family of strict edge hits across the whole prescribed leg interval. The boundary degree calculation for Jordan curves remains on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MarkedEscape.lean, symbol: mark_lift}
+      - {file: SquarePeg/MarkedEscape.lean, symbol: edge_of_direction}
+      - {file: SquarePeg/MarkedEscape.lean, symbol: escape}
+      - {file: SquarePeg/MarkedContinuation.lean, symbol: edge_cover}
+      - {file: SquarePeg/MarkedContinuation.lean, symbol: simultaneous}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-carrier-marks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordered_mark_counts
+    title: "Signed ordering of the edge and diagonal"
+    statement: "For any finite sign list, the edge-before-diagonal sum with the tilted endpoint convention is m(m+1)/2 and a prescribed suffix index has the telescoping selection formula. For unit net lens traversal the ordered degree recurrence gives one for every number of levels."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrderedMarks.lean, symbol: edge_before_diagonal}
+      - {file: SquarePeg/OrderedMarks.lean, symbol: select_index}
+      - {file: SquarePeg/OrderedMarks.lean, symbol: select_one}
+      - {file: SquarePeg/OrderedMarks.lean, symbol: up_down}
+      - {file: SquarePeg/OrderedMarks.lean, symbol: down_up}
+      - {file: SquarePeg/OrderedMarks.lean, symbol: ordered_one}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ordered-marks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_lens_passage
+    title: "One interval between the two unit circles"
+    statement: "For a continuous path missing both lens tips with a closed eligibility set and a real scan in turns as specified, a positive full turn gives an ordered B-circle, diagonal and C-circle passage with the entire intervening interval strictly inside both disks."
+    status: lean
+    lean:
+      - {file: SquarePeg/LensPassage.lean, symbol: common}
+      - {file: SquarePeg/LensPassage.lean, symbol: denom}
+      - {file: SquarePeg/LensPassage.lean, symbol: Scan}
+      - {file: SquarePeg/LensPassage.lean, symbol: crosscut}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-lens.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_carrier_order
+    title: "A prescribed chord and ordered contacts on one triangle"
+    statement: "Under square exclusion the paper degree argument connects small legs to Y=X with CY in any fixed exact K, retaining an edge point X and ordered lens marks Z,W,S. At L=e the eight distinct points have five specified equal distances. Individual elegance does not assert a simultaneous isotopy."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-carrier-order.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_six_families
+    title: "Six triangle families below the exchange length"
+    statement: "On paper, square exclusion forces six disjoint odd parent counts at every physical leg below e and at least four distinct parents at e. Two inward mark patterns persist strictly above e. Signed end matching restricts how the marked components can join."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-six-families.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_lens_carrier
+    title: "Moving the prescribed chord across the lens"
+    statement: "Under square exclusion a connected merger family with CM in K spans both circular sides. At the C-circle it gives L=e and a proper earlier crosscut on that triangle. Every other level has L>e. It does not require the interlacing chord to belong to K."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-lens-carrier.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_oriented_window
     title: "Local determinants and signed contributions of a square"
     statement: "With tangent normal rows scaled by their speeds, the side determinant alternates under rotation, equals twice the diagonal determinant and is the negative of the triangle determinant. The signed middle counts give the alternating side count in every parameter order."
