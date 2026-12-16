@@ -1,10 +1,11 @@
-# Living proof roadmap — Square Peg conjecture
+# Living proof roadmap — Square Peg conjecture (December 16, 2026)
+**Proof plan through December 15**
 
 Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +287,61 @@ identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
 
+## C4-G · First-hit length (December 16)
+
+**Paper result.** [First-hit length](../research/2026-12-16-c4-first-hit-length.md)
+settles the strict sample alternative below on the full first-hit
+rectangle. Assume the two incident axes at one Jordan point have
+G≤0≤H. At every sufficiently small radius r, write s=r/√2. Before
+or at the first hits of r, each of H<0 and G>0 occurs on a chord
+longer than cr for every 0<c<1−1/√2. The samples can differ.
+A comparison at (r,s) and (s,r) forces the two pushed degrees to
+sum to −1. Absence of long strict samples would make both equal
+the degree at (s,s), by moving a target on the intervening strips.
+Interior radial returns are unrestricted.
+
+For each residual separately there is a genuine contact of chord
+length at least r−s or a pair of contacts at one acute endpoint
+of radius s bracketing an excursion of size at least r−s. If all
+contacts for that residual have length below h≤(r−s)/4, a connected
+family of such pairs covers an anchor arc of diameter at least
+(r−s)/2. Over the arc, both predictions for the diagonal from the
+original point to the moving anchor are within h/√2 of actual
+curve points. The error and diagonal can shrink together.
+
+[Opposite arms](../research/2026-12-16-c4-first-hit-length.md#8-the-two-approximate-corners-can-be-put-on-opposite-arms)
+strengthens this conclusion. Winding puts the two points on
+opposite initial arms simultaneously on a connected cover. The
+new diagonal has length greater than h. Its predictions are a
+point on the short connector and a perpendicular displacement
+of length at most h/2 from the origin. In one arm assignment
+the connector parameters must keep a strict order. Different
+local indices at the actual ends of a negative excursion force
+an earlier visit within h of a specified point of radius r.
+[The two-disk argument](../research/2026-12-16-c4-first-hit-length.md#11-the-indices-must-agree-in-the-short-contact-regime)
+excludes different endpoint indices when 2h≤r−s. For h≤(r−s)/4
+one connected family of pairs retains a **common integer index**
+over an anchor arc of diameter at least (r−s)/(2√2). Both pairs
+of rotated hits can therefore keep the same assignment of arms.
+Forcing coincidence or a change of missing sign remains open.
+
+**Lean.** [MixedIndex](../SquarePeg/MixedIndex.lean) verifies the
+degree arithmetic including the backward equality cases.
+[ShiftPin](../SquarePeg/ShiftPin.lean) excludes a whole interval
+of rotated contacts given the two-disk samples.
+[ShellLift](../SquarePeg/ShellLift.lean) proves the moving-target
+lift under the indicated approximation and clearance hypotheses.
+[ExcursionPair](../SquarePeg/ExcursionPair.lean) proves simultaneous
+connected projection over the indicated anchor set.
+[ProjectionLimit](../SquarePeg/ProjectionLimit.lean) retains connected
+coverage as errors vanish. [RotatedContacts](../SquarePeg/RotatedContacts.lean)
+checks the predictions and length of the new diagonal.
+[ExcursionIndex](../SquarePeg/ExcursionIndex.lean) proves the
+two-disk obstruction to nonzero winding. The geometric
+inputs and winding computation remain paper-level. The axes are a
+local hypothesis. General winding has yet to force a common full
+diagonal or a protected change of missing sign. C4 and ROOT are open.
+
 ## C4-G · Accumulating changes of label (December 15)
 
 **Paper result.** [Two strict signs](../research/2026-12-15-c4-record-labels.md)
@@ -307,7 +363,8 @@ either a strict H<0 sample has chord length at least cr or every
 nonzero boundary point on the initial arms up to radius r/2
 occurs as the right vertex of an exact triangle with acute
 endpoints on the two arms and chord length at most cr. Reflection
-gives the G>0 alternative separately. In the short-chord case
+gives the G>0 alternative separately. The new result above excludes
+the short-chord case on the full box. In the earlier argument,
 [integer degree on the side cylinder](../research/2026-12-15-c4-record-labels.md#9-a-connected-family-at-prescribed-right-vertices)
 gives one compact connected family over any prescribed compact
 subarc of these vertices avoiding the anchor. The family is

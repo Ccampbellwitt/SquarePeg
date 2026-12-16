@@ -5281,6 +5281,118 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_mixed_index
+    title: "Degrees at interchanged first-hit radii"
+    statement: "The cap bounds and lifted angle comparisons at two radii force the two integer degrees to sum to minus one and differ, including the alternative of coincident corners at either radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/MixedIndex.lean, symbol: backward_index}
+      - {file: SquarePeg/MixedIndex.lean, symbol: mixed_indices_differ}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shift_pin
+    title: "Removing rotated contacts from a vertical cut"
+    statement: "Given right-side two-disk samples, a weak axis bound and the long-chord side condition, a rotated contact cannot persist over an open interval containing a point above the specified scale."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShiftPin.lean, symbol: no_open_pin}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shell_lift
+    title: "Argument on the rim during target motion"
+    statement: "For a contractible space with compact rim and uniform nonvanishing approximations of the end difference, the size and sign bounds keep a sufficiently small perturbation nonzero along the rim homotopy and give an argument lift at the start."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShellLift.lean, symbol: edge_clearance}
+      - {file: SquarePeg/ShellLift.lean, symbol: end_lift}
+      - {file: SquarePeg/ShellLift.lean, symbol: shell_lift}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_excursion_pair
+    title: "Short contacts on both sides of an excursion"
+    statement: "Under the stated distance bounds, sample signs and absence of long roots, a single compact connected set of pairs of short roots straddles the excursion parameter and projects onto the whole compact connected anchor set."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExcursionPair.lean, symbol: excursion_pair}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_projection_limit
+    title: "Connected coverage at zero perturbation"
+    statement: "For a continuous projection from a compact metric space to a T1 space, connected covers at arbitrarily small uniform error for a continuous nonnegative residual give a compact connected cover in its exact zero set."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProjectionLimit.lean, symbol: projection_limit}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rotated_contacts
+    title: "Diagonal between two rotated segment contacts"
+    statement: "For points on the two rotated copies of one segment, the predictions are its parameter midpoint and a perpendicular vector. The distance between the points is at least the original anchor radius minus the segment length."
+    status: lean
+    lean:
+      - {file: SquarePeg/RotatedContacts.lean, symbol: completion}
+      - {file: SquarePeg/RotatedContacts.lean, symbol: diagonal_lower}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_opposite_arm_hits
+    title: "Simultaneous intersections on opposite initial arms"
+    statement: "Paper result under reversed axis inequalities. On a compact connected family of straight connectors joining the two first-hit arms inside the punctured disk, both rotated segments have hits on opposite arms on one connected cover, with assignments controlled by the local index. If the indices at the two ends of an H-negative excursion through the inner cut differ, absence of long H contacts forces a visit near a prescribed point of the outer circle."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_excursion_index
+    title: "Two disks exclude nonzero winding of a closed excursion"
+    statement: "With an opposite arm bounded by s, an anchor Y on it satisfying √2|Y|≥s+2h and the stated axis and short-root hypotheses, a compact loop of nonpositive excursion points and closing points within h of Y has a continuous argument about zero."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExcursionIndex.lean, symbol: outside_disk}
+      - {file: SquarePeg/ExcursionIndex.lean, symbol: excursion_index}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shared_excursion_index
+    title: "A common winding index for both short contacts"
+    statement: "Paper application under the reversed axes and absence of H contacts of length at least h≤(r−s)/4, s=r/√2. Over an acute anchor arc of diameter at least (r−s)/(2√2), a compact connected pair family retains one integer index on both sides of the excursion, hence one common assignment of arms for the two rotated intersection tests."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_first_hit_length
+    title: "Long strict samples and a sweep of paired contacts"
+    statement: "Paper result under weakly reversed axis signs on a Jordan germ. In the full first-hit box of radius r, both strict signs occur separately on chords longer than cr for every 0<c<1−1/√2. For each residual, if all genuine contacts are shorter than h≤(r−r/√2)/4, a connected family of pairs covers an acute anchor arc of diameter at least (r−r/√2)/2. The full diagonal match remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_first_hit_angle
     title: "Argument comparison at two first-hit edges"
     statement: "Continuous argument lifts on the two outer difference edges agree at the corner. If both displacements start at zero and each stays within the other's endpoint radius, the absolute change between the axes is strictly less than a half-turn."
