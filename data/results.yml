@@ -6560,3 +6560,31 @@ results:
     tests: []
     source: research/2026-12-13-nested-caps.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4_protected_midpoint_gap
+    title: "Global positive-scale midpoint mismatch constraint"
+    statement: "A common midpoint and positive equal perpendicular diagonals yield a nonzero-radius square. On the compact slice of all actual equal perpendicular pairs with a fixed positive length floor, square exclusion forces a strictly positive normalized midpoint gap. This constraint is curve dependent and does not prove the geometric supply of small-offset pairs."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: HasCenteredSquare}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: square_of_centered_diagonals}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: protectedPairs}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: protectedPairs_compact}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: protected_vector_ne}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: square_of_protected_offset_zero}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: protected_offset_gap}
+      - {file: SquarePeg/ProtectedMidpoint.lean, symbol: square_of_protected_small_offsets}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-protected-midpoint.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_global_midpoint_geometry
+    title: "Global midpoint coincidence at a protected scale"
+    statement: "OPEN: contradict the curve-dependent protected midpoint bound using actual equal perpendicular pairs on one fixed Jordan curve, or force equal lengths on a single protected connected centered-perpendicular family. A fixed-carrier directional sweep does not suffice."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-protected-midpoint.md
+    slide: ZeroSizeCollapseScene
