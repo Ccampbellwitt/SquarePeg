@@ -129,6 +129,25 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Kites and a support gap
+
+[SupportKite](../SquarePeg/SupportKite.lean) works on a circle cut at
+the extreme Q, with the support normalized to depth zero. It proves
+compactness of the full closed ordered kite set, strict positivity of
+the two transverse parameters and the inward axis projection, and
+a uniform positive defect margin under square exclusion. On the
+sector between the two right angles it proves the depth bounds for
+both completions, the gap below M for both transverse marks, and
+the exact two triangle equations. The input floor concerns only
+|QC|. No regularity or radial monotonicity is used.
+
+[The support selection](../research/2026-12-16-c4-support-kites.md)
+and [localization by records](../research/2026-12-16-c4-record-pivots.md)
+use paper degree and planar separation. Lean does not supply the
+family at a fixed extreme. [Exact polygon tests](../tests/test_support_kite.py)
+check the limitation of that selection. The common second acute
+endpoint and C4 remain open.
+
 ## December 16 · Nested disks and centered perpendicular chords
 
 [DiameterArcs](../SquarePeg/DiameterArcs.lean) constructs both

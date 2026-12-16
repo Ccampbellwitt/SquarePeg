@@ -5444,6 +5444,66 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_perpendicular_shape_sweep
+    title: "Perpendicular diagonals from one centered length order to the other"
+    statement: "Under square exclusion, an odd positive rhombus degree continues over a region of shape directions on one fixed side cut. The strictly convex version sweeps all positive ratios of the two hyperbolic angle coordinates. At limiting ratios a diagonal endpoint may lie inside the other diagonal."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-kites.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_local_record_pivots
+    title: "Both endpoint roles on arbitrarily short arcs"
+    statement: "Under square exclusion the translating tall rectangle count forces opposite parities at two records of a common endpoint, separately for each role in every neighborhood of a mixed parameter. The two fixed endpoints need not agree."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-record-pivots.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_support_kite_selection
+    title: "A fixed extreme and exactly one transverse vertex on a support gap"
+    statement: "Paper result under square exclusion. A connected family of genuine strictly convex symmetric kites at one extreme covers all finite t in b−a=t(b−h), with exactly one transverse mark in a fixed opposite support gap. The right angles at the two ends of the closed sector may use different diagonals."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-kites.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_support_kite_bounds
+    title: "Strict kite axes and a uniform depth deficit at a supporting line"
+    statement: "For the closed ordered kite set with one positive side floor, extremality and injectivity exclude all degeneracies. Under square exclusion both transverse marks stay uniformly short of M in support depth throughout the sector between the two right-angle tests. The two predicted corners have a uniform combined depth error."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported}
+      - {file: SquarePeg/SupportKite.lean, symbol: Kites}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.compact}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.strict}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.square}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.margin}
+      - {file: SquarePeg/SupportKite.lean, symbol: completions}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.depth_gap}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.penetration}
+      - {file: SquarePeg/SupportKite.lean, symbol: Supported.boundaries}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-support-kites.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_support_kite_polygon
+    title: "A complete symmetric kite family without a square at the fixed extreme"
+    statement: "Exact rational enumeration on one simple eleven-edge polygon finds five right triangles at Q, one ordered outward radial crossing and no square through Q. Another square lies on edges 3, 4, 6 and 10."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_support_kite.py]
+    source: research/2026-12-16-c4-support-kites.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_diameter_cuts
     title: "A connected tilted cut through a diameter in both directions"
     statement: "After normalizing a diameter of an embedded circle to 0,1, chords between its arcs with 2 Re m−1=q(L−1) contain a compact connected reversal-invariant set through both diameter orientations whenever |q|<1. Their lengths are uniformly positive on that set. The logarithmic variant uses the explicit separation and small-tilt bounds in macro_level."

@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Nested disks](#c4-g--nested-disks-and-centered-chords-december-16) · [Ordered kite](#c4-g--an-ordered-kite-on-every-jordan-curve-december-16) · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Kites and a support gap](#c4-g--kites-and-a-support-gap-december-16) · [Nested disks](#c4-g--nested-disks-and-centered-chords-december-16) · [Ordered kite](#c4-g--an-ordered-kite-on-every-jordan-curve-december-16) · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
@@ -23,6 +23,9 @@ ROOT: every Jordan curve contains a positive-size square [OPEN]
   │    [Lean, ordered kite and real chord degree]
   ├─ Nested diameter disks, including a centered pair [Lean]
   │    The two lengths may differ on this family.
+  ├─ One extreme vertex, one support gap and a family of strict kites
+  │    [paper under square exclusion, Lean depth bounds]
+  │    The right-angle contacts need not share the same diagonal.
   ├─ Square criterion: E=iD, D≠0, B+C=M+Q
   │    [Lean, PR #242 merged]
   ├─ All-carrier positive-scale mismatch bound under square exclusion
@@ -332,6 +335,51 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Kites and a support gap (December 16)
+
+**C4 and ROOT remain open.** The [new paper argument](../research/2026-12-16-c4-support-kites.md)
+uses the positive cyclic rhombus count under square exclusion.
+It first deforms perpendicular diagonals on a cut of one side.
+The two centered length orders and an equal-diagonal kite occur
+on one connected family. The [record argument](../research/2026-12-16-c4-record-pivots.md)
+also localizes the two fixed endpoint roles to arbitrarily short
+arcs, possibly at different vertices.
+
+The stronger global selection in [§8](../research/2026-12-16-c4-support-kites.md#8-opposite-support-motions-and-a-right-triangle-crossing-a-pocket)
+fixes a single extreme Q and a gap in the contacts with the opposite
+support. In a rotating frame the genuine vertices are
+
+    Q=0, C=h−ia, M=2b, B=h+ia,     0<h<b,     b−a=t(b−h).
+
+A connected family covers every finite real t. Exactly one of
+C and B stays on the chosen open gap. At t=1 the right angle is
+at Q and the predicted fourth point is strictly before M.
+At t=0 the diagonals have equal length. At t=−1 the right angle
+is at M and the other corner lies strictly beyond the support
+at Q. At the two infinite ends the closure meets centered rhombi
+with opposite length labels.
+
+[SupportKite](../SquarePeg/SupportKite.lean) verifies compactness,
+strictness and a uniform depth deficit for both transverse marks
+on |t|≤1, given a positive side floor. The selection, angular
+deformation and degree are paper arguments. The
+[exact polygon](../research/2026-12-16-c4-support-kites.md#9-exact-test-of-the-remaining-implication-at-one-extreme)
+has this whole symmetric family and odd radial crossing at one
+extreme, with no square there. [Rational tests](../tests/test_support_kite.py)
+also exhibit a square elsewhere on it.
+
+Euclid proposed the deformation, the support selection and the
+polygon. Connector checked the support ties and label exchange,
+scale checked the compactness and rational enumeration, degree
+checked the change of variables and turn checked the angular
+limits. Cusp reviewed the approximation and centered alternatives.
+The lead checked the endpoint equations, formalized the estimates
+and reproduced the polygon test. All seven roles participated.
+The next assignment is to use the exclusion of squares at *other*
+vertices while moving the right-angle contact. C4 still needs
+the same diagonal at both tests or a protected centered family
+that reverses the length comparison.
 
 ## C4-G · Nested disks and centered chords (December 16)
 
