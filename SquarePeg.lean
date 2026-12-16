@@ -273,3 +273,11 @@ import SquarePeg.FirstLastAngle
 import SquarePeg.DirectedChordDegree
 import SquarePeg.OrderedPerpendicular
 import SquarePeg.OrderedKite
+import SquarePeg.DiameterTilt
+import SquarePeg.DiameterArcs
+import SquarePeg.DiameterCut
+import SquarePeg.CompactSlopes
+import SquarePeg.TiltedPairs
+import SquarePeg.NestedSeparation
+import SquarePeg.NestedChords
+import SquarePeg.CenteredChords

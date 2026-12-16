@@ -112,6 +112,35 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Nested disks and centered perpendicular chords
+
+[DiameterArcs](../SquarePeg/DiameterArcs.lean) constructs both
+actual arcs from the original Jordan hypotheses and an attained
+diameter. [DiameterTilt](../SquarePeg/DiameterTilt.lean) proves
+a weak-sign rectangle crossing and a logarithmic variant with
+explicit bounds on length, separation and tilt.
+[DiameterCut](../SquarePeg/DiameterCut.lean) uses the rectangle
+lemma directly. For the linear level with |q|<1, compactness and
+injectivity supply the positive length floor.
+
+[CompactSlopes](../SquarePeg/CompactSlopes.lean) trims a single
+connected open sweep, retaining both extreme slopes.
+[TiltedPairs](../SquarePeg/TiltedPairs.lean) uses the same
+perpendicular family for the length and vertical readings.
+[NestedSeparation](../SquarePeg/NestedSeparation.lean) bounds
+each cross distance below by half the smaller length.
+[NestedChords](../SquarePeg/NestedChords.lean) keeps one diameter
+for every tilt. The compact family and lower bound are selected
+separately for each cut. [CenteredChords](../SquarePeg/CenteredChords.lean)
+specializes to a genuine rhombus in the original coordinates.
+No regularity or orientation hypothesis enters `centered_rhombus`.
+
+The pinned build and targeted audit of this dependency chain
+covered 31 modules, 213 declarations and 163 theorems.
+All 14 named axiom checks used only propext, Classical.choice
+and Quot.sound. The [proof](../research/2026-12-16-c4-nested-chords.md)
+does not equate the diagonal lengths. C4 and ROOT remain open.
+
 ## December 16 · Ordered kite and chord degree
 
 [StripLift](../SquarePeg/StripLift.lean) proves existence of a
