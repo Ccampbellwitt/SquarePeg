@@ -252,3 +252,7 @@ import SquarePeg.OrderedMarks
 import SquarePeg.CarrierCut
 import SquarePeg.MarkedContinuation
 import SquarePeg.LensPassage
+import SquarePeg.ThreeSides
+import SquarePeg.CyclicRays
+import SquarePeg.MarkedBalance
+import SquarePeg.SeparatorSweep

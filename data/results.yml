@@ -5315,6 +5315,83 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_three_side_chamber
+    title: "The fourth edge of a chain with three equal sides"
+    statement: "For positive u,v with u+v<π the fourth side has length below the common side. A real normalized fourth edge forces u=v with its sign determined by u relative to π/3. At u+v=π the edge is fixed."
+    status: lean
+    lean:
+      - {file: SquarePeg/ThreeSides.lean, symbol: gap}
+      - {file: SquarePeg/ThreeSides.lean, symbol: gap_re}
+      - {file: SquarePeg/ThreeSides.lean, symbol: gap_im}
+      - {file: SquarePeg/ThreeSides.lean, symbol: gap_identity}
+      - {file: SquarePeg/ThreeSides.lean, symbol: inner}
+      - {file: SquarePeg/ThreeSides.lean, symbol: rhombus}
+      - {file: SquarePeg/ThreeSides.lean, symbol: symmetric}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-trapezoid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_signed_mark_balance
+    title: "Continuous control of the ratio with one pair of signs"
+    statement: "Given connected covers for every continuous share prescription, the specified exact-hit implications at the extreme shares and two continuous readings without a common zero, one compact connected cover realizes the prescribed relative absolute value with both weak signs fixed."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedBalance.lean, symbol: marked_balance}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-trapezoid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_open_separator_sweep
+    title: "Recovering a sweep after discarding both gap ends"
+    statement: "If a closed subset of a compact metric space meets the zero set of every continuous end test, one connected subset over the open gap realizes every gap in (0,1) and still meets every test."
+    status: lean
+    lean:
+      - {file: SquarePeg/SeparatorSweep.lean, symbol: EndTest}
+      - {file: SquarePeg/SeparatorSweep.lean, symbol: open_sweep_of_tests}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-trapezoid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cyclic_rays
+    title: "Simultaneous radial bounds on a short circular arc"
+    statement: "For four points with successive central steps 2φ in (π/2,2π/3), a probe on the remaining open arc at distance at least r>0 from both ends has distance greater than (1+√2)r from both inner vertices. Its distance to Q lies strictly between the common side and √2 times that side."
+    status: lean
+    lean:
+      - {file: SquarePeg/CyclicRays.lean, symbol: point}
+      - {file: SquarePeg/CyclicRays.lean, symbol: vector}
+      - {file: SquarePeg/CyclicRays.lean, symbol: distance}
+      - {file: SquarePeg/CyclicRays.lean, symbol: long_pair}
+      - {file: SquarePeg/CyclicRays.lean, symbol: probe_bound}
+      - {file: SquarePeg/CyclicRays.lean, symbol: step}
+      - {file: SquarePeg/CyclicRays.lean, symbol: leg_interval}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-cyclic-rays.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_trapezoid_family
+    title: "Three equal chords and balanced trapezoids"
+    statement: "Under square exclusion the paper degree gives a cyclic trapezoid with short side on any specified carrier. A separate open-gap sweep of genuine trapezoids has equal positive clearances at both predicted vertices, fixed signs and prescribed extra depth relative to clearance."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-trapezoid.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_circular_barrier
+    title: "A circular barrier at every sufficiently small physical scale"
+    statement: "Under square exclusion the paper moving-probe degree forces an elegant cyclic trapezoid at each small leg. Near the long-gap end each inner vertex is cut off from a fixed compact interior set by a component of the short circular arc inside the domain. Two separate components may be needed."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-cyclic-rays.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_carrier_cut
     title: "A continuous equation for the exact carrier"
     statement: "On the closed cylinder a compact connected exchange-invariant K missing both ends admits a continuous signed distance vanishing precisely on K. Connected sweeps admit connected covering sets of hits. A common limit of both short end components belongs to every exact carrier."

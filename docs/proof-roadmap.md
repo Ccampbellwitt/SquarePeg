@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,60 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Three equal sides and moving probes (December 16)
+
+**One ordinary cyclic trapezoid.** Fix a positive parametrization of
+the hypothetical square-free curve and an exact exchange carrier K
+of length e. The [paper degree](../research/2026-12-16-c4-trapezoid.md)
+forces genuine Q,C,M,B in that order with three consecutive sides
+of length L>e and (M,B) in K. With Q=0 and C=1 after normalization,
+
+    B=exp(iu),    M=1−exp(−iu),    π/3<u<π/2.
+
+Allowing the two angles to vary separately gives a connected
+family through an ordinary trapezoid. It reaches both signs of a
+rescaled lifted angle on the rhombus edge. A nonzero lift on
+that edge forces a crossed symmetric configuration along the
+way. There is no asserted passage between the two rhombi
+within the rhombus locus.
+
+**Both predictions on the same chord.** In a separate deformation
+put B=0 and M=1 and measure the physical distances from the
+two predicted square vertices −i and 1−i to Γ. We can prescribe
+their ratio through the whole open gap range with one fixed
+pair of signs. At equal distances h>0 and any fixed 0<λ<1, one
+connected family has QC parallel to MB at depth |MB|+λh,
+with |QC|≥|MB|+2h√(1−λ²). It meets every exchange carrier.
+The two limiting exact contacts at opposite ratios can still
+use different chords.
+
+**Small scales without selecting radial returns.** For the
+ordinary cyclic trapezoid the [moving interior probe](../research/2026-12-16-c4-cyclic-rays.md)
+lies on the short circular arc MB. Its four rays to B,Q,C,M
+have a common step strictly between 45° and 60°. Both Q and C
+are farther away than (1+√2) times the probe's distance to Γ.
+For any continuous inward motion starting at Q there are such
+incidences at **every sufficiently small prescribed leg L**.
+Near the long MB gap end, that arc separates Q and C from a
+fixed compact interior set. A polygon example shows why two
+distinct crosscuts may be needed. The uniform lower bound on
+extremal length still permits nested passages shrinking to a
+boundary point.
+
+**Review and next step.** Degree derived the deformations and
+checked scale's circular argument. Cusp and the lead checked
+the signed selection, changing separators and open-gap limit.
+Connector and Euclid are testing the other choices of fixed
+side and turn is checking the ordering of simultaneous hits.
+The [formal audit](c4-constraint-formalization-audit.md#december-16--three-equal-sides-and-moving-probes)
+lists the four verified modules and the remaining paper inputs.
+Seek an obstruction on **one fixed chord** by retaining the order
+of both extension hits as their directions vary, or a contradiction
+between the circular crosscuts and the persistent winding on this
+curve. Neither a common second acute endpoint nor a forced sign
+change on one protected triangle family follows yet.
+**C4 and ROOT remain open.**
 
 ## C4-G · Ordered contacts across the exchange length (December 16)
 
