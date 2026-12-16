@@ -319,3 +319,11 @@ import SquarePeg.ChosenBranch
 import SquarePeg.FiveMarks
 import SquarePeg.DepthTrack
 import SquarePeg.EqualDepth
+import SquarePeg.OrderedAxes
+import SquarePeg.SixRows
+import SquarePeg.JointRows
+import SquarePeg.TenMarks
+import SquarePeg.LongSector
+import SquarePeg.ExteriorFlags
+import SquarePeg.ExteriorChart
+import SquarePeg.ExteriorOrbit

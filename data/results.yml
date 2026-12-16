@@ -5444,6 +5444,148 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_exterior_chart
+    title: "Crossing labels and floor carries at a positive deletion"
+    statement: "From the swap and gap identities, the crossing sum equals the sum of the neighboring angular labels. The three lift floors differ by the two stated gap carries."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorChart.lean, symbol: sum_labels}
+      - {file: SquarePeg/ExteriorChart.lean, symbol: cyclic_sum}
+      - {file: SquarePeg/ExteriorChart.lean, symbol: chart}
+      - {file: SquarePeg/ExteriorChart.lean, symbol: carry}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exact-selector.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exterior_flags
+    title: "Even incidence for the exact crossing selector"
+    statement: "For all four integer labels with the order-dependent sum, the exact zero and minus-one tests give even total incidence at every vertex. At zero labels only the preceding-neighbor arrow is present."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: positive}
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: mixed}
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: reversed}
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: ellipse}
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: opp_exact}
+      - {file: SquarePeg/ExteriorFlags.lean, symbol: acute_exact}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exact-selector.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exterior_orbit
+    title: "Two exact diagonal levels in the orbit calculation"
+    statement: "Any integer selector complemented by the affine quarter turn balances each order. The two explicit sector choices at p = −1 isolate exactly n = −1 and n = 0."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: Rotates.half}
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: orbit_positive}
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: orbit_mixed}
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: orbit_ellipse}
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: sector_rotates}
+      - {file: SquarePeg/ExteriorOrbit.lean, symbol: sector_levels}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exact-selector.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exterior_cut_degree
+    title: "Positive families selected by the exact signed sum"
+    statement: "Under square exclusion, paper degree and support arguments give an acute change or two positive diagonal families at levels −1 and 0 with x+y = −1. The geometric transfer and the family selection are outside Lean."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exact-selector.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_exterior_support_readings
+    title: "Both access integers vanish in the diagonal case"
+    statement: "On a positive family with the two diagonal end patterns, the B-to-C loop has index zero at D. If its index at P is nonzero, both D-based acute access limits vanish and D passes through each support mark off the two tips."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exposure-marks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_acute_hull
+    title: "Only one missing side has nonzero signed degree"
+    statement: "On the two-ended positive exterior family with nonzero B-to-C index at P and the specified zero access, the two missing-side indices cannot both be nonzero. This includes coincident limiting tips."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-acute-hull.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_unit_rows
+    title: "Ordered unit-circle crossings over a common base"
+    statement: "On each of three normalized subarcs the two power tests have ordered roots on the same choice of short or long sectors. A connected compact selection projects onto every parent."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrderedAxes.lean, symbol: ordered_axes}
+      - {file: SquarePeg/SixRows.lean, symbol: Row.distinct}
+      - {file: SquarePeg/SixRows.lean, symbol: Row.unit}
+      - {file: SquarePeg/SixRows.lean, symbol: row_of_power}
+      - {file: SquarePeg/SixRows.lean, symbol: rowDX}
+      - {file: SquarePeg/SixRows.lean, symbol: rowXB}
+      - {file: SquarePeg/SixRows.lean, symbol: rowBC}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-six.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ten_marks
+    title: "Ten distinct ordered marks on one connected selection"
+    statement: "For a compact connected family of embedded arcs through D,X,B,C in the direct square frame with X in open PC and P avoided, all six extra marks coexist and the ten parameters are strictly ordered with distinct images."
+    status: lean
+    lean:
+      - {file: SquarePeg/JointRows.lean, symbol: joint}
+      - {file: SquarePeg/TenMarks.lean, symbol: Joint.order}
+      - {file: SquarePeg/TenMarks.lean, symbol: ten}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-six.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_long_sector
+    title: "Ordered contacts up to the original circumcircle"
+    statement: "In either of the first two rows a connected selection over the parent and pencil variables gives short contacts throughout or a moving long contact on the indicated semicircle at the final time."
+    status: lean
+    lean:
+      - {file: SquarePeg/SixRows.lean, symbol: power_sum_zero_DX}
+      - {file: SquarePeg/SixRows.lean, symbol: power_sum_zero_XB}
+      - {file: SquarePeg/LongSector.lean, symbol: pencil_end}
+      - {file: SquarePeg/LongSector.lean, symbol: pencil_start}
+      - {file: SquarePeg/LongSector.lean, symbol: sweepDX}
+      - {file: SquarePeg/LongSector.lean, symbol: sweepXB}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-exterior-six.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_side_layers
+    title: "Interior points and ordered contacts on a missing side"
+    statement: "For a positive exterior family with x nonzero, a paper-level signed degree selects interior points at every positive ratio of distances to the two arcs. For x outside {0,−1} it also gives additional ordered side hits."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ordered-pc.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_circle_example
+    title: "An ordered pair of long hits without the reverse order"
+    statement: "Exact integer and rational tests on a marked polygon verify x=1, y=0, P exterior and only the long hits U then V on the first row. The polygon tests a local implication only."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_ordered_circle.py]
+    source: research/2026-12-16-c4-ordered-six-model.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_depth_branches
     title: "Order and simultaneous depth matches on both complementary arcs"
     statement: "For an embedded support gap the two complementary branches have ordered returns on the opposite support. At interior gap parameters a connected selection of equal-depth pairs keeps both strict signs above the entire compact connected base."
