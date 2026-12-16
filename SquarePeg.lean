@@ -283,3 +283,13 @@ import SquarePeg.NestedSeparation
 import SquarePeg.NestedChords
 import SquarePeg.CenteredChords
 import SquarePeg.SupportKite
+import SquarePeg.NormalPhase
+import SquarePeg.SupportPairs
+import SquarePeg.SupportCut
+import SquarePeg.SupportMotion
+import SquarePeg.SupportSweep
+import SquarePeg.SupportDepth
+import SquarePeg.SupportContacts
+import SquarePeg.SupportOdd
+import SquarePeg.OppositePivots
+import SquarePeg.PairedSweep
