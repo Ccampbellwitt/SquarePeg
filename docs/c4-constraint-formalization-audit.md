@@ -112,6 +112,27 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · First-hit length
+
+[MixedIndex](../SquarePeg/MixedIndex.lean) gives the two integer
+degrees from the cap and angle comparisons, retaining the exact
+corner alternatives at all four smaller radii.
+[ShiftPin](../SquarePeg/ShiftPin.lean) uses one-sided disk samples
+as an input to exclude an open interval of rotated contacts.
+[ShellLift](../SquarePeg/ShellLift.lean) proves the clearance bound,
+the end lift on a compact rim by approximation on a contractible
+space and the transfer back along the moving target.
+[ExcursionPair](../SquarePeg/ExcursionPair.lean) obtains one
+compact connected family of pairs under short-root, distance and
+sign hypotheses on a compact connected base.
+
+[The paper](../research/2026-12-16-c4-first-hit-length.md) supplies
+the Jordan caps, disk samples, chart perturbations, argument changes
+on the cylinder and cancellation of the common edges. The resulting
+strict samples, the choice of a terminal subarc and the approximation
+on a specified diagonal are paper-level. No uniform noncollapse
+or simultaneous exact diagonal contact has been proved.
+
 ## December 15 · Accumulating changes of label
 
 [approximation_lift](../SquarePeg/AvoidingLift.lean) proves the

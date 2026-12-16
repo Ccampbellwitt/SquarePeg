@@ -216,6 +216,10 @@ import SquarePeg.AcuteTests
 import SquarePeg.MarkedWall
 import SquarePeg.AvoidingLift
 import SquarePeg.FirstHitAngle
+import SquarePeg.ShiftPin
+import SquarePeg.ShellLift
+import SquarePeg.MixedIndex
+import SquarePeg.ExcursionPair
 import SquarePeg.TerminalPinBlock
 import SquarePeg.ArcGauge
 import SquarePeg.MarkedAlternation
