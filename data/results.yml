@@ -5315,6 +5315,91 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_fixed_fan_crosscuts
+    title: "Two ordered crosscuts on a fixed complementary arc"
+    statement: "For a compact space of strictly ordered times avoiding the two tips, connected coverage of every finite set of open direction pairs gives one component covering both closed direction intervals. The projected arc has two disjoint ordered crosscuts with strict half-plane interiors."
+    status: lean
+    lean:
+      - {file: SquarePeg/FanCrosscut.lean, symbol: Crosscut}
+      - {file: SquarePeg/FanCrosscut.lean, symbol: angle}
+      - {file: SquarePeg/FanCrosscut.lean, symbol: closed_directions}
+      - {file: SquarePeg/FanCrosscut.lean, symbol: ordered_crosscuts}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-fiber.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ray_word
+    title: "Signed ordered hits of two different slits"
+    statement: "The signed XY pair count is invariant under equality in the free group. A nonzero count forces an X hit before a Y hit in every representative."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayWord.lean, symbol: scan}
+      - {file: SquarePeg/RayWord.lean, symbol: scan_invariant}
+      - {file: SquarePeg/RayWord.lean, symbol: ordered_letters}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-fiber.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radial_recut
+    title: "Changing the base while keeping the four physical marks"
+    statement: "For the stated orthogonal excess equations the y=0 face recuts exactly to x'=0 with the same base length. The midpoint factor records the two excesses. Both diagonals exceed e when the base exceeds e/√2."
+    status: lean
+    lean:
+      - {file: SquarePeg/RadialRecut.lean, symbol: left}
+      - {file: SquarePeg/RadialRecut.lean, symbol: right}
+      - {file: SquarePeg/RadialRecut.lean, symbol: face_residuals}
+      - {file: SquarePeg/RadialRecut.lean, symbol: same_marks}
+      - {file: SquarePeg/RadialRecut.lean, symbol: midpoint_factor}
+      - {file: SquarePeg/RadialRecut.lean, symbol: diagonal_protection}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-cycle.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_recut_phase
+    title: "One component with both kinds of sources or an essential phase"
+    statement: "For a conserved integer index on clopens and a phase angle changing by one full turn at a designated cut, nonzero index on a clopen part of the cut forces a component meeting that part and either the opposite part or a phase without a real lift."
+    status: lean
+    lean:
+      - {file: SquarePeg/RecutPhase.lean, symbol: jump_zero}
+      - {file: SquarePeg/RecutPhase.lean, symbol: phase_or_both}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-cycle.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_fixed_fan_parents
+    title: "Independent directional tests at the same parent chords"
+    statement: "Under square exclusion the paper fiber degree forces an open-gap sweep at each interior clearance ratio, with one strict sign pair. At every selected chord all outward direction pairs have ordered genuine contacts with the transported comparison."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-fiber.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_two_active_sets
+    title: "Both active exact endpoints on one carrier continuum"
+    statement: "Under square exclusion a separate degree selection on each prescribed carrier joins the two active predicted hits. A change of base exchanges the active sets preserving length. It may change the carrier. The fixed-length disagreement count has two adjacent odd diagonal sign classes in the upper band."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-word.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_recut_cycle
+    title: "Recut cycles and rectangular contacts below the exchange length"
+    statement: "Under square exclusion the signed recut calculation forces a canonical side to meet the carrier or an essential relative midpoint phase on a connected component. A separate connected family of rectangles has opposite short sides in the two specified short-chord components for all lengths between zero and e."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ray-cycle.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_three_side_chamber
     title: "The fourth edge of a chain with three equal sides"
     statement: "For positive u,v with u+v<π the fourth side has length below the common side. A real normalized fourth edge forces u=v with its sign determined by u relative to π/3. At u+v=π the edge is fixed."

@@ -256,3 +256,7 @@ import SquarePeg.ThreeSides
 import SquarePeg.CyclicRays
 import SquarePeg.MarkedBalance
 import SquarePeg.SeparatorSweep
+import SquarePeg.FanCrosscut
+import SquarePeg.RayWord
+import SquarePeg.RadialRecut
+import SquarePeg.RecutPhase
