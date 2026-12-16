@@ -5281,6 +5281,48 @@ results:
     source: research/2026-12-15-c4-separated-acute-windows.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_first_hit_angle
+    title: "Argument comparison at two first-hit edges"
+    statement: "Continuous argument lifts on the two outer difference edges agree at the corner. If both displacements start at zero and each stays within the other's endpoint radius, the absolute change between the axes is strictly less than a half-turn."
+    status: lean
+    lean:
+      - {file: SquarePeg/FirstHitAngle.lean, symbol: first_hit_angle}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-record-labels.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_approximation_lift
+    title: "Common lift from variable nonvanishing approximations"
+    statement: "A continuous complex map on a contractible metric space with arbitrarily close uniform nonvanishing continuous approximations has a continuous argument on every nonempty compact zero-free subset."
+    status: lean
+    lean:
+      - {file: SquarePeg/AvoidingLift.lean, symbol: approximation_lift}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-record-labels.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_record_labels
+    title: "Two strict signs across a change of label"
+    statement: "Paper result. Weak reversed diagonal signs on both axes of a Jordan germ force each usual strict sign somewhere on every small straddling rectangle, possibly at different points. Under square exclusion the actual-sign selection gives a common initial or terminal acute endpoint with an opposite-sign pair of complementary tests or a same-sign alternating triple. Matching the other endpoint remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-record-labels.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_first_hit_scale
+    title: "Contact at each radius and a prescribed right-vertex alternative"
+    statement: "Paper result under weak reversed signs on both axes. At each small radius r, each kind of genuine contact can retain an acute endpoint farther than r/4 from the anchor within the first-hit rectangle. For 0<c<1−1/√2, absence of strict H<0 samples on chords of length at least cr forces exact right triangles at every nonzero boundary point on both initial arms through radius r/2, with one compact connected family over each compact subarc avoiding the anchor. The G>0 statement is separate."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-record-labels.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_marked_wall
     title: "Strict crossing on a side of a marked rectangle"
     statement: "A continuous residual changes sign along the bottom. An open isolator contains every bottom zero, misses the top and has zero-free frontier. A strict crossing interval on one vertical side lies entirely in the isolator."

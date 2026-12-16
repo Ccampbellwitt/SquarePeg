@@ -4,7 +4,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,52 @@ identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
 
+## C4-G · Accumulating changes of label (December 15)
+
+**Paper result.** [Two strict signs](../research/2026-12-15-c4-record-labels.md)
+removes the last label case of the moving anchor argument below
+when both directions of endpoint sharing are allowed. If all short
+chords incident to one point satisfy G≤0≤H, arbitrarily small
+straddling rectangles have G>0 somewhere and H<0 somewhere.
+The witnesses can differ. Assuming one weak inequality throughout
+forces an exact first-hit contact and its midpoint on the curve.
+Comparing the same two backward first hits in two difference maps
+then costs at least 45° per factor of √2 within a strict half-plane.
+Four steps are impossible. The argument permits arbitrary returns.
+
+[The scale refinement](../research/2026-12-15-c4-record-labels.md#8-a-physical-scale-or-exact-triangles-at-prescribed-right-vertices)
+gives a genuine contact of each kind at every sufficiently small
+radius r, before or at the first hits, retaining an acute endpoint
+farther than r/4 from the anchor. More precisely, for 0<c<1−1/√2,
+either a strict H<0 sample has chord length at least cr or every
+nonzero boundary point on the initial arms up to radius r/2
+occurs as the right vertex of an exact triangle with acute
+endpoints on the two arms and chord length at most cr. Reflection
+gives the G>0 alternative separately. In the short-chord case
+[integer degree on the side cylinder](../research/2026-12-15-c4-record-labels.md#9-a-connected-family-at-prescribed-right-vertices)
+gives one compact connected family over any prescribed compact
+subarc of these vertices avoiding the anchor. The family is
+protected but has only one missing sign. Distance from the anchor
+does not bound the physical leg below across radial returns.
+
+Under square exclusion, near the actual-sign limit, one acute
+endpoint now carries **either** strict G and H tests with opposite
+missing signs **or** a strict alternating triple of the same sign.
+Every test in the list uses that endpoint as initial, or every test
+uses it as terminal. Each list persists over an interval. Excluding
+the pair alone would still allow a return across levels 0,1,0.
+
+**Lean.** [AvoidingLift](../SquarePeg/AvoidingLift.lean) now allows
+arbitrary uniformly close nonvanishing approximations.
+[FirstHitAngle](../SquarePeg/FirstHitAngle.lean) proves the strict
+half-turn bound for matching edge lifts. The Jordan chart, exchange
+sign, backward iteration and label argument are paper steps.
+
+**Open.** Match the second acute parameter or connect genuine
+triples of opposite missing signs at positive scale. The separated
+gap intervals themselves give distinct second parameters. C4 and
+ROOT remain open.
+
 ## C4-G · Moving terminal anchors (December 15)
 
 **Paper under square exclusion.** [Strict nested tests](../research/2026-12-15-c4-moving-acute-anchors.md)
@@ -310,8 +356,9 @@ reversal holds for every short chord
 incident to that limit. [First-hit caps](../research/2026-12-15-c4-straddling-diagonals.md)
 exclude this reversal on **all** straddling chords, even with
 uncontrolled returns. An isolated change of label is impossible.
-Accumulating changes leave chords between points of the same
-label uncontrolled. The logarithmic spiral in
+The argument here leaves chords between points of the same
+label uncontrolled at accumulating changes. The stronger local
+result above addresses this case. The logarithmic spiral in
 [§8](../research/2026-12-15-c4-moving-acute-anchors.md#8-limits-of-these-implications)
 shows why the reversed signs alone are insufficient.
 
