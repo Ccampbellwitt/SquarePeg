@@ -112,6 +112,37 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · The carrier and ordered marks
+
+[CarrierCut](../SquarePeg/CarrierCut.lean) builds the signed
+equation on the closed pair cylinder from the actual carrier,
+gives a connected cover of partner hits on crossing arcs and
+proves that a common limit of the two sublevel end components
+belongs to every exact carrier. [MarkedEscape](../SquarePeg/MarkedEscape.lean)
+lifts the entire reverse arc family, detects the strict edge
+ray, and applies component separation given a localized boundary
+index. [MarkedContinuation](../SquarePeg/MarkedContinuation.lean)
+trims the resulting continuum to [δ,e] and keeps a second
+strictly ordered mark at that real angular level. Constructing
+the index for a Jordan curve uses [paper degree and approximation](../research/2026-12-16-c4-carrier-marks.md).
+
+[OrderedMarks](../SquarePeg/OrderedMarks.lean) verifies the
+two signed suffix recurrences, the exact integer selection at
+any level, and the ordered degree recurrence for any number
+of lens levels. [LensPassage](../SquarePeg/LensPassage.lean)
+extracts one interval with both strict disk inequalities and
+ordered circle, diagonal and circle hits from a real scan making
+at least one positive turn. Constructing that scan from the
+[eligible signed intersections](../research/2026-12-16-c4-lens.md#4-formal-scope-and-short-chords)
+uses covering theory and degree on paper.
+
+The [ordered restrictions](../research/2026-12-16-c4-ordered-marks.md),
+[carrier continuation](../research/2026-12-16-c4-carrier-order.md),
+[six triangle selections](../research/2026-12-16-c4-six-families.md)
+and [change of prescribed lens level](../research/2026-12-16-c4-lens-carrier.md)
+are paper arguments under square exclusion. The formal statements
+supply neither the smooth square orbit count nor a fourth vertex.
+
 ## December 16 · Matching side angles
 
 [OrientedWindow](../SquarePeg/OrientedWindow.lean) proves the local

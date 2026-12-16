@@ -247,3 +247,8 @@ import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
 import SquarePeg.ConstraintSpace
+import SquarePeg.MarkedEscape
+import SquarePeg.OrderedMarks
+import SquarePeg.CarrierCut
+import SquarePeg.MarkedContinuation
+import SquarePeg.LensPassage

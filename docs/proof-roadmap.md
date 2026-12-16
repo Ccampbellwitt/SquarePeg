@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,60 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Ordered contacts across the exchange length (December 16)
+
+**One triangle through all protected scales.** In positive cyclic
+order let Q,C,B be genuine, B−Q=i(C−Q), A*=B+C−Q missing,
+L=|CQ|. Fix any exact exchange carrier K of length e. The new
+[paper argument](../research/2026-12-16-c4-carrier-order.md)
+retains a point X strictly between C and A* and a prescribed
+(C,Y)∈K. One compact connected family goes from any sufficiently
+small leg cut to Y=X at L>e. It keeps signed diagonal degree
++1 on the **remaining arc X to B**. The [ordering calculation](../research/2026-12-16-c4-ordered-marks.md)
+uses the lift of an earlier arc to bound its signed count by
+zero or one, then telescopes the contributions of the two signs
+of edge hits. The [independent angular proof](../research/2026-12-16-c4-carrier-marks.md)
+also retains a single real level from the carrier to the edge.
+
+At L=e the positive order is **Q,C,Y,X,Z,W,S,B** on this
+curve, with W on the open diagonal QA* and
+
+    |CY|=|BQ|=|QC|=|BZ|=|CS|=e,     |BW|=|CW|<e.
+
+The [lens proof](../research/2026-12-16-c4-lens.md) gives a
+single actual subarc Z to S through W strictly inside both open
+disks except at its ends, at each parent separately. The ordered
+marks have a connected cover over the family. The intervening
+subarc of that cover need not stay in the lens. The chord CY
+is the prescribed one. In a **separate** [sweep on K](../research/2026-12-16-c4-lens-carrier.md)
+we can instead put CS itself in K at L=e with an earlier crosscut.
+The interlacing ZB has the right length and no established carrier
+membership. The latter selection does not retain X. The continuation
+can go above e before returning to e, where a short-chord label
+may already have changed.
+
+**Multiplicity and possible collisions.** The [six-family calculation](../research/2026-12-16-c4-six-families.md)
+separates four inward and two outward odd degrees for every
+0<L<e, using the two end components of the strictly shorter
+chords. At least four distinct triangles survive at e and the
+two different long mark gaps force distinct selections strictly
+above e. A collision of the two leg labels at e would force both
+perpendicular legs to belong to **every** K. The signed graph of
+the four marked ends is connected or one of two adjacent matchings.
+This conclusion allows cancellation between components.
+
+**Review and next step.** Scale and degree checked the lifted
+edge and ordered counts. Turn checked the signed suffix formula,
+Euclid derived the lens and moving-carrier constructions, and
+connector and cusp checked the endpoint, prefix, compactness and
+orientation arguments. The [formal audit](c4-constraint-formalization-audit.md#december-16--the-carrier-and-ordered-marks)
+separates Lean and paper inputs. A directed chord having length e
+alone does not locate it on K. Seek a contradiction using the
+interlacing and the two circular sides on one genuine triangle,
+or a forced contact at A* on the same connected family. The marks
+can still collapse together, and equality of the second acute
+endpoint for opposite missing signs is open. **C4 and ROOT remain open.**
 
 ## C4-G · Matching the sides of one triangle (December 16)
 
