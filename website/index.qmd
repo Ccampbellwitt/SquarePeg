@@ -18,9 +18,7 @@ toolchain = (ROOT / "lean-toolchain").read_text().strip().split(":")[-1]
 Otto Toeplitz asked in 1911 whether every Jordan curve contains four points forming a square.
 The answer is yes for convex curves, smooth curves and many other classes, and the general
 problem is still open. This project combines a **Lean 4 formalization**, an **exact Python
-package**, and a **research archive** to study the main obstacle a limiting proof must
-overcome: *zero-size collapse*, where squares on better and better approximations shrink to
-a single point.
+package**, and a **research archive** pursuing both direct geometric existence and noncollapse arguments. The active C4-G route studies genuine contacts and crossing constraints on hypothetical square-free Jordan curves.
 
 ::: {.callout-warning appearance="simple"}
 **Research status.** This project does not contain a proof of the conjecture for arbitrary
@@ -28,8 +26,8 @@ Jordan curves. Results are labeled as proved in Lean, exact computations on exam
 conditional, or open.
 :::
 
-[GitHub repository](https://github.com/jkylearmstrong/SquarePeg){.btn .btn-primary .btn-sm}
-[Lean sources](https://github.com/jkylearmstrong/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
+[GitHub repository](https://github.com/Ccampbellwitt/SquarePeg){.btn .btn-primary .btn-sm}
+[Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
 ## Explore
@@ -40,7 +38,9 @@ conditional, or open.
 ::: {.card .h-100}
 ::: {.card-body}
 ### 📖 Research
-Strategy, square detectors, compactness, singular models, degree and parity, and the open problems.
+Current C4-G research, square detectors, compactness, degree and parity, and open obligations.
+
+[Living proof roadmap →](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
 
 [Read the research notes →](research.qmd)
 :::
@@ -62,7 +62,7 @@ Strategy, square detectors, compactness, singular models, degree and parity, and
 ::: {.card .h-100}
 ::: {.card-body}
 ### 🧭 Results
-`{python} len(results)` tracked results: `{python} counts.get("lean", 0)` proved in Lean, `{python} counts.get("computational", 0)` exact computations, `{python} counts.get("conditional", 0)` conditional, `{python} counts.get("open", 0)` open.
+`{python} len(results)` tracked results: `{python} counts.get("lean", 0)` proved in Lean, `{python} counts.get("computational", 0)` exact computations, `{python} counts.get("conditional", 0)` conditional, `{python} counts.get("open", 0)` open. Full status breakdown: `{python} ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()))`.
 
 [See the registry →](results.qmd)
 :::
@@ -104,9 +104,17 @@ A Manim deck whose every number is computed from the package and checked by the 
 
 :::
 
-## The obstacle in one picture
+## Current proof frontier
+
+As of PR #250 (December 16, 2026), the project reports Lean proofs of an ordered equal-diagonal kite and a nondegenerate rhombus on every Jordan curve (PR #243). These configurations can differ: a square requires equal perpendicular diagonals with a common midpoint in the same configuration.
+
+C4-G develops crossing and contact constraints, including a protected interval exclusion and common limiting contact comparisons. The missing fourth vertex, positive size, and global selection arguments remain unresolved. Some global arguments are on paper rather than fully formalized.
+
+[Latest C4-G result](https://github.com/Ccampbellwitt/SquarePeg/pull/250) · [Living proof roadmap](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
+
+## The approximation obstacle
 
 Every approximating polygon may contain a square, yet the squares can shrink as the
 approximation improves. Lean proves the limiting step: bounded squares have a limit that
 either **survives** or **collapses** to a point, and a uniform lower bound on size forces
-survival. What is missing is that lower bound for approximations of an arbitrary Jordan curve.
+survival. A general positive lower bound for a suitable approximating sequence remains open; the direct C4 route seeks a square without relying solely on this approximation strategy.
