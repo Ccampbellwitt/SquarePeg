@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -285,6 +285,63 @@ completion lies on the curve. The [square-free arc](../research/2026-12-15-c4-se
 with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
+C4 and ROOT remain open.
+
+## C4-G · Opposite tests and marked diagonals (December 16)
+
+**Paper result under square exclusion.** Near the limit of the
+[actual-sign count](../research/2026-12-15-c4-actual-sign-parity.md),
+[three strict tests](../research/2026-12-16-c4-opposite-tests.md)
+now occur at one common acute endpoint, always keeping the same
+endpoint role. Two G crossings have opposite missing signs, with
+an H crossing between them in gap order. They persist over a
+nontrivial interval of common endpoints covered by a connected
+family of tuples. The three other acute endpoints differ. No
+right-vertex order or winding vector is asserted on the final tests.
+
+Two steps overcome the earlier alternatives. On any Jordan arc
+the increasing diagonals with left prediction strictly left form
+one class under finite changes fixing one endpoint per step.
+At a putative split the left prediction lies weakly right on both
+axes. A nonzero slit reading forces left samples for every nearby
+incoming start and outgoing end, including with accumulating splits
+and arbitrary radial returns. With only one positive phase label,
+[transport from support cuts](../research/2026-12-16-c4-slit-barrier.md)
+and [subdivision at an ordinary point](../research/2026-12-16-c4-ordinary-cut.md)
+exclude zero correction. The slit argument in the opposite sign
+then rules out separated high and low samples. A finite chain can
+jump across zeros, so it does not give a path of genuine triangles.
+
+**What can be held on one diagonal.** The [slit selection](../research/2026-12-16-c4-slit-selection.md)
+keeps a genuine BQC and an earlier contact X on the open edge CA*
+in the ordered count. The separate actual-sign version allows all
+orders of Q. A [marked isotopy calculation](../research/2026-12-16-c4-elegant-slit.md)
+gives an elegant BQC with both an earlier edge mark and an earlier
+diagonal mark on QA*, over a connected family of positive gaps.
+The later-arm construction can use different triangles. The polygon
+examples keep the two arm degrees fixed while changing the side
+of A*. Neither mark can be replaced by A* on this evidence.
+
+[Two slits](../research/2026-12-16-c4-two-slits.md) give all three
+order degrees by effective middle winding index under ordinary
+or reversed weak axes. For reversal the middle degree for each
+prediction is 2d+1, with d the outgoing G correction. Distinct
+contacts can be matched in physical length over one connected
+family. The comparison to an actual-sign bin requires overlap of
+the specified index with the table. Grouping labels after selecting
+an odd full vector can lose oddness.
+
+**Review and next step.** All six roles and Euclid participated.
+Degree independently checked Euclid's slit conventions, the
+individual indices and projections. Connector and the lead checked
+the elegant probes. Cusp, degree, turn and the lead checked the
+weak axes, support endpoints and opposite-sign inference. The
+[Lean scope](c4-constraint-formalization-audit.md#december-16--slits-and-shared-endpoints)
+excludes the Jordan and degree arguments. Test the local counts
+on square-free germs and carry marked contacts to an exact
+exchange carrier to recover global information. We still need the
+same **full diagonal** for both predictions or a change of missing
+sign on a connected family of single triangles away from collapse.
 C4 and ROOT remain open.
 
 ## C4-G · Long genuine contacts (December 16)

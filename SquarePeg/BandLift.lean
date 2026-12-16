@@ -35,18 +35,14 @@ private theorem path_zero (v : I → ℝ) (hv : Continuous v) (h0 : v 0 = 0)
       constructor <;> linarith)
   exact no_fraction (hi t) (by linarith) (by linarith)
 
-/-- Contract each point from the common basepoint. Only the individual
-paths need to have compact domain. -/
-theorem contraction_lift {X : Type*} [TopologicalSpace X]
-    (H : I × X → X) (hH : Continuous H) (p : X)
-    (h0 : ∀ x, H (0,x) = x) (h1 : ∀ x, H (1,x) = p)
-    (z : X → Circle) (hz : Continuous z) :
-    ∃ l : X → ℝ, Continuous l ∧ ∀ x, Circle.exp (l x) = z x := by
-  let g := fun q : X × I => z (H (σ q.2, q.1)) / z p
-  have hg : Continuous g :=
-    (hz.comp (hH.comp ((unitInterval.continuous_symm.comp continuous_snd).prodMk
-      continuous_fst))).div' continuous_const
-  have hg0 (x) : g (x,0) = 1 := by simp [g,h1]
+/-- A family of based circle paths has normalized lifts with a continuous
+final reading. There is no connectedness requirement on the parameter
+space, so it may be a closed sign locus in a punctured rectangle. -/
+theorem path_family_lift {X : Type*} [TopologicalSpace X]
+    (g : X × I → Circle) (hg : Continuous g) (hg0 : ∀ x, g (x,0) = 1) :
+    ∃ l : X → I → ℝ, (∀ x, Continuous (l x)) ∧
+      (∀ x t, Circle.exp (l x t) = g (x,t)) ∧ (∀ x, l x 0 = 0) ∧
+      Continuous (fun x => l x 1) := by
   have path (x : X) : ∃ l : I → ℝ, Continuous l ∧
       (∀ t, Circle.exp (l t) = g (x,t)) ∧ l 0 = 0 := by
     have hn : ¬ Essential {(0:I)} (fun t => g (x,t)) := by
@@ -61,7 +57,7 @@ theorem contraction_lift {X : Type*} [TopologicalSpace X]
       exact hc ⟨fun _ => 0, continuous_const, by simp, by simp⟩
     simpa [Essential] using hn
   choose l hl he hl0 using path
-  refine ⟨fun x => l x 1 + Complex.arg (z p), Continuous.add ?_ continuous_const, ?_⟩
+  refine ⟨l,hl,he,hl0,?_⟩
   · apply continuous_iff_continuousAt.mpr
     intro x
     let Q := fun q : X × I => g q / g (x,q.2)
@@ -101,6 +97,21 @@ theorem contraction_lift {X : Type*} [TopologicalSpace X]
     rw [Circle.exp_sub, Circle.exp_add, Circle.exp_arg, he, he]
     unfold Q
     rw [div_mul_cancel, div_self']
+
+/-- Contract each point from the common basepoint. Only the individual
+paths need to have compact domain. -/
+theorem contraction_lift {X : Type*} [TopologicalSpace X]
+    (H : I × X → X) (hH : Continuous H) (p : X)
+    (h0 : ∀ x, H (0,x) = x) (h1 : ∀ x, H (1,x) = p)
+    (z : X → Circle) (hz : Continuous z) :
+    ∃ l : X → ℝ, Continuous l ∧ ∀ x, Circle.exp (l x) = z x := by
+  let g := fun q : X × I => z (H (σ q.2, q.1)) / z p
+  have hg : Continuous g :=
+    (hz.comp (hH.comp ((unitInterval.continuous_symm.comp continuous_snd).prodMk
+      continuous_fst))).div' continuous_const
+  have hg0 (x) : g (x,0) = 1 := by simp [g,h1]
+  obtain ⟨l,_,he,_,hc⟩ := path_family_lift g hg hg0
+  refine ⟨fun x => l x 1 + Complex.arg (z p), hc.add continuous_const, ?_⟩
   intro x
   rw [Circle.exp_add, he, Circle.exp_arg]
   simp [g,h0]

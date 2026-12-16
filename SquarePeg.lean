@@ -225,6 +225,11 @@ import SquarePeg.ExcursionTargets
 import SquarePeg.MovingCut
 import SquarePeg.EdgeStraightening
 import SquarePeg.LiftedCaps
+import SquarePeg.SlitIndex
+import SquarePeg.OrdinaryCaps
+import SquarePeg.EndpointColors
+import SquarePeg.ChordChains
+import SquarePeg.SlitMarks
 import SquarePeg.LongSign
 import SquarePeg.ProductSigns
 import SquarePeg.SpiralRank

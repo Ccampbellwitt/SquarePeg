@@ -5315,6 +5315,124 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_slit_index
+    title: "A moving slit on a weak sign set"
+    statement: "The displaced ratio has a continuous integer reading on any parameter space given nonvanishing and endpoint cuts. A last-exit inequality fixes one reading at zero. A nonzero opposite reading then forces an escape from the weak set on each sufficiently near row and column."
+    status: lean
+    lean:
+      - {file: SquarePeg/BandLift.lean, symbol: path_family_lift}
+      - {file: SquarePeg/SlitIndex.lean, symbol: reading_family}
+      - {file: SquarePeg/SlitIndex.lean, symbol: tail_index}
+      - {file: SquarePeg/SlitIndex.lean, symbol: last_exit_zero}
+      - {file: SquarePeg/SlitIndex.lean, symbol: fiber_violation}
+      - {file: SquarePeg/SlitIndex.lean, symbol: slit_passage}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-opposite-tests.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_chord_chains
+    title: "Finite chains through shared acute endpoints"
+    statement: "A separately open chord relation on an open interval, frequent on whole subintervals and admitting both straddling projections at each point without incident chords, joins any two members in finitely many steps fixing one endpoint at a time."
+    status: lean
+    lean:
+      - {file: SquarePeg/EndpointColors.lean, symbol: endpoint_colors}
+      - {file: SquarePeg/ChordChains.lean, symbol: passage_of_reading}
+      - {file: SquarePeg/ChordChains.lean, symbol: no_split}
+      - {file: SquarePeg/ChordChains.lean, symbol: single_color}
+      - {file: SquarePeg/ChordChains.lean, symbol: chord_chain}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-opposite-tests.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cap_corrections
+    title: "Corrections on the two arms at a pivot"
+    statement: "The single right-side prediction inequalities exclude two zero corrections by four radius steps. The four ordinary inequalities give a common drift, and one reversed pair already gives unequal shifts."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrdinaryCaps.lean, symbol: right_corrections}
+      - {file: SquarePeg/OrdinaryCaps.lean, symbol: ordinary_caps}
+      - {file: SquarePeg/OrdinaryCaps.lean, symbol: reversed_shifts}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-two-slits.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ordinary_cut
+    title: "Subdividing the actual-sign degree without losing the winding labels"
+    statement: "Paper calculation in a short chart. An ordinary cut with zero correction can be inserted beside a supporting cut of different winding. The upward displacement gives zero total degree on each resulting piece in the selected order and full winding vector."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ordinary-cut.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_slit_barrier
+    title: "Transport of the two actual signs at nearby cuts"
+    statement: "Under square exclusion, the selected nested odd bins and the stated phase strip and row alternatives, the limit satisfies both bounds with nonzero outgoing correction. The proof removes the outer levels separately and transports the remaining signs on compact positive gap slabs."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-slit-barrier.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_opposite_tests
+    title: "Both strict G signs with an intervening H test on one acute endpoint"
+    statement: "Paper theorem under square exclusion. Arbitrarily close to the actual-sign limit a common interval of starts or ends admits G tests with both missing signs and a strict H test between them. A connected family of tuples projects onto this interval, with three different second endpoints."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-opposite-tests.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_slit_selection
+    title: "An earlier edge mark on a selected genuine diagonal"
+    statement: "Paper degree under square exclusion. In the ordered selection an earlier genuine mark between C and the missing point A* shares the diagonal of a genuine BQC. The separate actual-sign selection allows all Q orders. A middle-index slit test requires grouping labels before selection."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-slit-selection.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_slit_marks
+    title: "Separation and clearance of the edge and diagonal probes"
+    statement: "The normalized square coordinates give uniform physical separations for two marks on closed interior parameter bands. Every point on the broken paths sweeping the probe triangle has distance from B between half and all of the diagonal length."
+    status: lean
+    lean:
+      - {file: SquarePeg/SlitMarks.lean, symbol: metric}
+      - {file: SquarePeg/SlitMarks.lean, symbol: marked_band}
+      - {file: SquarePeg/SlitMarks.lean, symbol: region_mix}
+      - {file: SquarePeg/SlitMarks.lean, symbol: probe_clearance}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-elegant-slit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_elegant_slit
+    title: "Two simultaneous elegant marks on the same triangle"
+    statement: "Paper theorem under square exclusion. A connected family of BQC triangles over a compact short-gap interval retains both an earlier CA* edge contact and an earlier QA* diagonal contact. Later contacts are obtained in a separate selection. The marks alone do not specify the side of A*."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-elegant-slit.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_two_slits
+    title: "Signed counts by the position of the right vertex"
+    statement: "Paper computation under ordinary or reversed weak axes. Early, middle and late orders split by the middle winding index, with simultaneous connected families at prescribed physical lengths. Under reversal the middle degree of each prediction is 2d+1. Comparison to a specified actual-sign selection needs overlap of the indices."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-two-slits.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_long_contact
     title: "Genuine triangles at a fraction of the first-hit radius"
     statement: "Paper theorem under G≤0≤H on both axes of one oriented Jordan germ. For every sufficiently small r the first-hit box contains an H zero and a G zero separately at acute chord lengths at least (r−r/√2)/(3+√2). No bound on radial returns is assumed."
