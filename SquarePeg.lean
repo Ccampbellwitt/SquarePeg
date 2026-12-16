@@ -282,3 +282,4 @@ import SquarePeg.TiltedPairs
 import SquarePeg.NestedSeparation
 import SquarePeg.NestedChords
 import SquarePeg.CenteredChords
+import SquarePeg.SupportKite
