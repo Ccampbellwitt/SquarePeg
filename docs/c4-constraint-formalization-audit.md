@@ -133,6 +133,12 @@ two affine identities and the lower bound on the new diagonal.
 The opposite arm assignments, their intersection degrees, the
 bridge decomposition and the index comparison at the original
 excursion endpoints in §§8–10 remain paper-level.
+[ExcursionIndex](../SquarePeg/ExcursionIndex.lean) verifies §11
+for a compact parameter space with the loop's pointwise alternatives,
+a connected opposite arm, the axis sign and the scale bound. It
+gives a continuous argument on the entire loop. Identifying its
+winding with the endpoint index difference and the per-label
+degree selection in §12 are paper steps.
 
 [The paper](../research/2026-12-16-c4-first-hit-length.md) supplies
 the Jordan caps, disk samples, chart perturbations, argument changes

@@ -318,7 +318,12 @@ of length at most h/2 from the origin. In one arm assignment
 the connector parameters must keep a strict order. Different
 local indices at the actual ends of a negative excursion force
 an earlier visit within h of a specified point of radius r.
-It remains open whether this forces an order change or a contact.
+[The two-disk argument](../research/2026-12-16-c4-first-hit-length.md#11-the-indices-must-agree-in-the-short-contact-regime)
+excludes different endpoint indices when 2h≤r−s. For h≤(r−s)/4
+one connected family of pairs retains a **common integer index**
+over an anchor arc of diameter at least (r−s)/(2√2). Both pairs
+of rotated hits can therefore keep the same assignment of arms.
+Forcing coincidence or a change of missing sign remains open.
 
 **Lean.** [MixedIndex](../SquarePeg/MixedIndex.lean) verifies the
 degree arithmetic including the backward equality cases.
@@ -330,7 +335,9 @@ lift under the indicated approximation and clearance hypotheses.
 connected projection over the indicated anchor set.
 [ProjectionLimit](../SquarePeg/ProjectionLimit.lean) retains connected
 coverage as errors vanish. [RotatedContacts](../SquarePeg/RotatedContacts.lean)
-checks the predictions and length of the new diagonal. The geometric
+checks the predictions and length of the new diagonal.
+[ExcursionIndex](../SquarePeg/ExcursionIndex.lean) proves the
+two-disk obstruction to nonzero winding. The geometric
 inputs and winding computation remain paper-level. The axes are a
 local hypothesis. General winding has yet to force a common full
 diagonal or a protected change of missing sign. C4 and ROOT are open.

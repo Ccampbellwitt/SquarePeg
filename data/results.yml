@@ -5361,6 +5361,28 @@ results:
     source: research/2026-12-16-c4-first-hit-length.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_excursion_index
+    title: "Two disks exclude nonzero winding of a closed excursion"
+    statement: "With an opposite arm bounded by s, an anchor Y on it satisfying √2|Y|≥s+2h and the stated axis and short-root hypotheses, a compact loop of nonpositive excursion points and closing points within h of Y has a continuous argument about zero."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExcursionIndex.lean, symbol: outside_disk}
+      - {file: SquarePeg/ExcursionIndex.lean, symbol: excursion_index}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shared_excursion_index
+    title: "A common winding index for both short contacts"
+    statement: "Paper application under the reversed axes and absence of H contacts of length at least h≤(r−s)/4, s=r/√2. Over an acute anchor arc of diameter at least (r−s)/(2√2), a compact connected pair family retains one integer index on both sides of the excursion, hence one common assignment of arms for the two rotated intersection tests."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_first_hit_length
     title: "Long strict samples and a sweep of paired contacts"
     statement: "Paper result under weakly reversed axis signs on a Jordan germ. In the full first-hit box of radius r, both strict signs occur separately on chords longer than cr for every 0<c<1−1/√2. For each residual, if all genuine contacts are shorter than h≤(r−r/√2)/4, a connected family of pairs covers an acute anchor arc of diameter at least (r−r/√2)/2. The full diagonal match remains open."

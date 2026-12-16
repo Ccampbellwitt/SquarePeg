@@ -50,6 +50,10 @@ They give a new long diagonal. The predictions for this diagonal
 are a point of the short segment and a perpendicular vector at
 the origin. Neither is guaranteed to lie on the curve.
 
+Sections 11–12 show that over a shorter arc the two short
+connectors can retain one common winding index, hence the same
+assignment of arms to the rotated hits.
+
 The proof compares two integer degrees. If all long enough chords
 near S satisfy H≥0, both degrees equal that on the inner rectangle.
 The two first-hit angle comparisons instead give a sum of −1.
@@ -538,8 +542,100 @@ the axis hypothesis and contact exclusion. This also excludes
 index arguments. Independent checks by the lead and turn confirmed
 the local winding signs, the degree continuation and the strict
 endpoint exclusions. Scale checked the bridge decomposition.
-The next question is whether the fixed strict order in §9 can
-persist throughout the two sweeps, or a forced return in §10 can
-reverse it without a long genuine contact. A crossing on the new
-diagonal must still retain both points on the same configurations.
-C4 and ROOT remain open.
+The next two sections rule out unequal indices at the smaller
+threshold and select simultaneous pairs carrying the same index.
+
+## 11. The indices must agree in the short-contact regime
+
+The return in §10 admits a stronger obstruction. Suppose no H
+contact in B has length at least h. Fix **any** Y=F(v), v≤V′,
+with
+
+    s+2h ≤ √2 |Y|.
+
+For two parameters a≤b in (0,U) with |E(a)−Y|, |E(b)−Y|<h,
+assume H(u,v)≤0 throughout [a,b]. Then the two local indices
+of §8 are equal. In particular at P this rules out the unequal
+indices of §10 for h≤(r−s)/2, including equality.
+
+Form K as before with Y in place of P. Each point of K lies
+within h of F([0,v]). This is immediate on the closing edges.
+At each E(u) on the excursion, H(u,0)≥0 and H(u,v)≤0 give an
+H zero on that same initial F arc, necessarily of length <h.
+Thus K lies inside the open disk of radius s+h about zero.
+
+Consider the connected set of targets
+
+    Z(w)=i(Y−F(w)),     0≤w≤v.
+
+Each is at distance at least √2|Y|−s≥2h from Y, so misses the
+closing edges. At a putative hit E(u)=Z(w) we would have
+
+    αE(u)+βY=βF(w).
+
+The left side is weakly right and the right side weakly left.
+It would be a long H zero, impossible. This argument allows
+interior zeros of H on the excursion.
+
+If the indices differed, K would have nonzero index at Z(v)=0,
+hence at every Z(w). The first disk now gives |Y−F(w)|<s+h for
+every w. Using the same h approximation once more puts all of K
+in the open disk of radius s+2h about Y. Yet Z(0)=iY has distance
+√2|Y|≥s+2h from Y and would have nonzero index. This contradiction
+proves equality without any assumption on later returns to zero.
+[ExcursionIndex](../SquarePeg/ExcursionIndex.lean) proves this
+obstruction to a nonliftable argument for the loop, including
+the sign change, the moving targets and both disk bounds.
+
+## 12. Keeping one common index as the anchor moves
+
+For 0<h<(r−s)/2 take the terminal arc of §7 with
+
+    b=(r−s−2h)/√2.
+
+Then b<r−s−h and √2|Y|≥√2(s−b)=s+2h. On this entire arc there
+is a compact connected pair family as in §7 with **one and the
+same integer n for both short connectors**. If h≤(r−s)/4 the
+arc has diameter at least (r−s)/(2√2).
+
+Indeed each row has positive H at 0 and U and negative H at u₀.
+Label each H zero by the local index of §8. The labels are locally
+constant on the compact total zero set, since each connector
+stays away from zero, both arms stay off the collapsed endpoints
+and the near probes can be chosen locally in common. There are
+only finitely many labels. By §11 every negative component has
+two endpoints with equal label.
+
+On a fixed row the signed scalar degree on [0,U] is zero
+**separately for each label**. Partition by finitely many points
+off the zero set so that each cell meeting it carries just one
+label. Such a partition exists by compactness and separation of
+distinct label sets, taking disjoint finite unions of isolating
+intervals with endpoints off the zero set. Give a zero-free
+negative cell the label of the ends of its negative component.
+A positive zero-free cell contributes nothing. Each cell contributes
+the negative indicator at its left endpoint minus that at its right
+endpoint. At every negative partition point the adjacent cells have
+the same label, by taking the nearest zeros on either side and
+using §11. The two contributions cancel. No enumeration of the
+negative components is needed.
+
+On [0,u₀] the degrees sum to −1. Choose a label with nonzero
+degree. On [u₀,U] its degree is the opposite by the preceding
+calculation. Both localized degrees are constant on the anchor
+interval by clopen isolation and the strict endpoint signs.
+Apply [component projection](../SquarePeg/DegreeComponent.lean)
+for the selected label on the first interval and then on the
+second over the resulting compact connected base, as in §8.
+This gives the asserted simultaneous family. The construction does
+not require the maximal negative component endpoints to vary
+continuously. In §8 we can now impose the **same arm assignment**
+for the new long diagonal on each side of u₀.
+
+**Review.** The two-disk obstruction strengthens the earlier
+return argument. Euclid and turn independently checked the index
+contradiction. Euclid supplied the per-label degree cancellation.
+The remaining question is whether the two ordered intersections
+can be forced to coincide, or their missing signs forced to change
+along a protected family. The common integer alone identifies
+neither of the other acute endpoints. C4 and ROOT remain open.
