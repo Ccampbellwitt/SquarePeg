@@ -309,6 +309,17 @@ family of such pairs covers an anchor arc of diameter at least
 original point to the moving anchor are within h/√2 of actual
 curve points. The error and diagonal can shrink together.
 
+[Opposite arms](../research/2026-12-16-c4-first-hit-length.md#8-the-two-approximate-corners-can-be-put-on-opposite-arms)
+strengthens this conclusion. Winding puts the two points on
+opposite initial arms simultaneously on a connected cover. The
+new diagonal has length greater than h. Its predictions are a
+point on the short connector and a perpendicular displacement
+of length at most h/2 from the origin. In one arm assignment
+the connector parameters must keep a strict order. Different
+local indices at the actual ends of a negative excursion force
+an earlier visit within h of a specified point of radius r.
+It remains open whether this forces an order change or a contact.
+
 **Lean.** [MixedIndex](../SquarePeg/MixedIndex.lean) verifies the
 degree arithmetic including the backward equality cases.
 [ShiftPin](../SquarePeg/ShiftPin.lean) excludes a whole interval
@@ -316,7 +327,10 @@ of rotated contacts given the two-disk samples.
 [ShellLift](../SquarePeg/ShellLift.lean) proves the moving-target
 lift under the indicated approximation and clearance hypotheses.
 [ExcursionPair](../SquarePeg/ExcursionPair.lean) proves simultaneous
-connected projection over the indicated anchor set. The geometric
+connected projection over the indicated anchor set.
+[ProjectionLimit](../SquarePeg/ProjectionLimit.lean) retains connected
+coverage as errors vanish. [RotatedContacts](../SquarePeg/RotatedContacts.lean)
+checks the predictions and length of the new diagonal. The geometric
 inputs and winding computation remain paper-level. The axes are a
 local hypothesis. General winding has yet to force a common full
 diagonal or a protected change of missing sign. C4 and ROOT are open.

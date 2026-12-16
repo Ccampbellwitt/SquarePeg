@@ -125,6 +125,14 @@ space and the transfer back along the moving target.
 [ExcursionPair](../SquarePeg/ExcursionPair.lean) obtains one
 compact connected family of pairs under short-root, distance and
 sign hypotheses on a compact connected base.
+[ProjectionLimit](../SquarePeg/ProjectionLimit.lean) uses clopen
+separation to preserve all fibers in one exact component from
+connected covers of arbitrarily small error on a compact space.
+[RotatedContacts](../SquarePeg/RotatedContacts.lean) verifies the
+two affine identities and the lower bound on the new diagonal.
+The opposite arm assignments, their intersection degrees, the
+bridge decomposition and the index comparison at the original
+excursion endpoints in §§8–10 remain paper-level.
 
 [The paper](../research/2026-12-16-c4-first-hit-length.md) supplies
 the Jordan caps, disk samples, chart perturbations, argument changes

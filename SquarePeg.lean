@@ -220,6 +220,8 @@ import SquarePeg.ShiftPin
 import SquarePeg.ShellLift
 import SquarePeg.MixedIndex
 import SquarePeg.ExcursionPair
+import SquarePeg.ProjectionLimit
+import SquarePeg.RotatedContacts
 import SquarePeg.TerminalPinBlock
 import SquarePeg.ArcGauge
 import SquarePeg.MarkedAlternation

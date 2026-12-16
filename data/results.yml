@@ -5328,6 +5328,39 @@ results:
     source: research/2026-12-16-c4-first-hit-length.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_projection_limit
+    title: "Connected coverage at zero perturbation"
+    statement: "For a continuous projection from a compact metric space to a T1 space, connected covers at arbitrarily small uniform error for a continuous nonnegative residual give a compact connected cover in its exact zero set."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProjectionLimit.lean, symbol: projection_limit}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rotated_contacts
+    title: "Diagonal between two rotated segment contacts"
+    statement: "For points on the two rotated copies of one segment, the predictions are its parameter midpoint and a perpendicular vector. The distance between the points is at least the original anchor radius minus the segment length."
+    status: lean
+    lean:
+      - {file: SquarePeg/RotatedContacts.lean, symbol: completion}
+      - {file: SquarePeg/RotatedContacts.lean, symbol: diagonal_lower}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_opposite_arm_hits
+    title: "Simultaneous intersections on opposite initial arms"
+    statement: "Paper result under reversed axis inequalities. On a compact connected family of straight connectors joining the two first-hit arms inside the punctured disk, both rotated segments have hits on opposite arms on one connected cover, with assignments controlled by the local index. If the indices at the two ends of an H-negative excursion through the inner cut differ, absence of long H contacts forces a visit near a prescribed point of the outer circle."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-first-hit-length.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_first_hit_length
     title: "Long strict samples and a sweep of paired contacts"
     statement: "Paper result under weakly reversed axis signs on a Jordan germ. In the full first-hit box of radius r, both strict signs occur separately on chords longer than cr for every 0<c<1−1/√2. For each residual, if all genuine contacts are shorter than h≤(r−r/√2)/4, a connected family of pairs covers an acute anchor arc of diameter at least (r−r/√2)/2. The full diagonal match remains open."

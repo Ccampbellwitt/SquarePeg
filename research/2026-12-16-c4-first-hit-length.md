@@ -44,6 +44,12 @@ The lengths at the actual crossings may be small. See §6 for
 the strict inequalities and §7 for a lower bound on the diameter
 of the common anchor arc in the short-contact case.
 
+In the short-contact case §8 places two further genuine curve
+points on **opposite initial arms** over one connected family.
+They give a new long diagonal. The predictions for this diagonal
+are a point of the short segment and a perpendicular vector at
+the origin. Neither is guaranteed to lie on the curve.
+
 The proof compares two integer degrees. If all long enough chords
 near S satisfy H≥0, both degrees equal that on the inner rectangle.
 The two first-hit angle comparisons instead give a sum of −1.
@@ -350,3 +356,190 @@ for the length alternative. A single smaller mixed rectangle in
 §8 of the preceding paper need not contain the long sample.
 Neither the closure witnesses nor the two short contacts have
 been matched on a common full diagonal. C4 and ROOT remain open.
+
+## 8. The two approximate corners can be put on opposite arms
+
+Here is a stronger version of §7. In §§8–10 use the case v=V′
+of that argument when applying the estimates to H. The conjugation
+and arm interchange of §4 reduces the other case to this one.
+Reflect first for G. We give the argument for an E
+endpoint X and an F endpoint Y, with the segment
+
+    L(t)=Y+tD,      D=X−Y,       0≤t≤1
+
+inside the open radius-r disk and avoiding zero. In §7 take
+h≤(r−s)/4, b=(r−s)/2. Then |Y|≥s−b>2h, |D|<h and
+|X|,|Y|<r. The argument also works over **any compact connected
+base** of such pairs in the initial arms, varying continuously.
+Write C for the loop following X through zero to Y in curve order,
+then L from Y to X. At the origin C has only the original oriented
+Jordan germ. Call its local left index n. Its right index is n−1.
+These integers are constant over the base. Indeed all the loops
+share a fixed initial portion on each side of zero and the rest
+is uniformly separated from zero. Use a common near probe on each
+side and local constancy of winding. The arcs in the loops depend
+continuously on the pair by the inverse parametrization.
+
+There is a compact connected cover of the same base with
+simultaneous parameters t,q in [0,1] such that
+
+* if n≠1 we can require Z=αL(t) on E and W=βL(q) on F,
+* if n≠0 we can require Z=αL(t) on F and W=βL(q) on E.
+
+Here E and F stop at U,V. When both conclusions apply, use
+separate parameters for them. We can carry all these choices for
+**both** short chords of §7 together by successively taking each
+new cover as the base. Connected cover means a compact connected
+set of the enlarged tuples projecting onto every original tuple.
+It does not require continuous selection.
+
+**Index calculation.** Work in the oriented Jordan chart of §3.
+For the loop αC its incoming arm lies weakly above the horizontal
+axis and its outgoing arm weakly below by the axis hypotheses.
+Apply the shears (x,y)↦(x,y+ε|x|) on the incoming image and
+(x,y)↦(x,y−ε|x|) on the outgoing image in the chart. Each formula
+extends to an orientation-preserving homeomorphism. These arms now
+lie in the required open sides except at zero. For the closing
+segment join their displaced endpoints by a straight segment in
+the physical plane. It converges uniformly to αL and stays away
+from zero. Use sufficiently small ε throughout, with the images
+in a fixed chart and inside the radius-r disk since s<r
+bounds the original transformed loops.
+
+The left index of the perturbed oriented germ is still n. To
+check this without a tangent, choose a fixed nonzero interior
+point on the common incoming portion sufficiently near zero.
+A small neighborhood there sees only a single embedded arc,
+uniformly over the base and small ε. Transport a left probe by
+the incoming shear. It stays off the loops throughout the
+deformation. Its index starts at n since multiplication by α
+preserves orientation. The local left index is constant along
+the embedded germ to zero by local Jordan separation. At zero
+the oriented germ travels from above to below the horizontal
+axis, so its left side contains the short positive horizontal
+ray. This follows also by closing the two first hits of a tiny
+chart circle by the counterclockwise arc from the lower hit to
+the upper hit, which passes the positive horizontal ray.
+Thus a probe on F near zero sees n, a probe on E sees n−1.
+For βC use the opposite two shears and reverse the probe roles.
+At the first hits of radius r the probes see zero index.
+The estimates and tiny probe parameters can be chosen uniformly
+on the compact base for each fixed ε.
+
+**Connected intersections.** Move each indicated probe out along
+its arm, starting at the tiny positive parameter and ending at
+the first radius-r hit. The two perturbed transformed arms miss
+this whole path. The degree of the difference between the
+perturbed closing segment and the probe on their parameter
+rectangle is therefore, up to sign, the initial index. Indeed
+adjoin the other two arms along the loop parameter. The two
+seam edges cancel, the end windings give the index difference,
+and excision removes the added arms which have no zeros. No
+rectangle boundary zero is possible, including at the endpoints
+of the segment. This gives nonzero integer degree for exactly
+the choices asserted above whenever the indicated index is nonzero.
+
+On the compact zero set any clopen part has locally constant
+fiber degree by isolation, compactness and degree stability.
+It is constant on the connected base and vanishes if the part
+misses any fiber. Thus [full projection](../SquarePeg/DegreeComponent.lean)
+gives a connected cover. Apply it successively for all desired
+intersections with the same ε. To remove ε include all probe
+parameters from zero to the first hits in the ambient product.
+Use the sum of the unperturbed intersection errors as a single
+nonnegative continuous residual. On the covers this sum tends
+uniformly to zero. [ProjectionLimit](../SquarePeg/ProjectionLimit.lean)
+gives an exact connected cover at zero error. Neither segment
+can meet the origin, so no probe collapses there. The proof
+allows t or q to be an endpoint after passage to the limit.
+
+## 9. Predictions for the new diagonal
+
+For the actual opposite-arm points above, direct calculation gives
+
+    αZ+βW = i(t−q)D/2,      βZ+αW = L((t+q)/2),
+    |Z−W| ≥ |Y|−|D|.
+
+For the last inequality, Z−W equals i times Y plus i times
+((t+q)/2−i(t−q)/2)D. The coefficient of D has modulus at most
+one since (t²+q²)/2≤1. See [RotatedContacts](../SquarePeg/RotatedContacts.lean).
+In §7 this gives |Z−W|>s−b−h>h. In the first assignment (n≠1)
+the small perpendicular vector is the **H prediction** on this
+straddling diagonal. Hence absence of long H contacts forces
+t≠q, with one strict order on the entire connected cover.
+In the second assignment it is the **G prediction**. Here absence
+of long H contacts instead precludes the midpoint from lying on
+the curve. A coincidence t=q in general puts one prediction at
+zero. The midpoint L(t) may still be off the curve.
+
+There is a further side constraint. In the first assignment
+βZ=L(t)/2 and αW=L(q)/2 are both weakly right by the axes.
+In the second they are both strictly left in §7 since |Z|,|W|
+are at least (s−b−h)/√2>h and long H contacts are excluded on
+the axes too. Thus if the two short contacts allow different
+assignments, the half-scaled segments from Y/2 to their respective
+endpoints contain a point of Γ on their union by continuity.
+No matching of the two segment parameters follows.
+
+**Pointwise check.** Mark the parts of L on each initial arm.
+These two compact parameter sets are disjoint. There are only
+finitely many complementary intervals with endpoints of different
+labels by their positive separation. Each such interval is a
+bridge in one open cap of the initial crosscut in the radius-r
+disk. Orient it from F to E. Closed through zero it makes a
+simple loop of left index 1 for the left cap and 0 for the right
+cap, since the other cap connects to the outside and the local
+jump is one. Reversed bridges contribute with a minus sign.
+The remaining pieces have endpoints of one label and avoid the
+other label. Closed along their own arm they have zero index at
+zero, since the other arm runs out to radius r disjointly.
+Adding loops cancels the inserted arc traversals. Thus n counts
+the left bridges with sign, and 1−n counts the right bridges.
+Selecting a shorter bridge need not preserve the original H
+contact or give a connected selection.
+
+## 10. Different indices at the actual excursion endpoints
+
+Return to the actual endpoints a₀,b₀ in §6 with fixed P=F(V′).
+Assume absence of H contacts of chord length ≥h, 0<h<r−s.
+If the two left indices n(a₀), n(b₀) from §8 differ, then
+for some j in {a₀,b₀}, 0<t≤b₀ and 0<λ<1 we have
+
+    E(t)=(1−i)P+λ(E(j)−P).
+
+In particular E has already returned to within h of the point
+(1−i)P on the outer circle by b₀. This uses the original
+negative excursion. Arbitrary pairs obtained by connected
+projection need not bound such a component.
+
+Indeed let K run along E from a₀ to b₀ and close by the segments
+E(b₀)→P→E(a₀). Its index at zero is n(a₀)−n(b₀) by cancellation
+of the common arms. For T(z)=αz+βP the loop T(K) therefore has
+nonzero index at βP. The open excursion maps strictly to the right.
+Both closing edges stay within h/√2 of P, away from the closed-left
+path βF from βP back to zero, since
+
+    |βF|≤r/2,      s−r/2=(r−s)/√2>h/√2.
+
+Hence the index of T(K) at zero is also nonzero. If the closed-left
+path αE on [0,b₀] missed both closing edges it would miss all of
+T(K). Pulling back gives nonzero K index throughout E([0,b₀])+iP.
+But at a point of E([0,b₀]) maximizing projection on iP the translated
+projection strictly exceeds that of all of K, since P has projection
+zero and the original maximum is nonnegative. This is impossible.
+
+Pull back the intersection with a closing edge to obtain the
+displayed equality with 0≤λ≤1. The case λ=0 would reach radius
+r before U. We have |E(t)|>r−h>h, so αE(t) is strictly left by
+the axis hypothesis and contact exclusion. This also excludes
+λ=1, which would put it on Γ.
+
+**Review and next step.** Euclid proposed the opposite-arm and
+index arguments. Independent checks by the lead and turn confirmed
+the local winding signs, the degree continuation and the strict
+endpoint exclusions. Scale checked the bridge decomposition.
+The next question is whether the fixed strict order in §9 can
+persist throughout the two sweeps, or a forced return in §10 can
+reverse it without a long genuine contact. A crossing on the new
+diagonal must still retain both points on the same configurations.
+C4 and ROOT remain open.
