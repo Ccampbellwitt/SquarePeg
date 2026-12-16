@@ -11,7 +11,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
@@ -72,6 +72,21 @@ ROOT  Arbitrary planar Jordan curve
     │   │   ├── Ordered crosscut Hausdorff clustering and protected degree transfer [paper-level conditional]
     │   │   ├── Same-side cusp + separated wound references + slow outer ray alone [FAILED: local obstruction]
     │   │   └── ACTIVE: genuine global connectors force protected contact or winding budget [OPEN]
+    │   ├── C4-G  Exact carrier + marked kite [ACTIVE alternative]
+    │   │   ├── Positive exchange length, connected sweep crossing [Lean]
+    │   │   ├── Marked inward/outward contact degree [paper-level]
+    │   │   ├── K97–K99 Protected kite + strict short-side sweep gap [paper / Lean source]
+    │   │   ├── K100–K101 Midpoint recut transfers only a spanning family [paper / Lean source]
+    │   │   ├── K102–K103 Reverse lift and restricted inball-axis test [paper-level]
+    │   │   ├── Isolated collinear point implies essential descent [FAILED inference]
+    │   │   ├── K104 Minimum scale lower bound [paper]
+    │   │   ├── K105–K107 Relative phase transfer and paired crossing [Lean / paper application]
+    │   │   ├── K108–K109 Noncollinear angular sector and inward lens [paper]
+    │   │   ├── K110 Connectedness gives M≤e [REFUTED by convex pentagon]
+    │   │   ├── K111–K112 Absolute mark winding and near-maximum B return [paper]
+    │   │   ├── K113 Two equal lengths on a connected superlevel [Lean topology]
+    │   │   ├── K114–K115 One minimizing family can avoid every square [paper example]
+    │   │   └── ACTIVE: compare opposite missing signs on the same curve [OPEN]
     │   ├── C4b  Or produce a contact cycle with nonzero index
     │   │         difference across a fixed disjoint witness [OPEN]
     │   └── C4c  Or rule out persistent concentration directly [OPEN]
@@ -93,6 +108,98 @@ ROOT  Arbitrary planar Jordan curve
 ```
 
 The tree represents alternative sufficient routes, not a requirement that every branch succeed. C4a and C4b are alternatives; C4c is a fallback if the geometry itself forces cancellation. All reductions on the successful branch must be valid for the same fixed arbitrary curve, with any scale-dependent hypotheses checked. A small exact square on that curve suffices; a square on a shrinking approximant does not.
+
+## C4-G · Critical returns (December 15)
+
+[Equal lengths and the polygon example](../research/2026-12-15-c4-critical-returns.md) extend the
+[ledger](c4-marked-kite-constraints.md) through K115. The separation theorem
+[matched_level](../SquarePeg/AngularTransfer.lean) places two opposite labels
+at exactly the same length d on one connected family of length at least d.
+Its application to real triangles is on paper.
+
+**Failed shortcut.** One polygon has an entire globally minimizing family
+with exterior missing vertices, continuous inward marks and a unique B
+return on the full marked level. A square exists elsewhere. Even if both
+approaches converge to the same triangle, these data alone do not yield
+a fourth contact or an essential family at smaller scale.
+
+**Next objective.** Use global square exclusion to compare the different
+missing signs and anchor choices on the same space of ordered chords.
+Keep the actual angular and leg obstructions separate. C4 and ROOT remain open.
+
+## C4-G · Paired angular transfer (December 15)
+
+[The argument and counterexample](../research/2026-12-15-c4-paired-angular-transfer.md) extend
+the [ledger](c4-marked-kite-constraints.md) through K112.
+[AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) proves relative
+phase transfer on a separating level, localization with boundary values,
+and the alternative between a spanning component of a compact test set
+and a connected crossing that avoids simultaneous membership.
+
+**Paper application.** In a triangle family spanning the AB gap, mark X
+on the actual B-to-C arc. Test AX and BX with the same function w on
+ordered chords. The forward offsets differ by the AB gap even at a
+hypotenuse collapse. For M/√2 ≤ d < M, either the indicated triangles
+of leg at most d already span, or w(AX)−w(BX)=1/2 includes a connected
+crossing with no midpoint contacts. A narrower angular sector retains
+a relative turn and is uniformly separated from the line BC. This
+part needs no inward marking. Odd inward parity additionally locates
+a sector on the positive diagonal. A separate exact AX carrier result
+requires the stated leg-collapse restriction.
+
+**Full marked circle.** At the global minimum M under square exclusion,
+test both same-side completions up to a chosen d in [M/√2,M).
+The full-circle construction retains the original mark winding on
+one component. Every return X=B there has L>d. A B-to-C crossing
+and a noncollinear sector occur on that same component. The component
+can change with d, and a B return is a repeated vertex.
+
+**Remaining step.** The angular sector ends at distinct configurations.
+A smaller triangle needs an obstruction normalized at its own collapse
+faces. Show that at least one shorter-leg obstruction survives, or rule
+out the alternative with genuine geometry on the same curve. The
+pentagon in K110 refutes a general upper bound M≤e from connectedness
+alone. It has squares, so the square-free case remains unresolved.
+C4 and ROOT remain open.
+
+## C4-G · Marked kite constraints and essential descent (December 15)
+
+The new [constraint ledger K97–K104](c4-marked-kite-constraints.md)
+and [research note](../research/2026-12-15-c4-marked-kite-constraints.md)
+keep the same exact exchange carrier K and all contacts on the same
+hypothetical square-free Jordan curve. In an inward kite with extra
+contact X=tQ, 0<t<1, leg L and short sides s=BX=XC, the deficit is
+L²−s²=AX·QX. For protected positive L, both factors have a positive
+lower bound ρ by compactness and cyclic Jordan order; hence
+L−s≥ρ²/(2D). Any marked spanning family connecting a short-side
+collapse face to another face has max L≥e+ρ²/(2D). If max L≤e, the
+only possible distinct pair of faces is F1/F4, and AX crosses K at
+t≥1/√2, strictly beyond the collinear midpoint.
+
+At t=1/2, the two recut triangles XAB, XCA have legs L/√2.
+The pair of collapse-face labels is injective: a **connected**
+midpoint family joining different collapse faces yields an essential
+smaller triangle continuum. All three chords from X are subcritical
+when L<√2 e, ruling out that entire midpoint-supported escape.
+An isolated midpoint contact does not transfer essentiality.
+[MarkedKite.lean](../SquarePeg/MarkedKite.lean) supplies the projected
+connected-sweep, protected gap and recut bookkeeping proofs. The build, axiom audit and replay passed on the original
+PR 225 revision 92a7a13.
+
+The reverse marked lift uses the localized odd degree of the actual
+inward class; if the parent has more than two collapsed types, the lift
+may reach a different type than the desired one. Separately the
+critical LL inball-incidence test forces different contact axes in
+the restricted case e=2r and D<2e. A unique axis would force a square
+or a diameter violation. None of these extra geometric hypotheses is
+established for all Jordan curves.
+
+**Earlier obligation (updated by K105–K112 above).** Transfer the relative angular obstruction across
+the collinear locus including its integer boundary terms, or produce
+a genuinely smaller connected exact triangle sweep. The strict scale
+gaps are lower bounds; no upper bound m≤e or global minimum inward-label
+assumption follows. Keep the previous outward geometry and winding
+branches intact. C4/ROOT OPEN.
 
 ## C4-G · Marked diagonal contacts (December 15)
 
