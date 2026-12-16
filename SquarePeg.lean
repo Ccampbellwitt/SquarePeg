@@ -221,6 +221,13 @@ import SquarePeg.ShellLift
 import SquarePeg.MixedIndex
 import SquarePeg.ExcursionPair
 import SquarePeg.ExcursionIndex
+import SquarePeg.ExcursionTargets
+import SquarePeg.MovingCut
+import SquarePeg.EdgeStraightening
+import SquarePeg.LiftedCaps
+import SquarePeg.LongSign
+import SquarePeg.ProductSigns
+import SquarePeg.SpiralRank
 import SquarePeg.ProjectionLimit
 import SquarePeg.RotatedContacts
 import SquarePeg.TerminalPinBlock

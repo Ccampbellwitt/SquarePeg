@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** From persistent genuine paired winding on the same hypothetical square-free Jordan curve, force protected exact fourth contact (C4a/C4b) or a scale-sensitive contradiction to concentration (C4c). Focus on genuine connector/turnaround geometry and restricted degree with no artificial endpoint escape. Do not substitute another conditional sufficient certificate for this missing implication. See the audited consolidation below.
 
@@ -286,6 +286,47 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Long genuine contacts (December 16)
+
+**Paper progress.** The reversed inequalities G≤0≤H on both axes
+of one Jordan germ now give [genuine contacts](../research/2026-12-16-c4-long-contact.md)
+at an explicit fraction of the first-hit radius. Set s=r/√2 and
+h=(r−s)/(3+√2). On the full first-hit rectangle at every sufficiently
+small r, H vanishes with acute chord length at least h. The same
+holds separately for G. This removes the short-contact alternative
+below at that threshold. A cut can pass a negative excursion at
+the joint corner. Replacing whole excursions with chords then
+preserves the two mixed degrees but would force them equal if
+every root were short. No radial return bound is used.
+
+[Strict passages](../research/2026-12-16-c4-long-crossing.md) give
+more. Both arms hit every ray arbitrarily close to their meeting
+point, by lifting the two cap comparisons through all smaller radii.
+For any h₀ strictly between 0 and h, each residual changes sign along
+some path in the interior with chord length above h₀. A compact
+connected set of its genuine triangles covers an interval on one
+acute axis. With square exclusion the missing sign is constant on
+this set. The two families can be on different diagonals.
+
+**Failed shortcut.** [The spiral test](../research/2026-12-16-c4-spiral-test.md)
+constructs Jordan germs with strict reversed axes and both passages
+but **no square on the two arms**. Outside countably many exceptions
+first in pitch and then in relative phase, this holds even though
+opposite strict tests occur at one shared acute endpoint. The
+example does not exclude squares using the outer connector.
+Unequal lifted indices on the two axes suffice for opposite tests,
+and central symmetry forces unequal indices under local square
+exclusion. Neither result identifies the second acute endpoint.
+
+**Verification and next step.** The [Lean audit](c4-constraint-formalization-audit.md#december-16--long-genuine-contacts)
+separates the formal parts from the Jordan and degree arguments.
+All six roles and Euclid participated. Independent reviews checked
+corner equality, the displacement on weak excursions and the
+spiral exclusions. The next task is to use the global selected
+classes on the same diagonal, with an earlier marked point or an
+index obstruction to a change of sign at the cut. The fixed
+fraction still tends to zero with r. C4 and ROOT remain open.
 
 ## C4-G · First-hit length (December 16)
 
