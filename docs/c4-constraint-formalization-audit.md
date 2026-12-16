@@ -112,6 +112,33 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Three equal sides and moving probes
+
+[ThreeSides](../SquarePeg/ThreeSides.lean) verifies the normalized
+fourth side, the shorter-edge inequality, the rhombus boundary and
+the ordinary versus crossed real-edge test.
+[MarkedBalance](../SquarePeg/MarkedBalance.lean) takes two continuous
+readings without a common zero on a compact metric space. Under
+the stated endpoint implications and connected covers for all
+continuous choices of share, it proves the prescribed ratio on a
+single connected cover with fixed weak signs. The cover hypothesis
+precedes the distance constraint.
+[SeparatorSweep](../SquarePeg/SeparatorSweep.lean) takes a closed
+solution set meeting every continuous test with the prescribed end
+signs. It produces a connected subset over all open gaps still
+meeting every such test. The [paper proof](../research/2026-12-16-c4-trapezoid.md)
+supplies the geometric degree, the marked isotopy restrictions
+and the hypotheses on the actual curve.
+
+[CyclicRays](../SquarePeg/CyclicRays.lean) computes the complex
+probe vectors and proves the two simultaneous strict distances
+and leg bounds from the circular parametrization. The
+[incidence and barrier proof](../research/2026-12-16-c4-cyclic-rays.md)
+uses paper degree, Jordan winding, crosscut separation and
+extremal length. The four modules passed the pinned local build
+and the targeted axiom audit (60 modules, 387 declarations,
+282 theorems). They do not prove C4 or ROOT.
+
 ## December 16 · The carrier and ordered marks
 
 [CarrierCut](../SquarePeg/CarrierCut.lean) builds the signed
