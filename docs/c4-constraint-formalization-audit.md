@@ -112,6 +112,38 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 16 · Slits and shared endpoints
+
+[BandLift](../SquarePeg/BandLift.lean) extracts a family of
+normalized path lifts with continuous final reading, preserving the
+existing contraction theorem. [SlitIndex](../SquarePeg/SlitIndex.lean)
+constructs the integer for the moving quotient, proves uniqueness
+and zero at a last exit, and derives failure of a weak set on both
+sets of sufficiently near fibers from discrepant readings. Its inputs
+include the actual continuous displaced data, nonvanishing, branch
+bounds, a last-exit inequality and a nonzero opposite reading.
+
+[OrdinaryCaps](../SquarePeg/OrdinaryCaps.lean) verifies the ordinary
+and reversed integer calculations. The two right-side G inequalities
+alone exclude two zero corrections. [EndpointColors](../SquarePeg/EndpointColors.lean)
+and [ChordChains](../SquarePeg/ChordChains.lean) turn the two
+straddling projections into an obstruction to two disjoint endpoint
+colors. The finite-chain conclusion uses a separately open chord
+relation on an open interval, a whole chord in each subinterval and
+the two projections at positions with no incident chord. It uses
+reflexive transitive closure, allowing jumps in the free endpoint.
+
+[SlitMarks](../SquarePeg/SlitMarks.lean) proves the square-coordinate
+metric, separation of the marked points on closed interior bands
+and uniform distance bounds on the moving broken probes. The
+[simultaneous marks](../research/2026-12-16-c4-elegant-slit.md)
+and [order and index counts](../research/2026-12-16-c4-two-slits.md)
+use paper-level isotopies, branch identifications and degree. The
+[three-test theorem](../research/2026-12-16-c4-opposite-tests.md)
+also uses the disk argument, Jordan caps, a chart displacement,
+the support-cut homotopies and the previous actual-sign selection
+on paper. No Lean theorem here gives a protected fourth vertex.
+
 ## December 16 · Long genuine contacts
 
 [Long contact](../research/2026-12-16-c4-long-contact.md) and
