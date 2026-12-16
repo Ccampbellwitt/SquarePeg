@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Nested disks](#c4-g--nested-disks-and-centered-chords-december-16) · [Ordered kite](#c4-g--an-ordered-kite-on-every-jordan-curve-december-16) · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
@@ -20,11 +20,13 @@ ROOT: every Jordan curve contains a positive-size square [OPEN]
   ├─ Positive exact exchange length e and carrier [Lean, PR #241 merged]
   ├─ Same-carrier equal perpendicular chords [Lean, PR #241 merged]
   ├─ Four genuine marks in strict order, offset sector sweep
-  │    [paper input + Lean consequences, PR #241 merged]
+  │    [Lean, ordered kite and real chord degree]
+  ├─ Nested diameter disks, including a centered pair [Lean]
+  │    The two lengths may differ on this family.
   ├─ Square criterion: E=iD, D≠0, B+C=M+Q
-  │    [Lean source, protected-midpoint PR; check exact-head CI]
+  │    [Lean, PR #242 merged]
   ├─ All-carrier positive-scale mismatch bound under square exclusion
-  │    [Lean source, protected-midpoint PR; check exact-head CI]
+  │    [Lean, PR #242 merged]
   ├─ FIXED-CARRIER winding ⇒ zero midpoint offset [REFUTED, PR #241]
   └─ ACTIVE GLOBAL GEOMETRIC OBLIGATION [OPEN]
        ├─ Force arbitrarily small normalized midpoint mismatch
@@ -331,6 +333,59 @@ identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
 
+## C4-G · Nested disks and centered chords (December 16)
+
+**Unconditional Lean result.** For any Jordan embedding,
+[`centered_rhombus`](../SquarePeg/CenteredChords.lean) gives four
+genuine points Z±V and Z±riV with V≠0 and r≥1. Thus common
+midpoint and perpendicularity hold together. We still need **r=1**.
+
+**The protected family.** Normalize one diameter to 0 and 1. At
+each fixed tilt |q|<1 the [nested disk theorem](../SquarePeg/NestedChords.lean)
+gives one compact connected family of perpendicular chord pairs
+between the two arcs. Write ΔL for the second length minus the
+first, Δm for the corresponding midpoint displacement. This
+family realizes 2Δm=(q+it)ΔL for every t with q²+t²≤1. All four
+endpoints remain uniformly separated. The [construction](../research/2026-12-16-c4-nested-chords.md)
+allows arbitrary returns of either arc.
+
+**Gap and review.** At q=t=0 the centers coincide. The sign
+change of the vertical displacement still allows ΔL>0 throughout.
+The ordered kite uses a different family with ΔL=0. No
+identification of those pairs or uniform bound as |q|→1 follows.
+Cusp supplied the diameter crossing, the lead developed and
+formalized the linear cut and nested family, and scale checked
+the geometric argument. See the [formal audit](c4-constraint-formalization-audit.md#december-16--nested-disks-and-centered-perpendicular-chords).
+The next target is to change the length order on one protected
+centered family. **C4 and ROOT remain open.**
+
+## C4-G · An ordered kite on every Jordan curve (December 16)
+
+**Unconditional Lean theorem.** For every continuous injection of
+the circle into the plane, [`ordered_kite`](../SquarePeg/OrderedKite.lean)
+gives four distinct points in cyclic order up to reversal,
+
+    Z−V,   Z+(a−i)V,   Z+V,   Z+(a+i)V,      V≠0, a≥0.
+
+The diagonals have the same positive length and are perpendicular.
+The conclusion permits a straight angle or concavity. The two
+midpoints differ by aV. We still need **a=0**.
+
+**What changed.** The [first and last hit proof](../research/2026-12-16-c4-perpendicular-carrier.md#4-obtaining-real-increments-from-the-curve)
+now runs in Lean from the Jordan hypotheses, including both signs
+of the real half-turn and all equality cases at the support. On
+any specified invariant family from the preceding argument, the
+alternative keeps the actual order even at a centered solution.
+The fixed-carrier counterexample below still applies.
+
+**Review and next step.** Turn checked the chord argument and the
+lead formalized it. The other five roles examined centered
+perpendicular pairs, translated sides and possible collapse at a
+diameter. The [formal audit](c4-constraint-formalization-audit.md#december-16--ordered-kite-and-chord-degree)
+records the precise hypotheses. The open task is to identify
+a common midpoint at equal lengths on the same configuration.
+**C4 and ROOT remain open.**
+
 ## C4-G · Perpendicular pairs on one exact carrier (December 16)
 
 **Simultaneous constraints.** [The pair theorem](../research/2026-12-16-c4-perpendicular-carrier.md)
@@ -343,9 +398,8 @@ distinct harmonic parameters. These assertions are proved in Lean.
 With z=(B+C−M−Q)/(M−Q), the target is z=0. If the family misses
 zero, its directions wind. One connected subset in strict positive
 order Q,C,M,B has Re z>|Im z| and spans every slope between −1 and 1.
-The real increments come from a paper proof using the first and last
-hits of one projection level. Lean verifies the sector argument from
-those increments. See the [formal audit](c4-constraint-formalization-audit.md#december-16--perpendicular-pairs-on-one-exact-carrier).
+The original sector proof took real increments as inputs. Their
+construction is now verified above from a single projection level. See the [formal audit](c4-constraint-formalization-audit.md#december-16--perpendicular-pairs-on-one-exact-carrier).
 
 **Failed inference.** On the Jordan example γ(w)=w+εw², 0<2|ε|<1,
 Lean verifies that every perpendicular pair on the antipodal carrier

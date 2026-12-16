@@ -1,22 +1,6 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
-## December 15 (local time) · Global positive-scale midpoint gap
-
-[ProtectedMidpoint](../SquarePeg/ProtectedMidpoint.lean) introduces
-`HasCenteredSquare` as centre plus nonzero complex radius, extracts it
-from equal perpendicular diagonals and midpoint agreement, and proves
-compactness of the positive-scale pair set across the entire chord band.
-`protected_offset_gap` gives a uniform positive normalized midpoint
-mismatch under square exclusion on each curve-dependent fixed
-positive length floor. `square_of_protected_small_offsets` is the
-contradiction criterion. These are submitted Lean sources; assign
-verified status only after the exact-head Lean build and axiom audit pass.
-The [research note](../research/2026-12-15-c4-protected-midpoint.md)
-records the genuine geometric supply/reversal as open. It is not
-established by compactness, by the fixed-carrier direction sweep,
-or by this module. C4 and ROOT remain OPEN.
-
 ## December 15 · Marked arc parity and outward contacts
 
 [ArcSeparation](../SquarePeg/ArcSeparation.lean) characterizes disjoint
@@ -128,6 +112,82 @@ remain on paper. The [arc obstruction](../research/2026-12-15-c4-separated-acute
 uses an exact [Python check](../tests/test_acute_arc.py). None of these
 results gives a positive-gap joint zero. C4 and ROOT remain open.
 
+## December 15 (local time) · Global positive-scale midpoint gap
+
+[ProtectedMidpoint](../SquarePeg/ProtectedMidpoint.lean) introduces
+`HasCenteredSquare` as centre plus nonzero complex radius, extracts it
+from equal perpendicular diagonals and midpoint agreement, and proves
+compactness of the positive-scale pair set across the entire chord band.
+`protected_offset_gap` gives a uniform positive normalized midpoint
+mismatch under square exclusion on each curve-dependent fixed
+positive length floor. `square_of_protected_small_offsets` is the
+contradiction criterion. [PR #242](https://github.com/Ccampbellwitt/SquarePeg/pull/242)
+passed the full Lean build, axiom audit and declaration replay at
+`b56d719318754460f9e066de526ca1962ebce2fe` before merge.
+The [research note](../research/2026-12-15-c4-protected-midpoint.md)
+records the genuine geometric supply/reversal as open. It is not
+established by compactness, by the fixed-carrier direction sweep,
+or by this module. C4 and ROOT remain OPEN.
+
+## December 16 · Nested disks and centered perpendicular chords
+
+[DiameterArcs](../SquarePeg/DiameterArcs.lean) constructs both
+actual arcs from the original Jordan hypotheses and an attained
+diameter. [DiameterTilt](../SquarePeg/DiameterTilt.lean) proves
+a weak-sign rectangle crossing and a logarithmic variant with
+explicit bounds on length, separation and tilt.
+[DiameterCut](../SquarePeg/DiameterCut.lean) uses the rectangle
+lemma directly. For the linear level with |q|<1, compactness and
+injectivity supply the positive length floor.
+
+[CompactSlopes](../SquarePeg/CompactSlopes.lean) trims a single
+connected open sweep, retaining both extreme slopes.
+[TiltedPairs](../SquarePeg/TiltedPairs.lean) uses the same
+perpendicular family for the length and vertical readings.
+[NestedSeparation](../SquarePeg/NestedSeparation.lean) bounds
+each cross distance below by half the smaller length.
+[NestedChords](../SquarePeg/NestedChords.lean) keeps one diameter
+for every tilt. The compact family and lower bound are selected
+separately for each cut. [CenteredChords](../SquarePeg/CenteredChords.lean)
+specializes to a genuine rhombus in the original coordinates.
+No regularity or orientation hypothesis enters `centered_rhombus`.
+
+The pinned build and targeted audit of this dependency chain
+covered 31 modules, 213 declarations and 163 theorems.
+All 14 named axiom checks used only propext, Classical.choice
+and Quot.sound. The [proof](../research/2026-12-16-c4-nested-chords.md)
+does not equate the diagonal lengths. C4 and ROOT remain open.
+
+## December 16 · Ordered kite and chord degree
+
+[StripLift](../SquarePeg/StripLift.lean) proves existence of a
+continuous real chord angle on s<t<s+2π and constancy of its
+forward swap increment. [FirstLastAngle](../SquarePeg/FirstLastAngle.lean)
+computes the increment at a supporting point without assuming a
+unique support or monotone projection. [DirectedChordDegree](../SquarePeg/DirectedChordDegree.lean)
+proves the half-turn conclusion from a continuous injection
+γ of the circle into ℂ. Its real correction on genuine chords
+has the exact swap law, for either orientation.
+
+[OrderedSector](../SquarePeg/OrderedSector.lean) now requires
+nonvanishing only where all four increments are positive.
+[OrderedPerpendicular](../SquarePeg/OrderedPerpendicular.lean)
+constructs them on the actual family. Its alternative yields a
+centered pair in cyclic order or a connected sector in that order.
+[OrderedKite](../SquarePeg/OrderedKite.lean) verifies all six
+inequalities between parameters, the physical coordinates in the
+diagonal frame, the same connected family for all open slopes,
+and the ordered kite theorem. The only inputs to `ordered_kite`
+are continuity and injectivity. It allows a straight angle and a
+concave kite. The displacement parameter has no proved upper bound
+forcing zero.
+
+The five new modules and the strengthened sector proof passed the
+pinned Lean build. The targeted audit with the counterexample
+covered 26 modules, 155 declarations and 126 theorems. All 26 named
+axiom checks used only propext, Classical.choice and Quot.sound.
+C4 and ROOT remain open.
+
 ## December 16 · Perpendicular pairs on one exact carrier
 
 [QuarterLift](../SquarePeg/QuarterLift.lean) proves the diagonal
@@ -150,7 +210,7 @@ open half-plane crossing for an alternating reading.
 [OrderedSector](../SquarePeg/OrderedSector.lean) uses this to keep
 four real increments strictly positive during one sector sweep.
 The [construction of the increments](../research/2026-12-16-c4-perpendicular-carrier.md#4-obtaining-real-increments-from-the-curve)
-uses an elementary chord degree calculation on paper. The eight
+is now checked in Lean as described above. The original eight
 new modules passed the pinned build and the targeted audit of
 21 modules, 114 declarations and 92 theorems with only standard
 axioms. The common midpoint is still missing. C4 and ROOT are open.
