@@ -129,6 +129,20 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 16 · Direct support and access tests
+
+[Frame.access_zero and Frame.support_D](../SquarePeg/HullAccess.lean)
+start with one continuous chart, two specified sequences of genuine
+triples, their common integer access limit, fixed crossing labels
+of nonzero sum and nontrivial relative turn. They prove vanishing,
+the strict tip bound, the D readings and one zero crossing label.
+[Frame.one_zero](../SquarePeg/HullFrame.lean) needs just one end
+if its access is already zero. [The proof and module map](../research/2026-12-16-c4-support-hull.md)
+give the full hypotheses. The family selection, construction of
+the global chart and equality of the limiting access readings
+in the diagonal alternative are on paper. A common supporting
+direction, right vertex or projection is insufficient for a square.
+
 ## December 16 · Exact crossing sums and ten ordered contacts
 
 The [exact-selector note](../research/2026-12-16-c4-exact-selector.md)
