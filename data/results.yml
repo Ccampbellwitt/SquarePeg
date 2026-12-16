@@ -5315,6 +5315,140 @@ results:
     source: research/2026-12-16-c4-long-contact.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_oriented_window
+    title: "Local determinants and signed contributions of a square"
+    statement: "With tangent normal rows scaled by their speeds, the side determinant alternates under rotation, equals twice the diagonal determinant and is the negative of the triangle determinant. The signed middle counts give the alternating side count in every parameter order."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrientedWindow.lean, symbol: middle_eq}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: orbit_sum}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: side_rotate}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: diagonal_eq}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: triangle_eq}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: abc}
+      - {file: SquarePeg/OrientedWindow.lean, symbol: cba}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-window-jump.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_window_jump
+    title: "Signed side jump in a short window"
+    statement: "Given regular end neighborhoods and local small-square exclusion, the paper degree argument identifies the side jump with the combined inside degree and the negative outside degree. The diagonal jump vanishes. The circle version needs no end hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-window-jump.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_section
+    title: "Testing both orientations on the unit-span section"
+    statement: "Every square on the two unbounded logarithmic spiral arms gives a unit-span middle-vertex test with its fourth point on an arm, at the given pitch or its negative. The theorem uses both middle orders."
+    status: lean
+    lean:
+      - {file: SquarePeg/SpiralSection.lean, symbol: arm}
+      - {file: SquarePeg/SpiralSection.lean, symbol: positive_dilation}
+      - {file: SquarePeg/SpiralSection.lean, symbol: reflection}
+      - {file: SquarePeg/SpiralSection.lean, symbol: MiddleFree}
+      - {file: SquarePeg/SpiralSection.lean, symbol: all_spans}
+      - {file: SquarePeg/SpiralSection.lean, symbol: CCW}
+      - {file: SquarePeg/SpiralSection.lean, symbol: no_square}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-spiral-degrees.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_counts
+    title: "Odd combined local degree at a square-free pair of arms"
+    statement: "Rational interval checks for both pitch signs at openings 4π/5 and π give the local middle counts, actual signs, winding vectors and absence of fourth hits. At opening 4π/5 the combined signed degrees are +1 outside and −1 inside."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_degrees.py, tests/spiral_intervals.py]
+    source: research/2026-12-16-c4-spiral-degrees.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_word
+    title: "Half-turn symmetry and ordered simultaneous contacts"
+    statement: "Under square exclusion the reduced diagonal word has a half-period swap. A nonempty word supplies a connected family of ordered tuples spanning all gaps with paired tails. The central pairing repeats the same physical right vertex. The topological argument is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-ordered-contacts.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_word_test
+    title: "One spiral with 164 diagonal crossings"
+    statement: "The two-arm calculation at negative full pitch and opening 4π/5 gives a ten-letter reduced order word failing the partner test. The signed counts in the two right-winding classes also differ between partners."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_degrees.py]
+    source: research/2026-12-16-c4-diagonal-word.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_side_word
+    title: "A trace bound for arbitrary mixtures of two side words"
+    statement: "In the free group on x,y the representation gives trace at least 2+pq for a product of p copies of y⁻¹x and q copies of yx⁻¹ in any order. If both occur this is never conjugate to a nonnegative power of xy⁻¹."
+    status: lean
+    lean:
+      - {file: SquarePeg/SideWord.lean, symbol: value_upper}
+      - {file: SquarePeg/SideWord.lean, symbol: value_lower}
+      - {file: SquarePeg/SideWord.lean, symbol: value_backward}
+      - {file: SquarePeg/SideWord.lean, symbol: trace_invariant}
+      - {file: SquarePeg/SideWord.lean, symbol: growth}
+      - {file: SquarePeg/SideWord.lean, symbol: obstruction}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-side-word.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_side_words
+    title: "Forward and backward side paths at full pitch"
+    statement: "Interval subdivisions certify the eight based words from two pitch signs, two openings and two directions. Every signed edge count agrees between directions. The order supplies an additional test."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_words.py, tests/spiral_intervals.py]
+    source: research/2026-12-16-c4-side-word.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_relative_side_index
+    title: "One relative angle for the two successive sides"
+    statement: "A continuous nonzero periodic side map has a real angle lift with fixed deck increment. The probes on successive sides of a genuine triangle differ by multiplication by i. The resulting integer is continuous on families with continuous lifted coordinates."
+    status: lean
+    lean:
+      - {file: SquarePeg/SideIndex.lean, symbol: side}
+      - {file: SquarePeg/SideIndex.lean, symbol: strip_lift}
+      - {file: SquarePeg/SideIndex.lean, symbol: triangle}
+      - {file: SquarePeg/SideIndex.lean, symbol: relative}
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-side-index.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_relative_test
+    title: "Same-triangle matching at half pitch"
+    statement: "At opening 4π/5 each half-pitch sign has 36 diagonal and 38 and 34 side crossings. The undecorated tests pass. Matching the two legs by rescaling gives a marked positive-cyclic side word of length ten forward and two backward for every offset and deck parity."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_degrees.py]
+    source: research/2026-12-16-c4-side-index.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_window_compensation
+    title: "Constraints on arbitrary arcs outside the tested windows"
+    statement: "Paper argument under square exclusion. Any nonempty finite selection of the half-pitch windows with opening near 4π/5 forces a strict positive-missing passage of positive cyclic order on a complementary path at each sufficiently short span. A compensating crossing need not use the original diagonal."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-16-c4-side-index.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_slit_index
     title: "A moving slit on a weak sign set"
     statement: "The displaced ratio has a continuous integer reading on any parameter space given nonvanishing and endpoint cuts. A last-exit inequality fixes one reading at zero. A nonzero opposite reading then forces an escape from the weak set on each sufficiently near row and column."
