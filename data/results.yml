@@ -5444,6 +5444,131 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_jump_pair
+    title: "A selected jump and a second contact on one component"
+    statement: "For closed sector readings differing by zero or one at contacts, a comparison with opposite thresholds homotopic to an avoiding comparison relative to clear ends forces both a selected and another comparison contact on one compact connected zero set."
+    status: lean
+    lean:
+      - {file: SquarePeg/SidePasting.lean, symbol: Data.overlap}
+      - {file: SquarePeg/SidePasting.lean, symbol: Data.local_sign}
+      - {file: SquarePeg/SidePasting.lean, symbol: spanning_jumps}
+      - {file: SquarePeg/SidePasting.lean, symbol: jump}
+      - {file: SquarePeg/SidePasting.lean, symbol: signed_balance}
+      - {file: SquarePeg/SidePasting.lean, symbol: signed_sum}
+      - {file: SquarePeg/SidePasting.lean, symbol: signed_sum_reverse}
+      - {file: SquarePeg/SidePasting.lean, symbol: downward}
+      - {file: SquarePeg/JumpLift.lean, symbol: Data.cont_lift}
+      - {file: SquarePeg/JumpLift.lean, symbol: Data.essential}
+      - {file: SquarePeg/JumpPair.lean, symbol: paired}
+      - {file: SquarePeg/JumpRange.lean, symbol: near_eq}
+      - {file: SquarePeg/JumpRange.lean, symbol: data}
+      - {file: SquarePeg/JumpRange.lean, symbol: fixed}
+      - {file: SquarePeg/JumpSpan.lean, symbol: Reading.crossing}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-track-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_tracks
+    title: "Connected actual predictions on the ordered parameter strip"
+    statement: "Given calibrated compatible sector lifts, square exclusion and two sufficiently short witnesses in one preconnected exterior projection with readings straddling one half, the same compact connected set of genuine contacts covers the trimmed interval of separations and attains half separation at a uniform chord scale."
+    status: lean
+    lean:
+      - {file: SquarePeg/JumpBearing.lean, symbol: bearing_E}
+      - {file: SquarePeg/JumpBearing.lean, symbol: bearing_F}
+      - {file: SquarePeg/JumpBearing.lean, symbol: bearing_G}
+      - {file: SquarePeg/JumpBearing.lean, symbol: bearing_GV}
+      - {file: SquarePeg/JumpChart.lean, symbol: integral}
+      - {file: SquarePeg/JumpChart.lean, symbol: diff}
+      - {file: SquarePeg/JumpChart.lean, symbol: gap_exp}
+      - {file: SquarePeg/JumpChart.lean, symbol: apart}
+      - {file: SquarePeg/JumpCollar.lean, symbol: collar}
+      - {file: SquarePeg/JumpContact.lean, symbol: contacts}
+      - {file: SquarePeg/JumpDisk.lean, symbol: disk}
+      - {file: SquarePeg/JumpDisk.lean, symbol: fixed_sign}
+      - {file: SquarePeg/JumpParam.lean, symbol: half_floor}
+      - {file: SquarePeg/JumpRules.lean, symbol: square}
+      - {file: SquarePeg/JumpRules.lean, symbol: short}
+      - {file: SquarePeg/JumpTrack.lean, symbol: tracks}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-track-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_parents
+    title: "Four tests on the same two terms of a lifted parent family"
+    statement: "For a preconnected exterior frame with p=q=x+y=0, constant x and y, the stated charts and two long B-to-C limits at levels zero and one, square exclusion forces all four test conclusions at every sufficiently late comparison. The resulting connected sets can differ."
+    status: lean
+    lean:
+      - {file: SquarePeg/JumpParents.lean, symbol: point}
+      - {file: SquarePeg/JumpParents.lean, symbol: pair_mem}
+      - {file: SquarePeg/JumpParents.lean, symbol: pair_cont}
+      - {file: SquarePeg/JumpParents.lean, symbol: levels}
+      - {file: SquarePeg/JumpParents.lean, symbol: Neutral.paired}
+      - {file: SquarePeg/JumpLimits.lean, symbol: limits}
+      - {file: SquarePeg/JumpLimits.lean, symbol: neutral}
+      - {file: SquarePeg/JumpLimits.lean, symbol: four_tracks}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-track-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_sweep
+    title: "A complementary arc swept by the actual predicted vertex"
+    statement: "On any of the four tracks, the predicted vertex has a continuous parameter in the complementary gap. If the comparison coordinates lie in [l,w], that same vertex covers the image of [w+δ,l+1−δ] on this track."
+    status: lean
+    lean:
+      - {file: SquarePeg/JumpMark.lean, symbol: Calibrated.seek}
+      - {file: SquarePeg/JumpMark.lean, symbol: predicted}
+      - {file: SquarePeg/JumpMark.lean, symbol: ordered_mark}
+      - {file: SquarePeg/JumpMark.lean, symbol: continuous_mark}
+      - {file: SquarePeg/JumpMark.lean, symbol: sweep}
+      - {file: SquarePeg/JumpMark.lean, symbol: actual_sweep}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-track-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_interlace
+    title: "Interlaced genuine triangles at a neutral long gap"
+    statement: "In the paper argument a short neutral parent gives a signed unit crossing on every comparison between its two sides. Straight interpolation interlaces the tested marks. The companion sign remains undetermined."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-side-jump.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_companion
+    title: "An interlaced jump with interior companion"
+    statement: "A Jordan curve with shrinking polygonal teeth realizes a unique open-time jump with interior companion on each prescribed comparison. The full rectangle admits a square."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-jump-example.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_period
+    title: "Periods of the two actual jump types"
+    statement: "The signed periods of the exterior jumps at a small gap equal differences of adjacent vertex degrees with the same labels. Complementary interior periods use only common actual indices."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-side-period.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jump_outer
+    title: "Order of two returns on a single comparison"
+    statement: "Under the stated lifted parent and collar conditions a planar approximation orders two genuine hits on one component. Projected strip comparisons give a common limiting parameter for each pair on a nonincreasing schedule."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-outer-jump.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_outer_gap
     title: "A protected interval across all pairs of outer marks"
     statement: "For continuous ordered real parameters on a connected family with both outer points strictly behind their arc in every projection, sup c < inf b. Even separate sequences cannot approach a common real endpoint."

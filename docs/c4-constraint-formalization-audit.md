@@ -129,6 +129,27 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 19 · Paired contacts on a single family
+
+[JumpPair](../SquarePeg/JumpPair.lean) proves connected pairing using
+a weighted relative circle lift on a product of compact connected
+metric spaces. [JumpSpan](../SquarePeg/JumpSpan.lean) keeps an
+integer label and a strict order. [JumpTrack](../SquarePeg/JumpTrack.lean)
+specializes to actual contacts on the same curve and proves the
+uniform half-gap length bound from calibrated charts.
+[JumpLimits](../SquarePeg/JumpLimits.lean) uses the two specified
+`LongBC` limits and `Frame.neutral` to supply all four tests.
+[JumpMark](../SquarePeg/JumpMark.lean) gives the complementary real
+mark and the interval it covers on each connected set.
+
+The [proof guide](../research/2026-12-19-c4-track-proof.md) specifies
+the supplied charts and readings. The selection from global winding,
+the ordering of the paired hits along a comparison, the Schoenflies
+construction of the charts and the localized period calculation are
+outside this Lean theorem. There is no uniform lower bound on the
+minimum leg over shrinking comparisons and no sign change on one
+connected set.
+
 ## December 16 · Shared limits and diagonal marks
 
 The [common interval](../research/2026-12-16-c4-outer-gap.md)
