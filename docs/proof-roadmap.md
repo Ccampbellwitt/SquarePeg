@@ -5,7 +5,7 @@ Last substantive update: 2026-12-15. This is the maintained dependency tree for 
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
-**New C4 results** · [Exact radial retreats](#c4-g--exact-radial-retreats-december-19) · [Paired contacts](#c4-g--paired-contacts-on-a-single-family-december-19) · [Shared limits](#c4-g--shared-limits-and-diagonal-marks-december-16) · [Support and access](#c4-g--direct-support-and-access-tests-december-16) · [Exact crossing sums](#c4-g--exact-crossing-sums-and-ten-ordered-contacts-december-16) · [Equal-depth returns](#c4-g--two-returns-at-one-support-depth-december-16) · [Exterior barrier](#c4-g--a-connected-exterior-barrier-december-16) · [Support winding](#c4-g--both-orders-on-one-support-gap-december-16) · [Kites and a support gap](#c4-g--kites-and-a-support-gap-december-16) · [Nested disks](#c4-g--nested-disks-and-centered-chords-december-16) · [Ordered kite](#c4-g--an-ordered-kite-on-every-jordan-curve-december-16) · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
+**New C4 results** · [Both radial orders](#c4-g--both-radial-orders-on-one-family-december-19) · [Exact radial retreats](#c4-g--exact-radial-retreats-december-19) · [Paired contacts](#c4-g--paired-contacts-on-a-single-family-december-19) · [Shared limits](#c4-g--shared-limits-and-diagonal-marks-december-16) · [Support and access](#c4-g--direct-support-and-access-tests-december-16) · [Exact crossing sums](#c4-g--exact-crossing-sums-and-ten-ordered-contacts-december-16) · [Equal-depth returns](#c4-g--two-returns-at-one-support-depth-december-16) · [Exterior barrier](#c4-g--a-connected-exterior-barrier-december-16) · [Support winding](#c4-g--both-orders-on-one-support-gap-december-16) · [Kites and a support gap](#c4-g--kites-and-a-support-gap-december-16) · [Nested disks](#c4-g--nested-disks-and-centered-chords-december-16) · [Ordered kite](#c4-g--an-ordered-kite-on-every-jordan-curve-december-16) · [Perpendicular pairs](#c4-g--perpendicular-pairs-on-one-exact-carrier-december-16) · [Fixed chords and changing the base](#c4-g--fixed-chords-and-changing-the-base-december-16) · [Three equal sides and moving probes](#c4-g--three-equal-sides-and-moving-probes-december-16) · [Ordered contacts across the exchange length](#c4-g--ordered-contacts-across-the-exchange-length-december-16) · [Matching the sides of one triangle](#c4-g--matching-the-sides-of-one-triangle-december-16) · [Opposite tests and marked diagonals](#c4-g--opposite-tests-and-marked-diagonals-december-16) · [Long genuine contacts and the spiral test](#c4-g--long-genuine-contacts-december-16) · [First-hit length (December 16)](#c4-g--first-hit-length-december-16) · [Accumulating changes of label](#c4-g--accumulating-changes-of-label-december-15) · [Moving terminal anchors](#c4-g--moving-terminal-anchors-december-15) · [Nested acute endpoints](#c4-g--nested-acute-endpoints-december-15) · [One diagonal region across scales](#c4-g--one-diagonal-region-across-scales-december-15) · [Actual signs at matched scales](#c4-g--actual-signs-at-matched-scales-december-15) · [Four strict tests at one vertex](#c4-g--four-strict-tests-at-one-vertex-december-15) · [Local parity and protected contacts](#c4-g--local-parity-and-protected-contacts-december-15) · [Paired marks](#c4-g--connected-pairs-on-the-full-marked-level-december-15)
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
@@ -335,6 +335,44 @@ with [270 exact checks](../tests/test_acute_arc.py) also rules out
 identifying diagonals from complementary anchor tests and a common
 accumulation point alone. Its Jordan closure may have squares elsewhere.
 C4 and ROOT remain open.
+
+## C4-G · Both radial orders on one family (December 19)
+
+**Verified implication.** The positive-scale sweep and the two
+directions of radial retreat now occur on one connected family.
+Use the [neutral long-gap limits](../research/2026-12-19-c4-track-proof.md)
+on one preconnected parent family with the same calibrated curve,
+square exclusion and bounded c on every fixed positive b+1−c slice.
+See [two_orders](../SquarePeg/RunJoint.lean) and the
+[proof guide](../research/2026-12-19-c4-joint-proof.md).
+
+For every sufficiently short strip there is an increasing connected
+union K of genuine G contacts in the full strip with one strict H sign.
+The G mark sweeps the open interval common to the turns starting at
+the two real tips. Its span ranges over (0,1) with a uniform positive
+chord bound at 1/2. At every sufficiently small d both the earlier
+and later G orders occur **inside the short strip** on K with full
+running radius d, measured about opposite endpoints of their
+respective diagonals. The strict factor above √2 applies to a
+perturbation of one mark with the running radius fixed. One can
+also retain [two nested short branches](../SquarePeg/RunLinked.lean)
+in the same full component. The connecting part can leave the strip.
+[All actual indices vanish](../SquarePeg/RunZero.lean), even on the
+earlier local family from separate inputs by [the one-sided argument](../SquarePeg/RunLocalZero.lean).
+
+**Paper extension.** Two unchanged-acute diagonal families at
+p=−1, v=0 with different n=−1−q force [new contacts](../research/2026-12-19-c4-diagonal-jump.md).
+For unequal x, [boundary access](../research/2026-12-19-c4-strip-access.md)
+allows a common support cut. The [two signed classes](../research/2026-12-19-c4-diagonal-bridge.md)
+give distinct lifted bridges. Each has a complementary actual
+bridge in a common connected quadrant component. The joining
+region can pass through configurations with neither prediction actual.
+
+**Open.** The two orders need not use the same diagonal. They have
+the same missing sign on K. Extend scale control, force an actual
+second endpoint or an appropriate sign change and account for the
+other selector states. Hollow concentration and arbitrary radial
+returns remain possible. C4 and ROOT stay open.
 
 ## C4-G · Exact radial retreats (December 19)
 

@@ -129,6 +129,30 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 19 · Both radial orders on one family
+
+[The verified argument](../research/2026-12-19-c4-joint-proof.md)
+uses the same projected set for the two ends. The new
+[transfer](../SquarePeg/RunGlobal.lean) subtracts a full-strip
+contact class of zero localized count. On the short strip
+the complementary charge detects the other order. Reversal
+transports the exact running radius with the original prediction.
+The [supported limit](../SquarePeg/RunAncestry.lean) lies in
+the closure on a compact comparison. It can lie outside the
+original increasing union. No compact exhaustion of the full
+connected component has been inferred.
+
+The lead formalized both orders and the one-end angular proof.
+Degree checked the angular signs. Cusp derived the reverse diagonal
+comparison and Degree checked it and obtained the signed bridges.
+Cusp checked the common cut, quadrant, endpoint and deck arguments
+and supplied the supported-limit refinement. These [reverse bridges](../research/2026-12-19-c4-diagonal-bridge.md)
+are conditional paper results, including the argument for a closed
+quadrant with two scalar functions. Euclid's earlier angular test
+and review of Turn's support method enter the construction.
+His further interior analysis is separate. Square exclusion,
+calibration and the two input limits remain hypotheses.
+
 ## December 19 · Exact radial retreats
 
 The [formal guide](../research/2026-12-19-c4-radial-proof.md) gives
