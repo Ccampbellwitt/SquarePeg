@@ -5444,6 +5444,177 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_nested_support
+    title: "Compatible weights select nested connected components"
+    statement: "A nonzero total additive clopen weight compatible under continuous transitions of compact metric spaces has a starting point whose images all lie on supported components."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClopenSupport.lean, symbol: saturated}
+      - {file: SquarePeg/ClopenSupport.lean, symbol: meets}
+      - {file: SquarePeg/ClopenSupport.lean, symbol: lift_component}
+      - {file: SquarePeg/NestedSupport.lean, symbol: common_support}
+      - {file: SquarePeg/NestedSupport.lean, symbol: nested}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-side-nested.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_local_jump
+    title: "Realization and support of integer jumps"
+    statement: "On a compact convex window a continuous integer jump on the scalar zeros has sector potentials. Localizing to clopens gives an additive compatible index, with essential turns through every neighborhood of a supported component."
+    status: lean
+    lean:
+      - {file: SquarePeg/JumpPotential.lean, symbol: index_eq}
+      - {file: SquarePeg/JumpExtension.lean, symbol: convex_liftable}
+      - {file: SquarePeg/JumpExtension.lean, symbol: Liftable.realize}
+      - {file: SquarePeg/JumpWeight.lean, symbol: disjoint_add}
+      - {file: SquarePeg/JumpWeight.lean, symbol: compatible}
+      - {file: SquarePeg/JumpEssential.lean, symbol: essential}
+      - {file: SquarePeg/JumpEssential.lean, symbol: witness}
+      - {file: SquarePeg/JumpSupport.lean, symbol: move}
+      - {file: SquarePeg/JumpSupport.lean, symbol: along}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_level
+    title: "A continuous gauge and an exact connected level"
+    statement: "A moving radial maximum with a clipped center is continuous and locally constant horizontally at an earlier hit of smaller radius. Two free ends at possibly different diagonal limits yield connected level crossings for all small positive values."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunGauge.lean, symbol: continuous_radius}
+      - {file: SquarePeg/RunGauge.lean, symbol: continuous_gauge}
+      - {file: SquarePeg/RunGauge.lean, symbol: gauge_bound}
+      - {file: SquarePeg/RunGauge.lean, symbol: gauge_horizontal}
+      - {file: SquarePeg/RunGauge.lean, symbol: strict_retreat}
+      - {file: SquarePeg/RunEnds.lean, symbol: small_join}
+      - {file: SquarePeg/RunLevel.lean, symbol: level}
+      - {file: SquarePeg/RunLevel.lean, symbol: slide_compact}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_sign
+    title: "A supported earlier contact fails the radial extremum test"
+    statement: "Under the stated level, chart and support hypotheses, rerouting the level and excluding consistent weak signs forces strict retreat by moving at most one parameter while preserving the full running radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunDisk.lean, symbol: inward_clear}
+      - {file: SquarePeg/RunDisk.lean, symbol: inward_stable}
+      - {file: SquarePeg/RunRoute.lean, symbol: reroute}
+      - {file: SquarePeg/RunRoute.lean, symbol: Route.signed_path}
+      - {file: SquarePeg/WeakSigns.lean, symbol: weak_isolation}
+      - {file: SquarePeg/RunSupport.lean, symbol: exact_retreat}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_nested
+    title: "One connected union works for all small radii"
+    statement: "In the convex domain of earlier contacts, a nonzero initial jump and two free ends give one increasing connected union with actual contacts and exact radial retreat witnesses at every sufficiently small positive radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunWindow.lean, symbol: supported}
+      - {file: SquarePeg/RunExhaust.lean, symbol: nested}
+      - {file: SquarePeg/RunCollar.lean, symbol: windows}
+      - {file: SquarePeg/RunSeries.lean, symbol: one_level}
+      - {file: SquarePeg/RunSeries.lean, symbol: all_scales}
+      - {file: SquarePeg/RunIndex.lean, symbol: initial}
+      - {file: SquarePeg/RunIndex.lean, symbol: Earlier.of_outside}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_diagonal
+    title: "Separate diagonal sequences force exact radial retreat"
+    statement: "Given calibrated charts and square exclusion, two preconnected projected sets with G exterior, H actual, bounded positive slices, and diagonal limits on opposite sides of the short threshold yield one short family with strict √2 retreats at every small exact running radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunMarker.lean, symbol: local_chart}
+      - {file: SquarePeg/RunMarker.lean, symbol: earlier_extension}
+      - {file: SquarePeg/RunEarly.lean, symbol: ratio}
+      - {file: SquarePeg/RunEarly.lean, symbol: some_short}
+      - {file: SquarePeg/RunEarly.lean, symbol: selected}
+      - {file: SquarePeg/RunDiagonal.lean, symbol: earlier}
+      - {file: SquarePeg/RunDiagonal.lean, symbol: Short.family}
+      - {file: SquarePeg/RunAnchors.lean, symbol: cut_component}
+      - {file: SquarePeg/RunAnchors.lean, symbol: anchor}
+      - {file: SquarePeg/RunParents.lean, symbol: Projected.compact_cut}
+      - {file: SquarePeg/RunParents.lean, symbol: Projected.end_on}
+      - {file: SquarePeg/RunParents.lean, symbol: Projected.exact}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_neutral
+    title: "The two neutral limits give arbitrarily short families"
+    statement: "Under the four comparison hypotheses and bounded c at fixed positive b+1−c, each sufficiently short strip has a connected family of genuine G contacts with fixed strict H sign and exact running radii. The strict inequality is for nearby parameters."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunNeutral.lean, symbol: companion}
+      - {file: SquarePeg/RunNeutral.lean, symbol: Neutral.projected}
+      - {file: SquarePeg/RunNeutral.lean, symbol: Neutral.radial}
+      - {file: SquarePeg/RunNeutral.lean, symbol: radial_families}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-radial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_radius
+    title: "Two predicted corners at one running radius"
+    statement: "Under the two-prediction hypotheses, each small exact running radius has an active hit admitting a strict radial retreat. For an interior companion a second actual contact gives simultaneous strict inequalities with the same denominator."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-both-shell.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_radius_band
+    title: "Strict excess on positive compact radial bands"
+    statement: "On each sufficiently small compact band away from zero, admitting nearby actual levels and a small center tolerance gives a uniform strict excess for perturbed triples at the exact target radius."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-both-quant.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_support
+    title: "Interior alternative when all exterior totals vanish"
+    statement: "Given the two short levels with local connections and a common global connection, vanishing exterior totals for all integer bit tests force earlier G degree one with H interior and arc index one. One global family has two ends and exact-scale witnesses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-side-nested.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_separate_transfer
+    title: "Independent crossings can force a second end"
+    statement: "If both aggregate neutral charges are nonzero, obtain a joined comparison or two independent crossings. In the latter case a second long gap can occur on the opposite edge of the strip."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-separate-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_filter
+    title: "Necessary support for the other diagonal states"
+    statement: "At t=−1 the floor comparison constrains nonneutral contributions. For p=−1 a noncore contribution needs the unchanged acute alternative at n=−1−q. The core support table does not imply noncancellation."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-diagonal-filter.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_jump_pair
     title: "A selected jump and a second contact on one component"
     statement: "For closed sector readings differing by zero or one at contacts, a comparison with opposite thresholds homotopic to an avoiding comparison relative to clear ends forces both a selected and another comparison contact on one compact connected zero set."

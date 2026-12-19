@@ -129,6 +129,34 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 19 · Exact radial retreats
+
+The [formal guide](../research/2026-12-19-c4-radial-proof.md) gives
+the hypotheses of [radial_families](../SquarePeg/RunNeutral.lean).
+The dependence on compatible calibrated charts and bounded positive
+slices is explicit. The proof uses integer jumps on clopens,
+[compatible support](../SquarePeg/NestedSupport.lean), a continuous
+running maximum, [an exact level](../SquarePeg/RunLevel.lean) and
+[weak signs on intervals](../SquarePeg/WeakSigns.lean). The actual
+triangle, radius and perturbed marks have distinct roles in
+[Retreat](../SquarePeg/RunSeries.lean). This is the earlier G
+threshold, with a clipped center in the gauge. The joint bit, extra
+contact W, global sweep on that same union and charge classification
+are outside this Lean result.
+
+Scale derived the disk obstruction and compact-band estimates. Turn
+checked these and supplied the exact levels, independently also found
+by Scale. Turn's nested and integer-level arguments were checked by
+Euclid, who supplied the underlying angular comparison. Cusp removed
+the connected-tail premise and classified further states. Turn and
+Degree checked the separate comparisons. Review of the diagonal
+filter caught a missing turn in the upper C→D-long access formula.
+Cusp derived the corrected j−p+q+v−1 and Degree checked it. The level
+n=0 is unchanged. The lead formalized the single-threshold result.
+Connector is pursuing the remaining interior case. The next test is
+whether a linked second contact can force both diagonal endpoints.
+No unconditional extraction or square follows.
+
 ## December 19 · Paired contacts on a single family
 
 [JumpPair](../SquarePeg/JumpPair.lean) proves connected pairing using
