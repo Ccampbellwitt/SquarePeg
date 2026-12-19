@@ -106,11 +106,11 @@ A Manim deck whose every number is computed from the package and checked by the 
 
 ## Current proof frontier
 
-As of PR #250 (December 16, 2026), the project reports Lean proofs of an ordered equal-diagonal kite and a nondegenerate rhombus on every Jordan curve (PR #243). These configurations can differ: a square requires equal perpendicular diagonals with a common midpoint in the same configuration.
+The project includes Lean proofs of an ordered equal-diagonal kite and a nondegenerate rhombus on every Jordan curve (PR #243). These configurations can differ. A square requires equal perpendicular diagonals with a common midpoint in the same configuration.
 
-C4-G develops crossing and contact constraints, including a protected interval exclusion and common limiting contact comparisons. The missing fourth vertex, positive size, and global selection arguments remain unresolved. Some global arguments are on paper rather than fully formalized.
+The C4-G research studies triangles with three corners on a hypothetical square-free curve. Given two specified limits on one connected family and compatible angle data, Lean verifies that four tests each produce a connected family of genuine triangles reaching a fixed positive scale. The fourth corner stays on one side of the curve on each family. Selecting the required limits and forcing that corner onto the curve remain open.
 
-[Latest C4-G result](https://github.com/Ccampbellwitt/SquarePeg/pull/250) · [Living proof roadmap](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
+[Connected triangle families](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-19-c4-track-proof.md) · [Living proof roadmap](https://github.com/Ccampbellwitt/SquarePeg/blob/main/docs/proof-roadmap.md)
 
 ## The approximation obstacle
 
