@@ -129,6 +129,22 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 20 · Reflection and inversion at equal legs
+
+[MirrorJoint](../SquarePeg/MirrorJoint.lean) keeps the interlacing,
+two segment hits, unit ratio and both collections at one reading
+on fixed sheets. [MirrorDeck](../SquarePeg/MirrorDeck.lean) uses a
+translated extremum to prove zero winding with no hypothesis of a
+lift across a disk. The two rectangle tests give existence. The
+[physical equation](../SquarePeg/MirrorPhysical.lean) identifies
+the inversion with positive squared radius. [MirrorPower](../SquarePeg/MirrorPower.lean)
+and [MirrorAlternating](../SquarePeg/MirrorAlternating.lean)
+give ordered radial alternations at actual points on the inversion
+circle. The degree parity, moving extensions and identification of
+the passage from the Jordan hypotheses remain outside this build.
+See the [scope and review](../research/2026-12-20-c4-reflected.md#scope-and-review).
+Neither a common diagonal nor noncollapse follows.
+
 ## December 20 · A common right vertex and two segment contacts
 
 The [scope note](../research/2026-12-20-c4-encounter.md) lists

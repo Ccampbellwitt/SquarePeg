@@ -5444,6 +5444,85 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_mirror_rectangle
+    title: "Two rectangle tests for one loop disjoint from its translates"
+    statement: "For a loop with lifted endpoints (0,h) and (n,−h), n integral, h nonzero and no nonzero horizontal integer translate meeting the loop, each admissible glide or vertical reflection has a meeting on the two open arcs."
+    status: lean
+    lean:
+      - {file: SquarePeg/MirrorChange.lean, symbol: Clear.lift}
+      - {file: SquarePeg/MirrorChange.lean, symbol: rectangle}
+      - {file: SquarePeg/MirrorDeck.lean, symbol: Apart.vanish}
+      - {file: SquarePeg/MirrorDeck.lean, symbol: Apart.diagonal}
+      - {file: SquarePeg/MirrorAxes.lean, symbol: test}
+      - {file: SquarePeg/MirrorSheets.lean, symbol: vertical}
+      - {file: SquarePeg/MirrorGlide.lean, symbol: horizontal}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-reflected.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mirror_unit
+    title: "Both collections on one interlaced pair at equal scale"
+    statement: "Under the calibrated passage hypotheses, the same unit reading has two strict segment hits and two collections indexed by 2|n|−1 labels with fixed nonzero n. Either such readings occur at arbitrarily small size or a compact connected set crosses unit ratio."
+    status: lean
+    lean:
+      - {file: SquarePeg/MirrorReading.lean, symbol: no_deck}
+      - {file: SquarePeg/MirrorReading.lean, symbol: turn}
+      - {file: SquarePeg/MirrorCount.lean, symbol: fixed_count}
+      - {file: SquarePeg/MirrorCollections.lean, symbol: collections}
+      - {file: SquarePeg/MirrorCollections.lean, symbol: card_labels}
+      - {file: SquarePeg/MirrorJoint.lean, symbol: at_one}
+      - {file: SquarePeg/MirrorJoint.lean, symbol: alternative}
+      - {file: SquarePeg/MirrorJoint.lean, symbol: reflected_leg}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-reflected.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mirror_physical
+    title: "Distinct actual chords from the two reflections"
+    statement: "In each collection opposite-arc pairs with different labels have disjoint endpoints. Reflection pairs avoid the five given vertices. The inversion circle passes through C,R and both missing points. No pair occurs in both collections."
+    status: lean
+    lean:
+      - {file: SquarePeg/MirrorPair.lean, symbol: different}
+      - {file: SquarePeg/MirrorPair.lean, symbol: disjoint}
+      - {file: SquarePeg/MirrorInverse.lean, symbol: different_tests}
+      - {file: SquarePeg/MirrorCollections.lean, symbol: inverse_disjoint}
+      - {file: SquarePeg/MirrorCenter.lean, symbol: Reading.on_circle}
+      - {file: SquarePeg/MirrorCenter.lean, symbol: radius_pos}
+      - {file: SquarePeg/MirrorPhysical.lean, symbol: physical}
+      - {file: SquarePeg/MirrorFresh.lean, symbol: reflected_fresh}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-reflected.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mirror_alternate
+    title: "Alternating radii on one circle through the probes"
+    statement: "At a unit reading with nonzero integer turn n, each open arc from C toward R has 2|n|−1 strictly ordered hits on the inversion circle. Odd positions lie beyond radius √2 about D and even positions inside."
+    status: lean
+    lean:
+      - {file: SquarePeg/MirrorPower.lean, symbol: power}
+      - {file: SquarePeg/MirrorRadial.lean, symbol: outside}
+      - {file: SquarePeg/MirrorRadial.lean, symbol: inside}
+      - {file: SquarePeg/MirrorCut.lean, symbol: chosen}
+      - {file: SquarePeg/MirrorCut.lean, symbol: on_cut}
+      - {file: SquarePeg/MirrorAlternating.lean, symbol: alternating}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-reflected.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mirror_motion
+    title: "Odd reflection degree and a simultaneous boundary alternative"
+    statement: "On a calibrated encounter with lift difference larger than half a turn in magnitude, a moving inversion test gives either an actual open-arc pair or simultaneous actual images of both endpoints. Equal heights allow a mere endpoint swap."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-mirror.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_encounter_passage
     title: "A strip barrier forces a passage in the upper order"
     statement: "For a compact parent chart with preconnected live part, two prescribed ends, strip barrier and genuine second chart, no relative clopen separates the two ends of the retained incidences. A physical diameter cutoff covers full-turn collapse."
