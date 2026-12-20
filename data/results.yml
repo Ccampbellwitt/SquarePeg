@@ -5444,6 +5444,68 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_nested_edge
+    title: "Both child families on one side with exact wall readings"
+    statement: "If the two specified parents are the only ones in the preconnected family at the wall, a single closed half works at every qualifying cut. Both compact connected bracketing families have all their wall contacts on their respective original edges under square exclusion. No extra-pair restriction outside the parent family is needed here."
+    status: lean
+    lean:
+      - {file: SquarePeg/NestedHalf.lean, symbol: half_connected}
+      - {file: SquarePeg/NestedParents.lean, symbol: common}
+      - {file: SquarePeg/NestedEdge.lean, symbol: push_wall}
+      - {file: SquarePeg/NestedEdge.lean, symbol: genuine}
+      - {file: SquarePeg/NestedCover.lean, symbol: cover}
+      - {file: SquarePeg/NestedFamilies.lean, symbol: families}
+      - {file: SquarePeg/NestedWall.lean, symbol: Families.wall}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-nesting.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_rays
+    title: "Connected simultaneous matches over the whole inner family"
+    statement: "For disjoint compact connected acute projections in a common half-plane bracketing one wall reading, one entire projection lies behind the other. Any continuous nonzero outward or wall-parallel directions give one compact connected set of ray hits over every inner configuration. Several such matches can be imposed together."
+    status: lean
+    lean:
+      - {file: SquarePeg/NestedBarrier.lean, symbol: blocked}
+      - {file: SquarePeg/NestedRays.lean, symbol: rays}
+      - {file: SquarePeg/NestedShield.lean, symbol: Shields.ray_hits}
+      - {file: SquarePeg/NestedSimultaneous.lean, symbol: Projects.extend}
+      - {file: SquarePeg/NestedProfile.lean, symbol: Shields.profile}
+      - {file: SquarePeg/NestedPosition.lean, symbol: Families.position}
+      - {file: SquarePeg/NestedFour.lean, symbol: Families.four}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-nesting.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_order
+    title: "Four genuine triangles and a midpoint or strict order"
+    statement: "With the two-parent wall and local quarter-pair exclusion, calibrated unit transport under square exclusion forces a connected short-return barrier or a compact connected matching of four ordered children. The three outer matches have missing sign opposite the inner one. One outer right reading between two inner acute readings at the wall forces a genuine diagonal midpoint. Otherwise, in the absence of a midpoint both equal-anchor comparisons have strict order on a matching covering the entire inner family."
+    status: lean
+    lean:
+      - {file: SquarePeg/NestedSigned.lean, symbol: quartet}
+      - {file: SquarePeg/NestedSigned.lean, symbol: alternative}
+      - {file: SquarePeg/NestedMidpoint.lean, symbol: middle}
+      - {file: SquarePeg/NestedCross.lean, symbol: forced}
+      - {file: SquarePeg/NestedEarlier.lean, symbol: all_wall}
+      - {file: SquarePeg/NestedInherit.lean, symbol: persist}
+      - {file: SquarePeg/NestedOrder.lean, symbol: classify}
+      - {file: SquarePeg/NestedOrder.lean, symbol: ordered}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-nesting.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_scans
+    title: "Signed inverse and right-vertex scans with ordered simultaneous readings"
+    statement: "For simple polygonal comparison domains on one common half, two localized scan degrees and their ordered inverse readings hold on paper. Under the stronger exclusion of all further physical quarter pairs the domains can be chosen to keep the right marks of all components meeting the base in the old open period."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-scans.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_transport_count
     title: "Signed crossings below a specified real mark"
     statement: "With compatible calibrated charts, a path with positive ends avoiding two actual marks has an integer potential for the negative signed test. Its jump selects exactly the hits below the prescribed reading. A nonzero count on the bottom of a disk with clear remaining edges forces one compact connected set of zeros meeting both classes."
