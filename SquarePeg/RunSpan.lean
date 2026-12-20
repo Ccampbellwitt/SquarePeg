@@ -28,10 +28,12 @@ namespace Short
 variable (s : Short a b) (h : Calibrated a)
 include s h
 
-theorem crosses (miss : ¬ HasCenteredSquare (range γ))
+theorem sustained (miss : ¬ HasCenteredSquare (range γ))
     (link : Links (r a) (band 1) p q) (m : p ∈ band b) (n : q ∈ band b)
     (hp : 1/2 < Test.G.level a p) (hq : Test.G.level a q < 1/2) :
-    ∃ K, Crosses a b p q K := by
+    ∃ K, Crosses a b p q K ∧
+      Sustains (r a) (charge a) (group a) p q (band b) (band 1) K ∧
+      Sustains (r a) (complement a) (-group a) p q (band b) (band 1) K := by
   have cr : Continuous (r a) := a.cr.comp (pred_cont h.cont)
   obtain ⟨cn,cp⟩ := s.bits h
   have l : 1 ≤ near (Test.G.level a p) := Int.le_floor.mpr (by push_cast; linarith)
@@ -40,12 +42,12 @@ theorem crosses (miss : ¬ HasCenteredSquare (range γ))
   obtain ⟨A,sa,ca,free⟩ := link.free (group a)
   obtain ⟨_,_,_,_,mp,mq,neg⟩ := link
   obtain ⟨K,e,t,first,last⟩ :=
-    both (j := charge a) cr (band_open _) (band_convex _) (band_open _) (band_convex _)
+    sustain_both (j := charge a) cr (band_open _) (band_convex _) (band_open _) (band_convex _)
       s.strip m n (Run.charge_cont cn cp) (group_cont h)
       (initial cn cp (neg p mp).le (neg q mq).le ne) sa ca free
   have sub : K ⊆ hits a := t
-  refine ⟨K,e,t,?_,?_,first,last⟩
-  · obtain ⟨z,⟨zk,zm⟩,hz,j⟩ := first.meet ((band_convex b).segment_subset m n)
+  refine ⟨K,⟨e,t,?_,?_,first.captures,last.captures⟩,first,last⟩
+  · obtain ⟨z,⟨zk,zm⟩,hz,j⟩ := first.captures.meet ((band_convex b).segment_subset m n)
       (segment_compact p q) (convex_segment (𝕜 := ℝ) p q).isPreconnected
       (left_mem_segment ℝ p q) (right_mem_segment ℝ p q)
     have label := (s.unit_charge h (show z ∈ band b from
@@ -62,6 +64,13 @@ theorem crosses (miss : ¬ HasCenteredSquare (range γ))
   exact miss (Test.G.square (mem_range_self _) (mem_range_self _)
     (h.ne (sub hz).1.1 (sub hz).1.2) ((a.boundary _).mp (sub hz).2)
     ((a.boundary _).mp l))
+
+theorem crosses (miss : ¬ HasCenteredSquare (range γ))
+    (link : Links (r a) (band 1) p q) (m : p ∈ band b) (n : q ∈ band b)
+    (hp : 1/2 < Test.G.level a p) (hq : Test.G.level a q < 1/2) :
+    ∃ K, Crosses a b p q K := by
+  obtain ⟨K,d,_⟩ := s.sustained h miss link m n hp hq
+  exact ⟨K,d⟩
 
 end Short
 

@@ -5444,6 +5444,127 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_clip_windows
+    title: "A clipped scalar index distinguishes level components"
+    statement: "A nonzero pushed local count with a clipped comparison and an exterior return excludes equal localized potential readings for every boundary pair on a common level component."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipPotential.lean, symbol: cut_jump}
+      - {file: SquarePeg/ClipExtension.lean, symbol: extend_on_components}
+      - {file: SquarePeg/ClipFilling.lean, symbol: cut_zero}
+      - {file: SquarePeg/ClipUniform.lean, symbol: uniform}
+      - {file: SquarePeg/ClipWindow.lean, symbol: compare_clip}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_buffer
+    title: "A moving chord cutoff protects the slides"
+    statement: "On a compact filling in the genuine strip, slide endpoints above the minimum chord stay inside a compact substrip. A local minimum at the prediction gives the required one-row length inequality."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunRoute.lean, symbol: ready_above}
+      - {file: SquarePeg/RunRoute.lean, symbol: route_of_ready}
+      - {file: SquarePeg/ClipBuffer.lean, symbol: buffer}
+      - {file: SquarePeg/ClipBuffer.lean, symbol: Stationary.row}
+      - {file: SquarePeg/ClipBuffer.lean, symbol: equal_above}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_supported
+    title: "One full family retains both localized counts"
+    statement: "Arbitrarily large full windows retain a supported component in K after choosing a short window. Subtracting the global jump and reversing parameters supplies the other reading."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunGlobal.lean, symbol: sustain_both}
+      - {file: SquarePeg/RunSpan.lean, symbol: sustained}
+      - {file: SquarePeg/ClipMirror.lean, symbol: Sustains.mirror}
+      - {file: SquarePeg/ClipFamily.lean, symbol: Short.full}
+      - {file: SquarePeg/ClipFamily.lean, symbol: Projected.full}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_test
+    title: "Failure of stationarity on a prescribed cut"
+    statement: "For a supported sweep with opposite end comparisons, a continuous scalar cut locally depending only on the center at charged ties has a genuine contact where the two radial extrema fail to hold together."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipScan.lean, symbol: detect}
+      - {file: SquarePeg/ClipEdges.lean, symbol: nonstationary}
+      - {file: SquarePeg/ClipNarrow.lean, symbol: narrow}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_ratio
+    title: "Strict retreat with both complementary maxima fixed"
+    statement: "A supported sweep realizes each continuous ratio bounded below by a positive constant and pointwise below √2. One mark can move arbitrarily little to give strict retreat at the original center with both maxima unchanged."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipBounds.lean, symbol: other_horizontal}
+      - {file: SquarePeg/ClipRetreat.lean, symbol: strict}
+      - {file: SquarePeg/ClipRetreat.lean, symbol: ratio_gap}
+      - {file: SquarePeg/ClipRatios.lean, symbol: moving_ratio}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_levels
+    title: "Exact running radii through minimum eccentricity"
+    statement: "For a supported sweep the first maximum realizes any continuous target uniformly above zero and pointwise at most the eccentricity. The other maximum then equals the eccentricity. This includes half of any chord."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipRadii.lean, symbol: ecc_eq}
+      - {file: SquarePeg/ClipRadii.lean, symbol: ecc_half}
+      - {file: SquarePeg/ClipLevels.lean, symbol: prescribed}
+      - {file: SquarePeg/ClipLevels.lean, symbol: levels}
+      - {file: SquarePeg/ClipLevels.lean, symbol: half_chord}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_protection
+    title: "Two protected farthest points at a strict contact"
+    statement: "At a split maximum, a predicted distance at most the eccentricity divided by √2 forces uniform separation of the farthest points and of the predicted vertex from the center."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipSeparation.lean, symbol: lap_bound}
+      - {file: SquarePeg/ClipSeparation.lean, symbol: Scan.excursions}
+      - {file: SquarePeg/ClipSplit.lean, symbol: Scan.protection}
+      - {file: SquarePeg/ClipSplit.lean, symbol: Carrier.protected_split}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_clip_joint
+    title: "Both choices of acute center on one full sweep"
+    statement: "Under the two neutral limits, bounded positive slices, calibration and square exclusion of two_orders, each acute center separately has protected farthest ties, exact levels and strict retreats on one connected union. The triangles may differ."
+    status: lean
+    lean:
+      - {file: SquarePeg/ClipOrientation.lean, symbol: first_scan}
+      - {file: SquarePeg/ClipOrientation.lean, symbol: second_scan}
+      - {file: SquarePeg/ClipBack.lean, symbol: back_split}
+      - {file: SquarePeg/ClipBack.lean, symbol: back_strict}
+      - {file: SquarePeg/ClipBoth.lean, symbol: genuine}
+      - {file: SquarePeg/ClipBoth.lean, symbol: ratios}
+      - {file: SquarePeg/ClipBoth.lean, symbol: prescribed}
+      - {file: SquarePeg/ClipBoth.lean, symbol: ties}
+      - {file: SquarePeg/ClipJoint.lean, symbol: Neutral.full}
+      - {file: SquarePeg/ClipJoint.lean, symbol: farthest_contacts}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-clip-proof.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_joint_global
     title: "Two local counts reach one connected union"
     statement: "On nested convex windows with a common zero set, if the initial local weight is nonzero and the global jump is avoided along a connection, a single increasing union receives supported short components for the local jump and its difference with the global jump."

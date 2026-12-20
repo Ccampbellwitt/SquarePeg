@@ -85,27 +85,33 @@ private theorem slide {U : Set Plane} (ho : IsOpen U) (hc : Convex ℝ U)
   exact (horizontal hc hu hv hx hx' rfl dx).trans
     ((hj _ hx'' h₁ _ hy'' h₂).trans (horizontal hc hu hv hy' hy rfl h₂))
 
-/-- Maximize the first coordinate of a bad point at the original height.
-The horizontal neighborhood at the maximizer makes this impossible. -/
-theorem ready_on_row (ho : IsOpen D) (hk : IsClosed K) (cq : Continuous Q)
-    (hp : p.1 < p.2) (hd : Q p = d) (hn : Q (p.2,p.2) ≠ d)
-    (dom : ∀ x ∈ Icc p.1 p.2, Q (x,p.2) = d → (x,p.2) ∈ D)
-    (loc : ∀ q ∈ K, q ∈ D → Q q = d → ∃ f : ℝ → ℝ, ∀ᶠ z in 𝓝 q, Q z = f z.2) :
+/-- Slide while an auxiliary length remains above a prescribed
+bound. The length only has to be locally nondecreasing from points
+of K to neighboring points of K at the same height. -/
+theorem ready_above (ho : IsOpen D) (hk : IsClosed K) (cq : Continuous Q)
+    {R : Plane → ℝ} {l : ℝ} (cl : Continuous R)
+    (hp : p.1 < p.2) (hd : Q p = d) (hl : l ≤ R p)
+    (hn : Q (p.2,p.2) = d → l ≤ R (p.2,p.2) → False)
+    (dom : ∀ x ∈ Icc p.1 p.2, Q (x,p.2) = d → l ≤ R (x,p.2) → (x,p.2) ∈ D)
+    (loc : ∀ q ∈ K, q ∈ D → Q q = d → ∃ f : ℝ → ℝ, ∀ᶠ z in 𝓝 q,
+      Q z = f z.2 ∧ (z ∈ K → z.2 = q.2 → R q ≤ R z)) :
     p ∈ Ready D K Q d := by
   let row : ℝ → Plane := fun x => (x,p.2)
   have cr : Continuous row := continuous_id.prodMk continuous_const
-  let S := (Icc p.1 p.2 ∩ {x | Q (row x) = d}) ∩ row ⁻¹' (Ready D K Q d)ᶜ
-  have hs : IsCompact S := (isCompact_Icc.inter_right
+  let S := ((Icc p.1 p.2 ∩ {x | Q (row x) = d}) ∩ {x | l ≤ R (row x)}) ∩
+    row ⁻¹' (Ready D K Q d)ᶜ
+  have hs : IsCompact S := ((isCompact_Icc.inter_right
     (isClosed_eq (cq.comp cr) continuous_const)).inter_right
+    (isClosed_le continuous_const (cl.comp cr))).inter_right
       (open_ready.isClosed_compl.preimage cr)
   by_contra h
-  have hne : S.Nonempty := ⟨p.1,⟨⟨le_rfl,hp.le⟩,hd⟩,h⟩
-  obtain ⟨x,⟨⟨hx,hxd⟩,hxn⟩,hm⟩ := hs.exists_isMaxOn hne continuous_id.continuousOn
-  have hxd' : row x ∈ D := dom x hx hxd
+  have hne : S.Nonempty := ⟨p.1,⟨⟨⟨le_rfl,hp.le⟩,hd⟩,hl⟩,h⟩
+  obtain ⟨x,⟨⟨⟨hx,hxd⟩,hxl⟩,hxn⟩,hm⟩ := hs.exists_isMaxOn hne continuous_id.continuousOn
+  have hxd' : row x ∈ D := dom x hx hxd hxl
   have hxk : row x ∈ K := by
     by_contra he
     exact hxn (off_ready ho hk hxd' he)
-  have hxt : x < p.2 := lt_of_le_of_ne hx.2 (by intro e; subst x; exact hn hxd)
+  have hxt : x < p.2 := lt_of_le_of_ne hx.2 (by intro e; subst x; exact hn hxd hxl)
   obtain ⟨f,hf⟩ := loc _ hxk hxd' hxd
   obtain ⟨r,hr,hsub⟩ := Metric.mem_nhds_iff.mp
     (inter_mem (ho.mem_nhds hxd') hf)
@@ -118,13 +124,49 @@ theorem ready_on_row (ho : IsOpen D) (hk : IsClosed K) (cq : Continuous Q)
   have hx' : row x ∈ ball (row x) r := mem_ball_self hr
   have eq : ∀ a ∈ ball (row x) r, ∀ b ∈ ball (row x) r, a.2 = b.2 → Q a = Q b := by
     intro a ha b hb he
-    exact (hsub ha).2.trans ((congrArg f he).trans (hsub hb).2.symm)
+    exact (hsub ha).2.1.trans ((congrArg f he).trans (hsub hb).2.1.symm)
   have hdy := (eq _ hy' _ hx' rfl).trans hxd
   have hready : row y ∈ Ready D K Q d := by
     by_contra bad
+    have hyk : row y ∈ K := by
+      by_contra hyk
+      exact bad (off_ready ho hk (hsub hy').1 hyk)
+    have hyl := le_trans (show l ≤ R (row x) from hxl) ((hsub hy').2.2 hyk rfl)
     exact not_le_of_gt hxy (hm (show y ∈ S from
-      ⟨⟨⟨hx.1.trans hxy.le,(lt_min_iff.mp hy).1.le⟩,hdy⟩,bad⟩))
+      ⟨⟨⟨⟨hx.1.trans hxy.le,(lt_min_iff.mp hy).1.le⟩,hdy⟩,hyl⟩,bad⟩))
   exact hxn (slide isOpen_ball (convex_ball _ _) (fun _ hz => (hsub hz).1) eq hx' hy' rfl hready)
+
+/-- Maximize the first coordinate of a bad point at the original height.
+The horizontal neighborhood at the maximizer makes this impossible. -/
+theorem ready_on_row (ho : IsOpen D) (hk : IsClosed K) (cq : Continuous Q)
+    (hp : p.1 < p.2) (hd : Q p = d) (hn : Q (p.2,p.2) ≠ d)
+    (dom : ∀ x ∈ Icc p.1 p.2, Q (x,p.2) = d → (x,p.2) ∈ D)
+    (loc : ∀ q ∈ K, q ∈ D → Q q = d → ∃ f : ℝ → ℝ, ∀ᶠ z in 𝓝 q, Q z = f z.2) :
+    p ∈ Ready D K Q d := by
+  refine ready_above ho hk cq (R := fun _ => 0) continuous_const hp hd le_rfl
+    (fun e _ => hn e) (fun x m e _ => dom x m e) ?_
+  intro x m e d
+  obtain ⟨f,k⟩ := loc x m e d
+  exact ⟨f,k.mono fun _ h => ⟨h,fun _ _ => le_rfl⟩⟩
+
+theorem route_of_ready (hl : IsPreconnected L) (hp : p ∈ L) (hq : q ∈ L)
+    (hlev : ∀ z ∈ L, Q z = d) (ready : L ⊆ Ready D K Q d) :
+    Route D K Q d p q := by
+  classical
+  let f (x : Plane) : ℕ := if Route D K Q d p x then 1 else 0
+  have cf : ContinuousOn f L := by
+    intro z hz
+    obtain ⟨U,hu,hm,h⟩ := ready hz
+    apply tendsto_nhds_of_eventually_eq
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hm),self_mem_nhdsWithin] with y hy hy'
+    have rt := h z hm (hlev z hz) y hy (hlev y hy')
+    have iff : Route D K Q d p y ↔ Route D K Q d p z :=
+      ⟨fun e => e.trans rt.symm,fun e => e.trans rt⟩
+    simp only [f,iff]
+  obtain ⟨_,_,h,h'⟩ := ready hp
+  have r : Route D K Q d p p := h' p h (hlev p hp) p h (hlev p hp)
+  have e := hl.constant cf hq hp
+  simpa [f,r] using e
 
 /-- A connected level crossing can be replaced by a path with compact
 safe portions and finitely many horizontal portions through the contact set.
@@ -138,20 +180,7 @@ theorem reroute (ho : IsOpen D) (hk : IsClosed K) (cq : Continuous Q)
   classical
   have ready (z) (hz : z ∈ L) : z ∈ Ready D K Q d :=
     ready_on_row ho hk cq (hlev z hz).1 (hlev z hz).2.1 (hlev z hz).2.2 (dom z hz) loc
-  let f (x : Plane) : ℕ := if Route D K Q d p x then 1 else 0
-  have cf : ContinuousOn f L := by
-    intro z hz
-    obtain ⟨U,hu,hm,h⟩ := ready z hz
-    apply tendsto_nhds_of_eventually_eq
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hm),self_mem_nhdsWithin] with y hy hy'
-    have rt := h z hm (hlev z hz).2.1 y hy (hlev y hy').2.1
-    have iff : Route D K Q d p y ↔ Route D K Q d p z :=
-      ⟨fun e => e.trans rt.symm,fun e => e.trans rt⟩
-    simp only [f,iff]
-  obtain ⟨_,_,h,h'⟩ := ready p hp
-  have r : Route D K Q d p p := h' p h (hlev p hp).2.1 p h (hlev p hp).2.1
-  have e := hl.constant cf hq hp
-  simpa [f,r] using e
+  exact route_of_ready hl hp hq (fun z hz => (hlev z hz).2.1) (fun _ => ready _)
 
 /-- At each encounter with K the path is locally in one fixed horizontal
 row on the exact level. The path may contain whole intervals of contacts. -/

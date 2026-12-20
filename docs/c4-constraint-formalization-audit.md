@@ -129,6 +129,20 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 19 · Farthest points on complementary arcs
+
+The [guide](../research/2026-12-19-c4-clip-proof.md) separates the
+original genuine triangle from the nearby pair satisfying a strict
+inequality. The Lean proof keeps the pushed short weight available
+on arbitrarily large full windows. A localized jump clipped by a
+second scalar level must detect a failure of the two local extrema.
+The minimum chord on a compact filling protects the horizontal
+rerouting without assuming monotonicity. Scale proposed the two
+complementary maxima. Turn checked the strict range and Scale
+checked the coordinate reversal. The ratio f/E gives the moving
+target up to equality. The global inputs are unchanged from
+two_orders. C4 and ROOT remain open.
+
 ## December 19 · Both radial orders on one family
 
 [The verified argument](../research/2026-12-19-c4-joint-proof.md)

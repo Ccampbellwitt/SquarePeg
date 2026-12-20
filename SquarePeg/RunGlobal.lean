@@ -50,14 +50,34 @@ theorem transfer (w : Window r j p q) (nz : w.test.weight.val univ ≠ 0)
   obtain ⟨n,t,_,rfl⟩ := mem_iUnion.mp hy
   exact ⟨n,t.val.property,t.property⟩
 
-theorem both (hr : Continuous r) (ot : IsOpen T) (ct : Convex ℝ T)
+/-- After choosing a short window, one can still enlarge the full
+window arbitrarily. The supported component in that window belongs
+to the same fixed set K for all of these choices. -/
+def Sustains (r : Plane → ℝ) (j k : Plane → ℤ) (p q : Plane)
+    (T G K : Set Plane) : Prop :=
+  ∀ A ⊆ T, IsCompact A → ∃ w : Window r j p q,
+    w.D ⊆ T ∧ A ⊆ interior w.D ∧
+    ∀ B ⊆ G, IsCompact B → ∃ v : Window r k p q, v.D ⊆ G ∧ B ⊆ interior v.D ∧
+      ∃ s : w.D ⊆ v.D, ∃ ξ ∈ (w.send v s).support, v.position '' connectedComponent ξ ⊆ K
+
+theorem Sustains.captures {K : Set Plane} (h : Sustains r j k p q T G K) :
+    Captures r j p q T K := by
+  intro A t c
+  obtain ⟨w,sub,i,g⟩ := h _ t c
+  obtain ⟨v,_,_,s,x,a,l⟩ := g _ (empty_subset G) isCompact_empty
+  exact ⟨w,sub,i,w.receives_mono (w.receive v s _ (fun _ _ => rfl) a) l⟩
+
+def Window.negate (v : Window r k p q) : Window r (-k) p q :=
+  ⟨v.D,v.compact,v.convex,v.left,v.right,v.cont,v.charge.neg⟩
+
+theorem sustain_both (hr : Continuous r) (ot : IsOpen T) (ct : Convex ℝ T)
     (og : IsOpen G) (cg : Convex ℝ G) (st : T ⊆ G)
     (hp : p ∈ T) (hq : q ∈ T)
     (hj : ContinuousOn j {z ∈ T | r z = 0}) (hk : ContinuousOn k {z ∈ G | r z = 0})
     (nz : ∀ w : Window r j p q, w.D ⊆ T → w.test.weight.val univ ≠ 0)
     {S : Set Plane} (ss : S ⊆ G) (cs : IsCompact S) (f : Free r k S p q) :
     ∃ K, Exhausted K ∧ K ⊆ {z ∈ G | r z = 0} ∧
-      Captures r j p q T K ∧ Captures r (j-k) p q T K := by
+      Sustains r j k p q T G K ∧ Sustains r (j-k) (-k) p q T G K := by
   obtain ⟨W,wt,_,wc⟩ := windows ot ct hp hq hr hj
   obtain ⟨V,vg,vm,vc⟩ := windows og cg (st hp) (st hq) hr hk
   obtain ⟨m,cover⟩ := vc _ (union_subset ss ((wt 0).trans st)) (cs.union (W 0).compact)
@@ -69,24 +89,56 @@ theorem both (hr : Continuous r) (ot : IsOpen T) (ct : Convex ℝ T)
   obtain ⟨K,e,b,det⟩ := transfer (W 0) (nz _ (wt 0)) U inc
     (fun n => subset_union_right.trans (l n))
   have together (A) (at' : A ⊆ T) (a : IsCompact A) :
-      (∃ w : Window r j p q, w.D ⊆ T ∧ A ⊆ interior w.D ∧ w.receives K) ∧
-      (∃ w : Window r (j-k) p q, w.D ⊆ T ∧ A ⊆ interior w.D ∧ w.receives K) := by
+      ∃ i, A ⊆ interior (W i).D ∧ (W 0).D ⊆ (W i).D ∧
+        ∀ B ⊆ G, IsCompact B → ∃ n, B ⊆ interior (U n).D ∧
+          ∃ z : (W i).D ⊆ (U n).D, ∃ x ∈ ((W i).send (U n) z).support,
+            x ∈ (((W i).difference (U n) z).send (U n) z).support ∧
+            (U n).position '' connectedComponent x ⊆ K := by
     obtain ⟨i,d⟩ := wc _ (union_subset at' (wt 0)) (a.union (W 0).compact)
-    obtain ⟨n,h⟩ := vc _ ((wt i).trans st) (W i).compact
-    have z : (W i).D ⊆ (U n).D :=
-      (h.trans interior_subset).trans (mono (Nat.le_add_left n m))
     have y : (W 0).D ⊆ (W i).D := subset_union_right.trans (d.trans interior_subset)
-    have hm : A ⊆ interior (W i).D := subset_union_left.trans d
+    refine ⟨i,subset_union_left.trans d,y,?_⟩
+    intro B s c
+    obtain ⟨n,h⟩ := vc _ (union_subset s ((wt i).trans st)) (c.union (W i).compact)
+    have h' : B ∪ (W i).D ⊆ interior (U n).D :=
+      h.trans (interior_mono (mono (Nat.le_add_left n m)))
+    have z : (W i).D ⊆ (U n).D := subset_union_right.trans (h'.trans interior_subset)
     obtain ⟨x,hx,u⟩ := det n
     have eq := (W 0).agree (U n) (subset_union_right.trans (l n)) (W i) y z
-    have a := (W i).receive (U n) z _ eq hx
-    have b := ((W i).difference (U n) z).receive (U n) z _ (fun B c =>
-      (eq B c).trans ((W i).translate (U n) z (f.mono (subset_union_left.trans (l n))) B c)) hx
-    exact ⟨⟨W i,wt i,hm,(W i).receives_mono a u⟩,⟨(W i).difference (U n) z,
-      wt i,hm,Window.receives_mono _ b u⟩⟩
-  refine ⟨K,e,?_,fun A s c => (together A s c).1,fun A s c => (together A s c).2⟩
-  intro z hz
-  obtain ⟨n,m,c⟩ := b z hz
-  exact ⟨vg _ m,c⟩
+    have m₁ : x ∈ ((W i).send (U n) z).support := by
+      intro L cl t
+      obtain ⟨M,o,i,nz⟩ := hx L cl t
+      exact ⟨M,o,i,by rwa [← eq M o]⟩
+    refine ⟨n,subset_union_left.trans h',z,x,m₁,?_,u⟩
+    intro L cl t
+    obtain ⟨M,o,i',nz⟩ := m₁ L cl t
+    exact ⟨M,o,i',by rwa [← (W i).translate (U n) z (f.mono (subset_union_left.trans (l n))) M o]⟩
+  refine ⟨K,e,?_,?_,?_⟩
+  · intro z hz
+    obtain ⟨n,m,c⟩ := b z hz
+    exact ⟨vg _ m,c⟩
+  · intro A t c
+    obtain ⟨i,u,_,h⟩ := together A t c
+    refine ⟨W i,wt i,u,?_⟩
+    intro B r l
+    obtain ⟨n,v,z,x,w,_,s⟩ := h B r l
+    exact ⟨U n,vg _,v,z,x,w,s⟩
+  intro A t c
+  obtain ⟨i,u,_,h⟩ := together A t c
+  obtain ⟨n,_,z,_⟩ := h _ (empty_subset G) isCompact_empty
+  refine ⟨(W i).difference (U n) z,wt i,u,?_⟩
+  intro B r l
+  obtain ⟨j,v,t,x,_,w,s⟩ := h B r l
+  exact ⟨(U j).negate,vg _,v,t,x,w,s⟩
+
+theorem both (hr : Continuous r) (ot : IsOpen T) (ct : Convex ℝ T)
+    (og : IsOpen G) (cg : Convex ℝ G) (st : T ⊆ G)
+    (hp : p ∈ T) (hq : q ∈ T)
+    (hj : ContinuousOn j {z ∈ T | r z = 0}) (hk : ContinuousOn k {z ∈ G | r z = 0})
+    (nz : ∀ w : Window r j p q, w.D ⊆ T → w.test.weight.val univ ≠ 0)
+    {S : Set Plane} (ss : S ⊆ G) (cs : IsCompact S) (f : Free r k S p q) :
+    ∃ K, Exhausted K ∧ K ⊆ {z ∈ G | r z = 0} ∧
+      Captures r j p q T K ∧ Captures r (j-k) p q T K := by
+  obtain ⟨K,e,s,l,u⟩ := sustain_both hr ot ct og cg st hp hq hj hk nz ss cs f
+  exact ⟨K,e,s,l.captures,u.captures⟩
 
 end SquarePeg.Run
