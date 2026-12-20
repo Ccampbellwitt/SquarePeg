@@ -129,6 +129,20 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 20 · Four triangles in one connected matching
+
+[NestedEdge](../SquarePeg/NestedEdge.lean) controls the
+wall of a filled comparison without any simplicity assumption.
+[NestedProfile](../SquarePeg/NestedProfile.lean) and
+[NestedFour](../SquarePeg/NestedFour.lean) keep all three
+matches together over every inner child. [NestedOrder](../SquarePeg/NestedOrder.lean)
+adds the strict right and acute order or a midpoint on an
+actual diagonal. The [scope](../research/2026-12-20-c4-nesting.md#review-and-gap)
+distinguishes the two local hypotheses. The disk choices,
+signed inverse scans and Baire localization in the
+[paper extension](../research/2026-12-20-c4-scans.md)
+are outside this build.
+
 ## December 20 · Opposite signs at a common acute endpoint
 
 [TransportPotential](../SquarePeg/TransportPotential.lean) and
