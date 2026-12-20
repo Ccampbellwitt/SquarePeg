@@ -129,6 +129,23 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 20 · Opposite signs at a common acute endpoint
+
+[TransportPotential](../SquarePeg/TransportPotential.lean) and
+[TransportCarry](../SquarePeg/TransportCarry.lean) compute the
+signed count and recover one connected part across both classes
+of bottom hits. [TransportShared](../SquarePeg/TransportShared.lean)
+ensures the cut is the same. [TransportJoint](../SquarePeg/TransportJoint.lean)
+uses genuine children on both projected strips of the given
+parent family. [TransportSigned](../SquarePeg/TransportSigned.lean)
+adds opposite signs with the local quarter-pair restriction.
+It allows a compact connected barrier in the unit disk, including
+a possible single endpoint. See [scope and review](../research/2026-12-20-c4-transport.md#scope-and-review).
+The construction of the charts, passage from the arbitrary
+Jordan hypothesis and exclusion of the barrier remain open in
+this build. Two triangles sharing one acute mark still lack the
+other endpoint of their diagonal.
+
 ## December 20 · Reflection and inversion at equal legs
 
 [MirrorJoint](../SquarePeg/MirrorJoint.lean) keeps the interlacing,

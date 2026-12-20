@@ -5444,6 +5444,105 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_transport_count
+    title: "Signed crossings below a specified real mark"
+    statement: "With compatible calibrated charts, a path with positive ends avoiding two actual marks has an integer potential for the negative signed test. Its jump selects exactly the hits below the prescribed reading. A nonzero count on the bottom of a disk with clear remaining edges forces one compact connected set of zeros meeting both classes."
+    status: lean
+    lean:
+      - {file: SquarePeg/TransportPotential.lean, symbol: evaluate}
+      - {file: SquarePeg/TransportGap.lean, symbol: difference}
+      - {file: SquarePeg/TransportCount.lean, symbol: charged}
+      - {file: SquarePeg/TransportDisk.lean, symbol: varies}
+      - {file: SquarePeg/TransportCarry.lean, symbol: linked}
+      - {file: SquarePeg/TransportCarry.lean, symbol: carry}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_cut
+    title: "The same cut for two prediction paths"
+    statement: "At a calibrated unit reading, a preconnected test set joining the origin to C and avoiding both prediction paths and their reflections gives a common nonzero relative count at R or C. The two comparisons use the same real cut and the same missing points."
+    status: lean
+    lean:
+      - {file: SquarePeg/TransportAngle.lean, symbol: shift}
+      - {file: SquarePeg/TransportWindows.lean, symbol: same_delta}
+      - {file: SquarePeg/TransportWindows.lean, symbol: symmetric}
+      - {file: SquarePeg/TransportShared.lean, symbol: choose_cut}
+      - {file: SquarePeg/TransportTest.lean, symbol: UnitPair.join}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_pairs
+    title: "Connected pairs with one shared acute mark"
+    statement: "Under the UnitPair and global square exclusion hypotheses, a clear test set gives compact connected families of genuine children. One compact connected subset of their product has exactly matching acute readings and spans an interval about r or c. The second acute marks remain strictly ordered and uniformly separated on it."
+    status: lean
+    lean:
+      - {file: SquarePeg/TransportCover.lean, symbol: Joined.cover}
+      - {file: SquarePeg/TransportOverlap.lean, symbol: match_interval}
+      - {file: SquarePeg/TransportPairs.lean, symbol: select}
+      - {file: SquarePeg/TransportDiagonal.lean, symbol: full}
+      - {file: SquarePeg/TransportOrder.lean, symbol: Matched.separated}
+      - {file: SquarePeg/TransportOrder.lean, symbol: Matched.common}
+      - {file: SquarePeg/TransportJoint.lean, symbol: UnitPair.through}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_sign
+    title: "Opposite strict missing signs on the paired families"
+    statement: "At a UnitPair with no extra quarter contact on the two specified open arcs, the two rotated tests have opposite strict signs by compatibility of the argument changes. Every pair of the bracketing families inherits these opposite signs."
+    status: lean
+    lean:
+      - {file: SquarePeg/TransportDirection.lean, symbol: Measures.equal}
+      - {file: SquarePeg/TransportReverse.lean, symbol: no_inside}
+      - {file: SquarePeg/TransportExterior.lean, symbol: no_outside}
+      - {file: SquarePeg/TransportSides.lean, symbol: UnitPair.opposite}
+      - {file: SquarePeg/TransportCompanions.lean, symbol: UnitPair.children}
+      - {file: SquarePeg/TransportSigned.lean, symbol: UnitPair.signed_through}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_returns
+    title: "Connected short returns if matching fails"
+    statement: "At a UnitPair on a square-free curve, failure of the common interval matching forces one connected compact set blocking every path in the closed unit disk from D to C. All its points arise from actual open-arc returns of radius at most 1/√2 under the two predictions and their reflections. With the local exclusion one may require opposite signs in the matching."
+    status: lean
+    lean:
+      - {file: SquarePeg/TransportObstruction.lean, symbol: blocks}
+      - {file: SquarePeg/TransportRetreat.lean, symbol: UnitPair.mark}
+      - {file: SquarePeg/TransportRetreat.lean, symbol: UnitPair.alternative}
+      - {file: SquarePeg/TransportJoint.lean, symbol: UnitPair.transport}
+      - {file: SquarePeg/TransportSigned.lean, symbol: UnitPair.signed_transport}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-transport.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_quarter
+    title: "Degrees on the three arcs of the quarter rotation"
+    statement: "Paper argument for a calibrated positive Jordan encounter with only two ordered quarter pairs at D. The two curves have at least 4|n| distinct hits together on the circle of radius √2, each strictly exterior to the opposite curve."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-quarter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_transport_lens
+    title: "An interior path through the lens under failure of common acute contact"
+    statement: "Conditional Jordan argument under the joined and two-pair hypotheses. Even allowing a direct hit on one side, failure of common acute contact forces a simple interior path between the missing corners in the lens, with opposite contraction signs and nonzero signed intersection against every disk path from R to C."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-lens.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_mirror_rectangle
     title: "Two rectangle tests for one loop disjoint from its translates"
     statement: "For a loop with lifted endpoints (0,h) and (n,−h), n integral, h nonzero and no nonzero horizontal integer translate meeting the loop, each admissible glide or vertical reflection has a meeting on the two open arcs."
