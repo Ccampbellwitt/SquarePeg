@@ -42,16 +42,18 @@ theorem local_chart (x : ℝ) :
   by_contra! b
   exact hy ⟨v-n,Or.inr ⟨b.le,by linarith⟩,h.int_period n v⟩
 
+omit h in
 /-- Work in a compact interval of parameter offsets. Even for an
 unbounded window the projection of the closed graph is closed. -/
-theorem earlier_extension {F : Plane → ℂ} (c : Continuous F)
+theorem extend_lower (cont : Continuous γ) (ne : ∀ {u v : ℝ}, 0 < v-u → v-u < 1 → γ u ≠ γ v)
+    {F : Plane → ℂ} (c : Continuous F)
     (diag : ∀ x, F (x,x) = γ x) :
     ∃ g : Plane → ℝ, Continuous g ∧ (∀ x, g (x,x) = x) ∧
       ∀ (z : Plane) t, t ∈ Icc (z.1-1/2) z.1 → F z = γ t → g z = t := by
   let U := Icc (-1/2:ℝ) 0
   let C := {y : Plane × U | F y.1 = γ (y.1.1 + y.2.val)}
   have cl : IsClosed C := isClosed_eq (c.comp continuous_fst)
-    (h.cont.comp ((continuous_fst.comp continuous_fst).add
+    (cont.comp ((continuous_fst.comp continuous_fst).add
       (continuous_subtype_val.comp continuous_snd)))
   let S := Prod.fst '' C
   have cs : IsClosed S := isClosedMap_fst_of_compactSpace C cl
@@ -66,10 +68,10 @@ theorem earlier_extension {F : Plane → ℂ} (c : Continuous F)
       (show F x.val = _ from hf x).symm.trans e
     apply Subtype.ext
     rcases lt_trichotomy (f x).val t.val with l|l|l
-    · exact (h.ne (u := x.val.1 + (f x).val) (v := x.val.1 + t.val)
+    · exact (ne (u := x.val.1 + (f x).val) (v := x.val.1 + t.val)
         (by linarith) (by linarith [(f x).property.1,t.property.2]) eq).elim
     · exact l
-    exact (h.ne (u := x.val.1 + t.val) (v := x.val.1 + (f x).val)
+    exact (ne (u := x.val.1 + t.val) (v := x.val.1 + (f x).val)
       (by linarith) (by linarith [(f x).property.2,t.property.1]) eq.symm).elim
   have cf : Continuous f := by
     rw [continuous_iff_isClosed]
@@ -99,5 +101,11 @@ theorem earlier_extension {F : Plane → ℂ} (c : Continuous F)
     rw [hg,un x w cw]
     exact add_sub_cancel z.1 t
   exact ⟨g,cg,fun x => hit (x,x) x ⟨by dsimp; linarith,le_rfl⟩ (diag x),hit⟩
+
+theorem earlier_extension {F : Plane → ℂ} (c : Continuous F)
+    (diag : ∀ x, F (x,x) = γ x) :
+    ∃ g : Plane → ℝ, Continuous g ∧ (∀ x, g (x,x) = x) ∧
+      ∀ (z : Plane) t, t ∈ Icc (z.1-1/2) z.1 → F z = γ t → g z = t :=
+  extend_lower h.cont h.ne c diag
 
 end SquarePeg.SidePasting.Calibrated

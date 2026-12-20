@@ -5444,6 +5444,147 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_joint_global
+    title: "Two local counts reach one connected union"
+    statement: "On nested convex windows with a common zero set, if the initial local weight is nonzero and the global jump is avoided along a connection, a single increasing union receives supported short components for the local jump and its difference with the global jump."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunTransfer.lean, symbol: embed_cont}
+      - {file: SquarePeg/RunTransfer.lean, symbol: agree}
+      - {file: SquarePeg/RunTransfer.lean, symbol: receive}
+      - {file: SquarePeg/RunDifference.lean, symbol: subtract}
+      - {file: SquarePeg/RunDifference.lean, symbol: translate}
+      - {file: SquarePeg/RunGlobal.lean, symbol: transfer}
+      - {file: SquarePeg/RunGlobal.lean, symbol: both}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_scales
+    title: "Exact retreat in each of two orders"
+    statement: "In the short calibrated strip the complementary jump selects later predictions. Reversing pair and parametrization transports the support test and gives the same exact maximum from the other end."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunBothScales.lean, symbol: Earlier.captured}
+      - {file: SquarePeg/RunMarker.lean, symbol: extend_lower}
+      - {file: SquarePeg/RunMirror.lean, symbol: mirror_receives}
+      - {file: SquarePeg/RunMirror.lean, symbol: Captures.mirror}
+      - {file: SquarePeg/RunMirror.lean, symbol: Outside.mirror}
+      - {file: SquarePeg/RunClass.lean, symbol: group_cont}
+      - {file: SquarePeg/RunLate.lean, symbol: position}
+      - {file: SquarePeg/RunLate.lean, symbol: unit_charge}
+      - {file: SquarePeg/RunLate.lean, symbol: late}
+      - {file: SquarePeg/RunLate.lean, symbol: complementary}
+      - {file: SquarePeg/RunReverse.lean, symbol: reverse_ratio}
+      - {file: SquarePeg/RunReverse.lean, symbol: Short.reverse_setup}
+      - {file: SquarePeg/RunReturn.lean, symbol: back_radius}
+      - {file: SquarePeg/RunReturn.lean, symbol: back_retreat}
+      - {file: SquarePeg/RunReturn.lean, symbol: right_scales}
+      - {file: SquarePeg/RunReturn.lean, symbol: left_scales}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_marks
+    title: "Extremes on comparisons and positive chord at half span"
+    statement: "With the two captured counts, short comparisons between the indicated exterior components meet both orders on one union. Visits sweep the common open lifted interval and reach a uniform positive chord bound at half span."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunMeets.lean, symbol: Window.meet}
+      - {file: SquarePeg/RunMeets.lean, symbol: Captures.meet}
+      - {file: SquarePeg/RunMeets.lean, symbol: Captures.join}
+      - {file: SquarePeg/RunSpan.lean, symbol: crosses}
+      - {file: SquarePeg/RunSpan.lean, symbol: paired}
+      - {file: SquarePeg/RunSweep.lean, symbol: floor_exists}
+      - {file: SquarePeg/RunSweep.lean, symbol: Crosses.sweeps}
+      - {file: SquarePeg/RunWhole.lean, symbol: visits}
+      - {file: SquarePeg/RunWhole.lean, symbol: Short.whole}
+      - {file: SquarePeg/RunWhole.lean, symbol: Projected.whole}
+      - {file: SquarePeg/RunMarks.lean, symbol: spans}
+      - {file: SquarePeg/RunMarks.lean, symbol: at_half}
+      - {file: SquarePeg/RunMarks.lean, symbol: mark}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_angles
+    title: "One end forces all three actual indices to vanish"
+    statement: "For connected genuine G contacts with positive span and vanishing first reading, spans arbitrarily close to one force the second and third actual indices to vanish. Even the earlier family from separate projected sets suffices."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunAcute.lean, symbol: second_integer}
+      - {file: SquarePeg/RunAcute.lean, symbol: angles}
+      - {file: SquarePeg/RunZero.lean, symbol: both_zero}
+      - {file: SquarePeg/RunZero.lean, symbol: Whole.indices}
+      - {file: SquarePeg/RunLocalZero.lean, symbol: small_indices}
+      - {file: SquarePeg/RunLocalZero.lean, symbol: Family.indices}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_short
+    title: "Two short branches in one full component"
+    statement: "Taking limits of supported points on a compact comparison yields nested short branches in one genuine component. Each branch has exact retreats at every sufficiently small radius in its order."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunAncestry.lean, symbol: inherits}
+      - {file: SquarePeg/RunAncestry.lean, symbol: ancestors}
+      - {file: SquarePeg/RunAncestry.lean, symbol: through}
+      - {file: SquarePeg/RunBranches.lean, symbol: Captures.branch}
+      - {file: SquarePeg/RunBranches.lean, symbol: attach}
+      - {file: SquarePeg/RunLinked.lean, symbol: Crosses.arms}
+      - {file: SquarePeg/RunLinked.lean, symbol: Whole.arms}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_two_orders
+    title: "The neutral limits force both orders on one family"
+    statement: "For the two lifted neutral limits on a single preconnected family under square exclusion, calibration and bounded positive slices, one connected union reaches a uniform positive chord and realizes both orders at every sufficiently small exact running radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/RunJoint.lean, symbol: Neutral.whole}
+      - {file: SquarePeg/RunJoint.lean, symbol: two_orders}
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-joint-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_reverse
+    title: "Two unchanged-acute families at different levels"
+    statement: "At p=−1 and v=0, two unchanged-acute families with distinct n force reverse H contacts if x differs, or positive G contacts if x agrees. Both short orders have exact radial retreats under the comparison hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-diagonal-jump.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_strip_access
+    title: "Alternating end exclusion for lifted projections"
+    statement: "Disjoint genuine relative closures of the specified projected families cannot have four distinct alternating limiting ends. The small-triangle partition controls access through shrinking collars."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-strip-access.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_bridges
+    title: "Distinct lifted reverse bridges with complementary contacts"
+    statement: "For unequal x in the reverse comparison, the two nonzero signed classes give distinct lifted reverse families. Each admits a complementary actual family in the same connected quadrant component. The connection need not be through actual contacts."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-19-c4-diagonal-bridge.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_nested_support
     title: "Compatible weights select nested connected components"
     statement: "A nonzero total additive clopen weight compatible under continuous transitions of compact metric spaces has a starting point whose images all lie on supported components."
