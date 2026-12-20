@@ -34,13 +34,25 @@ private theorem face_div {n z x : ℂ} (hn : n ≠ 0) (bd : proj n z ≤ proj n 
   unfold proj at bd
   linarith
 
+/-- A lifted change of more than half a turn puts the center behind
+the actual arc, including when the center is off the curve. -/
+theorem angle_behind {p : ℂ} {θ : ℝ → ℝ} (le : v ≤ w)
+    (away : ∀ z ∈ Icc v w, γ z ≠ p) (ct : ContinuousOn θ (Icc v w))
+    (lift : ∀ z ∈ Icc v w, Circle.exp (2*π*θ z) = bearing (γ z - p))
+    (far : 1/2 < |θ w - θ v|) : Behind γ (Icc v w) p := by
+  intro n hn
+  by_contra! bd
+  obtain ⟨A,hA⟩ := turn_lift (bearing (-n))
+  have h := Support.chord_half_turn isPreconnected_Icc ct A (fun z => γ z - p)
+    (fun z hz => sub_ne_zero.mpr (away z hz)) lift
+    (fun z hz => by rw [hA]; exact face_div hn (bd z hz))
+    (left_mem_Icc.mpr le) (right_mem_Icc.mpr le)
+  exact not_le_of_gt far h
+
 theorem Chart.behind (k : Chart γ) (cg : Continuous γ) (le : v ≤ w)
     (away : ∀ z ∈ Icc v w, γ z ≠ γ u)
     (far : 1/2 < |k.χ (γ u) (γ w) - k.χ (γ u) (γ v)|) :
     Behind γ (Icc v w) (γ u) := by
-  intro n hn
-  by_contra! bd
-  obtain ⟨A,hA⟩ := turn_lift (bearing (-n))
   obtain ⟨r,hr⟩ := turn_lift (k.α (γ u))
   let θ := fun z => k.χ (γ u) (γ z) + r
   have ct : ContinuousOn θ (Icc v w) := by
@@ -48,14 +60,11 @@ theorem Chart.behind (k : Chart γ) (cg : Continuous γ) (le : v ≤ w)
       k.cont.comp (continuous_const.prodMk cg).continuousOn
         (fun z hz => ⟨k.boundary _,mem_range_self _,(away z hz).symm⟩)
     exact c.add continuousOn_const
-  have h := Support.chord_half_turn isPreconnected_Icc ct A (fun z => γ z - γ u)
-    (fun z hz => sub_ne_zero.mpr (away z hz))
-    (fun z hz => by
-      dsimp [θ]
-      rw [mul_add,Circle.exp_add,hr,k.lift _ (k.boundary u) _ (away z hz).symm,div_mul_cancel])
-    (fun z hz => by rw [hA]; exact face_div hn (bd z hz))
-    (left_mem_Icc.mpr le) (right_mem_Icc.mpr le)
-  exact not_le_of_gt far (by simpa [θ] using h)
+  apply angle_behind le away ct
+  · intro z hz
+    dsimp [θ]
+    rw [mul_add,Circle.exp_add,hr,k.lift _ (k.boundary u) _ (away z hz).symm,div_mul_cancel]
+  simpa [θ] using far
 
 variable {T : Type*} [TopologicalSpace T]
   {c d b : T → ℝ}
