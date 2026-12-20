@@ -129,6 +129,23 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 20 · Two orders of contacts on the missing diagonal
+
+[AxialSelection](../SquarePeg/AxialSelection.lean) proves the
+single positive X and its prefix-restricted count from a closed
+walk of signed X total one and a simultaneous realization of
+the reduced list on a preconnected family. The geometric peak
+exclusion uses the [generalized angle bound](../SquarePeg/OuterTurns.lean)
+and the old common-interval theorem.
+[RadialSelection](../SquarePeg/RadialSelection.lean) proves the
+strict interlacing and signed coefficient −1 given a joint marked
+prefix, alternating radial signs and the four indicated totals.
+No transversality of the actual marks is assumed. Euclid supplied
+the radial calculation checked by Degree and Turn. The
+[scope note](../research/2026-12-20-c4-axial-proof.md) separates
+the paper degree selections from these formal implications.
+Existence of a protected fourth mark remains open.
+
 ## December 19 · Farthest points on complementary arcs
 
 The [guide](../research/2026-12-19-c4-clip-proof.md) separates the

@@ -5444,6 +5444,105 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_axial_count
+    title: "Cancellation preserves the signed ordered test"
+    statement: "Deleting adjacent inverse crossings preserves every ordered coefficient with consecutive target labels distinct. A walk on integer cells tests the entire reduced list with signed count ±1."
+    status: lean
+    lean:
+      - {file: SquarePeg/AxialCount.lean, symbol: ordered_reduce}
+      - {file: SquarePeg/AxialCount.lean, symbol: ordered_unit}
+      - {file: SquarePeg/AxialWalk.lean, symbol: Walk.test}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_peak
+    title: "A strict radial peak forces a common angular level"
+    statement: "On a preconnected family, three simultaneous ordered ray contacts with the middle farther than both others and a shared real endpoint limit cannot have distinct levels under the axial mark hypotheses."
+    status: lean
+    lean:
+      - {file: SquarePeg/OuterTurns.lean, symbol: angle_behind}
+      - {file: SquarePeg/AxialMarks.lean, symbol: no_peak}
+      - {file: SquarePeg/AxialSelection.lean, symbol: Realizes.peak}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_normal
+    title: "The near crossing surviving a signed total of one"
+    statement: "In a reduced closed walk with the peak condition all near signs agree. With a joint geometric realization and original signed total one, the sole positive near crossing has prefix-restricted degree one and determines both monotone far portions."
+    status: lean
+    lean:
+      - {file: SquarePeg/AxialPeak.lean, symbol: aligned_reduce}
+      - {file: SquarePeg/AxialNormal.lean, symbol: zero_case}
+      - {file: SquarePeg/AxialNormal.lean, symbol: unit_case}
+      - {file: SquarePeg/AxialPrefix.lean, symbol: middle_degree}
+      - {file: SquarePeg/AxialSelection.lean, symbol: selected_test}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_radial
+    title: "Radial order with two exterior subarcs"
+    statement: "An alternating reading with near counts zero, far counts +1 and −1 and the specified order restrictions through its last central hit has signed ordered far pair count −1 on the original list."
+    status: lean
+    lean:
+      - {file: SquarePeg/RadialWord.lean, symbol: prefix_unit}
+      - {file: SquarePeg/RadialFront.lean, symbol: signed_pair}
+      - {file: SquarePeg/RadialClear.lean, symbol: clear_first}
+      - {file: SquarePeg/RadialTest.lean, symbol: interlace_test}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_straddle
+    title: "One earlier and one later contact on the far half"
+    statement: "Given the two lifted limits, angular changes, radial counts and a joint realization of the reduced prefix, actual earlier and later far marks straddle X on the curve and occur in reverse order from D on the segment DP."
+    status: lean
+    lean:
+      - {file: SquarePeg/RadialArms.lean, symbol: On.no_left}
+      - {file: SquarePeg/RadialArms.lean, symbol: On.no_right}
+      - {file: SquarePeg/RadialSelection.lean, symbol: Joint.order}
+      - {file: SquarePeg/RadialSelection.lean, symbol: joint_test}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial-proof.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_recut
+    title: "Recut degrees at an interior prediction"
+    statement: "Under the stated interior indices and limits the two ordered recut degrees are both −N away from the midpoint seam. A shared acute endpoint for the two recuts has not been obtained."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-recut.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_joint
+    title: "Two orders at every intermediate angular level"
+    statement: "For the indicated interior family with N=0 and k≥2, a nested selection carries all pairs A_j,T_j with curve order B,A_j,X,T_j,C and physical order D,T_j,A_j,Q,X,P for 1≤j<k. The degree selection remains on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-axial.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_axial_probes
+    title: "Directed chords and compatibility of the three lifted tips"
+    statement: "Under the indicated spanning hypotheses directed chords hit moving interior probes. On a square-free curve the E and F tips agree modulo one, and a distinct G tip forces intersections of the respective genuine relative closures."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-probes.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_clip_windows
     title: "A clipped scalar index distinguishes level components"
     statement: "A nonzero pushed local count with a clipped comparison and an exterior return excludes equal localized potential readings for every boundary pair on a common level component."
