@@ -5444,6 +5444,123 @@ results:
     source: research/2026-12-15-c4-protected-midpoint.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_encounter_passage
+    title: "A strip barrier forces a passage in the upper order"
+    statement: "For a compact parent chart with preconnected live part, two prescribed ends, strip barrier and genuine second chart, no relative clopen separates the two ends of the retained incidences. A physical diameter cutoff covers full-turn collapse."
+    status: lean
+    lean:
+      - {file: SquarePeg/EncounterSlice.lean, symbol: slices}
+      - {file: SquarePeg/EncounterBarrier.lean, symbol: trace_avoids}
+      - {file: SquarePeg/EncounterBarrier.lean, symbol: Passage.hit}
+      - {file: SquarePeg/EncounterOrder.lean, symbol: Passage.spans}
+      - {file: SquarePeg/EncounterCutoff.lean, symbol: drops}
+      - {file: SquarePeg/EncounterCutoff.lean, symbol: keep}
+      - {file: SquarePeg/EncounterCutoff.lean, symbol: passage}
+      - {file: SquarePeg/EncounterUpper.lean, symbol: strict_order}
+      - {file: SquarePeg/EncounterUpper.lean, symbol: upper_spans}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-encounter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_scale
+    title: "One pair of angular sheets across the scale interval"
+    statement: "Calibrated angle readings on a passage give three strict radial tests. Some fixed pair of integer floors admits every continuous target relative length between 1/√2 and √2."
+    status: lean
+    lean:
+      - {file: SquarePeg/EncounterAxis.lean, symbol: three}
+      - {file: SquarePeg/EncounterSwitch.lean, symbol: Links.band}
+      - {file: SquarePeg/EncounterLabel.lean, symbol: Links.label}
+      - {file: SquarePeg/EncounterScale.lean, symbol: fixed}
+      - {file: SquarePeg/EncounterScale.lean, symbol: match_target}
+      - {file: SquarePeg/EncounterLift.lean, symbol: angle_cont}
+      - {file: SquarePeg/EncounterRead.lean, symbol: readings}
+      - {file: SquarePeg/EncounterJoint.lean, symbol: scales}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-encounter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_hits
+    title: "Two open-arc contacts between missing corners"
+    statement: "On the favorable half including equality, a common strict half-integer forces distinct genuine contacts on the open segment joining the two missing corners. In particular one ordered pair of triangles with a common right vertex has equal legs and these two additional contacts."
+    status: lean
+    lean:
+      - {file: SquarePeg/EncounterSigns.lean, symbol: unit_end}
+      - {file: SquarePeg/EncounterSigns.lean, symbol: common_level}
+      - {file: SquarePeg/EncounterTraversal.lean, symbol: two_arcs}
+      - {file: SquarePeg/EncounterPhysical.lean, symbol: predicted}
+      - {file: SquarePeg/EncounterPhysical.lean, symbol: original}
+      - {file: SquarePeg/EncounterPhysical.lean, symbol: both_miss}
+      - {file: SquarePeg/EncounterJoint.lean, symbol: half_hits}
+      - {file: SquarePeg/EncounterJoint.lean, symbol: unit_pair}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-encounter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_protect
+    title: "Compact coverage with both segment contacts"
+    statement: "Every open interval of favorable relative lengths has a nontrivial closed subinterval covered by one compact set carrying both actual triangles, both additional hit parameters and both strict segment fractions. Positive continuous gauges are uniformly protected there."
+    status: lean
+    lean:
+      - {file: SquarePeg/EncounterWindow.lean, symbol: protected_window}
+      - {file: SquarePeg/EncounterMarks.lean, symbol: lift_marks}
+      - {file: SquarePeg/EncounterProtected.lean, symbol: marked_coverage}
+      - {file: SquarePeg/EncounterProtected.lean, symbol: compact_scales}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-encounter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_exact
+    title: "A compact connected crossing or escape at equality"
+    statement: "At each interior relative length on one selected pair of sheets, either a compact connected set of encounters covers a neighborhood or the exact ratio occurs at arbitrarily small physical sizes. The equal-length escape retains both segment contacts."
+    status: lean
+    lean:
+      - {file: SquarePeg/EncounterCore.lean, symbol: Links.component}
+      - {file: SquarePeg/EncounterCore.lean, symbol: Links.core}
+      - {file: SquarePeg/EncounterCross.lean, symbol: Links.cross}
+      - {file: SquarePeg/EncounterCross.lean, symbol: Links.escape_or_cross}
+      - {file: SquarePeg/EncounterSize.lean, symbol: compact_side}
+      - {file: SquarePeg/EncounterSize.lean, symbol: superlevels}
+      - {file: SquarePeg/EncounterContinuation.lean, symbol: exact_alternative}
+      - {file: SquarePeg/EncounterContinuation.lean, symbol: unit_alternative}
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-encounter.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_join
+    title: "A canonical midpoint at distinct tips"
+    statement: "In the joined distinct-tip case with the given middle indices, the upper recut and reversed diagonal barrier force a genuine midpoint at the prescribed lifted angle. A support gap and a second integer label further localize the comparison."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-joined.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_placement
+    title: "Either half of the straight acute diagonal"
+    statement: "Two distinct tests in the ordered passage give a mark on each open half of the diagonal after separately normalizing the larger triangle. A punctured-plane path retains the exceptional odd sheet, testing the limits of the angle argument."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-placement.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_encounter_order
+    title: "Ordered segment hits and a turning restriction on collapse"
+    statement: "The lifted Jordan disk gives signed ordered degree −1 at a strict real level. For collapsing encounters on the favorable half, a limiting tip has local diameter-to-chord limsup at least √2."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-20-c4-level.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_axial_count
     title: "Cancellation preserves the signed ordered test"
     statement: "Deleting adjacent inverse crossings preserves every ordered coefficient with consecutive target labels distinct. A walk on integer cells tests the entire reduced list with signed count ±1."

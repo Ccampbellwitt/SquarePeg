@@ -129,6 +129,32 @@ records the genuine geometric supply/reversal as open. It is not
 established by compactness, by the fixed-carrier direction sweep,
 or by this module. C4 and ROOT remain OPEN.
 
+## December 20 · A common right vertex and two segment contacts
+
+The [scope note](../research/2026-12-20-c4-encounter.md) lists
+all inputs. Lean derives the relative clopen obstruction from
+[the two strip colors](../SquarePeg/EncounterBarrier.lean), the
+[diameter cutoff](../SquarePeg/EncounterCutoff.lean) and the
+[second triangle chart](../SquarePeg/EncounterSecond.lean).
+The angle lifts are pointwise data. Joint continuity and
+[matching on one pair of sheets](../SquarePeg/EncounterScale.lean)
+are proved. The [strict half-integer](../SquarePeg/EncounterSigns.lean)
+gives [two physical contacts](../SquarePeg/EncounterJoint.lean)
+even at equal length. [Compact coverage](../SquarePeg/EncounterProtected.lean)
+uses all marks. [Connected crossing or exact escape](../SquarePeg/EncounterContinuation.lean)
+uses the space before the two additional marks.
+
+Local pinned build and imported axiom audit passed on 37 SquarePeg
+modules, 362 declarations and 248 theorems, with 56 individual
+reports. Only propext, Classical.choice and Quot.sound occur.
+Euclid's ordered passage was checked by Degree and Connector.
+Degree and Scale checked the placement refinement and Euclid
+responded. The lead's sign test was checked by Degree and Euclid.
+The strip construction, derived indices, midpoint comparison,
+signed real-level order and turning bound remain paper results.
+A common right vertex and equal side lengths do not identify
+the two acute endpoints. C4 and ROOT remain open.
+
 ## December 20 · Two orders of contacts on the missing diagonal
 
 [AxialSelection](../SquarePeg/AxialSelection.lean) proves the
