@@ -8255,6 +8255,7 @@ results:
     python: []
     tests: []
     source: research/2026-12-14-c4-essential-descent-countermodel.md
+
   - id: c4_marked_kite_constraints
     title: "Connected sweep and strict marked-kite scale gap"
     statement: "Connected projected carrier crossing, subcritical exclusion, squared deficit, clearance gap, midpoint face injectivity and protected sweep excess. Jordan geometry is recorded separately."

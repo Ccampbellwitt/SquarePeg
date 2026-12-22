@@ -2,7 +2,6 @@
 **December 15 proof plan with later C4 updates below**
 
 Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
-Last substantive update: 2026-12-14. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -59,8 +58,6 @@ different families, assume a path exists in a continuum, or allow a
 sequence of increasingly small chords to substitute for a fixed
 positive scale. No completion percentage is asserted.
 
-**Success test for the current C4-G work:** a protected actual square, a strictly smaller essential exact-triple family, or a rigorous contradiction to the inherited odd-degree component. Chord shortening, isolated triples, and new scalar certificates do not close C4. The contact-inheritance step remains OPEN.
-**Active objective (C4, fixed):** Force protected exact fourth contact or a valid contradiction to square exclusion on one arbitrary Jordan curve. Current C4-G priority: signed acute-anchor straddling geometry and noncollapse; see the final checkpoint. Preserve the earlier C4-A/B/C routes. No new conditional certificate replaces the missing geometric implication.
 
 ## Proof tree
 
@@ -2175,6 +2172,10 @@ For fixed handedness κ the actual incidence coordinates are A=p−xe, H=p+ye, B
 Interpolate the original phase F to β_p(H)/β_p(A) by multiplying F by exp(2πiλ(t)[l(p,H)−l(p,A)]), where λ=0 near t=0,1 and λ=1 at t=1/2. Exact target exp(2πit) has a connected sweep over all P×[ε,1−ε], with real leg incidence at the middle stage and original parameter phase at both ends. The latter is necessary because angular phase 1 alone does not imply collapse. A Hausdorff limit as ε→0 projects to another essential continuum by the integer branch difference 1−2ε across each connected sweep. At the critical minimum the shorter-contact locus E has the prior relative lift; extend and correct it on a low-gap neighborhood. Its small values at the ORIGINAL endpoint phases contradict the same constant-integer difference for any sweep crossing that remains in this neighborhood. Hence fixed c>0 and ε_0>0, depending only on K_* and its lift, give max g≥c on EVERY connected interpolated sweep crossing t=ε to 1−ε for ε≤ε_0, independent of P or a prescribed moving center. The gap need not occur at the actual antipodal middle stage. Three supporting scalar Lean lemmas added; topological arguments remain paper-level.
 
 **Current next obligation:** force a genuine geometric direction-sector separation for the connected incidence, or build an interpolated sweep with arbitrarily small shorter-completion gap using the accumulated winding/return constraints. The previous gap is strengthened, not eliminated. No simultaneous coverage by two legs of one triple, guaranteed center contact or repeated descent asserted. C4/ROOT OPEN. Preserve all prior branches.
+
+> **Merged later.** The sections below come from PRs #216–#221 (December 14) and were merged after the
+> December 15–20 work above. Their "next obligation" and "closing criterion" lines are kept as a record;
+> the current objective is the one at the top of this file.
 
 ## C4-G — Exact circumcircle incidence and a concrete far-direction separator
 
