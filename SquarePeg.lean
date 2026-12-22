@@ -246,6 +246,8 @@ import SquarePeg.CommonSeparator
 import SquarePeg.PhaseBand
 import SquarePeg.ArcSeparation
 import SquarePeg.OuterArc
+import SquarePeg.MarkedKite
+import SquarePeg.AngularTransfer
 import SquarePeg.ConstraintSpace
 import SquarePeg.MarkedEscape
 import SquarePeg.OrderedMarks
@@ -581,3 +583,4 @@ import SquarePeg.NestedEarlier
 import SquarePeg.NestedInherit
 import SquarePeg.NestedStrict
 import SquarePeg.NestedOrder
+import SquarePeg.AnchoredChargeTransfer

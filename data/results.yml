@@ -8233,3 +8233,133 @@ results:
     tests: []
     source: research/2026-12-13-nested-caps.md
     slide: ZeroSizeCollapseScene
+
+  - id: c4g_anchored_charge_transfer
+    title: "Localized signed acute-middle and anchored straddling charges"
+    statement: "Supporting integer and real algebra for the conditional geometric degree-transfer and subscale straddling arguments. Geometric degree, Jordan topology, first-exit, covering and unrestricted noncollapse are not certified by these declarations; exact-head CI required."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_equal_strip_charges}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_zero_diagonal_counts}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_signed_middle_charges}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_order_marginal_difference}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_anchored_charge_transfer}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_charge}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_nonzero}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_straddling_consistent}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_side_diagonal_norm}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_diagonal_chart_inverse}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_full_configuration_gap}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_four_angular_steps}
+      - {file: SquarePeg/AnchoredChargeTransfer.lean, symbol: c4g_covering_deficit}
+    python: []
+    tests: []
+    source: research/2026-12-14-c4-essential-descent-countermodel.md
+
+  - id: c4_marked_kite_constraints
+    title: "Connected sweep and strict marked-kite scale gap"
+    statement: "Connected projected carrier crossing, subcritical exclusion, squared deficit, clearance gap, midpoint face injectivity and protected sweep excess. Jordan geometry is recorded separately."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedKite.lean, symbol: projected_sweep_attains}
+      - {file: SquarePeg/MarkedKite.lean, symbol: subcritical_no_sweep}
+      - {file: SquarePeg/MarkedKite.lean, symbol: kite_square_identity}
+      - {file: SquarePeg/MarkedKite.lean, symbol: kite_diagonal_identity}
+      - {file: SquarePeg/MarkedKite.lean, symbol: protected_kite_gap}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpoint_subcritical}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpointFace}
+      - {file: SquarePeg/MarkedKite.lean, symbol: midpoint_face_injective}
+      - {file: SquarePeg/MarkedKite.lean, symbol: protected_sweep_excess}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_kite_geometric_transfer
+    title: "Marked collapse types and midpoint descent"
+    statement: "On the paper marked locus, short-side sweeps have a strict excess over e; a connected midpoint family joining distinct faces transfers to a smaller essential triangle and is impossible strictly below sqrt(2)e. Reverse lift and the critical inball-axis obstruction require the stated extra hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_marked_kite_remaining
+    title: "Relative angular degree transfer at collinearity"
+    statement: "The paired level carries a relative marked-arc turn. Forcing essentiality on an actual smaller triangle family or ruling out the remaining branch on a square-free curve is open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-marked-kite-constraints.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_angular_transfer
+    title: "Relative phase on separating levels and paired projections"
+    statement: "A relative obstruction transfers to a separating level. For a compact test set containing both ends, either a component spans or paired projections with the given end data admit a connected crossing avoiding simultaneous membership."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularTransfer.lean, symbol: transfer_on_overlap}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: localize_support}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: supported_rays}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: spanning_or_switch}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: transfer_on_level}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: on_level}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: level_crossing}
+      - {file: SquarePeg/AngularTransfer.lean, symbol: paired_crossing}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_paired_angular_geometry
+    title: "A marked angular sector away from collinearity"
+    statement: "On a fixed handed spanning family, either a smaller directed leg family spans or one connected sector avoids collinearity with a relative angular turn. The inward lens refinement uses the marked parity hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_pentagon_scale_obstruction
+    title: "The exchange length need not bound the minimum spanning leg from above"
+    statement: "A convex pentagon has e=2 and optimal spanning leg 2√10/3. This paper counterexample rules out the comparison under connectedness alone. It contains a square."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_paired_angular_transfer.py]
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_full_mark_circle
+    title: "Original mark winding and returns above a chosen leg threshold"
+    statement: "Under square exclusion at the unrestricted essential minimum M, for every d in [M/√2,M) a connected cut component retains the full mark winding, with every B return above d, and contains a noncollinear sector. The leg obstruction of a smaller genuine triangle remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-paired-angular-transfer.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_matched_level
+    title: "Equal lengths on one connected superlevel"
+    statement: "A continuous label binary on a closed sublevel and attaining both values there takes both at exact equality on one component of the closed superlevel in a compact connected metric space."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularTransfer.lean, symbol: matched_level}
+    python: []
+    tests: []
+    source: research/2026-12-15-c4-critical-returns.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_critical_return_obstruction
+    title: "A complete minimizing family with no fourth contact on that family"
+    statement: "A Jordan polygon admits a globally minimizing family of maximum leg √5 with an exterior missing corner, an inward mark and a unique B return on the bearing cut. A square occurs outside the family. The geometric argument is on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_critical_returns.py]
+    source: research/2026-12-15-c4-critical-returns.md
+    slide: ZeroSizeCollapseScene
