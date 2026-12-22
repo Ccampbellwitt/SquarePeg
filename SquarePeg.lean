@@ -581,3 +581,4 @@ import SquarePeg.NestedEarlier
 import SquarePeg.NestedInherit
 import SquarePeg.NestedStrict
 import SquarePeg.NestedOrder
+import SquarePeg.AnchoredChargeTransfer

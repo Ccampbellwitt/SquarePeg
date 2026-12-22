@@ -1424,3 +1424,24 @@ If both actual interior-missing triple level closures h=c and h=d admitted real 
 [Essential triple degree audit](../research/2026-12-14-c4-essential-triple-degree-audit.md) expands the existing global completion-phase, proper midpoint degree and essential boundary-phase argument into one paper proof. On the ambient unordered finite pair manifold use the rank-four section (swapped two residuals, two midpoint coordinates), localize its mod-two Thom-class index at the compact fiber, and compute in two explicit product charts. In midpoint coordinates freeze the residual at the target midpoint (zeros cannot move); in the Schoenflies genuine-pair collar use the two signed normal coordinates and freeze the midpoint map at zero normals (again zeros cannot move). Excision and the product rule identify the odd annular sweep index with the proper map degree without finite multiplicity or smoothness. The h-ordering gives an orientable odd-degree component; boundary winding on compact subsurface exhaustions contradicts a real phase lift on its actual boundary. Clopen component extraction yields an absolute nonliftable phase on a compact connected actual triple family. This is a paper proof from square exclusion and standard topology, not an added geometric hypothesis or machine verification. Earlier notes and branches retained.
 
 **Current indispensable obligation:** contradict essential triple existence on the original hypothetical square-free curve, rather than adding another conditional sufficient geometric premise. Minimum-scale/relative-lift descent remains the existing priority. C4/ROOT OPEN. No new Lean declarations or verified test runs.
+
+## C4 priority audit — Both essential legs and a countermodel to automatic descent
+
+[Exact essential-descent countermodel](../research/2026-12-14-c4-essential-descent-countermodel.md) records two facts. On the same ordered compactified continuum from the proper-degree proof, F_A/F_B=exp(2 pi i t) with continuous real t, so both genuine leg phases are absolutely nonliftable (not a claim for arbitrary relative minimizers). An exact rational simple polygon and explicit piecewise linear connected triple family, closed by a collapsed diagonal arc, has both essential leg phases, fixed winding labels and strictly exterior fourth vertex at every noncollapsed configuration. Nevertheless the union of the two shorter completion-contact loci has a relative lift, because an interior configuration misses all three shorter completions. The polygon has an explicit actual square elsewhere, so this refutes only the shortcut from local family data, not an inference using global square exclusion. Exact coordinate arithmetic checked; no new Lean theorem or test-suite claim.
+
+**Current indispensable obligation:** use the global completion-phase lift on the entire ordered genuine chord cylinder to transfer the essential obstruction to actual shorter triple contacts or obtain a square directly. Do not infer descent from local triple-family data even when both legs are essential. Preserve existing branches. C4/ROOT OPEN.
+
+## 2026-12-14 — Anchored charge formalization checkpoint
+
+See [research sections 8–19](../research/2026-12-14-c4-essential-descent-countermodel.md) and the current final section of [the living roadmap](proof-roadmap.md).
+
+| Dependency | Formalization status |
+|---|---|
+| Odd side / zero diagonal generator winding | Literature and paper-level; not derived by new module |
+| Localized degree transfer and signed middle-label charges | Integer implications in AnchoredChargeTransfer; actual geometric degree, orientations, compact isolation remain paper-level |
+| First-exit crosscut, canonical contact-free signs, collapse-set localization | Paper-level; angular-width contradiction algebra in Lean |
+| Subscale escape and dyadic turning / arclength estimates | Paper-level; scalar covering-deficit inequality in Lean; no formal covering or length argument |
+| Anchored shear, crossing-index transfer, four straddling types | Integer implication and consistent example in Lean; geometry and topology remain paper-level, with isolated distinct first-order rays as inherited hypotheses |
+| Protected noncollapse for arbitrary Jordan curves | OPEN; no new proof |
+
+The module imports Mathlib and is included in the default SquarePeg build. Its 13 declarations are registered as supporting algebra, with conditional research status until the full geometric chain is independently proved. Exact-head CI must be inspected; no test success is asserted by this entry. No added assumptions to ROOT. C4/ROOT OPEN.
