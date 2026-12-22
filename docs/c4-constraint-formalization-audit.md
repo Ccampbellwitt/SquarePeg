@@ -1,6 +1,51 @@
 # C4 constraint formalization audit
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
+## December 15 · Critical returns (K113–K115)
+
+[matched_level](../SquarePeg/AngularTransfer.lean) takes a compact connected
+metric space and continuous functions with both binary labels on a sublevel.
+It locates the two labels together at exact equality on one superlevel component.
+The [triangle application and polygon example](../research/2026-12-15-c4-critical-returns.md) are on paper.
+[Tests](../tests/test_critical_returns.py) check the affine pieces and radial bound
+using exact fractions. They do not certify degree transfer or the global conjecture.
+
+## December 15 · Paired angular transfer (K105–K112)
+
+[AngularTransfer.lean](../SquarePeg/AngularTransfer.lean) and the
+[paper application](../research/2026-12-15-c4-paired-angular-transfer.md) separate the following steps.
+
+| Lean statements | Inputs and remaining work |
+|---|---|
+| transfer_on_overlap, transfer_on_level, on_level | A relative obstruction on one slice, fixed rows, continuity and separation of two slices. |
+| localize_support, supported_rays | Fixed lift values on the support boundary and the angular formula. The inward parity calculation is on paper. |
+| spanning_or_switch, level_crossing, paired_crossing | Closed test set containing both ends, continuous paired projections with the specified values on two slices. |
+| Jordan interpretation | The compact triangle family, shorter completion formulas, choice of sector, and the pentagon example are paper arguments. The sector's relative turn still needs to yield a shorter essential family. |
+
+K111–K112 additionally apply on_level with empty fixed set and the
+existing [essential_component](../SquarePeg/ContactPasting.lean).
+The enlarged same-side contact test, full-circle phase correction and
+return bound are paper arguments. The [symbolic tests](../tests/test_paired_angular_transfer.py)
+check the pentagon path and algebra only.
+
+The paired cutting function and the exact exchange carrier give
+different conclusions. No argument identifies their witnesses.
+C4 and ROOT remain open.
+
+## December 15 · Marked kite continuation (K97–K104)
+
+See [constraint ledger](c4-marked-kite-constraints.md) and
+[research derivations](../research/2026-12-15-c4-marked-kite-constraints.md).
+[MarkedKite.lean](../SquarePeg/MarkedKite.lean) adds projected exact
+exchange crossing for a connected set, subcritical exclusion, kite
+deficit and protected gap, midpoint face injectivity, and scale excess
+at a short-side carrier crossing. The original PR 225 revision 92a7a13 passed the Lean build,
+axiom audit and replay. The geometric input (marked fiber degree, no partial
+collision and uniform clearance, compactified chord projections,
+midpoint recuts and inball incidence) is paper-level. Transfer from
+an isolated midpoint, compatibility of distinct fiber witnesses and
+unrestricted essential descent are explicitly open.
+
 ## December 15 · Marked arc parity and outward contacts
 
 [ArcSeparation](../SquarePeg/ArcSeparation.lean) characterizes disjoint
