@@ -950,4 +950,346 @@ theorem c4g_incidence_squared_length (x y r : ℝ)
   nlinarith [mul_nonneg (show 0 ≤ x+y-2*r by linarith)
     (show 0 ≤ x+y+2*r by linarith)]
 
+
+/-- The normalized far-ray circumcircle configuration has perpendicular
+    A and B radii. The opposite pair has the same orthogonality. -/
+theorem c4g_far_ray_orthogonal (x y u : ℝ) :
+    x * (-u*y - (-u*y)) = 0 ∧
+    (-u*y)*(x+u*y) + (-u*y)*(-(x+u*y)) = 0 := by
+  constructor <;> ring
+
+/-- Linear distance bound at the exact circumcircle angular target. -/
+theorem c4g_far_ray_distance_bound (x y r s : ℝ)
+    (hs : 0 ≤ s) (hx : r ≤ x) (hy : r ≤ y) :
+    (1+s)*r ≤ x+s*y ∧ (1+s)*r ≤ s*x+y := by
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left hy hs]
+  · linarith [mul_le_mul_of_nonneg_left hx hs]
+
+/-- The robust box-corridor separation inequality is equivalent
+    to a strict bound on the allowed boundary error. -/
+theorem c4g_box_corridor_separation (b e s : ℝ)
+    (h : (1+2*s)*e < b) :
+    s*(b+e) < (1+s)*(b-e) := by
+  nlinarith
+
+
+/-- Signed power of an angular incidence point (the origin) with
+    respect to the circumcircle of the square on the directed edge. -/
+theorem c4g_circumcircle_power (a b c d k : ℝ)
+    (hk : k = 1 ∨ k = -1) :
+    ((a+c-k*(d-b))/2)^2 + ((b+d+k*(c-a))/2)^2 -
+      ((c-a)^2+(d-b)^2)/2 =
+      a*c+b*d-k*(a*d-b*c) := by
+  rcases hk with rfl | rfl <;> ring
+
+/-- A genuine subedge through the interior target is protected
+    at both ends and is shorter than the missing full edge. -/
+theorem c4g_missing_edge_subedge_bound (s x y r g : ℝ)
+    (hx : r ≤ x) (hy : r ≤ y) (hg : 0 < g)
+    (hs : x+y+g ≤ s) :
+    2*r ≤ x+y ∧ x+y < s ∧ 2*r+g ≤ s := by
+  constructor
+  · linarith
+  constructor <;> linarith
+
+/-- Conservation of four cyclic edge increments: if both missing
+    edge increments vanish, the genuine leg increments cancel. -/
+theorem c4g_exterior_edge_conservation {G : Type*} [AddCommGroup G]
+    (a b c d : G) (h : a+b+c+d=0) (hc : c=0) (hd : d=0) :
+    b = -a := by
+  have h' : a+b=0 := by simpa [hc, hd] using h
+  calc
+    b = (a+b)+(-a) := by abel
+    _ = -a := by rw [h', zero_add]
+
+
+/-- Quantitative shortening on a quarter-circle: a and s are the
+    subchord and full chord lengths, d is the remaining chord length
+    divided by sqrt(2). The law-of-cosines premise is separate. -/
+theorem c4g_quarter_arc_subedge_gap (a d s : ℝ)
+    (ha : 0 ≤ a) (hd : 0 ≤ d) (hs : 0 ≤ s)
+    (h : s^2=a^2+2*d^2+2*a*d) :
+    a+d ≤ s := by
+  by_contra! hn
+  have hp : 0 < (a+d-s)*(a+d+s) := by
+    exact mul_pos (sub_pos.mpr hn) (by linarith)
+  nlinarith [sq_nonneg d]
+
+
+/-- In the circular diameter example, every horizontal point of a
+    common lens with radius strictly less than the diameter lies
+    strictly inside the circle. This obstructs automatic connectivity
+    of the closed exterior lens. -/
+theorem c4g_lens_midline_strict (a d x : ℝ)
+    (hd : d < 2*a) (hl : |x+a| ≤ d) (hr : |x-a| ≤ d) :
+    |x| < a := by
+  obtain ⟨hl₁, hl₂⟩ := abs_le.mp hl
+  obtain ⟨hr₁, hr₂⟩ := abs_le.mp hr
+  exact abs_lt.mpr ⟨by linarith, by linarith⟩
+
+
+/-- An interior crosscut with a protected midpoint witness and
+    a missing-completion clearance is shorter than the original
+    perpendicular segment by that clearance. -/
+theorem c4g_charged_crosscut_length (a b u v l c g m : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hu : c ≤ u) (hv : c ≤ v)
+    (hg : 0 < g) (hgap : g ≤ a+b)
+    (hl : l = a+u+v+b) (hm : l ≤ m) :
+    2*c ≤ u+v ∧ u+v ≤ m-g ∧ u+v < m := by
+  constructor
+  · linarith
+  constructor <;> linarith
+
+/-- The difference of the two short-triangle lift defects is
+    exactly the exterior-lens branch jump. -/
+theorem c4g_crosscut_defect_difference (a b c d e : ℝ) :
+    (a+e-b)-(c+e-d)=(a-c)-(b-d) := by ring
+
+
+/-- The sum of forward and reciprocal lens jumps is exactly the
+    alternating sum of the four short-edge symmetry defects. -/
+theorem c4g_reciprocal_crosscut_identity
+    (au av bu bv ua ub va vb : ℝ) :
+    ((av-bv)-(au-bu))+((ub-vb)-(ua-va)) =
+      (av+va)-(au+ua)+(bu+ub)-(bv+vb) := by ring
+
+/-- Zero alternating symmetry defect forces a nonzero reciprocal
+    jump whenever the original jump is nonzero. -/
+theorem c4g_reciprocal_jump_nonzero (n m s : ℝ)
+    (hn : n ≠ 0) (h : n+m=s) (hs : s=0) :
+    m ≠ 0 := by
+  intro hm
+  apply hn
+  linarith
+
+/-- In a collinear triple with repeated last anchor, the defect
+    reduces to the two-way symmetry defect of the shorter chord. -/
+theorem c4g_repeated_anchor_defect (a b c : ℝ)
+    (hc : c=0) :
+    a+b-c=a+b := by rw [hc, sub_zero]
+
+
+/-- Changing a lift by a constant integer on an exchange-invariant
+    connected component cannot remove an odd symmetry defect. -/
+theorem c4g_odd_exchange_defect (s k n : ℤ)
+    (h : s = 2*k+1) : s+2*n ≠ 0 := by omega
+
+/-- The centered real lift is odd under endpoint exchange. -/
+theorem c4g_exchange_centered_lift (a b s : ℝ)
+    (h : a+b=s) : a-s/2 = -(b-s/2) := by linarith
+
+/-- The odd-contact parity transfer on two interval factors
+    has the same terminal parity as its two successive reductions. -/
+theorem c4g_contact_parity_transfer (a b c : ℤ)
+    (hab : a % 2 = b % 2) (hbc : b % 2 = c % 2)
+    (hc : c % 2 = 1) : a % 2 = 1 := by omega
+
+
+/-- Telescoping the interval sign changes through a merged exterior
+    cluster leaves only its initial and terminal signs. -/
+theorem c4g_exterior_cluster_telescoping (a b c : ℤ) :
+    ((a+b)+(b+c)) % 2 = (a+c) % 2 := by omega
+
+/-- In an equivariant clopen partition, exchanged pairs contribute
+    even degree. Odd total degree requires an invariant odd part. -/
+theorem c4g_invariant_odd_partition (fixed paired total : ℤ)
+    (h : total=fixed+2*paired) (ho : total % 2=1) :
+    fixed % 2=1 := by omega
+
+
+/-- The two opposite side-phase increments cancel after exchanging
+    both perpendicular pairs. -/
+theorem c4g_exchange_completion_parity_identity
+    (ab ba cd dc ac bd : ℤ) :
+    (cd-ab-bd+ac)+(dc-ba-ac+bd) = (cd+dc)-(ab+ba) := by ring
+
+/-- Equal parity of the completion and original symmetry defects
+    when the difference is twice an integer. -/
+theorem c4g_exchange_completion_odd (s t n : ℤ)
+    (h : t-s=2*n) (ho : s % 2=1) : t % 2=1 := by omega
+
+/-- One protected exterior completion suffices for a strict
+    reduction after a small common exterior push-off. -/
+theorem c4g_exchange_strict_clearance_descent
+    (e m mu eps : ℝ)
+    (h : e ≤ m-mu+3*eps) (he : eps < mu/8) (hp : 0 < mu) :
+    e < m := by linarith
+
+
+/-- The parity label of a common exterior point reverses
+    under exchange of an odd original chord. -/
+theorem c4g_critical_exchange_parity_flip (s n n' : ℤ)
+    (hs : s % 2 = 1) (h : n' = s-n) :
+    n' % 2 ≠ n % 2 := by omega
+
+/-- Antisymmetric genuine side lifts make the two lens jumps
+    exactly reciprocal. -/
+theorem c4g_antisymmetric_reciprocal_jump
+    (au av bu bv ua ub va vb : ℝ)
+    (h₁ : ua = -au) (h₂ : va = -av)
+    (h₃ : ub = -bu) (h₄ : vb = -bv) :
+    (ub-vb)-(ua-va) = -((av-bv)-(au-bu)) := by
+  rw [h₁, h₂, h₃, h₄]
+  ring
+
+/-- Reciprocal odd jumps preserve odd parity. -/
+theorem c4g_reciprocal_odd_charge (n m : ℤ)
+    (h : m = -n) (hn : n % 2 = 1) :
+    m % 2 = 1 := by omega
+
+
+/-- Complementary interior winding labels sum to one, so their
+    difference is odd and the signed arc degrees are opposite. -/
+theorem c4g_interior_winding_charge (nc nd ip im : ℤ)
+    (h : nc+nd=1) (hi : nd-nc=1+ip) (ht : ip+im=0) :
+    (nd-nc) % 2 = 1 ∧ ip = -2*nc ∧ im = 2*nc := by omega
+
+/-- The two alternating mixed-order pair counts have odd parity
+    whenever the integer winding label is odd. -/
+theorem c4g_alternating_mixed_order_parity (n : ℤ)
+    (hn : n % 2 = 1) :
+    (n*(2*n+1)) % 2 = 1 ∧ (n*(2*n-1)) % 2 = 1 := by
+  have hp : n*(2*n+1) = n+2*(n*n) := by ring
+  have hm : n*(2*n-1) = -n+2*(n*n) := by ring
+  rw [hp, hm]
+  omega
+
+/-- Interior completion clearance makes every perpendicular
+    genuine return pair strictly subcritical. -/
+theorem c4g_interior_return_strict (l e delta w : ℝ)
+    (hp : 0 < delta) (hl : l ≤ e) (hw : w ≤ l-2*delta) :
+    w < e := by linarith
+
+
+/-- The actual half-diagonal return is uniformly shorter
+    in squared side distance when the missing vertex has clearance. -/
+theorem c4g_half_diagonal_squared_gap (a z mu : ℝ)
+    (ha : 0 ≤ a) (hz : 0 ≤ z) (hm : 0 ≤ mu)
+    (h : z ≤ a-mu) :
+    mu*a ≤ 2*a^2-(a^2+z^2) := by
+  have h₁ : 0 ≤ (a-z-mu)*(a+z) :=
+    mul_nonneg (by linarith) (by linarith)
+  have h₂ : 0 ≤ mu*z := mul_nonneg hm hz
+  nlinarith
+
+/-- The signed degree -1 ensures a locally defined sum of
+    branch labels is unchanged by changing the local argument. -/
+theorem c4g_signed_contact_lift_change (a n q degree : ℝ)
+    (hd : degree = -1) :
+    (a+q)-(n-q*degree)=a-n := by rw [hd]; ring
+
+/-- Both genuine legs retain nonzero relative class when the
+    original diagonal has trivial relative class. -/
+theorem c4g_opposite_leg_nonzero {G : Type*} [AddGroup G]
+    (a b : G) (hab : a+b=0) (ha : a ≠ 0) :
+    b ≠ 0 := by
+  intro hb
+  exact ha (by simpa [hb] using hab)
+
+
+/-- Reversing the two anchors and both winding centers preserves
+    the difference of their winding indices. -/
+theorem c4g_double_swap_winding (c d : ℤ) :
+    (-d)-(-c)=c-d := by ring
+
+/-- The genuine subsegment around the protected witness cannot
+    collapse, and saturation forces both discarded gaps to vanish. -/
+theorem c4g_separating_return_saturation
+    (a b x y r l e : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hx : r ≤ x) (hy : r ≤ y)
+    (hl : l = a+x+y+b) (he : l ≤ e) :
+    2*r ≤ x+y ∧ x+y ≤ e ∧
+      (x+y=e → a=0 ∧ b=0 ∧ l=e) := by
+  refine ⟨by linarith, by linarith, ?_⟩
+  intro hs
+  exact ⟨by linarith, by linarith, by linarith⟩
+
+
+/-- Outward perpendicular returns add the two genuine endpoint
+    extensions. One protected extension gives a uniform increase. -/
+theorem c4g_outward_transfer_gap (l x y mu w : ℝ)
+    (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hg : mu ≤ x ∨ mu ≤ y)
+    (hw : w = l+x+y) :
+    l+mu ≤ w := by
+  rcases hg with h | h <;> linarith
+
+/-- A finite sequence of outward returns cannot exceed the
+    diameter once its cumulative positive gap exceeds the budget. -/
+theorem c4g_outward_budget (M mu D w n : ℝ)
+    (hg : D < M+n*mu) (hl : M+n*mu ≤ w) (hd : w ≤ D) :
+    False := by linarith
+
+
+/-- Twice the centered quadratic form of the explicit outside-sector
+    ellipse countermodel. The physical center is (3/5,2/5). -/
+def c4g_ellipse_form (x y : ℝ) : ℝ :=
+    2*x^2-x*y+2*y^2
+
+/-- The entire retained ellipse arc x >= 0, not merely its six named
+    contacts, excludes every noncollapsed Euclidean square.
+    Here p,q are the square-center coordinates relative to the ellipse
+    center, and a,b are one half diagonal; the other is its quarter turn. -/
+theorem c4g_ellipse_excursion_no_square
+    (p q a b : ℝ)
+    (hn : 0 < a^2+b^2)
+    (h1 : c4g_ellipse_form (p+a) (q+b) = 4/5)
+    (h2 : c4g_ellipse_form (p-a) (q-b) = 4/5)
+    (h3 : c4g_ellipse_form (p-b) (q+a) = 4/5)
+    (h4 : c4g_ellipse_form (p+b) (q-a) = 4/5)
+    (hxa : 0 ≤ p+3/5+a) (hxa' : 0 ≤ p+3/5-a)
+    (hxb : 0 ≤ p+3/5+b) (hxb' : 0 ≤ p+3/5-b) : False := by
+  unfold c4g_ellipse_form at h1 h2 h3 h4
+  have hA : (4*p-q)*a+(4*q-p)*b=0 := by
+    linear_combination (1/2 : ℝ)*h1-(1/2 : ℝ)*h2
+  have hB : -(4*p-q)*b+(4*q-p)*a=0 := by
+    linear_combination (1/2 : ℝ)*h3-(1/2 : ℝ)*h4
+  have hC : (4*p-q)*(a^2+b^2)=0 := by
+    linear_combination a*hA-b*hB
+  have hD : (4*q-p)*(a^2+b^2)=0 := by
+    linear_combination b*hA+a*hB
+  have hC0 := (mul_eq_zero.mp hC).resolve_right (ne_of_gt hn)
+  have hD0 := (mul_eq_zero.mp hD).resolve_right (ne_of_gt hn)
+  have hp : p=0 := by linarith
+  have hq : q=0 := by linarith
+  subst p
+  subst q
+  have hab : a*b=0 := by
+    linear_combination (1/2 : ℝ)*h3-(1/2 : ℝ)*h1
+  have hs : a^2+b^2=2/5 := by
+    linear_combination (1/4 : ℝ)*h1+(1/4 : ℝ)*h3
+  rcases mul_eq_zero.mp hab with ha | hb
+  · subst a
+    have hbnd := mul_nonneg hxb' hxb
+    nlinarith only [hbnd,hs]
+  · subst b
+    have habnd := mul_nonneg hxa' hxa
+    nlinarith only [habnd,hs]
+
+
+/-- The finite cocycle obstruction for the two opposed contracting rotations.
+    The maps are assumed to preserve the argument-lift domain, with the
+    indicated constant integer corrections in turns. Equal fourth iterates
+    are incompatible with these increments. The Jordan-domain inclusion and
+    the existence of a continuous argument are separate topological inputs. -/
+theorem c4g_opposed_contractions_no_lift {T : Type*} (x : T)
+    (F G : T → T) (a : T → ℝ) (m n : ℤ)
+    (hf : ∀ y, a (F y) - a y = (1 : ℝ)/8 + (m : ℝ))
+    (hg : ∀ y, a (G y) - a y = -(1 : ℝ)/8 + (n : ℝ))
+    (he : F (F (F (F x))) = G (G (G (G x)))) : False := by
+  have hp : a (F (F (F (F x)))) - a x =
+      4 * ((1 : ℝ)/8 + (m : ℝ)) := by
+    linarith [hf x, hf (F x), hf (F (F x)), hf (F (F (F x)))]
+  have hm : a (G (G (G (G x)))) - a x =
+      4 * (-(1 : ℝ)/8 + (n : ℝ)) := by
+    linarith [hg x, hg (G x), hg (G (G x)), hg (G (G (G x)))]
+  rw [he] at hp
+  have hr : (4 : ℝ) * (n : ℝ) - 4 * (m : ℝ) = 1 := by
+    linarith
+  have hz : 4 * n - 4 * m = 1 := by exact_mod_cast hr
+  omega
+
 end SquarePeg
