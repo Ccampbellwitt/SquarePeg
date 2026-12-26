@@ -7133,6 +7133,1113 @@ results:
     source: research/2026-12-16-c4-nested-chords.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_centered_component_dichotomy
+    title: "Centered-perpendicular sign dichotomy"
+    statement: "For the configuration space Config γ c of centered perpendicular diagonal pairs at a positive length floor, with imbalance δ=‖W‖−‖V‖ and quarter-turn step τ negating δ: a connected subset containing both signs of δ (in particular a point and its τ-step) contains a square; Config γ c is nonempty at some positive floor with both signs realized unless a square exists; and under square exclusion Config γ c splits into the two relatively open sign classes exchanged by τ, so no component is τ-invariant. Component invariance is therefore exactly as strong as the square and cannot come from configuration-space topology alone. C4/ROOT remain open."
+    status: lean
+    lean:
+      - {file: SquarePeg/CenteredComponent.lean, symbol: Config}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: square_of_sign_reversal}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: square_of_step_mem_connected}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: square_or_both_signs}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: isCompact_config}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: exists_abs_imbalance_gap_of_no_square}
+      - {file: SquarePeg/CenteredComponent.lean, symbol: sign_partition_of_no_square}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_endpoint_order
+    title: "Endpoint cyclic order on the centered configuration space"
+    statement: "For centered perpendicular configurations at a positive floor, the four endpoints are pairwise distinct and have unique parameters on Circle; the orientation-determinant separation product (orderSign) is continuous and nonzero on Config γ c, so alternating (interleaved) versus folded endpoint order is clopen there and constant on connected subsets. The quarter-turn step preserves each coarse order type, via the identity orient a a' b · orient a a' b' · ‖b−b'‖² = orient b b' a · orient b b' a' · ‖a−a'‖² for unit parameters. An alternating connected family containing both imbalance signs contains a square, but under square exclusion no connected subset contains a point and its step even in the alternating locus: order type alone does not connect the sign classes. Both imbalance signs occur inside each order locus as soon as one configuration of that type exists (unless it is a square), and under square exclusion Config γ c is the union of the four order-type × sign classes with the step swapping sign classes inside each order locus. Whether the nested-disks centered pair is alternating is not determined by centered_rhombus or by split endpoints on the diameter arcs. C4/ROOT remain open."
+    status: lean
+    lean:
+      - {file: SquarePeg/EndpointOrder.lean, symbol: orient}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: orderSign}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: endpoints_distinct}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: orderSign_ne_zero}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: continuousOn_orderSign}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: isClopen_alternating}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: alternating_iff_of_connected}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: alternating_step_iff}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: folded_step_iff}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: square_of_connected_alternating_sign_reversal}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: not_connected_step_of_no_square}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: exists_config_order_type}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: alternating_both_signs_or_square}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: folded_both_signs_or_square}
+      - {file: SquarePeg/EndpointOrder.lean, symbol: order_sign_partition_of_no_square}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_alternating_parity
+    title: "Parity/degree conditionals in the alternating locus"
+    statement: "Conditional Lean infrastructure for an Emch-type parity argument, not a proof for arbitrary continuous Jordan curves. The alternating locus in Config γ c is compact and quarter-turn invariant, step maps its components to components, and under square exclusion no component is step-invariant. A finite family of pairwise disjoint nonempty connected subsets of the alternating locus permuted by step with an odd number of branches contains a square (branch permutation order divides 4, so odd count forces an invariant branch); under square exclusion such a branch family has even cardinality. An additive index on clopen subsets of the alternating locus, nonzero in total and vanishing on clopen pieces in either strict imbalance sign class, forces a square. Direction-fiber parity is false as stated: every finite fiber of diagDir^4 on Config γ c has even cardinality unconditionally, since step^2 preserves the fiber fixed-point-freely. The abstract two-circle countermodel (circles exchanged by the quarter-turn, imbalance ±1, direction degree one on each sign class) is formalized and satisfies continuity, step^4=id, imbalance negation with no zero, direction equivariance, even branch count, and vanishing of every additive index vanishing on the sign classes, so those properties do not imply a square. Odd branch count and the additive index remain unproved hypotheses for continuous curves, subject to degeneration escapes c→0, ratio→0 or ∞, and folded/colliding boundary. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AlternatingParity.lean, symbol: AlternatingLocus}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: step_image_connectedComponentIn}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: component_step_ne_of_no_square}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: square_of_odd_branch_family}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: even_card_of_branch_family_of_no_square}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: even_card_direction_fiber}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: square_of_additive_index}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: diagDir_step}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: endpointParams_step}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: additive_index_eq_zero}
+      - {file: SquarePeg/AlternatingParity.lean, symbol: τ_image_sign_class}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_hcyc_conditional
+    title: "H_cyc conditional in the diameter-floored compactification"
+    statement: "Conditional Lean theorem, not a proof for arbitrary continuous Jordan curves. FlatConfig γ d is the diameter-floored compactification (max ‖V‖ ‖W‖ ≥ d, polynomial perpendicularity, flat rhombi allowed); it is compact, quarter-turn invariant, contains Config γ d, and flat boundary points are never alternating. Flat δ=0 is a genuine square (‖V‖=‖W‖≥d>0), so under square exclusion imbalance sign is constant along loops and homotopies through FlatConfig, flat boundary included. Direction (V−iW)/‖V−iW‖ is nonvanishing on FlatConfig for d>0 and rotates by i under the quarter-turn. Winding parity of a direction loop is formalized as nonexistence of a continuous square-root lift (OddWinding): homotopy invariant, unchanged by constant rotation, and the identity loop is odd. H_cyc γ hd is the hypothesis that finitely many loops in FlatConfig γ d are permuted up to homotopy by the quarter-turn with odd total direction winding parity; square_of_hcyc proves H_cyc implies a centered square, by pairing odd-winding positive loops with odd-winding negative loops. H_cyc is not vacuous (it holds for the unit circle, hcyc_unit_circle) and its oddness is essential (the two-circle countermodel loops are each odd, exchanged, total even). Realizability of H_cyc for arbitrary continuous γ is open and would imply Toeplitz. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FlatCycle.lean, symbol: FlatConfig}
+      - {file: SquarePeg/FlatCycle.lean, symbol: isCompact_flatConfig}
+      - {file: SquarePeg/FlatCycle.lean, symbol: square_of_flat_imbalance_eq_zero}
+      - {file: SquarePeg/FlatCycle.lean, symbol: not_alternating_of_flat_boundary}
+      - {file: SquarePeg/FlatCycle.lean, symbol: dirVec_ne_zero_of_mem_flatConfig}
+      - {file: SquarePeg/FlatCycle.lean, symbol: flatDir_step}
+      - {file: SquarePeg/FlatCycle.lean, symbol: OddWinding}
+      - {file: SquarePeg/FlatCycle.lean, symbol: oddWinding_id}
+      - {file: SquarePeg/FlatCycle.lean, symbol: oddWinding_const_mul_iff}
+      - {file: SquarePeg/FlatCycle.lean, symbol: oddWinding_homotopy}
+      - {file: SquarePeg/FlatCycle.lean, symbol: HCyc}
+      - {file: SquarePeg/FlatCycle.lean, symbol: square_of_hcyc}
+      - {file: SquarePeg/FlatCycle.lean, symbol: hcyc_unit_circle}
+      - {file: SquarePeg/FlatCycle.lean, symbol: countermodel_oddWinding_dir_loop}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_offset_sector
+    title: "Offset-sector exclusion is false; CyclicMarks bridge and confinement"
+    statement: "The offset-sector alternative in Perpendicular.center_or_sector cannot be excluded in general, even on an exact exchange carrier of a smooth Jordan curve: for γ(w)=w+εw² with 0<2‖ε‖<1, every perpendicular pair on the antipodal carrier (length 2) has offset modulus exactly 2‖ε‖>0, so the centered alternative is impossible and a connected cyclically ordered family sweeping all sector slopes (-1,1) at constant offset modulus must occur (sector_realized_twoMode). Pair-level bridge: CyclicMarks m p with m=±1 is equivalent to pairOrderSign p<0, the same orientation separation product as EndpointOrder.Alternating, with the second factor recording the prescribed orientation m; under centeredness orderSign of the associated triple equals pairOrderSign exactly, and a centered perpendicular pair at common length e is a Config γ (e/2) point of imbalance zero. Diagonal intersection in the kite frame is equivalent to |re w|≤1 and |im w|≤1, but alternating endpoints on a general Jordan curve do not imply it (concave quadrilateral at w=2); where confinement holds (convexity/clean chords), sector plus protected gap only confine offsets to a compact sector annulus η≤‖w‖, 0<re w≤1, ‖w‖²<2 under square exclusion; sector points with intersecting diagonals and w≠0 exist at configuration level. Conditional payoffs: sector exclusion for a perpendicular family would force a square, under square exclusion the sector must occur on the exact carrier, and arbitrarily small offsets at fixed scale force a square (route (1)); that smallness is the missing input, not a consequence of the sweep. C4/ROOT remain open."
+    status: lean
+    lean:
+      - {file: SquarePeg/OffsetSector.lean, symbol: pairOrderSign}
+      - {file: SquarePeg/OffsetSector.lean, symbol: pairAlternating_iff_exists_cyclicMarks}
+      - {file: SquarePeg/OffsetSector.lean, symbol: cyclicMarks_orient_signs}
+      - {file: SquarePeg/OffsetSector.lean, symbol: pairAlternating_cyclicMarks_of_sign}
+      - {file: SquarePeg/OffsetSector.lean, symbol: orderSign_centered_eq_pairOrderSign}
+      - {file: SquarePeg/OffsetSector.lean, symbol: centered_perp_mem_config}
+      - {file: SquarePeg/OffsetSector.lean, symbol: diagonalsIntersect_iff}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_offset_bounds_of_diagonalsIntersect}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_point_not_excluded}
+      - {file: SquarePeg/OffsetSector.lean, symbol: square_of_sector_small_offsets}
+      - {file: SquarePeg/OffsetSector.lean, symbol: square_of_sector_exclusion}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_of_no_square}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_family_confined}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_realized_twoMode}
+      - {file: SquarePeg/OffsetSector.lean, symbol: sector_exclusion_false_twoMode}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_prescribed_direction_cycle
+    title: "H_cyc from Nielsen/Fung rhombi: exact extra inputs"
+    statement: "Conditional Lean theorems, not a proof for arbitrary continuous Jordan curves, and Nielsen/Fung are labelled hypotheses, not formalized theorems. Nielsen (Geom. Dedicata 54 (1995), 245-254) gives, for any simple closed curve and any line, an inscribed rhombus with two sides parallel to the line, cyclic order agreeing, diameters bounded away from zero uniformly in the line: side direction, alternating, uniform diameter floor, but no ratio control, selection, or parity. Fung (arXiv:2010.05101; Geom. Dedicata 215 (2021), 421–441) gives rhombi of angle theta (diagonals at theta and theta+pi/2) for an open interval of angles, all angles with no special corner, and angle theta with no special corner of angle theta; no uniform floor, selection, or parity. Fung-type existence at fixed floor is exactly flatDir surjectivity on FlatConfig gamma d, which the two-circle countermodel shows cannot give odd total parity. Nielsen side direction differs from flatDir by the unknown angle arctan(||W||/||V||), via the exact identities (||V||+||W||)(V-/+W) = dirVec p (||V|| -/+ i||W||). Exact extra inputs: a DirectionBranchFamily (finitely many continuous direction-parametrized branches in FlatConfig gamma d, step-permuted up to homotopy, odd count) implies H_cyc and a centered square; a single continuous selection with fiber homotopy LoopHomotopic (stepLoop s) (z -> s (i z)) implies H_cyc; pointwise step (s u) = s (i u) is square-strength, forcing imbalance sign flip over a quarter turn. Nielsen/Fung provide none of selection, tau-permutation, or oddness. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: sideVecMinus_identity}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: sideVecPlus_identity}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: sideVecMinus_ne_zero}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: sideVecPlus_ne_zero}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: PrescribedFlatDirection}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: prescribedFlatDirection_iff_surjective}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: NielsenSideDirection}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: DirectionBranchFamily}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: hcyc_of_directionBranchFamily}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: square_of_directionBranchFamily}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: loopHomotopic_trans}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: hcyc_of_selection_fiber_homotopy}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: hcyc_of_selection_step_compatible}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: imbalance_selection_quarter_turn}
+      - {file: SquarePeg/PrescribedDirectionCycle.lean, symbol: square_of_selection_fiber_homotopy}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nielsen_family
+    title: "Nielsen mountain climbing: fiberwise connectedness, connected family insufficient"
+    statement: "Conditional Lean theorems and a formal countermodel decoration; Nielsen's theorem/proof are not formalized. Nielsen's mountain-climbing proof (secondary exposition; full text paywalled) gives, for fixed line, equal-height synchronization of the two arcs between extreme points and an equal-width parallelogram family joining two degenerate ends with side ratio surjecting onto (0,infty): fiberwise connectedness in parallelogram space, not branches over the line direction, and the continuous case is by polygonal approximation. Even granting a ConnectedNielsenFamily (labelled hypothesis: connected K in FlatConfig gamma d meeting every oriented side direction), imbalance sign is constant on connected subsets under square exclusion, a connected family meeting its quarter-turn image contains a square, and the two-circle countermodel carries a connected side-surjective family with constant ratio decoration r=2 and constant positive imbalance, so connectedness plus side-surjectivity plus ratio control do not force both signs or odd parity as formal data. Positive correction: normalized side direction equals flatDir times a correction in the closed quarter arc with explicit continuous square root (1+q)/||1+q||, so side-direction winding parity equals flatDir winding parity along loops. Exact extra input: SideBranchFamily (finite continuous branches over the oriented side-direction circle, step-permuted up to homotopy, odd count) implies H_cyc and a centered square. Sharp positive conditional: literal RP1-periodic Nielsen selection (chosen side direction squaring to the parameter, branch switching allowed, flat points allowed) forces a square by a half-plane winding argument (re H = (||V||^2-||W||^2)/(||V||^2+||W||^2) for H=flatDir^2/w); oriented selection exists in the countermodel, so period pi versus 2pi is exactly the parity obstruction. Mountain climbing supplies none of branches over the line, finiteness, permutation, oddness, or an RP1 section. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/NielsenFamily.lean, symbol: sideDirMinus_eq_flatDir_mul_correction}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: sideDirPlus_eq_flatDir_mul_correction}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: sqrtRightHalf_sq}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: oddWinding_mul_of_has_sqrt}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: oddWinding_sideDirLoopMinus_iff}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: oddWinding_sideDirLoopPlus_iff}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: SideParallel}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: ConnectedNielsenFamily}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: imbalance_pos_iff_of_mem_connected}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: imbalance_pos_iff_of_path}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: square_of_connected_step_mem}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: square_of_connectedNielsenFamily_meets_step}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: SideBranchFamily}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: hcyc_of_sideBranchFamily}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: square_of_sideBranchFamily}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: countermodel_nielsen_family}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: has_sqrt_of_re_pos}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: has_sqrt_of_re_neg}
+      - {file: SquarePeg/NielsenFamily.lean, symbol: square_of_nielsen_rp1_selection}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_realization_boundary
+    title: "Dec 19-20 C4-G hypotheses: inventory, model charts, selection obstructions, barrier contact"
+    statement: "The nine Dec 19-20 families are conditional implications whose input bundles (compatible calibrated charts, preconnected parent family in correct sign/label state with two diagonal limits, unit encounter, NoExtra/Only selection, short-return barrier exclusion) are never constructed from an arbitrary Jordan curve in the repo. Charts are constructed explicitly for the unit circle (rho=1-||z||, lift 1/2+arg(1-Z/X)/(2pi), Re(1-Z/X)>0 when ||Z||<=||X|| and Z!=X), isolating the Jordan/Schoenflies formalization gap. Only is not obtainable by shrinking: a preconnected triple arc crossing the wall three times forces every preconnected subfamily containing both endpoint parents to contain the middle wall triple. Interior parents are empty on the unit circle: unit D,B,C with C-D=i(B-D) force ||B+C-D||=1, so rho(prediction)>0 is unsatisfiable; the two-limit/encounter/axial inputs are collapse data false on smooth curves and unproved under square-freeness. Positive step: the short-return barrier Separates forces a genuine diagonal contact on one of four open diagonal segments at scale t/sqrt(2)<=1/sqrt(2), giving quartet-or-diagonal-contact under the full transport package; this does not exclude the barrier or give a square. None of the hypotheses is circular/square-equivalent. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/C4Realization.lean, symbol: unitCircleSectors}
+      - {file: SquarePeg/C4Realization.lean, symbol: unitCircleCalibrated}
+      - {file: SquarePeg/C4Realization.lean, symbol: exp_chartLift}
+      - {file: SquarePeg/C4Realization.lean, symbol: only_not_by_shrinking}
+      - {file: SquarePeg/C4Realization.lean, symbol: only_not_by_shrinking'}
+      - {file: SquarePeg/C4Realization.lean, symbol: norm_prediction_eq_one_of_unit}
+      - {file: SquarePeg/C4Realization.lean, symbol: parents_empty_unitCircle}
+      - {file: SquarePeg/C4Realization.lean, symbol: separates_diagonal_contact}
+      - {file: SquarePeg/C4Realization.lean, symbol: quartet_or_diagonal_contact}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_contact_continuum
+    title: "Diagonal contact continuum, extremal contacts, label dichotomy; parity blocked"
+    statement: "The short-return barrier Separates already packages a compact connected continuum K of four-type contacts (direct/swap x left/right testing arc) blocking every path 0->i in the disc; separates_diagonal_contact only sampled it with one segment. Contacts occur at every radius in an interval [m,M] with 0<m, every test path meets a contact, and segment contact parameters form a compact nonempty set with attained positive extremal representatives (no t->0 escape for a fixed barrier). Segment-contact parity/degree is not forced by Blocks+compact+connected: a single horizontal chord blocks and meets the imaginary segment once, two joined chords block and meet it exactly twice (abstract Blocks-level models, not Return-realized). Under UnitPair endpoint values the four closed-arc label sets are compact and cover K (endpoint norm sqrt(2)>1); under NoExtra direct labels are disjoint and swap labels are disjoint, since a direct-direct interface is a quarter-turn pair gamma y'=i gamma y. Connectedness gives the selector-state dichotomy: either K carries a single label, or a direct-swap interface unwinds to a reflection relation gamma y'=R conj(gamma y), -R conj(gamma y), or iR conj(gamma y) between testing-arc points. Parent-producing interfaces are exactly those NoExtra kills; no descent, H_cyc input, quartet, or square follows. Bearing dichotomy: either the barrier attains unit norm or it has returns in every direction; no winding number is forced. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_contact_continuum}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_norm_interval}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_path_contact}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_segment_contact_extremal}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: blocks_contact_parity_not_forced}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: not_mem_arcA_and_arcB}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_label_dichotomy}
+      - {file: SquarePeg/DiagonalContact.lean, symbol: separates_bearing_surjective_or_unit}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_label_branches
+    title: "Single-label barrier is one parameter interval; same-arc reflection existentials vacuous"
+    statement: "Exploiting the label dichotomy against Only, opposite wing signs and NoExtra. Single-label branch: the barrier is exactly the image of a compact parameter interval inside one open testing arc with curve norm at most 1/sqrt(2) (single_label_arcA_interval and siblings); the label attaches one wing sign and leaves the opposite sign on the other arc untouched, so opposite-signs forces no interface, and Only receives no parent triple from the barrier (a pivot-d parent with first coordinate in a testing arc is exactly the quarter-turn pair NoExtra forbids). Constant sub-unit barrier norm is impossible in any single label (bearing surjectivity plus equal norms would force that quarter-turn pair); radius variation is the escape. The extra input that would pay off is a negative prediction height rho(P gamma y0) on the arc, forcing prediction contacts P gamma y in range gamma on both sides, three corners of a square whose fourth corner NoExtra excludes. Reflection branch: pairs form isosceles trapezoids with the arc endpoints, cross-arc pairs are distinct, same-arc pairs distinct or axis-fixed, and NoExtra excludes exactly the quarter-turn upgrade; no parent triple, descent or square, and pairs cannot compose (same-arc plus cross-arc partner would give the forbidden quarter-turn pair), so interface pairs form a partial matching. The same-arc reflection existentials as originally stated are vacuous: each testing arc joins a point to its reflection and crosses the reflection axis with no barrier at all, so the interface content is the interface point and norm bound recorded in separates_label_dichotomy'. Swap-invariance of the barrier would make every single-label point an interface point. Abstract Blocks label models with an abstract Only family and opposite wing signs realize both branches, so label combinatorics plus those formal conditions exclude neither (not Return-realized). C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LabelBranches.lean, symbol: single_label_arcA_interval}
+      - {file: SquarePeg/LabelBranches.lean, symbol: wing_sign_left}
+      - {file: SquarePeg/LabelBranches.lean, symbol: no_pivot_parent_left}
+      - {file: SquarePeg/LabelBranches.lean, symbol: single_label_arcA_constant_norm_false}
+      - {file: SquarePeg/LabelBranches.lean, symbol: prediction_contact_left}
+      - {file: SquarePeg/LabelBranches.lean, symbol: separates_label_dichotomy'}
+      - {file: SquarePeg/LabelBranches.lean, symbol: reflection_left_axis_exists}
+      - {file: SquarePeg/LabelBranches.lean, symbol: reflection_right_axis_exists}
+      - {file: SquarePeg/LabelBranches.lean, symbol: reflection_left_trapezoid}
+      - {file: SquarePeg/LabelBranches.lean, symbol: reflection_cross_left_right}
+      - {file: SquarePeg/LabelBranches.lean, symbol: reflection_of_swap_invariant_single_label}
+      - {file: SquarePeg/LabelBranches.lean, symbol: label_branches_consistent}
+      - {file: SquarePeg/LabelBranches.lean, symbol: not_left_both_reflection_partners}
+      - {file: SquarePeg/LabelBranches.lean, symbol: cross_reflection_iff}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_kite_parent_bridge
+    title: "Kite vertices never form an interior parent; conditional contact bridge"
+    statement: "Ordered kite stated in the parent parametrization (OrderedKiteReal: marks d<x<y<z<d+1, frame Z-V, Z+(s-i)V, Z+V, Z+(s+i)V, offset s>=0; no repo adapter converts the Circle-parametrized kite plus a Sectors bundle into this form). None of the four adjacent-vertex triples in parent parameter order is a parent triple (kite_not_parent_adjacent and rotations): in each rotation the parent equation forces s=0 (kite_adjacent_equation_imp_offset_zero), and then the predicted fourth corner is the remaining kite vertex on the curve, so rho(prediction)=0, violating strict interiority. At s>0 the equation already fails (two-mode sector kite at slope zero); at s=0 the prediction is on the curve (unit circle, Parents empty). Conditional bridge: a prediction-leg contact gamma y = gamma d + i(gamma x - gamma d) in parameter order with interior fourth corner is a singleton Parents family (parents_singleton_of_prediction_contact), produced by a prediction-height sign change along an arc given contact-order and fourth-corner-interiority hypotheses (parents_singleton_of_prediction_height_sign_change), neither supplied by kite/sector data. A continuous path of parent triples is a Parents family (parents_range_of_continuous) and UnitPair assembles from exactly its defining data (unitPair_of_parent_family): feeding Only/descent/quartet still requires two wall parents at a common pivot in unit normalization inside one preconnected family, plus charts and Only/NoExtra. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/KiteParent.lean, symbol: ParentTriple}
+      - {file: SquarePeg/KiteParent.lean, symbol: OrderedKiteReal}
+      - {file: SquarePeg/KiteParent.lean, symbol: kite_not_parent_adjacent}
+      - {file: SquarePeg/KiteParent.lean, symbol: kite_not_parent_adjacent_rot1}
+      - {file: SquarePeg/KiteParent.lean, symbol: kite_not_parent_adjacent_rot2}
+      - {file: SquarePeg/KiteParent.lean, symbol: kite_not_parent_adjacent_rot3}
+      - {file: SquarePeg/KiteParent.lean, symbol: kite_adjacent_equation_imp_offset_zero}
+      - {file: SquarePeg/KiteParent.lean, symbol: parents_singleton_of_prediction_contact}
+      - {file: SquarePeg/KiteParent.lean, symbol: parents_singleton_of_prediction_height_sign_change}
+      - {file: SquarePeg/KiteParent.lean, symbol: parents_range_of_continuous}
+      - {file: SquarePeg/KiteParent.lean, symbol: unitPair_of_parent_family}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_failure_descent
+    title: "NoExtra/Only failure branches: conditional descent, naive forms killed"
+    statement: "Failure characterized exactly (noExtra_failure_iff: extra quarter-turn contact on a wing; only_failure_iff: extra pivot-d triple). Branches overlap: extra triple with x in (b,r) or y in (c,s) is itself a NoExtra failure; under NoExtra an extra triple lies in side gaps or straddling (extra_triple_location_of_noExtra, extra_triple_cases_of_noExtra). Repackaging expands the left testing arc (extra_triple_interval_expands) and Only fails for every choice of two wall parents from the three in full T (only_failure_loop). Failure contact is a parent triple only with parameter order and interior prediction (parentTriple_of_noExtra_failure_left/right); prediction on curve is a square (square_of_contact_prediction_mem). Enlarging T preserves Parents exactly under closure condition (parents_insert_of_mem_closure, mem_closure_of_parents_insert). Clear-subinterval descent dead: unit circle Clear fails on every interval (not_clear_unitCircle_left/right). Leg descent is exactly extra hypothesis ||gamma x||<1 (extra_triple_leg_norms); real measures without floor do not terminate (exists_strictAnti_pos). C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FailureDescent.lean, symbol: noExtra_failure_iff}
+      - {file: SquarePeg/FailureDescent.lean, symbol: only_failure_iff}
+      - {file: SquarePeg/FailureDescent.lean, symbol: extra_triple_location_of_noExtra}
+      - {file: SquarePeg/FailureDescent.lean, symbol: extra_triple_cases_of_noExtra}
+      - {file: SquarePeg/FailureDescent.lean, symbol: extra_triple_interval_expands}
+      - {file: SquarePeg/FailureDescent.lean, symbol: extra_triple_leg_norms}
+      - {file: SquarePeg/FailureDescent.lean, symbol: parentTriple_of_noExtra_failure_left}
+      - {file: SquarePeg/FailureDescent.lean, symbol: parentTriple_of_noExtra_failure_right}
+      - {file: SquarePeg/FailureDescent.lean, symbol: square_of_contact_prediction_mem}
+      - {file: SquarePeg/FailureDescent.lean, symbol: parents_insert_of_mem_closure}
+      - {file: SquarePeg/FailureDescent.lean, symbol: mem_closure_of_parents_insert}
+      - {file: SquarePeg/FailureDescent.lean, symbol: only_failure_loop}
+      - {file: SquarePeg/FailureDescent.lean, symbol: not_clear_unitCircle_left}
+      - {file: SquarePeg/FailureDescent.lean, symbol: not_clear_unitCircle_right}
+      - {file: SquarePeg/FailureDescent.lean, symbol: exists_strictAnti_pos}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_extremal_contact
+    title: "Extremal-contact dichotomy: attained minimum, no uniform gap, height sign unforced"
+    statement: "Closed wing contact sets are compact with attained minimal scale (isCompact_contactSet, exists_min_contactSet). Dichotomy across both wings (extremal_contact_dichotomy): interior contact of leg <1 minimal among contacts on both wings, or every contact on both wings has leg >=1; second branch includes NoExtra (noExtra_imp_all_contacts_ge_one). No uniform gap sigma<=1-delta and no sigma<=1/sqrt2: unit circle contacts everywhere at scale exactly 1 (contactSet_unitCircle, no_uniform_scale_gap), prediction height 1-sqrt2<0 at every contact (height_unitCircle_neg), so positive height at extremal point is false from contact data alone (no UnitPair on circle; sigma>=1 branch consistency with full package plus square exclusion open). Partner unique in open period (exists_unique_partner_left), avoids wall marks at small leg (partner_avoids_marks_left), order correct or reversed with partner left of c (partner_order_left); extremality does not decide order. Height trichotomy (leftContact_height_trichotomy): positive height gives parent triple iff order correct, zero height is a square, negative height gives flanking prediction contacts with no scale comparison. Under square exclusion height nonzero (height_ne_zero_of_no_square), sign remains missing input. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ExtremalContact.lean, symbol: isCompact_contactSet}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: exists_min_contactSet}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: contactSet_dichotomy}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: leftContact_dichotomy}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: rightContact_dichotomy}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: extremal_contact_dichotomy}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: noExtra_imp_all_contacts_ge_one}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: exists_unique_partner_left}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: partner_order_left}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: partner_avoids_marks_left}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: prediction_eq_P_mul}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: leftContact_height_trichotomy}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: height_ne_zero_of_no_square}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: contactSet_unitCircle}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: no_uniform_scale_gap}
+      - {file: SquarePeg/ExtremalContact.lean, symbol: height_unitCircle_neg}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_parent_path
+    title: "Path/arc structure on T: adjacent crossings suffice, path structure alone killed"
+    statement: "Parent locus is relatively open in the closed equation set (parentLocus_eq_open_inter_closed: order and prediction interiority open, parent equation closed). All two-coordinate projections are injective on the locus (locus_eq_of_fst_pivot_eq, locus_eq_of_snd_pivot_eq, locus_eq_of_fst_snd_eq); wall slice is graph of an injective partial function in both coordinates (wall_eq_of_fst_eq, wall_eq_of_snd_eq), so an extra wall triple has both coordinates distinct from both wall parents (extra_wall_coords_ne). Path/arc structure alone does not yield an Only subfamily: sine arc t|->(t,0,sin pi t) on [0,2] is path-connected and injective with three-point finite wall slice (arcFamily_pathConnected, arcFamily_wall, arcFamily_wall_finite), yet every preconnected subfamily containing both wall parents contains the extra triple (arcFamily_no_only_subfamily). Adjacent wall crossings do suffice: a path in T from left to right wall parent with interior never on the wall gives Only on its range and the common leaning half without assuming Only for T (only_of_clean_path, common_of_clean_path, common_of_adjacent_crossings). Sharp characterization: Only subfamily exists iff wall parents remain connected after deleting other wall points (exists_only_iff_connectedComponent); one off-wall component with both parents in closure suffices (exists_only_of_component_closure). Whether genuine Parents can realize the separating arc, or adjacent crossings can be produced from Jordan geometry, remains open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ParentPath.lean, symbol: parentLocus_eq_open_inter_closed}
+      - {file: SquarePeg/ParentPath.lean, symbol: locus_eq_of_fst_pivot_eq}
+      - {file: SquarePeg/ParentPath.lean, symbol: locus_eq_of_snd_pivot_eq}
+      - {file: SquarePeg/ParentPath.lean, symbol: locus_eq_of_fst_snd_eq}
+      - {file: SquarePeg/ParentPath.lean, symbol: wall_eq_of_fst_eq}
+      - {file: SquarePeg/ParentPath.lean, symbol: wall_eq_of_snd_eq}
+      - {file: SquarePeg/ParentPath.lean, symbol: extra_wall_coords_ne}
+      - {file: SquarePeg/ParentPath.lean, symbol: only_of_clean_path}
+      - {file: SquarePeg/ParentPath.lean, symbol: common_of_clean_path}
+      - {file: SquarePeg/ParentPath.lean, symbol: common_of_adjacent_crossings}
+      - {file: SquarePeg/ParentPath.lean, symbol: exists_only_iff_connectedComponent}
+      - {file: SquarePeg/ParentPath.lean, symbol: exists_only_of_component_closure}
+      - {file: SquarePeg/ParentPath.lean, symbol: arcFamily_pathConnected}
+      - {file: SquarePeg/ParentPath.lean, symbol: arcFamily_wall}
+      - {file: SquarePeg/ParentPath.lean, symbol: arcFamily_wall_finite}
+      - {file: SquarePeg/ParentPath.lean, symbol: arcFamily_no_only_subfamily}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_wall_slice_compactness
+    title: "Wall-slice compactness: height-zero limits are squares or collapse; infimum zero not forced"
+    statement: "Closure of the wall locus at pivot d is compact (isCompact_closure_wallLocus) inside the closed wall set (closure_wallLocus_subset_wallClosure: non-strict order, parent equation, nonnegative prediction height). Every closed-wall point is classified exactly (wallClosure_classification): total collapse gamma x = gamma y = gamma d with height zero, a genuine centered square (square_of_wallClosure_height_eq_zero: height zero with nonzero leg, prediction on curve completes the square), or a genuine parent triple (parentTriple_of_wallClosure_height_pos: positive height forces strict order by calibration). Hence a wall sequence with height tending to zero subsequentially converges to a square or to collapse (square_or_collapse_of_height_tendsto_zero), and a leg floor (square_of_height_tendsto_zero_of_leg_floor) or parameter separation from pivot and period end (square_of_height_tendsto_zero_of_separation) excludes collapse and gives the square. Height floor and leg floor are equivalent up to square (exists_leg_floor_of_height_floor, height_floor_or_square_of_leg_floor): under square exclusion height infimum zero on the wall locus is exactly leg collapse. But infimum zero is not forced by compactness: a finite wall locus has a positive height floor (exists_height_floor_of_finite), height positivity on the closure gives a floor (exists_height_floor_of_height_pos_on_closure), and the dichotomy height_floor_or_square_or_collapse leaves all three branches open. Whether the full UnitPair package plus square exclusion forces height infimum zero, and whether collapse sequences coexist with both wall parents, remain open; collapse is local at the pivot (square-corner model, paper-level) and impossible at a C1 regular pivot. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WallSlice.lean, symbol: isCompact_closure_wallLocus}
+      - {file: SquarePeg/WallSlice.lean, symbol: closure_wallLocus_subset_wallClosure}
+      - {file: SquarePeg/WallSlice.lean, symbol: square_of_wallClosure_height_eq_zero}
+      - {file: SquarePeg/WallSlice.lean, symbol: collapse_of_wallClosure_leg_eq_zero}
+      - {file: SquarePeg/WallSlice.lean, symbol: parentTriple_of_wallClosure_height_pos}
+      - {file: SquarePeg/WallSlice.lean, symbol: wallClosure_classification}
+      - {file: SquarePeg/WallSlice.lean, symbol: square_or_collapse_of_height_tendsto_zero}
+      - {file: SquarePeg/WallSlice.lean, symbol: square_of_height_tendsto_zero_of_leg_floor}
+      - {file: SquarePeg/WallSlice.lean, symbol: square_of_height_tendsto_zero_of_separation}
+      - {file: SquarePeg/WallSlice.lean, symbol: exists_height_floor_of_height_pos_on_closure}
+      - {file: SquarePeg/WallSlice.lean, symbol: exists_height_floor_of_finite}
+      - {file: SquarePeg/WallSlice.lean, symbol: height_floor_or_square_or_collapse}
+      - {file: SquarePeg/WallSlice.lean, symbol: exists_leg_floor_of_height_floor}
+      - {file: SquarePeg/WallSlice.lean, symbol: height_floor_or_square_of_leg_floor}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_collapse_exclusion
+    title: "Collapse exclusion: Only excludes collapse in T, not global collapse; regularity suffices"
+    statement: "Both UnitPair wall parents have unit leg, so under Only every wall triple of T has leg exactly 1 (only_wall_leg_eq_one); a height-zero sequence in T gives a square (square_of_height_tendsto_zero_of_only) and a collapse sequence in T refutes Only (not_only_of_collapse_sequence). Collapse in the global wall locus eventually leaves every Only family (collapse_eventually_not_mem_of_only), so Only for T alone does not exclude global collapse. Collapse parameters have exactly three modes (collapse_parameter_modes: left, wrap, right), wrap mode eventually straddles the marks (wrap_collapse_eventually_straddling), and maximality in the parent locus includes rather than excludes collapse in the same component (maximal_family_contains_collapse). Collapse forces a quarter-turn tangent direction at the pivot (collapse_tangent_direction), so a nonzero derivative at the pivot excludes collapse (no_collapse_of_hasDerivAt). Whether global collapse coexists with both wall parents, NoExtra, an Only subfamily and square exclusion for a genuine curve remains open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: only_wall_leg_eq_one}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: square_of_height_tendsto_zero_of_only}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: not_only_of_collapse_sequence}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: collapse_parameter_modes}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: wrap_collapse_eventually_straddling}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: collapse_tangent_direction}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: maximal_family_contains_collapse}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: no_collapse_of_hasDerivAt}
+      - {file: SquarePeg/CollapseExclusion.lean, symbol: collapse_eventually_not_mem_of_only}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sign_coherence
+    title: "Sign coherence: exact input for the common half, killed as a formalism"
+    statement: "SignCoherent T d (one closed pivot half of T preconnected) is exactly what Nested.common consumes: common_of_signCoherent gives the full common leaning-half conclusion bypassing Only, and Only implies sign coherence (signCoherent_of_only), strictly, since the sin-squared arc is sign-coherent with no Only subfamily (signFamilySq_signCoherent, signFamilySq_no_only_subfamily). The exact hypothesis needed is weaker still, half-subfamily existence (common_of_halfSubfamily), implied by both sign coherence and Only-subfamily existence (halfSubfamily_of_signCoherent, halfSubfamily_of_onlySubfamily) and implying neither. But sign coherence does not follow from the formalized constraints on T: the sine arc (7/20+t/20, 11/20+t/20, sin(pi t)/4) is path-connected, satisfies parent order throughout (signFamily_order), has injective two-coordinate projections and a three-point wall slice (signFamily_wall), yet both halves are disconnected (signFamily_not_signCoherent) and no Only subfamily exists, so wall-deletion connectivity fails too. Failure of sign coherence forces an extra wall triple and both pivot signs (exists_extra_wall_of_not_signCoherent, exists_pivot_signs_of_not_signCoherent); a pivot sign change forces a legal positive-height parent triple, not a height-zero point, so square exclusion has no local mechanism here. A paper-level genuine realization of the arc (sectors bundle not constructed) has positive height/leg floors but necessarily violates NoExtra, since the extra triple lies in both testing wings. Whether NoExtra or square exclusion at full strength forces sign coherence remains open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignCoherence.lean, symbol: signCoherent_of_only}
+      - {file: SquarePeg/SignCoherence.lean, symbol: common_of_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: common_of_halfSubfamily}
+      - {file: SquarePeg/SignCoherence.lean, symbol: halfSubfamily_of_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: halfSubfamily_of_onlySubfamily}
+      - {file: SquarePeg/SignCoherence.lean, symbol: exists_extra_wall_of_not_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: exists_pivot_signs_of_not_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: signFamily_not_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: signFamily_wall}
+      - {file: SquarePeg/SignCoherence.lean, symbol: signFamily_order}
+      - {file: SquarePeg/SignCoherence.lean, symbol: signFamilySq_signCoherent}
+      - {file: SquarePeg/SignCoherence.lean, symbol: signFamilySq_no_only_subfamily}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_component_ends
+    title: "Component-end dichotomy: ends are collapse or square; no coherence payoff"
+    statement: "Generalizing the wall-slice classification to varying pivot, every closed-locus point (non-strict order, parent equation, nonnegative height) is collapse with endpoint parameter modes, a genuine square, or a genuine parent triple (closedLocus_classification); positive height forces strict order, so there is no order-boundary end type. A parent-locus component is closed in the locus (closure_component_inter_parentLocus), so every end of the maximal component is collapse or square (end_classification), collapse-only under square exclusion (end_collapse_of_no_square), and square exclusion plus no collapse points in the closure gives a closed component (component_isClosed_of_no_square_no_collapse). Bounded-pivot sequences subsequentially converge in the component or to a classified end (exists_subseq_tendsto_component_or_end); pivot wrapping produces only an extra wall triple in the locus, with no payoff (exists_wall_triple_of_pivot_wrap); a closed bounded-pivot component has a positive height floor (exists_height_floor_of_isClosed_bounded_pivot). But end control does not imply coherence: the sine arc is compact with no ends, yet sign-incoherent with no Only subfamily (signFamily_compact_no_ends_not_signCoherent). If the maximal component is sign-incoherent, under NoExtra it contains an outer-fold extra wall triple in one of four regions (maximalComponent_incoherent_outer_fold); translation either preserves the component, making pivot unbounded (pivot_unbounded_of_shift_mem), or moves it to a disjoint component. Whether a genuine maximal component under square exclusion and NoExtra must be sign-coherent remains open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ComponentEnds.lean, symbol: closedLocus_classification}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: closure_component_inter_parentLocus}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: end_classification}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: end_collapse_of_no_square}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: component_closed_or_end}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: component_isClosed_of_no_square_no_collapse}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: exists_subseq_tendsto_component_or_end}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: shift_mem_parentLocus}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: exists_wall_triple_of_pivot_wrap}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: signFamily_compact_no_ends_not_signCoherent}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: exists_height_floor_of_isClosed_bounded_pivot}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: maximalComponent_unitPair}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: shift_image_component_subset}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: pivot_unbounded_of_shift_mem}
+      - {file: SquarePeg/ComponentEnds.lean, symbol: maximalComponent_incoherent_outer_fold}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_outer_fold
+    title: "Outer-fold exclusion: folded arc incoherent; clean arc coherent; pairing open"
+    statement: "The abstract folded arc (first coordinate 7/20 down to 1/4 then up to 9/20, second 11/20 up to 3/4 then down to 13/20, pivot sin(pi t)/4) is path-connected, satisfies parent order throughout (foldFamily_order), has wall slice exactly the two wall parents and the straddling outer extra triple (1/4,3/4,0) (foldFamily_wall), injective (x,y) projection (foldArc_eq_of_fst_snd_eq), yet is sign-incoherent with no Only subfamily (foldFamily_not_signCoherent, foldFamily_no_only_subfamily): the NoExtra region restriction and the fold, as formalisms over T, do not exclude incoherence. Conditionally, a clean subfamily with first coordinates in [b,A.r] or second in [A.c,s] satisfies Only under NoExtra (only_of_fst_mem_Icc, only_of_snd_mem_Icc) and is sign-coherent (signCoherent_of_fst_mem_Icc), so incoherence requires every route between the wall parents to fold in both coordinates; branch pairing at the folds is the exact missing input. Box normal form (parent_equation_box): with pivot arc (1-i)(p-d)/2 and profiles gamma x = alpha + i phi, gamma y = xi + i h, the parent equation is phi + xi = 0 with p - d = alpha - h, so NoExtra is exactly alpha != h at wing level points, a sign condition on wing branches that does not control pairing. Computational profile search (paper-level): separated profile designs all violated the exact NoExtra sign condition (43 separated, none admissible; 80000 further trials none admissible separated). Whether a genuine curve realizes UnitPair + NoExtra with sign-incoherent maximal component, or the sign condition forces coherent pairing, remains open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OuterFold.lean, symbol: foldFamily_preconnected}
+      - {file: SquarePeg/OuterFold.lean, symbol: foldFamily_order}
+      - {file: SquarePeg/OuterFold.lean, symbol: foldFamily_wall}
+      - {file: SquarePeg/OuterFold.lean, symbol: foldArc_eq_of_fst_snd_eq}
+      - {file: SquarePeg/OuterFold.lean, symbol: foldFamily_no_only_subfamily}
+      - {file: SquarePeg/OuterFold.lean, symbol: foldFamily_not_signCoherent}
+      - {file: SquarePeg/OuterFold.lean, symbol: only_of_fst_mem_Icc}
+      - {file: SquarePeg/OuterFold.lean, symbol: only_of_snd_mem_Icc}
+      - {file: SquarePeg/OuterFold.lean, symbol: signCoherent_of_fst_mem_Icc}
+      - {file: SquarePeg/OuterFold.lean, symbol: parent_equation_box}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_box_pairing
+    title: "Box pairing theorem false: admissible separated profiles; wing-box route conditional"
+    statement: "The box pairing theorem from separated sign alpha(x)-h(y) plus NoExtra is false as stated. Explicit piecewise-linear profiles on [0,9] with marks b=3, r=6, c=4, t=7 (phi through -4,-3,-1,0,1,3,1/2,-2,-4,-2; alpha through -2,-1,-2,0,1,2,3,5,5,4; psi through 3,1,-1,-2,0,-1,-3,1/2,-2,0; h through -1,-1,-2,0,0,1,2,3,2,1) satisfy NoExtra in strong form (boxNoExtra_counterexample: only level points with alpha=h are the wall parents (3,4), (6,7) and the outer point (2,2)), both profile arcs are injective (boxA_injective, boxB_injective), the wall parents are joined by an explicit polygonal path in the locus with sign negative on the L-to-E leg and positive on the E-to-R leg (boxPath_mem_locus), yet L is isolated in the nonnegative half (boxL_isolated_nonneg) and R isolated in the nonpositive half (boxR_isolated_nonpos), so neither half contains a preconnected set joining them (box_counterexample). Optimized search (random sampling, annealing on violation depth and forbidden-region margin) found no admissible separated design; the design was constructed by hand. Conditionally, a wing-box route in the locus has constant sign by NoExtra and IVT (sign_constant_of_wingBox_path), so lambda-monotone wings would suffice; that clean route is not supplied by the package. Genuine realization remains open: after affine normalization the design meets mark values and pivot-order size (paper-level), but the gamma arcs x -> alpha + i phi and y -> -psi + i h cross, so cross-arc disjointness fails, and the sector/prediction-interior bundle is not constructed. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BoxPairing.lean, symbol: sign_constant_of_wingBox_path}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxNoExtra_counterexample}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxA_injective}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxB_injective}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxPath_mem_locus}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxL_isolated_nonneg}
+      - {file: SquarePeg/BoxPairing.lean, symbol: boxR_isolated_nonpos}
+      - {file: SquarePeg/BoxPairing.lean, symbol: box_counterexample}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_collapse_square
+    title: "Square from collapse end: blow-up and local corner killed, sign change conditional"
+    statement: "Producing a square from a collapse end plus the package is conditional, with the blow-up and local-corner routes killed as formalisms. The blow-up limit of a collapse sequence is the unit right-isosceles configuration 0, u, i u, u + i u (blowup_limit_configuration), but the fourth corner is the interior prediction, no limit curve is produced for merely continuous gamma, and the package escapes under the same rescaling: rescaled wall-parent leg 1/leg tends to infinity (blowup_package_escapes). Two quarter-turn rays contain no centered square (no_square_quadrant_rays), so no purely local corner argument produces the square; the far arc is essential. Height/leg ratio is not intrinsic: rescaling rho by distance to the pivot gives another valid Sectors bundle (sectorsScaleHeight) with the same parent locus (parentLocus_sectorsScaleHeight) but height/leg ratio tending to zero along any collapse sequence (height_ratio_not_intrinsic). The exact conditional that produces a square is a height sign change along an ordered equation family with leg never vanishing (square_of_height_sign_change); a collapse end supplies height to zero from above with leg to zero, the complementary insufficient data, and negative height data is quarantined off the equation locus by NoExtra. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CollapseSquare.lean, symbol: blowup_limit_configuration}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: blowup_package_escapes}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: no_square_quadrant_rays}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: sectorsScaleHeight}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: parentLocus_sectorsScaleHeight}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: height_ratio_not_intrinsic}
+      - {file: SquarePeg/CollapseSquare.lean, symbol: square_of_height_sign_change}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_partner_continuity
+    title: "Partner continuity and endpoint-component order; minimizer selection killed"
+    statement: "The partner map on the closed left contact set is injective, never fixes a contact, and is continuous (continuous_leftPartner): its graph is cut out of the compact product C x [d,d+1] by the closed condition gamma v = i gamma t, the partner cannot escape to the pivot where gamma vanishes, and projection from the compact graph is a homeomorphism. Order sign is constant on each connected component of the contact set (order_sign_constant_on_component) and both endpoint components have correct order (order_pos_of_mem_endpoint_component_b, order_pos_of_mem_endpoint_component_r); a reversed component contains neither endpoint and its partners lie in (d,r). Under square exclusion prediction height is positive on both endpoint components (height_pos_of_mem_endpoint_component), so leg < 1 on an endpoint component gives a parent triple outright or leg >= 1 on both endpoint components (endpoint_component_parent_or_leg_ge_one, endpoint_component_dichotomy). Selection of the global minimizer onto an endpoint component is killed as a formalism: abstract contact data with continuous partner/leg, endpoint partners, unit endpoint legs and injective partner can have leg >= 1 on both endpoint components and unique global minimizer interior, reversed, leg 1/2 (abstract_selection_counterexample). A paper-level polygonal Jordan curve realizes the same configuration with only the preconnected parent family and chart/sector bundle unverified. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: exists_unique_partner_left_closed}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: leftPartner_injective}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: continuous_leftPartner}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: order_sign_constant_on_component}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: order_pos_of_mem_endpoint_component_b}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: order_pos_of_mem_endpoint_component_r}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: endpoint_component_dichotomy}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: height_pos_of_mem_endpoint_component}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: endpoint_component_parent_or_leg_ge_one}
+      - {file: SquarePeg/PartnerContinuity.lean, symbol: abstract_selection_counterexample}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cross_arc_realization
+    title: "Genuine NoExtra sign-incoherent realization with cross-arc disjointness"
+    statement: "Rescaling the pass-20 box profiles by alpha,h -> 1-(alpha,h)/K, phi,psi -> eps(phi,psi) with K=591/2, eps=56/197 normalizes marks to gamma b=1, gamma c=i, gamma r=R, gamma s=iR with R=195/197+28i/197, ||R||=1 (rescaled_marks), preserves the box locus and strong NoExtra with sign flipped and neither sign half joining the wall parents (rescaled_counterexample), and strictly separates the profile arcs in imaginary part Im gamma_x <= 168/197 < 195/197 <= Im gamma_y (rescaled_arcs_disjoint), so cross-arc disjointness does not force coherence. An explicit 30-segment polygonal completion (profile arcs truncated at x=8, y=7, explicit connectors, pivot diagonal segments) is verified in exact rational arithmetic (research/2026-12-24-cross-arc-realization.py): simple polygon, NoExtra with only endpoint contacts, wall and outer predictions interior, and exact segment-triple parent-locus enumeration (2577 pieces, no degenerate triples, adjacency audited complete) giving a maximal component of 57 pieces joining the wall parents with neither pivot half joining them. The Reading/Sectors/Calibrated chart bundle for the polygon remains paper-level and square exclusion is not part of the realization. C4/ROOT remain open."
+    status: computational
+    lean:
+      - {file: SquarePeg/CrossArcRealization.lean, symbol: rescaled_marks}
+      - {file: SquarePeg/CrossArcRealization.lean, symbol: rescaled_locus}
+      - {file: SquarePeg/CrossArcRealization.lean, symbol: rescaled_sign}
+      - {file: SquarePeg/CrossArcRealization.lean, symbol: rescaled_counterexample}
+      - {file: SquarePeg/CrossArcRealization.lean, symbol: rescaled_arcs_disjoint}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sign_crossing_bridge
+    title: "Sign-crossing bridge quarantine at positive leg"
+    statement: "The equation locus (non-strict order, parent equation, height unrestricted) has the parent locus as exactly its positive-height part, and nonzero height forces positive leg and strict order for either sign. A preconnected equation family with leg never vanishing containing both height signs contains a square, and with a leg floor the square point has leg at least the floor. Under square exclusion height sign is constant on every such family and the connected component of the nondegenerate equation locus at the left wall parent equals the maximal parent component, so a sign-crossing bridge at positive leg is square-strength, strictly stronger than a square, and not a reduction of the remaining step; NoExtra is unused and no negative-height equation point is known from the package. Height infimum zero at positive leg on the parent locus is sufficient at varying pivot by integer-shift compactness. Computationally the pass-23 polygon realizes the bridge through height-zero square points at positive leg (exact equation-locus enumeration, research/2026-12-24-sign-crossing-bridge.py). C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: parentLocus_eq_equationLocus_inter_height_pos}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: square_of_preconnected_both_signs}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: exists_square_point_of_preconnected_both_signs_leg_floor}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: height_pos_of_preconnected_of_no_square}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: equationComponent_eq_maximalComponent}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: square_of_bridge}
+      - {file: SquarePeg/SignCrossingBridge.lean, symbol: square_of_height_tendsto_zero_leg_floor}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_chart_bundle_polygon
+    title: "Chart bundle reduction and Reading.gap obstruction for the polygon"
+    statement: "The Reading/Sectors/Calibrated bundle is reduced to named lift data ChartData (exterior set, signed test, calibrated phase, continuous exterior/interior argument lifts with one-point normalizations), deriving phase injectivity, gap positivity with exact strip formula gap = v-u, and lift agreement on curve pairs by integer-defect constancy on the connected strip; Reading is constructed from curve data plus two cross-product winding conditions, and polygon_promotion assembles UnitPair + NoExtra + no half-subfamily + no sign coherence conditional on polygon data, ChartData, and parent-family enumeration data, with ChartData inhabited for the unit circle. But Reading.gap is false for the pass-23 polygon: exact segmentwise minimization gives min Re cross P (P*R) z = 67/349281 > 0 on the curve (research/2026-12-24-chart-bundle.py), and no_reading_of_re_pos proves positive real part of the cross product on the whole curve forces phi r = phi c, contradicting Reading.gap; the curve never crosses segment P--P*R, so the promotion is vacuous for this polygon and a repaired design must cross that segment on the r--c arc. Sectors+Calibrated for a CCW polygon remains Schoenflies-strength, isolated as the ChartData hypotheses. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChartBundle.lean, symbol: gap_eq}
+      - {file: SquarePeg/ChartBundle.lean, symbol: positive}
+      - {file: SquarePeg/ChartBundle.lean, symbol: agree}
+      - {file: SquarePeg/ChartBundle.lean, symbol: sectors}
+      - {file: SquarePeg/ChartBundle.lean, symbol: chartData_unitCircle}
+      - {file: SquarePeg/ChartBundle.lean, symbol: reading_of_data}
+      - {file: SquarePeg/ChartBundle.lean, symbol: no_reading_of_re_pos}
+      - {file: SquarePeg/ChartBundle.lean, symbol: polygon_promotion}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_coherence_exclusion
+    title: "Coherence from NoExtra plus square exclusion: protected incoherent trichotomy"
+    statement: "Under square exclusion height has a positive floor on the leg-floored part of the parent locus at varying pivot (height_floor_on_leg_floor_of_no_square), so every height-to-zero sequence collapses in leg and a non-collapse end is the only height mechanism by which incoherence could manufacture a square. For the maximal component of a UnitPair family under NoExtra the exact trichotomy is: sign-coherent, or a square, or protected incoherent -- outer-fold extra wall triple, both pivot signs, height floors on every leg-floored part, collapse-only ends (coherent_or_square_or_protected_incoherent), and likewise with HalfSubfamily, the exact Nested.common input, as the first branch (halfSubfamily_or_square_or_protected_incoherent; not_signCoherent_of_not_halfSubfamily). A non-collapse end accompanying incoherence does produce a square (square_of_incoherent_of_noncollapse_end), but nothing in the incoherence data forces one: the folded arc is compact, preconnected, ordered, sign-incoherent, has its extra wall triple in the straddling outer region NoExtra permits, and carries continuous height and leg functions with floors 1 (abstract_protected_incoherent), so T-topology, order, region restriction, compactness, and height/leg floors cannot force coherence. The remaining content is the gamma-linkage between pivot excursions and height, with Reading.gap the one identified discriminating input (the pass-23 polygon fails exactly there): either gap + NoExtra forces a half-subfamily by winding, or a repaired polygon gives a genuine incoherent package and exclusion must enter essentially. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: height_floor_on_leg_floor_of_no_square}
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: coherent_or_square_or_protected_incoherent}
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: square_of_incoherent_of_noncollapse_end}
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: not_signCoherent_of_not_halfSubfamily}
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: halfSubfamily_or_square_or_protected_incoherent}
+      - {file: SquarePeg/CoherenceExclusion.lean, symbol: abstract_protected_incoherent}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_gap_winding
+    title: "Reading.gap winding content and phase-difference coupling"
+    statement: "Reading.gap is already part of the UnitPair package (UnitPair takes A : Reading), so the pass-26 trichotomy already assumes it; what the pass-23 polygon lacks is realizability of a Reading at all. The geometric content of the gap is segment contact on both arcs: the curve meets the open segment P--P*R at a parameter in (r,c) and at a parameter in (c,r+1) (segment_contacts_of_reading), since phi r - phi c is a nonzero integer and neither endpoint phase is a half-integer (phi_c_not_half_integer, phi_r_not_half_integer: a half-integer phase at c would put i on the segment, forcing R = i). The trichotomy is restated with those contacts packaged into the protected incoherent branch (halfSubfamily_or_square_or_protected_incoherent_with_contacts), so that branch is realizable only by a curve crossing P--P*R on both arcs. The phase function alone carries no force: the folded arc admits a continuous phase with integer turn at the marks, periodic on the traversal interval, while sign-incoherent with floors (abstract_phi_turn_incoherent). The phase difference Phi t = phi y - phi x along parent triples satisfies Phi Rr = m - n - Phi L at the wall parents (phaseDiff_wall_change), where n != 0 is the gap turn and m = phi s - phi b is the other endpoint turn (phi_s_sub_phi_b_int); with vanishing wing turn and |Phi L| <= 1/4, Phi varies by at least 1/2 on the maximal component (phaseDiff_variation_of_gap). Bounding that variation from NoExtra plus prediction interiority, or showing full-turn Phi variation can only occur inside one pivot half, is the exact missing coupling. Computationally, repaired-polygon designs crossing the segment on both arcs with both predictions interior and NoExtra clean exist exactly (research/2026-12-24-gap-winding.py design11: winding 1/3, one crossing per arc, phase turn -1) but every such design failed simplicity, the dent-wall strands crossing each other or the corridor strand; neither the winding proof nor a repaired realization was obtained. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GapWinding.lean, symbol: phi_c_not_half_integer}
+      - {file: SquarePeg/GapWinding.lean, symbol: segment_contacts_of_reading}
+      - {file: SquarePeg/GapWinding.lean, symbol: halfSubfamily_or_square_or_protected_incoherent_with_contacts}
+      - {file: SquarePeg/GapWinding.lean, symbol: abstract_phi_turn_incoherent}
+      - {file: SquarePeg/GapWinding.lean, symbol: phi_s_sub_phi_b_int}
+      - {file: SquarePeg/GapWinding.lean, symbol: phaseDiff_wall_change}
+      - {file: SquarePeg/GapWinding.lean, symbol: phaseDiff_variation_of_gap}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_noncollapse_end
+    title: "Non-collapse end forcing: taxonomy, phase periodicity, abstract variation model"
+    statement: "A non-collapse end of the maximal component (height to zero at positive leg floor, HasNonCollapseEnd) produces a square (square_of_noncollapse_end) and under square exclusion cannot exist (not_noncollapse_end_of_no_square), so forcing one is square-strength, not a reduction. End taxonomy is exhaustive: non-collapse end, collapse end, or closed component (noncollapse_end_or_collapse_end_or_closed); height has a floor, escapes to zero only with leg collapsing, or a square exists (height_floor_or_collapse_escape_or_square; drift does not evade the third branch); pivot bounded above or wrapping wall triple in a translate with no height control (pivot_bounded_or_wrapping). Calibration makes the Reading phase periodic (phi_periodic_of_calibrated: period difference a continuous integer pinned to zero at r), so the phase difference is shift-invariant and vanishes at collapse points (phaseDiff_shift, phaseDiff_collapse_eq_zero): phase variation excursions and returns, possibly in the interior at floored height. Abstractly the folded arc is compact with no ends, sign-incoherent, floored, and carries a periodic phase with gap turn n=1, wing turn m=0, Phi L=0, Phi Rr=-1 (abstract_phase_variation_no_ends), so phase variation, degree, parity, and wrapping do not force a non-collapse end as formalisms. Exact conditional: non-closed component with no collapse end gives a square (square_of_not_closed_no_collapse_end); nothing forces non-closedness, and no compatibility lemma between the Reading phase chart and the Sectors height chart exists in the repo. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: square_of_noncollapse_end}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: not_noncollapse_end_of_no_square}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: height_floor_or_collapse_escape_or_square}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: noncollapse_end_or_collapse_end_or_closed}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: square_of_not_closed_no_collapse_end}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: pivot_bounded_or_wrapping}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: phi_periodic_of_calibrated}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: phaseDiff_collapse_eq_zero}
+      - {file: SquarePeg/NonCollapseEnd.lean, symbol: abstract_phase_variation_no_ends}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_reversed_minimizer
+    title: "Reversed minimizer: NoExtra exclusion is definitional; T alone and gap alone compatible at polygon level"
+    statement: "Under left Clear (the left half of NoExtra) the left contact set is exactly the two wall endpoints of leg 1 (contactSet_eq_pair_of_clear, leg_eq_one_of_mem_contactSet_of_clear), and any interior contact refutes NoExtra (not_noExtra_of_interior_contact); the interior alternative is exactly left-Clear failure (clear_or_interior_contact). This exclusion is definitional, not a consequence of T/sector/gap data: abstractly a compact preconnected T joining the wall parents with strict order and floored height/leg plus a periodic phase of gap turn 1 coexists with a unique interior reversed minimizer of leg 1/2 (abstract_T_phase_reversed_minimizer). Polygon level, exact in Q(sqrt3) (research/2026-12-24-reversed-minimizer.py): pass-22 polygon has contacts {b,t0,r} with reversed partner, interior wall predictions, no segment P--P*R contact on either arc (no Reading), wall parents in different prediction-interior locus components meeting only at a height-zero square triple; split-lobe redesign gains gap turn -1 (numerical) with one segment crossing per arc and interior predictions but T still does not join; northwest c--s bulge gains T joining exactly while Reading still fails. T alone and gap alone are each compatible with the reversed minimizer; both together not obtained. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReversedMinimizer.lean, symbol: contactSet_eq_pair_of_clear}
+      - {file: SquarePeg/ReversedMinimizer.lean, symbol: leg_eq_one_of_mem_contactSet_of_clear}
+      - {file: SquarePeg/ReversedMinimizer.lean, symbol: not_noExtra_of_interior_contact}
+      - {file: SquarePeg/ReversedMinimizer.lean, symbol: clear_or_interior_contact}
+      - {file: SquarePeg/ReversedMinimizer.lean, symbol: abstract_T_phase_reversed_minimizer}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_phase_height_chart
+    title: "Phase/height chart compatibility: exact psi identity, quantitative forms false, useful form square-strength"
+    statement: "The Reading phase is exactly sector data: phi t = psi (gamma t) P - psi (gamma t) (P*R) + j for a fixed integer j (phi_eq_psi_sub_add_int), since both wall predictions are interior and the chart phase cancels; hence phaseDiff is a difference of psi-differences (phaseDiff_eq_psi), with height entering only through the interiority signs licensing psi. Half-integer phase is exactly segment P--P*R contact (half_integer_iff_inside), and a contact can never be a locus prediction (pred_ne_curve_point_of_mem_parentLocus). Wall phase differences are wing increments minus the gap turn (phaseDiff_wall_eq), so forced variation is a difference of wing windings NoExtra does not bound. Quantitative compatibility is false: constant rescaling rho -> c rho preserves locus, calibration, UnitPair, phase, leg and pivot while scaling heights (parentLocus_sectorsScaleConst, unitPair_sectorsScaleConst, height_sectorsScaleConst_lt), so no bundle-independent height bound from phase/leg data exists. The scale-invariant form is conditional on named PhaseHeightCompatibility (half-turn phase crossing on the maximal component implies a non-collapse end): the crossing exists under vanishing wing turn and small left phase difference (exists_phase_crossing_of_gap) and compatibility then gives a square (square_of_phaseHeightCompatibility), but under square exclusion compatibility is false (not_phaseHeightCompatibility_of_no_square), so it is exactly as strong as excluding the protected incoherent branch. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: phi_eq_psi_sub_add_int}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: phaseDiff_eq_psi}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: half_integer_iff_inside}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: pred_ne_curve_point_of_mem_parentLocus}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: phaseDiff_wall_eq}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: parentLocus_sectorsScaleConst}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: unitPair_sectorsScaleConst}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: height_sectorsScaleConst_lt}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: exists_phase_crossing_of_gap}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: square_of_phaseHeightCompatibility}
+      - {file: SquarePeg/PhaseHeightChart.lean, symbol: not_phaseHeightCompatibility_of_no_square}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_phase_pivot_bound
+    title: "Phase/pivot bound: wing algebra complete, bound incompatible with normalizations, abstractly unbounded"
+    statement: "Wing algebra completed (wing_turn_eq): wing turn m = alpha + beta - n for wing increments alpha = phi r - phi b, beta = phi s - phi c and gap turn n != 0, and wall phase variation is exactly beta - alpha. The named bound PhaseVariationBound (|phaseDiff t - phaseDiff L| < 1/2 on the maximal component) is false under the pass-27 normalizations m = 0, |phaseDiff L| <= 1/4 (not_phasePivotBound_of_normalizations), since the pass-30 crossing attains 1/2; bound plus normalizations give a square only by contradiction (square_of_bound_of_normalizations). Localization to one pivot half cannot pay: the right wall parent lies in both halves (right_mem_both_halves). Abstractly the bound and the smallness normalization both fail with gap turn 1 and vanishing wing turn on the compact incoherent folded arc with height/leg floors: beta - alpha arbitrarily negative and phaseDiff L arbitrarily positive (abstract_unbounded_wing_variation). A naive spiral-wing tentacle probe (research/2026-12-25-phase-pivot-bound.py, numerical) fails simplicity and left NoExtra for k=0..3 extra turns. A genuine bound must use phi-gamma linkage via Jordan separation, NoExtra and T-joining. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: wing_turn_eq}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: not_phasePivotBound_of_normalizations}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: square_of_bound_of_normalizations}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: right_mem_both_halves}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: abstract_unbounded_wing_variation}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: normalizations_asymmetric_sector}
+      - {file: SquarePeg/PhasePivotBound.lean, symbol: variation_mem_both_halves}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_wing_winding
+    title: "Wing-arc winding: loop embedded, integer coupling proved, Jordan bound conditional, sector unbounded even granting coupling"
+    statement: "The wing loop gamma[b,r] union (-i gamma[c,s]) is embedded: each wing arc is injective (injOn_left_wing, injOn_right_wing) and meets the rotated opposite arc only at shared endpoints (wing_loop_meet, wing_loop_meet'), using either Clear half of NoExtra alone; each rotated wing arc meets the whole curve only at its endpoints (wing_rotated_mem_range). Cross-rotation identities (cross_neg_I_mul, cross_I_mul) identify rotated-prediction phase with phase along rotated arcs. Integer coupling proved: alpha - beta^(i) and beta - alpha^(+i) are integers (alpha_sub_rotIncRight_int, beta_sub_rotIncLeft_int) provided the curve avoids rotated predictions iP, i(P*R) on the right wing and -iP, -i(P*R) on the left, an avoidance the package does not supply (avoid_iff_rho_ne_zero: exactly the missing sector signs rho(iP) != 0 etc.). The {-1,0,1} Jordan winding bound is isolated as named hypothesis JordanLoopBound (no Jordan/winding API in Mathlib or repo); its exact consequence is tentacle matching |alpha - beta^(i)| <= 1 (abs_alpha_sub_rotIncRight_le_one). Even exact coupling does not bound the sector: abstract folded arc with gap turn 1, wing turn 0, exact coupling, floors, and beta - alpha below any bound (abstract_coupling_no_bound); tentacle sector (k,0) is consistent with coupling. Sector bound must come from T-joining on spiral locus sheets or a linking invariant. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WingWinding.lean, symbol: cross_neg_I_mul}
+      - {file: SquarePeg/WingWinding.lean, symbol: cross_I_mul}
+      - {file: SquarePeg/WingWinding.lean, symbol: wing_loop_meet}
+      - {file: SquarePeg/WingWinding.lean, symbol: wing_rotated_mem_range}
+      - {file: SquarePeg/WingWinding.lean, symbol: alpha_sub_rotIncRight_int}
+      - {file: SquarePeg/WingWinding.lean, symbol: beta_sub_rotIncLeft_int}
+      - {file: SquarePeg/WingWinding.lean, symbol: avoid_iff_rho_ne_zero}
+      - {file: SquarePeg/WingWinding.lean, symbol: abs_alpha_sub_rotIncRight_le_one}
+      - {file: SquarePeg/WingWinding.lean, symbol: abstract_coupling_no_bound}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sheet_separation
+    title: "Sheet separation: separating wing loop plus exterior sign forces height <= 0 in any joining family; T-joining forces exterior coupling zero conditional on winding"
+    statement: "The prediction map q(t)=gamma x+gamma y-gamma p sends a preconnected joining family to a preconnected set containing P and P*R (predPoint_left, predPoint_right). If the right wing loop gamma[b,r] union (-i gamma[c,s]) separates the predictions (SeparatesPredictions) and the right wing sign is exterior, every joining family contains height <= 0 (exists_height_nonpos_of_separates_right), mirror left; hence no joining family inside the parent locus (not_joining_parent_of_separates_right/left). Separation from nonzero coupling is winding, isolated as named hypothesis WingLoopWinding. Conditional on it, T-joining forces the exterior coupling to vanish exactly (exterior_coupling_eq_zero, sign case from UnitPair.opposite); a tight double spiral with both couplings nonzero cannot carry the package (not_unitPair_of_couplings_ne_zero), fat evasion beta^(i)=alpha resp. alpha^(+i)=beta necessary. Avoidance of rotated predictions is automatic on the exterior wing (avoid_right_of_exterior, avoid_left_of_exterior). Float design search (research/2026-12-25-double-spiral.py, validated against exact pass-29 enumeration): split-lobe with reversed contact removed plus 72-point c--s bulge grid, all 15 admissible candidates kept wall parents unjoined; no realization obtained. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SheetSeparation.lean, symbol: predPoint_left}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: predPoint_right}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: exists_height_nonpos_of_separates_right}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: exists_height_nonpos_of_separates_left}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: not_joining_parent_of_separates_right}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: exterior_coupling_eq_zero}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: not_unitPair_of_couplings_ne_zero}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: avoid_right_of_exterior}
+      - {file: SquarePeg/SheetSeparation.lean, symbol: avoid_left_of_exterior}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+
+  - id: c4_fat_right_wing
+    title: "Fat right wing: interior preconnectedness blocks sheet separation and forces exterior coupling zero conditional on winding; no joining design found"
+    statement: "The interior {z | 0 < rho z} contains both predictions, is disjoint from the wing arc (height zero on the curve) and from the rotated exterior wing arc (height negative, zero at endpoints), so if it is preconnected the exterior wing loop does not separate the predictions (not_separates_right_of_interior_preconnected, mirror left), with no joining family used. Conditional on WingLoopWinding, exterior coupling therefore vanishes (exterior_coupling_eq_zero_of_interior_preconnected): fat equality beta^(i)=alpha on the exterior side is a Jordan-connectedness consequence, not a joining consequence, and interior preconnectedness is the missing input the Sectors axioms do not state. Contrapositively a separating exterior loop forces the interior disconnected (not_interior_preconnected_of_separates_right/left). Float design search (research/2026-12-25-fat-right-wing.py): split-lobe already satisfies alpha=beta^(i)=-1/4 with gap crossings, interior predictions, endpoint-only contacts, yet T-joining fails; dumbbell double-fat arc alpha=beta^(i)=3/4, beta=5/4 fails full-polygon nesting (simplicity, rotated contacts, P*R exterior); bottleneck-guided hill-climbing over admissible candidates (129 + 167 + 161 + 229 + 173 admissible) drove the joining bottleneck from 0.0107 to 0.00013 without attaining joining. No realization, no impossibility proof. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FatRightWing.lean, symbol: interiorSet}
+      - {file: SquarePeg/FatRightWing.lean, symbol: not_separates_right_of_interior_preconnected}
+      - {file: SquarePeg/FatRightWing.lean, symbol: not_separates_left_of_interior_preconnected}
+      - {file: SquarePeg/FatRightWing.lean, symbol: exterior_coupling_eq_zero_of_interior_preconnected}
+      - {file: SquarePeg/FatRightWing.lean, symbol: not_interior_preconnected_of_separates_right}
+      - {file: SquarePeg/FatRightWing.lean, symbol: not_interior_preconnected_of_separates_left}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nesting_crossing
+    title: "Gap-arc crossing impossible in the package; separation forces a second prediction-segment exit distinct from the gap contact"
+    statement: "The gap arc gamma[r,c] meets the right wing only at the shared endpoint gamma c (gap_arc_meet_right_wing, injectivity) and neither rotated wing interior (gap_arc_avoid_rotated_left/right, the Clear halves of NoExtra); it meets each wing loop only at one endpoint (gap_arc_meet_wingLoopRight/Left), and the gap contact lies on neither loop (gap_contact_not_mem_wingLoopRight/Left). A forced gap-arc crossing is therefore equivalent to impossibility of the configuration; fat equality alone does not force it (split-lobe) and double gain m=+1 plus joining plus incoherence remains open, square-strength in that sector. Segment form: a separating wing loop meets the prediction segment P--P*R (segment_meets_wingLoopRight/Left), never at the gap contact, and on the exterior side at a point of signed test <= 0 (exists_segment_nonpos_of_separates_right/left), so separation forces two distinct segment exits (exists_two_segment_nonpos_of_separates_exterior). Segment interiority is vacuous in the package (not_segmentInterior_of_gap_contact). Float classification (research/2026-12-25-nesting-crossing.py): dumbbell assembly crossings are two gap/right-wing, one left/right-wing, one right/far-arc, plus gap crossings of both rotated wings; admissible split-lobe has none. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_arc_meet_right_wing}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_arc_avoid_rotated_left}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_arc_avoid_rotated_right}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_contact_not_mem_wingLoopRight}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_contact_not_mem_wingLoopLeft}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_arc_meet_wingLoopRight}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: gap_arc_meet_wingLoopLeft}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: segment_meets_wingLoopRight}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: segment_meets_wingLoopLeft}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: exists_segment_nonpos_of_separates_right}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: exists_segment_nonpos_of_separates_left}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: SegmentInterior}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: not_segmentInterior_of_gap_contact}
+      - {file: SquarePeg/NestingCrossing.lean, symbol: exists_two_segment_nonpos_of_separates_exterior}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_pocket_contact_order
+    title: "Common winding is not separation; contact order strict but unforced and compatible with incoherence in either order"
+    statement: "A sphere surrounding both predictions does not separate them (not_separates_sphere): separation is the winding difference, not the common winding, whose value the package cannot state without a winding API. Joining already excludes separation of the exterior wing loop unconditionally, the prediction image lying in the interior and avoiding the loop (predImage_avoid_wingLoopRight/Left, not_separates_right/left_of_joining); both predictions in a pocket w != 0 is compatible with a joining prediction path inside the pocket, and excluding the pocket needs the Jordan fact that the loop bounded face misses the interior, unstated in the Sectors axioms. Gap and far contacts have distinct segment parameters (contact_params_ne, contact_order_dichotomy); the segment sign pattern is nonnegative everywhere or two zeros bracketing a negative point (segment_rho_dichotomy); either contact order with interior/exterior/interior pattern is compatible with sign-incoherence (abstract_contact_order_incoherent). Rotation exchanges the loops (rotate_wingLoopRight); separation forces a third segment exit distinct from both contacts when the far contact is off the loop (exists_three_segment_nonpos_of_separates_right). Float (research/2026-12-25-pocket-contact-order.py): admissible split-lobe and best candidate have exactly two contacts, far before gap, signs [1,0,1], common wing-loop winding 0 on both loops, yet do not join. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: contact_params_ne}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: contact_order_dichotomy}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: segment_rho_dichotomy}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: predImage_avoid_wingLoopRight}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: not_separates_right_of_joining}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: not_separates_sphere}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: abstract_contact_order_incoherent}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: rotate_wingLoopRight}
+      - {file: SquarePeg/PocketContactOrder.lean, symbol: exists_three_segment_nonpos_of_separates_right}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spiral_corridor
+    title: "Bay separation blocks joining; bottleneck is an exterior bay closing to a square limit, threaded redesign clips on rotated-wing barriers"
+    statement: "A bay is a set with rho <= 0 on it (IsBay); pinch strands gamma[a,b] union gamma[c,d] are a bay (isBay_pinchBay). If a bay separates the predictions, every preconnected joining family contains a triple of height <= 0 (exists_height_nonpos_of_bay_separates), so no joining family inside the parent locus exists (not_joining_parent_of_bay_separates, not_joining_parent_of_pinch_separates), generalizing sheet separation to an arbitrary bay. Both hypotheses sharp: {P} separates but is not a bay, empty set is a bay but does not separate (separates_singleton_left, not_bay_singleton_left, bay_empty, not_separates_empty). A joining family threads a plane corridor for free, prediction image preconnected in the interior avoiding every bay (predImage_corridor); compact joining families have positive height clearance (exists_height_clearance) and disjoint compact pinch strands positive separation (exists_strand_separation). Float (research/2026-12-25-spiral-corridor.py): best candidate optimal route is the direct two-piece route through the exterior slit between gap-arc initial and far-arc return pinch strands at depth 0.00013, bay closing to a height-zero square limit; threaded contact-order-reversed redesign clips (simplicity crossing, interior right contact, predictions exterior, crossings 1/1), 108-variant grid 0 admissible, far-arc insertions leave bottleneck unchanged, east/north replacements lose predictions or simplicity. Protected incoherence unrealized; pinch-bay separation is the missing Jordan input. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: isBay_pinchBay}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: exists_height_nonpos_of_bay_separates}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: not_joining_parent_of_bay_separates}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: not_joining_parent_of_pinch_separates}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: separates_singleton_left}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: not_bay_singleton_left}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: predImage_corridor}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: exists_height_clearance}
+      - {file: SquarePeg/SpiralCorridor.lean, symbol: exists_strand_separation}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_pinch_bay
+    title: "Pinch-bay separation is false in the package; maximal-bay separation is exactly corridor absence"
+    statement: "Joining is a UnitPair hypothesis and its prediction image is an interior corridor avoiding every bay, so no bay separates the predictions in the package (not_separates_bay_of_joining, not_separates_pinchBay_of_joining), whatever the contact order or NoExtra barriers; pinch separation in the designs is their joining failure restated. Maximal-bay separation is exactly corridor absence (separates_maximalBay_iff_not_corridor, InteriorCorridor, corridor_of_joining, corridor_of_interior_preconnected), sub-bay separation strictly stronger (separates_mono, separates_maximalBay_not_empty_of_not_corridor). Exterior rotated wings are bays (isBay_rotatedWingRight_of_exterior, isBay_rotatedWingLeft_of_exterior). Every candidate route clips the pinch bay, clips the maximal bay elsewhere, or is a corridor (route_clip_trichotomy); the segment route always clips at the contacts (segment_route_meets_maximalBay, segment_between_contacts_dichotomy, segment_clip_dichotomy). Pinch strands in the design range are disjoint arcs (pinch_strands_disjoint); interior preconnectedness refutes separation by every bay (not_separates_bay_of_interior_preconnected). Closing the strands with the between-segment gives a pinch loop whose separation is the linking content (pinchLoop, isBay_pinchLoop_of_segment_nonpos, not_separates_pinchLoop_of_joining); no winding API exists in Mathlib or the repo. Float (research/2026-12-25-pinch-bay.py): far contact before gap contact, segment winding signs [1,0,1], strand distance 0.0002, bottleneck 0.000133 unjoined, threaded redesign predictions exterior. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PinchBay.lean, symbol: not_separates_bay_of_joining}
+      - {file: SquarePeg/PinchBay.lean, symbol: not_separates_pinchBay_of_joining}
+      - {file: SquarePeg/PinchBay.lean, symbol: corridor_of_joining}
+      - {file: SquarePeg/PinchBay.lean, symbol: separates_maximalBay_iff_not_corridor}
+      - {file: SquarePeg/PinchBay.lean, symbol: route_clip_trichotomy}
+      - {file: SquarePeg/PinchBay.lean, symbol: segment_route_meets_maximalBay}
+      - {file: SquarePeg/PinchBay.lean, symbol: pinch_strands_disjoint}
+      - {file: SquarePeg/PinchBay.lean, symbol: not_separates_pinchLoop_of_joining}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_linking_invariant
+    title: "Linking invariant for the prediction path: plane candidates killed, phase coupling square-strength"
+    statement: "The natural closing segment P--P*R passes through the contacts it would link, so winding of prediction image plus segment around a contact is undefined (closing_loop_meets_contact). The sector lift psi is unconstrained off the curve: modifying it there by an arbitrary constant preserves Sectors, calibration, UnitPair, parent locus and maximal component while shifting psi at prediction points by that constant (sectorsPsiOffCurve, unitPair_sectorsPsiOffCurve, psi_predPoint_sectorsPsiOffCurve), so no argument lift along the prediction path is package data. Corridor data does not determine linking (abstract_corridor_linking_independent: upper/lower semicircle corridors, same endpoints, same avoided contact bay, opposite sides), and the interior-component invariant is supplied by joining itself (same_interior_component_of_joining). The blindness package (predImage_maximalComponent_blindness, predImage_disjoint_bay, phaseDiff_eq_of_fst_snd_eq) certifies plane-image invariants branch-independent and Phi pivot-blind. The surviving invariant is Phi itself, canonical on the maximal component with wall variation beta-alpha (phaseDiff_image_maximalComponent, phaseDiff_image_subset_maximalComponent); its height coupling is exactly PhaseHeightCompatibility (linkingCoupling_iff_phaseHeightCompatibility, square_of_linkingCoupling, not_linkingCoupling_of_no_square), square-strength in the incoherent subcase. Labelled PinchLoopWinding only forces its winding difference to vanish under joining (pinchLoop_winding_eq_zero_of_joining). Exact symbolic script research/2026-12-25-linking-invariant.py. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: sectorsPsiOffCurve}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: unitPair_sectorsPsiOffCurve}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: psi_predPoint_sectorsPsiOffCurve}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: closing_loop_meets_contact}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: same_interior_component_of_joining}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: predImage_maximalComponent_blindness}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: predImage_disjoint_bay}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: phaseDiff_eq_of_fst_snd_eq}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: pinchLoop_winding_eq_zero_of_joining}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: abstract_corridor_linking_independent}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: phaseDiff_image_maximalComponent}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: phaseDiff_image_subset_maximalComponent}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: linkingCoupling_iff_phaseHeightCompatibility}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: square_of_linkingCoupling}
+      - {file: SquarePeg/LinkingInvariant.lean, symbol: not_linkingCoupling_of_no_square}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_triple_separation
+    title: "Triple-space separation of halves: exact separation, killed as a closer"
+    statement: "The closed pivot halves of a parent family are relatively closed and their closures meet inside the family exactly in the wall slice (closure_halves_inter_inter); pivot sign is constant on preconnected subsets of the off-wall part (sign_constant_offWall). Half-subfamily existence is exactly the wall parents lying in one connected component of one closed half (halfSubfamily_iff_connectedComponent, not_halfSubfamily_separates), so separation of the halves restates its failure rather than excluding it. Failure forces an extra wall triple and both pivot signs (exists_extra_wall_of_not_halfSubfamily, exists_pivot_signs_of_not_halfSubfamily), and every joining family meets both open halves and contains an extra wall triple (joining_meets_both_open_halves). On the maximal component the halves' closures meet only in the wall slice, at a collapse point, or at a square (closure_halves_inter_maximalComponent, closure_halves_inter_maximalComponent_of_no_square). Conditional inputs that pay are Only itself (halfSubfamily_of_only) and one off-wall component whose closure meets both wall parents (halfSubfamily_of_offWall_component_closure). Sharpness: the sine arc is compact with halves closed, closures meeting exactly in its three-point wall slice (wallSlice_signFamily, signFamily_separation_no_halfSubfamily), yet no preconnected subfamily containing both wall parents lies in either half (signFamily_no_half_subfamily), so triple-space separation is compatible with protected incoherence as a formalism over the family. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TripleSeparation.lean, symbol: closure_halves_inter_inter}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: sign_constant_offWall}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: halfSubfamily_iff_connectedComponent}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: not_halfSubfamily_separates}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: exists_extra_wall_of_not_halfSubfamily}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: joining_meets_both_open_halves}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: closure_halves_inter_maximalComponent}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: closure_halves_inter_maximalComponent_of_no_square}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: halfSubfamily_of_only}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: halfSubfamily_of_offWall_component_closure}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: wallSlice_signFamily}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: signFamily_no_half_subfamily}
+      - {file: SquarePeg/TripleSeparation.lean, symbol: signFamily_separation_no_halfSubfamily}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_polygon_chart
+    title: "Chart bundle for a polygon: Jordan content of ChartData necessary, lift data isolated"
+    statement: "ChartData is not constructed for an explicit polygon; its Jordan content is proved necessary. Winding dichotomy: argument change of gamma-Z over one period is 2pi at every rho>0 point (chartData_winding_interior) and 0 at every exterior point off the curve (chartData_winding_ext), so ext is forced to {rho<=0} (chartData_ext_eq), rho sign is winding sign, rho>0 is nonempty (chartData_exists_rho_pos), and the calibrated phase is continuous on the exterior (chartData_alpha_continuousOn_ext). Equivalence chartData_iff_jordanLiftData: ChartData is exactly a signed test vanishing on the curve with winding signs, a calibrated phase continuous on {rho<=0}, and the two argument lifts chi/psi with normalizations; those are the irreducible remaining Jordan/lift input for any polygon. Reading winding algebra: change_mul, change_cross, reading_of_windings (full-period condition is exactly equality of windings around P and P*R), gap_change_int, and change_eq_neg_two_pi_of_crossing (gap change -2pi under third-quadrant start, positive-axis avoidance up to a negative-real contact, negative-axis avoidance afterwards, upper-half-plane exit). Split-lobe polygon: exact Q(sqrt3) checks of marks, avoidance, winding +1 around both predictions, one segment P--P*R crossing per arc, cross agreement in third quadrant, and crossing-criterion sign conditions; numerical change -2pi/+2pi/0. Its Reading exists modulo polygon curve data not formalized in Lean; NoExtra and T-joining fail regardless, no promotion claimed. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PolygonChart.lean, symbol: change_mul}
+      - {file: SquarePeg/PolygonChart.lean, symbol: winding_int}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_winding_interior}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_winding_ext}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_ext_eq}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_alpha_continuousOn_ext}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_exists_rho_pos}
+      - {file: SquarePeg/PolygonChart.lean, symbol: JordanLiftData}
+      - {file: SquarePeg/PolygonChart.lean, symbol: chartData_iff_jordanLiftData}
+      - {file: SquarePeg/PolygonChart.lean, symbol: change_cross}
+      - {file: SquarePeg/PolygonChart.lean, symbol: reading_of_windings}
+      - {file: SquarePeg/PolygonChart.lean, symbol: gap_change_int}
+      - {file: SquarePeg/PolygonChart.lean, symbol: change_eq_neg_two_pi_of_crossing}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_lift_pivot_coupling
+    title: "Lift/pivot coupling: phase crossing in both pivot halves at floored height and leg"
+    statement: "Conditional, with pivot-sign, height-floor, and leg-floor coupling killed as formalisms. The phase difference Phi t = phi y - phi x is pivot-blind (phaseDiff_eq_of_pivot_eq); a crossing triple in the maximal component has positive height (phase_crossing_height_pos) and exact pivot trichotomy (phase_crossing_pivot_trichotomy), and under the crossing normalizations it is never a collapse point and has positive leg (phase_crossing_not_collapse), since |Phi| >= 1/4 there while Phi vanishes at collapse points. Abstract kill (abstract_crossing_both_pivot_signs): the folded arc with the bump phase (bumpPhase, values 0,1,0,0 at marks b,r,c,s, periodic, gap turn 1, wing turn 0, left phase difference 0; bumpPhase_foldArc_values: phase difference 0 at the left wall parent, more than 1/2 at the extra triple, -1 at the right wall parent) is compact, preconnected, sign-incoherent, ordered, with height and leg floors 1, and the half-turn crossing is attained in both open pivot halves. No argument from triple-space topology, order, floors, periodicity, gap turn, and wing turn forces the crossing into one half, onto the wall, or to small height or leg. A paying coupling (crossing implies a non-collapse end) is exactly PhaseHeightCompatibility, square-strength in the incoherent subcase. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: phaseDiff_eq_of_pivot_eq}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: phase_crossing_height_pos}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: phase_crossing_pivot_trichotomy}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: phase_crossing_not_collapse}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: bumpPhase}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: bumpPhase_marks}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: bumpPhase_foldArc_values}
+      - {file: SquarePeg/LiftPivotCoupling.lean, symbol: abstract_crossing_both_pivot_signs}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rho_alpha_construction
+    title: "Rho needs the winding dichotomy; alpha is constructed exactly from a winding-1 point"
+    statement: "Conditional. Sign-by-winding distance windingRho is continuous and vanishes exactly on the curve, and rho > 0 forces winding 1 definitionally, but rho < 0 forcing winding 0 is equivalent to WindingDichotomy (winding 0 or 1 off the curve), exactly necessary for ChartData (windingDichotomy_of_chartData) and Jordan-strength: the double cover has winding 2 at 0 (winding_doubleCover) and the reversed circle, strip injective, has winding -1 (winding_reversedCircle). Given the dichotomy, windingRho is the signed test with exact winding signs (continuous_windingRho, windingRho_eq_zero_iff, winding_eq_zero_of_windingRho_neg). The phase alpha is not Schoenflies-strength: Tietze alone extends the complex-valued phase with nonvanishing on {rho <= 0} the exact obstruction (alphaExtension_iff_exists_nonvanishing_extension), but the bearing correction around a winding-1 point constructs alpha with exact calibration (alphaExtension_of_winding_one), and conversely no calibrated phase exists on the whole plane (not_exists_alpha_univ), so alphaExtension_iff_exists_winding_one holds with no dichotomy. Given curve hypotheses and the dichotomy, ChartData is exactly RemainingLiftData, alpha paired with the chi/psi lifts and gap_norm/agree_norm with rho constructed (chartData_iff_remainingLiftData). C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: WindingDichotomy}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: windingRho}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: continuous_windingRho}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: windingRho_eq_zero_iff}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: winding_eq_zero_of_windingRho_neg}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: windingDichotomy_of_chartData}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: alphaExtension_iff_exists_winding_one}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: alphaExtension_of_winding_one}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: not_exists_alpha_univ}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: chartData_iff_remainingLiftData}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: winding_doubleCover}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: winding_reversedCircle}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_lift_redundancy
+    title: "Gap normalization is forced by the lift; agree is shift-redundant; lifts imply the dichotomy"
+    statement: "Conditional. gap_norm is derivable for a given chi with no normalization: the gap defect is a constant integer n on the strip (gap_defect_int) and the swapped pair (1/2,1) against (0,1/2) evaluates it to -n by periodicity, so n=0 and the exact gap formula holds for every exterior lift (gap_eq, gapNorm_of_twoLifts). agree_norm is not derivable for a given psi: psi+1 on the unit-circle bundle satisfies the same continuity and lift fields and violates agreement everywhere (agreeNorm_not_of_psi_add_one); but the agree defect is a constant integer on the strip (agree_defect_const), so shifting psi makes agreement exact and RemainingLiftData is exactly TwoLifts, alpha paired with the two lifts and no normalizations (nonempty_remainingLiftData_iff_twoLifts). windingRho is continuous and vanishes exactly on the curve under the curve hypotheses alone (continuous_windingRho, windingRho_eq_zero_iff), and the dichotomy follows from the lifts: a chi lift at X off the curve forces winding 0 by the s-loop (winding_eq_zero_of_chi_at, windingDichotomy_of_twoLifts), a psi lift at Z forces winding 1 (winding_eq_one_of_psi_at), so both sign domains are maximal. Given only curve hypotheses ChartData is exactly TwoLifts (chartData_iff_twoLifts). Lift existence remains open as exact monodromy: degree zero on every loop in the lift domains, with chord-loop degree, exterior-loop boundary winding, and interior-loop boundary winding as filling (Jordan/Schoenflies) statements dichotomy does not supply. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: TwoLifts}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: gap_eq}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: gapNorm_of_twoLifts}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: agree_defect_const}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: agreeNorm_not_of_psi_add_one}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: nonempty_remainingLiftData_iff_twoLifts}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: continuous_windingRho}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: winding_eq_zero_of_chi_at}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: winding_eq_one_of_psi_at}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: windingDichotomy_of_twoLifts}
+      - {file: SquarePeg/LiftRedundancy.lean, symbol: chartData_iff_twoLifts}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_pinch_loop_linking
+    title: "Pinch-loop winding difference is the phase excursion, zero at same-level contacts"
+    statement: "Conditional. The pinch-loop winding difference around P versus P*R is defined (pinchWind, pinchWindDiff) and equals the phase excursion phi(v)-phi(u) exactly (pinchWindDiff_eq): the segment return contributes zero around either prediction (segReturn_change_P, segReturn_change_PR) and the arc contributes the excursion (arc_change_diff); contact order does not appear. At contacts the difference is the difference of half-integer levels (pinchWindDiff_contacts), and a same-level gap/far contact pair always exists (exists_same_level_contacts), so a pinch loop through genuine contacts has difference exactly zero (exists_pinchWindDiff_eq_zero). Nonzero requires different-level contacts (phi overshoot), not forced by Phi variation beta-alpha, contact order, or pivot data. Individual windings at contacts are integers (pinchWind_int), the complementary loop negates the difference under calibration (pinchWindDiff_complementary), and granting the named PinchLoopWinding separation hypothesis, joining plus a bay between-segment forces contact levels to agree (phi_eq_of_joining_of_bay_segment); the hypothesis as stated in pass 39 is vacuous, quantifying over the empty loop (pinchLoopWinding_eq_zero). Float: split-lobe and best candidate pinch winding 1 around both predictions, 0 around the slit midpoint. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchWindDiff}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchWindDiff_eq}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: arc_change_diff}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: segReturn_change_P}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: segReturn_change_PR}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchWindDiff_contacts}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: exists_same_level_contacts}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: exists_pinchWindDiff_eq_zero}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchWind_int}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchWindDiff_complementary}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: phi_eq_of_joining_of_bay_segment}
+      - {file: SquarePeg/PinchLoopLinking.lean, symbol: pinchLoopWinding_eq_zero}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_chord_degree_filling
+    title: "Chord degree is a sign; filling identities are necessary for the lifts"
+    statement: "Conditional. The chord degree chordDeg (argument change of u |-> gamma(u+delta)-gamma(u) in turns) is an integer on (0,1) (chordDeg_int), continuous in delta (continuousOn_chordDeg), hence constant (chordDeg_const), periodic in delta (chordDeg_add_one), with symmetry and reversal corollaries (chordDeg_one_sub, chordDeg_neg). Transporting ChordAngle.directed_degree along Gamma(exp theta)=gamma(theta/(2pi)), chord degree is constantly m in {1,-1} under continuity, periodicity, and strip injectivity alone (exists_chordDeg_eq_pm_one). The sign is not forced by those hypotheses: unit circle degree 1 (chordDeg_circle), reversed circle satisfying all three degree -1 (chordDeg_reversedCircle, reversedCircle_curve_hypotheses) and failing the dichotomy (not_windingDichotomy_reversedCircle). The three filling identities are named predicates (ChordDegreeOne, ExteriorFilling, InteriorFilling via loopWind/alphaDeg) and TwoLifts implies all three (chordDeg_eq_one_of_twoLifts, chordDegreeOne_of_twoLifts, exteriorFilling_of_twoLifts with alphaDeg_curve, interiorFilling_of_twoLifts); chord degree -1 excludes TwoLifts (not_nonempty_twoLifts_of_chordDeg_neg_one). Whether dichotomy or a winding-1 point forces m=1, and sufficiency of the loop identities for lift existence (covering-lift theory, local path-connectedness), remain open. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_int}
+      - {file: SquarePeg/ChordDegree.lean, symbol: continuousOn_chordDeg}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_const}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_add_one}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_one_sub}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_neg}
+      - {file: SquarePeg/ChordDegree.lean, symbol: exists_chordDeg_eq_pm_one}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_circle}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_reversedCircle}
+      - {file: SquarePeg/ChordDegree.lean, symbol: reversedCircle_curve_hypotheses}
+      - {file: SquarePeg/ChordDegree.lean, symbol: not_windingDichotomy_reversedCircle}
+      - {file: SquarePeg/ChordDegree.lean, symbol: ChordDegreeOne}
+      - {file: SquarePeg/ChordDegree.lean, symbol: ExteriorFilling}
+      - {file: SquarePeg/ChordDegree.lean, symbol: InteriorFilling}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_eq_one_of_twoLifts}
+      - {file: SquarePeg/ChordDegree.lean, symbol: chordDegreeOne_of_twoLifts}
+      - {file: SquarePeg/ChordDegree.lean, symbol: not_nonempty_twoLifts_of_chordDeg_neg_one}
+      - {file: SquarePeg/ChordDegree.lean, symbol: alphaDeg_curve}
+      - {file: SquarePeg/ChordDegree.lean, symbol: exteriorFilling_of_twoLifts}
+      - {file: SquarePeg/ChordDegree.lean, symbol: interiorFilling_of_twoLifts}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_common_winding
+    title: "Common pinch winding is psi-excursion pocket data, blind to pivot and height"
+    statement: "Conditional, coupling killed as a formalism. The pinch-loop common winding (pass 45 difference zero at same-level contacts) has exact formula pinchWind A x y taux tauy P = (psi (gamma y) P - psi (gamma x) P) + (y - x) under UnitPair (pinchWind_eq_psi_add_P, likewise P*R pinchWind_eq_psi_add_PR, via arc_change_eq_psi: calibration makes t |-> psi (gamma t) Z + t + 1/2 an argument lift of gamma t - Z). Contact positions and order do not enter (pinchWind_tau_indep_P/PR). Complementary sum w + w' = 1 with no contact hypothesis (pinchWind_add_complementary_P/PR, commonWind_add_complementary); at canonical same-level contacts the common value is an integer equal at both predictions (exists_commonWind_int). Thresholds: w = 1 iff psi-excursion 1 - (y - x), w = 0 iff -(y - x) (pinchWind_P_eq_one_iff, pinchWind_P_eq_zero_iff); the package constrains the excursion only mod 1 at endpoints and in total over a period. Height blindness concrete: rho-rescaling makes wall height < any epsilon in a genuine UnitPair package, same locus, same w formula (commonWind_height_blind). Abstract folded arc, compact/preconnected/ordered/sign-incoherent with height/leg floors 1, carries assigned loop winding 0 and winding 1 around P (abstract_commonWind_incoherent). Bound w in {0,1} needs Jordan-loop input, named PinchJordanBound with PinchLoopEmbedded; both loops embedded gives dichotomy (1,0) or (0,1) (commonWind_dichotomy_of_jordanBound). Float script research/2026-12-25-common-winding.py: designs w = 1; toy Jordan bay polygons same contact order and total winding 1 realize w = 1 and w = 0; non-simple spiral w = 2, complementary -1. Coupling to pivot/HalfSubfamily would need T-liftability linked to psi-excursion on the contact arc, PhaseHeightCompatibility-strength. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CommonWinding.lean, symbol: commonWind}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_tau_indep_P}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_tau_indep_PR}
+      - {file: SquarePeg/CommonWinding.lean, symbol: arc_change_eq_psi}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_eq_psi_add_P}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_eq_psi_add_PR}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_P_eq_one_iff}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_P_eq_zero_iff}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_add_complementary_P}
+      - {file: SquarePeg/CommonWinding.lean, symbol: pinchWind_add_complementary_PR}
+      - {file: SquarePeg/CommonWinding.lean, symbol: exists_commonWind_int}
+      - {file: SquarePeg/CommonWinding.lean, symbol: commonWind_add_complementary}
+      - {file: SquarePeg/CommonWinding.lean, symbol: PinchLoopEmbedded}
+      - {file: SquarePeg/CommonWinding.lean, symbol: PinchJordanBound}
+      - {file: SquarePeg/CommonWinding.lean, symbol: commonWind_dichotomy_of_jordanBound}
+      - {file: SquarePeg/CommonWinding.lean, symbol: commonWind_height_blind}
+      - {file: SquarePeg/CommonWinding.lean, symbol: abstract_commonWind_incoherent}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sign_identification
+    title: "Sign identification reduced to local winding values near the curve"
+    statement: "Conditional. Pass 46 left chord degree a sign m in {1,-1} unidentified. Winding is constant along any segment avoiding the curve (winding_eq_on_segment), vanishes strictly east of the curve (winding_eq_zero_of_re_gt via lift arg (-(gamma s - Z)) + pi; exists_winding_eq_zero_east), and a point of nonzero winding has points of the same winding arbitrarily close to the curve (exists_winding_near_range, first crossing of segment to far eastern point; exists_winding_one_near_range). Named LocalWindingSign (near every curve point winding off curve is 0 or chordDeg gamma (1/2)) implies sign identification (chordDegreeOne_of_localWindingSign; contrapositive winding_ne_one_of_chordDeg_neg_one), globalizes (winding_eq_zero_or_chordDeg_of_localWindingSign), and at chord degree 1 is exactly WindingDichotomy (localWindingSign_iff_dichotomy_of_chordDeg_eq_one). Not vacuous: TwoLifts implies it (localWindingSign_of_twoLifts). LocalWindingSign from curve hypotheses is not proved: Jordan-arc separation content; support first/last crossing pins outer arc change, middle arc change uncontrolled. C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SignIdentification.lean, symbol: winding_eq_on_segment}
+      - {file: SquarePeg/SignIdentification.lean, symbol: winding_eq_zero_of_re_gt}
+      - {file: SquarePeg/SignIdentification.lean, symbol: exists_winding_eq_zero_east}
+      - {file: SquarePeg/SignIdentification.lean, symbol: exists_winding_near_range}
+      - {file: SquarePeg/SignIdentification.lean, symbol: exists_winding_one_near_range}
+      - {file: SquarePeg/SignIdentification.lean, symbol: LocalWindingSign}
+      - {file: SquarePeg/SignIdentification.lean, symbol: chordDegreeOne_of_localWindingSign}
+      - {file: SquarePeg/SignIdentification.lean, symbol: chordDegreeOne_of_dichotomy_localWindingSign}
+      - {file: SquarePeg/SignIdentification.lean, symbol: localWindingSign_of_twoLifts}
+      - {file: SquarePeg/SignIdentification.lean, symbol: winding_ne_one_of_chordDeg_neg_one}
+      - {file: SquarePeg/SignIdentification.lean, symbol: winding_eq_zero_or_chordDeg_of_localWindingSign}
+      - {file: SquarePeg/SignIdentification.lean, symbol: localWindingSign_iff_dichotomy_of_chordDeg_eq_one}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_split_lobe_reading
+    title: "Split-lobe polygon carries an unconditional Reading"
+    statement: "Lean. The split-lobe 21-segment polygon is formalized as a PL curve gamma (SplitLobe.lean): continuity (continuous_gamma), period 1 (gamma_periodic), strip injectivity (gamma_inj, via Z[sqrt3] decide supporting-line separation certificates for nonadjacent segments plus adjacent/wrap determinant checks), marks gamma (1/2) = Rsl = 1/2 + i sqrt3/2 and gamma (3/5) = i (gamma_half, gamma_three_fifths), and prediction avoidance gamma t != P, P*Rsl (gamma_avoid). Cross-product argument change on the gap arc is -2pi (gap_change: single segment-4 crossing at negative real part, segment-6 imaginary zero at positive real part, via Z[sqrt3] resultant sign certificates) and on the far arc +2pi (far_change, reversed segment-16 crossing, segment-14 zero at positive real part); change split/reversal lemmas (change_split, change_reverse) give full-period change 0 (cross_change_full). Hence an unconditional Reading with r = 1/2, c = 3/5, R = Rsl exists (splitLobe_reading) via reading_of_data. Chart data only: the polygon still fails NoExtra (reversed contact) and T-joining, so no UnitPair promotion and no ChartData construction follows. Route (2)/C4/ROOT remain open."
+    status: lean
+    lean:
+      - {file: SquarePeg/SplitLobe.lean, symbol: continuous_γ}
+      - {file: SquarePeg/SplitLobe.lean, symbol: γ_periodic}
+      - {file: SquarePeg/SplitLobe.lean, symbol: γ_inj}
+      - {file: SquarePeg/SplitLobe.lean, symbol: γ_half}
+      - {file: SquarePeg/SplitLobe.lean, symbol: γ_three_fifths}
+      - {file: SquarePeg/SplitLobe.lean, symbol: γ_avoid}
+      - {file: SquarePeg/SplitLobe.lean, symbol: change_split}
+      - {file: SquarePeg/SplitLobe.lean, symbol: change_reverse}
+      - {file: SquarePeg/SplitLobe.lean, symbol: gap_change}
+      - {file: SquarePeg/SplitLobe.lean, symbol: far_change}
+      - {file: SquarePeg/SplitLobe.lean, symbol: cross_change_full}
+      - {file: SquarePeg/SplitLobe.lean, symbol: splitLobe_reading}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_tentacle_winding
+    title: "Exterior fat equality unconditional via wing-loop winding constancy"
+    statement: "Conditional overall; no sector bound and no tentacle realization. Lean (TentacleWinding.lean): wing-loop winding numbers wingWindRight/wingWindLeft are integers off the loops (wingWindRight_int, wingWindLeft_int, endpoint bearing comparison, no Jordan input); their difference at the predictions is exactly the coupling alpha - beta^(i) resp. beta - alpha^(+i) (wingWindRight_sub_eq_coupling, wingWindLeft_sub_eq_coupling, under rotated-prediction avoidance); winding is constant on any preconnected set avoiding the loop (wingWindRight_eq_of_preconnected_avoid, Mirror.change_cont plus integer constancy). The prediction corridor avoids the exterior loop, so exterior fat equality holds with no WingLoopWinding hypothesis (exterior_coupling_eq_zero_unconditional) and the tight double spiral is killed unconditionally (not_unitPair_of_couplings_ne_zero_unconditional), deleting the named hypothesis from pass 33. Rotation identity wingWindLeft Z = -wingWindRight (-iZ) makes the interior coupling a rotated-prediction winding difference of the exterior loop (interior_coupling_eq_rotated_winding); both couplings vanish if -iP, -i(PR) lie in one preconnected set avoiding the right loop (both_couplings_eq_zero_of_rotated_avoid) -- rotated pocket position is the exact obstruction. Under named WingLoopJordanBound, matching holds at each prediction separately (abs_wingWindRight_le_one). Every half-integer level between arc endpoint phases is a segment contact (exists_contact_of_level_between). Abstract coupling model (pass 32) still leaves the sector unbounded. Float script research/2026-12-25-tentacle-winding.py: right-wing finger around i(PR) realizes beta^(i)=3/4 admissibly but unjoined/halves unjoined; left finger around PR realizes alpha=3/4 simply but PR exterior, contacts extra; compensated pair fat alpha=beta^(i)=3/4, PR exterior, contacts extra; dumbbell interior coupling 1 via rotated pocket. Route (2)/C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindRight}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindLeft}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindRight_int}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindLeft_int}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindRight_sub_eq_coupling}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindLeft_sub_eq_coupling}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindRight_eq_of_preconnected_avoid}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindLeft_eq_of_preconnected_avoid}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: exterior_coupling_eq_zero_unconditional}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: not_unitPair_of_couplings_ne_zero_unconditional}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindLeft_eq_neg_wingWindRight}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: interior_coupling_eq_rotated_winding}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: both_couplings_eq_zero_of_rotated_avoid}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: WingLoopJordanBound}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: abs_wingWindRight_le_one}
+      - {file: SquarePeg/TentacleWinding.lean, symbol: exists_contact_of_level_between}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_split_lobe_chart
+    title: "Split-lobe winding-1 predictions and alpha extension; chi/psi lifts remain"
+    statement: "Conditional overall; ChartData/TwoLifts for split-lobe not constructed. Lean (SplitLobeChart.lean): quadrant-tracking infrastructure (change_affine_mem_Ioo_of_det_pos/neg affine segment argument change sign, arg_mem_Icc_of_quad_signs, change_eq_of_quadrant_tracking piecewise-affine total change from quadrant/determinant-sign/propagation tables). Split-lobe curve winds once around both predictions (winding_P, winding_P_mul_Rsl, exact sign tables quadP/detP/quadPR/detPR), hence the calibrated alpha extension exists (alphaExtension_splitLobe) and both predictions are strictly interior for windingRho (windingRho_P_pos, windingRho_P_mul_Rsl_pos). Exact remainder named: chartData_splitLobe_iff_twoLifts, sectors_calibrated_of_twoLifts conditional assembly. Chi/psi lifts are the Jordan content (interior contraction, exterior collar paired with its alpha) and are not constructed; alpha from the winding-1 point is not automatically paired with a future chi. Exact script research/2026-12-25-split-lobe-chart.py verifies quadrant tables for P and P*R, ray-casting windings 1/1, and chord half-period tracking (chord degree 1) exactly; chord identity not formalized in Lean. Split-lobe still fails NoExtra/T-joining. Route (2)/C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: change_affine_mem_Ioo_of_det_pos}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: change_affine_mem_Ioo_of_det_neg}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: arg_mem_Icc_of_quad_signs}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: change_eq_of_quadrant_tracking}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: winding_P}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: winding_P_mul_Rsl}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: alphaExtension_splitLobe}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: windingRho_P_pos}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: windingRho_P_mul_Rsl_pos}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: chartData_splitLobe_iff_twoLifts}
+      - {file: SquarePeg/SplitLobeChart.lean, symbol: sectors_calibrated_of_twoLifts}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_triangle_winding
+    title: "Triangle winding lemma and split-lobe winding dichotomy unconditional"
+    statement: "Close for the split-lobe dichotomy; conditional overall (chi/psi lifts still open). Lean (TriangleWinding.lean): segment argument change segChange with sign/magnitude/antisymmetry (segChange_pos_iff, segChange_abs_lt_pi, segChange_antisymm, segChange_eq_zero_of_det_eq_zero); oriented CCW triangle boundary change is 2pi inside and 0 outside (triangle_segChange_sum, edge cases on segments excluded by SegClear). Split-lobe ear-clipping triangulation tri (19 CCW triangles, tri_ccw decide certificate in Z[sqrt3]) with pairwise separating-edge certificates for all 171 pairs (sepTriCheck), hence interiors disjoint (not_triInside_both) and indicator sum indSum in {0,1} (indSum_eq_zero_or_one). Polygon winding decomposes into 21 segment changes (winding_eq_sum_segChange); triangle sums equal the polygon sum by diagonal pair cancellation (sum_tri_segChange); off the curve and off every diagonal, winding equals the indicator sum (winding_eq_indSum_of_clear). Perturbation along (10,1), transverse to all 18 diagonals (diagDetCheck), moves any off-curve point off the diagonals without changing winding (exists_perturb_off_diagonals). Hence WindingDichotomy for the split-lobe gamma unconditional (windingDichotomy_splitLobe), rho>0 iff winding 1 and rho<0 iff winding 0 off the curve (windingRho_pos_iff, windingRho_neg_iff), and interior/exterior characterizations by triangle containment (winding_eq_one_iff_exists_triInside, winding_eq_zero_iff_forall_not_triInside). Exact script research/2026-12-25-triangle-winding.py verifies triangulation, edge pairing, area, separating certificates, indicators. Dichotomy gate for ChartData removed; chi/psi lift existence (TwoLifts) still not constructed. Split-lobe still fails NoExtra/T-joining. Route (2)/C4/ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TriangleWinding.lean, symbol: segChange}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: triangle_segChange_sum}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: tri_ccw}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: not_triInside_both}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: indSum_eq_zero_or_one}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: winding_eq_sum_segChange}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: sum_tri_segChange}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: winding_eq_indSum_of_clear}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: exists_perturb_off_diagonals}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: windingDichotomy_splitLobe}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: windingRho_pos_iff}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: windingRho_neg_iff}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: winding_eq_one_iff_exists_triInside}
+      - {file: SquarePeg/TriangleWinding.lean, symbol: winding_eq_zero_iff_forall_not_triInside}
+    python: []
+    tests: []
+    source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_antipodal_offset
     title: "A whole carrier with no centered perpendicular pair"
     statement: "For γ(w)=w+εw² with 0<2|ε|<1, an exact exchange carrier has length 2 and every perpendicular pair there has normalized midpoint separation 2|ε|. This does not exclude squares elsewhere on the curve."
