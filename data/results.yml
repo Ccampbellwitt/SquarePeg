@@ -7962,9 +7962,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_polygon_chart
-    title: "Chart bundle for a polygon: Jordan content of ChartData necessary, lift data isolated"
-    statement: "ChartData is not constructed for an explicit polygon; its Jordan content is proved necessary. Winding dichotomy: argument change of gamma-Z over one period is 2pi at every rho>0 point (chartData_winding_interior) and 0 at every exterior point off the curve (chartData_winding_ext), so ext is forced to {rho<=0} (chartData_ext_eq), rho sign is winding sign, rho>0 is nonempty (chartData_exists_rho_pos), and the calibrated phase is continuous on the exterior (chartData_alpha_continuousOn_ext). Equivalence chartData_iff_jordanLiftData: ChartData is exactly a signed test vanishing on the curve with winding signs, a calibrated phase continuous on {rho<=0}, and the two argument lifts chi/psi with normalizations; those are the irreducible remaining Jordan/lift input for any polygon. Reading winding algebra: change_mul, change_cross, reading_of_windings (full-period condition is exactly equality of windings around P and P*R), gap_change_int, and change_eq_neg_two_pi_of_crossing (gap change -2pi under third-quadrant start, positive-axis avoidance up to a negative-real contact, negative-axis avoidance afterwards, upper-half-plane exit). Split-lobe polygon: exact Q(sqrt3) checks of marks, avoidance, winding +1 around both predictions, one segment P--P*R crossing per arc, cross agreement in third quadrant, and crossing-criterion sign conditions; numerical change -2pi/+2pi/0. Its Reading exists modulo polygon curve data not formalized in Lean; NoExtra and T-joining fail regardless, no promotion claimed. C4/ROOT remain open."
-    status: conditional
+    title: "The polygon chart criterion and winding algebra"
+    statement: "Chart data imply the winding signs and calibrated phase. The equivalent Jordan lift data make those inputs explicit. Reading phases reduce to off-curve winding differences. The split-lobe Reading and its chart are now constructed separately."
+    status: lean
     lean:
       - {file: SquarePeg/PolygonChart.lean, symbol: change_mul}
       - {file: SquarePeg/PolygonChart.lean, symbol: winding_int}
@@ -8003,9 +8003,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_rho_alpha_construction
-    title: "Rho needs the winding dichotomy; alpha is constructed exactly from a winding-1 point"
-    statement: "Conditional. Sign-by-winding distance windingRho is continuous and vanishes exactly on the curve, and rho > 0 forces winding 1 definitionally, but rho < 0 forcing winding 0 is equivalent to WindingDichotomy (winding 0 or 1 off the curve), exactly necessary for ChartData (windingDichotomy_of_chartData) and Jordan-strength: the double cover has winding 2 at 0 (winding_doubleCover) and the reversed circle, strip injective, has winding -1 (winding_reversedCircle). Given the dichotomy, windingRho is the signed test with exact winding signs (continuous_windingRho, windingRho_eq_zero_iff, winding_eq_zero_of_windingRho_neg). The phase alpha is not Schoenflies-strength: Tietze alone extends the complex-valued phase with nonvanishing on {rho <= 0} the exact obstruction (alphaExtension_iff_exists_nonvanishing_extension), but the bearing correction around a winding-1 point constructs alpha with exact calibration (alphaExtension_of_winding_one), and conversely no calibrated phase exists on the whole plane (not_exists_alpha_univ), so alphaExtension_iff_exists_winding_one holds with no dichotomy. Given curve hypotheses and the dichotomy, ChartData is exactly RemainingLiftData, alpha paired with the chi/psi lifts and gap_norm/agree_norm with rho constructed (chartData_iff_remainingLiftData). C4/ROOT remain open."
-    status: conditional
+    title: "Signed distance by winding and the calibrated exterior phase"
+    statement: "The winding distance is continuous with zero set the curve. The signs match the prescribed winding values under the positive winding dichotomy. An exterior calibrated phase exists exactly when some off-curve point has winding one."
+    status: lean
     lean:
       - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: WindingDichotomy}
       - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: windingRho}
@@ -8025,9 +8025,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_lift_redundancy
-    title: "Gap normalization is forced by the lift; agree is shift-redundant; lifts imply the dichotomy"
-    statement: "Conditional. gap_norm is derivable for a given chi with no normalization: the gap defect is a constant integer n on the strip (gap_defect_int) and the swapped pair (1/2,1) against (0,1/2) evaluates it to -n by periodicity, so n=0 and the exact gap formula holds for every exterior lift (gap_eq, gapNorm_of_twoLifts). agree_norm is not derivable for a given psi: psi+1 on the unit-circle bundle satisfies the same continuity and lift fields and violates agreement everywhere (agreeNorm_not_of_psi_add_one); but the agree defect is a constant integer on the strip (agree_defect_const), so shifting psi makes agreement exact and RemainingLiftData is exactly TwoLifts, alpha paired with the two lifts and no normalizations (nonempty_remainingLiftData_iff_twoLifts). windingRho is continuous and vanishes exactly on the curve under the curve hypotheses alone (continuous_windingRho, windingRho_eq_zero_iff), and the dichotomy follows from the lifts: a chi lift at X off the curve forces winding 0 by the s-loop (winding_eq_zero_of_chi_at, windingDichotomy_of_twoLifts), a psi lift at Z forces winding 1 (winding_eq_one_of_psi_at), so both sign domains are maximal. Given only curve hypotheses ChartData is exactly TwoLifts (chartData_iff_twoLifts). Lift existence remains open as exact monodromy: degree zero on every loop in the lift domains, with chord-loop degree, exterior-loop boundary winding, and interior-loop boundary winding as filling (Jordan/Schoenflies) statements dichotomy does not supply. C4/ROOT remain open."
-    status: conditional
+    title: "The two normalizations of the argument lifts"
+    statement: "The gap identity is forced. Agreement need not hold for a specified lift, but a constant integer shift ensures it. TwoLifts is equivalent to existence of chart data under the curve hypotheses. See the separate two-anchor construction for existence in the positive orientation."
+    status: lean
     lean:
       - {file: SquarePeg/LiftRedundancy.lean, symbol: TwoLifts}
       - {file: SquarePeg/LiftRedundancy.lean, symbol: gap_eq}
@@ -8068,9 +8068,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_chord_degree_filling
-    title: "Chord degree is a sign; filling identities are necessary for the lifts"
-    statement: "Conditional. The chord degree chordDeg (argument change of u |-> gamma(u+delta)-gamma(u) in turns) is an integer on (0,1) (chordDeg_int), continuous in delta (continuousOn_chordDeg), hence constant (chordDeg_const), periodic in delta (chordDeg_add_one), with symmetry and reversal corollaries (chordDeg_one_sub, chordDeg_neg). Transporting ChordAngle.directed_degree along Gamma(exp theta)=gamma(theta/(2pi)), chord degree is constantly m in {1,-1} under continuity, periodicity, and strip injectivity alone (exists_chordDeg_eq_pm_one). The sign is not forced by those hypotheses: unit circle degree 1 (chordDeg_circle), reversed circle satisfying all three degree -1 (chordDeg_reversedCircle, reversedCircle_curve_hypotheses) and failing the dichotomy (not_windingDichotomy_reversedCircle). The three filling identities are named predicates (ChordDegreeOne, ExteriorFilling, InteriorFilling via loopWind/alphaDeg) and TwoLifts implies all three (chordDeg_eq_one_of_twoLifts, chordDegreeOne_of_twoLifts, exteriorFilling_of_twoLifts with alphaDeg_curve, interiorFilling_of_twoLifts); chord degree -1 excludes TwoLifts (not_nonempty_twoLifts_of_chordDeg_neg_one). Whether dichotomy or a winding-1 point forces m=1, and sufficiency of the loop identities for lift existence (covering-lift theory, local path-connectedness), remain open. C4/ROOT remain open."
-    status: conditional
+    title: "Chord degree and necessary filling identities"
+    statement: "Chord degree is a constant sign, which reverses on reversing the unit circle. Both lifts imply chord degree one and the exterior and interior filling identities. JordanChart now also proves the converse from positive chord degree alone."
+    status: lean
     lean:
       - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg}
       - {file: SquarePeg/ChordDegree.lean, symbol: chordDeg_int}
@@ -8100,7 +8100,7 @@ results:
 
   - id: c4_common_winding
     title: "Common pinch winding is psi-excursion pocket data, blind to pivot and height"
-    statement: "Conditional, coupling killed as a formalism. The pinch-loop common winding (pass 45 difference zero at same-level contacts) has exact formula pinchWind A x y taux tauy P = (psi (gamma y) P - psi (gamma x) P) + (y - x) under UnitPair (pinchWind_eq_psi_add_P, likewise P*R pinchWind_eq_psi_add_PR, via arc_change_eq_psi: calibration makes t |-> psi (gamma t) Z + t + 1/2 an argument lift of gamma t - Z). Contact positions and order do not enter (pinchWind_tau_indep_P/PR). Complementary sum w + w' = 1 with no contact hypothesis (pinchWind_add_complementary_P/PR, commonWind_add_complementary); at canonical same-level contacts the common value is an integer equal at both predictions (exists_commonWind_int). Thresholds: w = 1 iff psi-excursion 1 - (y - x), w = 0 iff -(y - x) (pinchWind_P_eq_one_iff, pinchWind_P_eq_zero_iff); the package constrains the excursion only mod 1 at endpoints and in total over a period. Height blindness concrete: rho-rescaling makes wall height < any epsilon in a genuine UnitPair package, same locus, same w formula (commonWind_height_blind). Abstract folded arc, compact/preconnected/ordered/sign-incoherent with height/leg floors 1, carries assigned loop winding 0 and winding 1 around P (abstract_commonWind_incoherent). Bound w in {0,1} needs Jordan-loop input, named PinchJordanBound with PinchLoopEmbedded; both loops embedded gives dichotomy (1,0) or (0,1) (commonWind_dichotomy_of_jordanBound). Float script research/2026-12-25-common-winding.py: designs w = 1; toy Jordan bay polygons same contact order and total winding 1 realize w = 1 and w = 0; non-simple spiral w = 2, complementary -1. Coupling to pivot/HalfSubfamily would need T-liftability linked to psi-excursion on the contact arc, PhaseHeightCompatibility-strength. C4/ROOT remain open."
+    statement: "Conditional, coupling killed as a formalism. The pinch-loop common winding (pass 45 difference zero at same-level contacts) has exact formula pinchWind A x y taux tauy P = (psi (gamma y) P - psi (gamma x) P) + (y - x) under UnitPair (pinchWind_eq_psi_add_P, likewise P*R pinchWind_eq_psi_add_PR, via arc_change_eq_psi: calibration makes t |-> psi (gamma t) Z + t + 1/2 an argument lift of gamma t - Z). Contact positions and order do not enter (pinchWind_tau_indep_P/PR). Complementary sum w + w' = 1 with no contact hypothesis (pinchWind_add_complementary_P/PR, commonWind_add_complementary); at canonical same-level contacts the common value is an integer equal at both predictions (exists_commonWind_int). Thresholds: w = 1 iff psi-excursion 1 - (y - x), w = 0 iff -(y - x) (pinchWind_P_eq_one_iff, pinchWind_P_eq_zero_iff); the package constrains the excursion only mod 1 at endpoints and in total over a period. Height blindness concrete: rho-rescaling makes wall height < any epsilon in a genuine UnitPair package, same locus, same w formula (commonWind_height_blind). Abstract folded arc, compact/preconnected/ordered/sign-incoherent with height/leg floors 1, carries assigned loop winding 0 and winding 1 around P (abstract_commonWind_incoherent). Bound w in {0,1} in this entry assumes PinchJordanBound with PinchLoopEmbedded. EmbeddedPinch now proves the bound for genuinely closed, correctly ordered contacts on a clear chord. Here, both loops embedded gives dichotomy (1,0) or (0,1) (commonWind_dichotomy_of_jordanBound). Float script research/2026-12-25-common-winding.py: designs w = 1; toy Jordan bay polygons same contact order and total winding 1 realize w = 1 and w = 0; non-simple spiral w = 2, complementary -1. Coupling to pivot/HalfSubfamily would need T-liftability linked to psi-excursion on the contact arc, PhaseHeightCompatibility-strength. C4/ROOT remain open."
     status: conditional
     lean:
       - {file: SquarePeg/CommonWinding.lean, symbol: commonWind}
@@ -8126,9 +8126,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_sign_identification
-    title: "Sign identification reduced to local winding values near the curve"
-    statement: "Conditional. Pass 46 left chord degree a sign m in {1,-1} unidentified. Winding is constant along any segment avoiding the curve (winding_eq_on_segment), vanishes strictly east of the curve (winding_eq_zero_of_re_gt via lift arg (-(gamma s - Z)) + pi; exists_winding_eq_zero_east), and a point of nonzero winding has points of the same winding arbitrarily close to the curve (exists_winding_near_range, first crossing of segment to far eastern point; exists_winding_one_near_range). Named LocalWindingSign (near every curve point winding off curve is 0 or chordDeg gamma (1/2)) implies sign identification (chordDegreeOne_of_localWindingSign; contrapositive winding_ne_one_of_chordDeg_neg_one), globalizes (winding_eq_zero_or_chordDeg_of_localWindingSign), and at chord degree 1 is exactly WindingDichotomy (localWindingSign_iff_dichotomy_of_chordDeg_eq_one). Not vacuous: TwoLifts implies it (localWindingSign_of_twoLifts). LocalWindingSign from curve hypotheses is not proved: Jordan-arc separation content; support first/last crossing pins outer arc change, middle arc change uncontrolled. C4/ROOT remain open."
-    status: conditional
+    title: "Local winding sign and global identification"
+    statement: "The local sign condition gives the global sign, including positive chord degree at any winding-one point. JordanChart now supplies the local sign condition for every continuous, periodic, strip-injective curve."
+    status: lean
     lean:
       - {file: SquarePeg/SignIdentification.lean, symbol: winding_eq_on_segment}
       - {file: SquarePeg/SignIdentification.lean, symbol: winding_eq_zero_of_re_gt}
@@ -8171,7 +8171,7 @@ results:
 
   - id: c4_tentacle_winding
     title: "Exterior fat equality unconditional via wing-loop winding constancy"
-    statement: "Conditional overall; no sector bound and no tentacle realization. Lean (TentacleWinding.lean): wing-loop winding numbers wingWindRight/wingWindLeft are integers off the loops (wingWindRight_int, wingWindLeft_int, endpoint bearing comparison, no Jordan input); their difference at the predictions is exactly the coupling alpha - beta^(i) resp. beta - alpha^(+i) (wingWindRight_sub_eq_coupling, wingWindLeft_sub_eq_coupling, under rotated-prediction avoidance); winding is constant on any preconnected set avoiding the loop (wingWindRight_eq_of_preconnected_avoid, Mirror.change_cont plus integer constancy). The prediction corridor avoids the exterior loop, so exterior fat equality holds with no WingLoopWinding hypothesis (exterior_coupling_eq_zero_unconditional) and the tight double spiral is killed unconditionally (not_unitPair_of_couplings_ne_zero_unconditional), deleting the named hypothesis from pass 33. Rotation identity wingWindLeft Z = -wingWindRight (-iZ) makes the interior coupling a rotated-prediction winding difference of the exterior loop (interior_coupling_eq_rotated_winding); both couplings vanish if -iP, -i(PR) lie in one preconnected set avoiding the right loop (both_couplings_eq_zero_of_rotated_avoid) -- rotated pocket position is the exact obstruction. Under named WingLoopJordanBound, matching holds at each prediction separately (abs_wingWindRight_le_one). Every half-integer level between arc endpoint phases is a segment contact (exists_contact_of_level_between). Abstract coupling model (pass 32) still leaves the sector unbounded. Float script research/2026-12-25-tentacle-winding.py: right-wing finger around i(PR) realizes beta^(i)=3/4 admissibly but unjoined/halves unjoined; left finger around PR realizes alpha=3/4 simply but PR exterior, contacts extra; compensated pair fat alpha=beta^(i)=3/4, PR exterior, contacts extra; dumbbell interior coupling 1 via rotated pocket. Route (2)/C4/ROOT remain open."
+    statement: "Conditional overall; no sector bound and no tentacle realization. Lean (TentacleWinding.lean): wing-loop winding numbers wingWindRight/wingWindLeft are integers off the loops (wingWindRight_int, wingWindLeft_int, endpoint bearing comparison, no Jordan input); their difference at the predictions is exactly the coupling alpha - beta^(i) resp. beta - alpha^(+i) (wingWindRight_sub_eq_coupling, wingWindLeft_sub_eq_coupling, under rotated-prediction avoidance); winding is constant on any preconnected set avoiding the loop (wingWindRight_eq_of_preconnected_avoid, Mirror.change_cont plus integer constancy). The prediction corridor avoids the exterior loop, so exterior fat equality holds with no WingLoopWinding hypothesis (exterior_coupling_eq_zero_unconditional) and the tight double spiral is killed unconditionally (not_unitPair_of_couplings_ne_zero_unconditional), deleting the named hypothesis from pass 33. Rotation identity wingWindLeft Z = -wingWindRight (-iZ) makes the interior coupling a rotated-prediction winding difference of the exterior loop (interior_coupling_eq_rotated_winding); both couplings vanish if -iP, -i(PR) lie in one preconnected set avoiding the right loop (both_couplings_eq_zero_of_rotated_avoid) -- rotated pocket position is the exact obstruction. TwoArcWinding now supplies WingLoopJordanBound, giving matching at each prediction separately (abs_wingWindRight_le_one). Every half-integer level between arc endpoint phases is a segment contact (exists_contact_of_level_between). Abstract coupling model (pass 32) still leaves the sector unbounded. Float script research/2026-12-25-tentacle-winding.py: right-wing finger around i(PR) realizes beta^(i)=3/4 admissibly but unjoined/halves unjoined; left finger around PR realizes alpha=3/4 simply but PR exterior, contacts extra; compensated pair fat alpha=beta^(i)=3/4, PR exterior, contacts extra; dumbbell interior coupling 1 via rotated pocket. Route (2)/C4/ROOT remain open."
     status: conditional
     lean:
       - {file: SquarePeg/TentacleWinding.lean, symbol: wingWindRight}
@@ -8196,9 +8196,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_split_lobe_chart
-    title: "Split-lobe winding-1 predictions and alpha extension; chi/psi lifts remain"
-    statement: "Conditional overall; ChartData/TwoLifts for split-lobe not constructed. Lean (SplitLobeChart.lean): quadrant-tracking infrastructure (change_affine_mem_Ioo_of_det_pos/neg affine segment argument change sign, arg_mem_Icc_of_quad_signs, change_eq_of_quadrant_tracking piecewise-affine total change from quadrant/determinant-sign/propagation tables). Split-lobe curve winds once around both predictions (winding_P, winding_P_mul_Rsl, exact sign tables quadP/detP/quadPR/detPR), hence the calibrated alpha extension exists (alphaExtension_splitLobe) and both predictions are strictly interior for windingRho (windingRho_P_pos, windingRho_P_mul_Rsl_pos). Exact remainder named: chartData_splitLobe_iff_twoLifts, sectors_calibrated_of_twoLifts conditional assembly. Chi/psi lifts are the Jordan content (interior contraction, exterior collar paired with its alpha) and are not constructed; alpha from the winding-1 point is not automatically paired with a future chi. Exact script research/2026-12-25-split-lobe-chart.py verifies quadrant tables for P and P*R, ray-casting windings 1/1, and chord half-period tracking (chord degree 1) exactly; chord identity not formalized in Lean. Split-lobe still fails NoExtra/T-joining. Route (2)/C4/ROOT remain open."
-    status: conditional
+    title: "Split-lobe winding-one predictions and calibrated phase"
+    statement: "Exact quadrant tracking gives winding one at P and PR for the split-lobe curve. Both predictions have strictly positive signed distance and a calibrated exterior phase exists. The two lifts are separately proved in SplitLobeAnchors. NoExtra and parent joining still fail."
+    status: lean
     lean:
       - {file: SquarePeg/SplitLobeChart.lean, symbol: change_affine_mem_Ioo_of_det_pos}
       - {file: SquarePeg/SplitLobeChart.lean, symbol: change_affine_mem_Ioo_of_det_neg}
@@ -8217,9 +8217,9 @@ results:
     slide: ZeroSizeCollapseScene
 
   - id: c4_triangle_winding
-    title: "Triangle winding lemma and split-lobe winding dichotomy unconditional"
-    statement: "Close for the split-lobe dichotomy; conditional overall (chi/psi lifts still open). Lean (TriangleWinding.lean): segment argument change segChange with sign/magnitude/antisymmetry (segChange_pos_iff, segChange_abs_lt_pi, segChange_antisymm, segChange_eq_zero_of_det_eq_zero); oriented CCW triangle boundary change is 2pi inside and 0 outside (triangle_segChange_sum, edge cases on segments excluded by SegClear). Split-lobe ear-clipping triangulation tri (19 CCW triangles, tri_ccw decide certificate in Z[sqrt3]) with pairwise separating-edge certificates for all 171 pairs (sepTriCheck), hence interiors disjoint (not_triInside_both) and indicator sum indSum in {0,1} (indSum_eq_zero_or_one). Polygon winding decomposes into 21 segment changes (winding_eq_sum_segChange); triangle sums equal the polygon sum by diagonal pair cancellation (sum_tri_segChange); off the curve and off every diagonal, winding equals the indicator sum (winding_eq_indSum_of_clear). Perturbation along (10,1), transverse to all 18 diagonals (diagDetCheck), moves any off-curve point off the diagonals without changing winding (exists_perturb_off_diagonals). Hence WindingDichotomy for the split-lobe gamma unconditional (windingDichotomy_splitLobe), rho>0 iff winding 1 and rho<0 iff winding 0 off the curve (windingRho_pos_iff, windingRho_neg_iff), and interior/exterior characterizations by triangle containment (winding_eq_one_iff_exists_triInside, winding_eq_zero_iff_forall_not_triInside). Exact script research/2026-12-25-triangle-winding.py verifies triangulation, edge pairing, area, separating certificates, indicators. Dichotomy gate for ChartData removed; chi/psi lift existence (TwoLifts) still not constructed. Split-lobe still fails NoExtra/T-joining. Route (2)/C4/ROOT remain open."
-    status: conditional
+    title: "Triangle winding and the split-lobe winding dichotomy"
+    statement: "Triangle boundary turns, cancellation of internal diagonals, disjointness certificates for 19 triangle interiors and a perturbation off the diagonals give the split-lobe dichotomy. The signed distance is positive exactly at winding one and negative exactly at winding zero off the curve."
+    status: lean
     lean:
       - {file: SquarePeg/TriangleWinding.lean, symbol: segChange}
       - {file: SquarePeg/TriangleWinding.lean, symbol: triangle_segChange_sum}
@@ -8238,6 +8238,731 @@ results:
     python: []
     tests: []
     source: research/2026-12-23-c4-centered-component-dichotomy.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jordan_winding
+    title: "Winding and separation for arbitrary Jordan curves"
+    statement: "The off-curve winding values are zero and a single sign, equal in the nonzero case to chord degree. The complement consists of two connected open sets with full frontier, exactly one bounded."
+    status: lean
+    lean:
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: not_exists_alpha_degree}
+      - {file: SquarePeg/RhoAlphaConstruction.lean, symbol: alphaOnComplement_of_winding}
+      - {file: SquarePeg/AnchorTransport.lean, symbol: winding_common_divisor}
+      - {file: SquarePeg/AnchorTransport.lean, symbol: exists_nonzero_winding}
+      - {file: SquarePeg/WindingClassification.lean, symbol: nonzero_unique}
+      - {file: SquarePeg/WindingClassification.lean, symbol: winding_sign}
+      - {file: SquarePeg/WindingSeparation.lean, symbol: sides}
+      - {file: SquarePeg/JordanChart.lean, symbol: local_winding_sign}
+      - {file: SquarePeg/JordanChart.lean, symbol: winding_eq_chordDeg}
+      - {file: SquarePeg/JordanChart.lean, symbol: separation}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_jordan_charts
+    title: "Two anchored lifts in the positive orientation"
+    statement: "A winding-one point is necessary and sufficient for chart data. Every circle embedding admits a calibrated parametrization with the same range, using reversal when necessary."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorGeometry.lean, symbol: exists_exterior_anchors}
+      - {file: SquarePeg/AnchorGeometry.lean, symbol: exists_interior_anchors}
+      - {file: SquarePeg/AnchorTransport.lean, symbol: two_anchor}
+      - {file: SquarePeg/AnchoredChart.lean, symbol: twoLifts_of_winding_one}
+      - {file: SquarePeg/AnchoredChart.lean, symbol: chartData_iff_exists_winding_one}
+      - {file: SquarePeg/JordanChart.lean, symbol: chart_iff_chordDegreeOne}
+      - {file: SquarePeg/JordanChart.lean, symbol: oriented_chart}
+      - {file: SquarePeg/JordanChart.lean, symbol: chart_on_range}
+      - {file: SquarePeg/JordanChart.lean, symbol: sectors_on_range}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_split_lobe_lifts
+    title: "Sector construction on the split-lobe polygon"
+    statement: "Both normalized lifts exist. Calibrated sectors use windingRho and contain both predictions in the positive region. Extra contacts and the missing joining family still prevent the parent construction."
+    status: lean
+    lean:
+      - {file: SquarePeg/SplitLobeAnchors.lean, symbol: lifts}
+      - {file: SquarePeg/SplitLobeAnchors.lean, symbol: chart}
+      - {file: SquarePeg/SplitLobeAnchors.lean, symbol: sectors}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_two_arc_bound
+    title: "Genuine two-arc loops and exterior contacts"
+    statement: "The simple wing loops satisfy the winding bounds. A UnitPair gives opposite-arc contacts on the prediction segment with an exterior open gap, equal phase and complementary common windings 1 and 0. The pinch calculation uses genuine closing contacts, strict order and clearance."
+    status: lean
+    lean:
+      - {file: SquarePeg/TwoArcWinding.lean, symbol: wingLoopJordanBound}
+      - {file: SquarePeg/TwoArcWinding.lean, symbol: jordanLoopBound}
+      - {file: SquarePeg/EmbeddedPinch.lean, symbol: dichotomy}
+      - {file: SquarePeg/PredictionCrossing.lean, symbol: branch_gap_le_one}
+      - {file: SquarePeg/PredictionCrossing.lean, symbol: chord_positive_of_clear}
+      - {file: SquarePeg/ExteriorThreshold.lean, symbol: exists_excursion}
+      - {file: SquarePeg/ExteriorBridge.lean, symbol: exists_exterior_pinch}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_forced_cuts
+    title: "Disjoint separating chords hit by one parent family"
+    statement: "For each integer threshold in the absolute Reading gap there is a shortest cut of length at most min(1, |R−i|) whose open interior contains an actual prediction of the UnitPair. Distinct thresholds give disjoint interiors."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiskLabels.lean, symbol: continuous_label}
+      - {file: SquarePeg/DiskLabels.lean, symbol: exists_minimum}
+      - {file: SquarePeg/DiskLabels.lean, symbol: Minimum.clear}
+      - {file: SquarePeg/DiskLabels.lean, symbol: Minimum.forced}
+      - {file: SquarePeg/CutFamily.lean, symbol: disjoint_cut}
+      - {file: SquarePeg/CutFamily.lean, symbol: simultaneous}
+      - {file: SquarePeg/CutApplication.lean, symbol: exists_hit}
+    python: []
+    tests: []
+    source: research/c4-two-anchors-and-crosscuts.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_cut_end_test
+    title: "Endpoint approach, strip width and two cones"
+    statement: "For a shortest cut of length δ and approach under square exclusion, eventual strip half-width relative to scale is at least δ/(4(1+δ)), and at least 1/6 off the unit rim. Approach to a tangent endpoint or to a two-cone endpoint off the rim gives a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/CutLens.lean, symbol: escape}
+      - {file: SquarePeg/CutLens.lean, symbol: adjacent_bound}
+      - {file: SquarePeg/CutLens.lean, symbol: interior_bound}
+      - {file: SquarePeg/CutFlatness.lean, symbol: necessary_width}
+      - {file: SquarePeg/CutFlatness.lean, symbol: square_of_tangent_approach}
+      - {file: SquarePeg/CutAngles.lean, symbol: separation}
+      - {file: SquarePeg/CutAngles.lean, symbol: square_of_two_cones}
+      - {file: SquarePeg/CutApplication.lean, symbol: square_of_endpoint}
+      - {file: SquarePeg/CutApplication.lean, symbol: clearance_floor}
+    python: []
+    tests: []
+    source: research/c4-cut-endpoint-flatness.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_regular_end_reach
+    title: "Access to a controlled endpoint"
+    statement: "Obtain actual endpoint closure for the square test in the protected square-free branch, or derive another contradiction from the parent equations. The existence of interior hits does not give closure."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/c4-cut-endpoint-flatness.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_compact_parents
+    title: "Compact maximal parent component with both pivot signs"
+    statement: "Exact rational checks support a polygonal example with both signs on joining arcs and positive leg and prediction clearance floors. The proof that this defeats phase-height compatibility on the whole component is on paper. The polygon has a separate square."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_compact_parent_certificates.py]
+    source: research/c4-compact-component.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_incoherent_parents
+    title: "A compact maximal parent component with no joining half"
+    statement: "A modified polygon has a cycle with 91 pieces, positive legs and a separated prediction. Both closed pivot halves fail to join the wall parents. The component argument is on paper with exact rational certificates. A square occurs elsewhere."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_compact_parent_certificates.py]
+    source: research/c4-incoherent-component.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_prescribed_means
+    title: "Prescribed parameter means of both diagonals"
+    statement: "For any s and any β strictly between zero and one, four strictly cyclically ordered parameters with diagonal means s and s+β/2 give a common geometric diagonal midpoint. Collinearity is allowed. The root set has a compact connected crossing along a prescribed continuous path of means."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalMeans.lean, symbol: boundary_turn}
+      - {file: SquarePeg/DiagonalMeans.lean, symbol: parallelogram}
+      - {file: SquarePeg/BoxWinding.lean, symbol: moving_means}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_balanced_four
+    title: "One rotation-invariant connected family at balanced spacing"
+    statement: "Every Jordan curve carries one compact connected family of ordered midpoint matches closed under cyclic rotation and with all six distances uniformly positive. The family covers the curve by each vertex projection and covers chord directions."
+    status: lean
+    lean:
+      - {file: SquarePeg/RotateBox.lean, symbol: finish}
+      - {file: SquarePeg/MaskedFlux.lean, symbol: even_cube_flux}
+      - {file: SquarePeg/InvariantFour.lean, symbol: invariant_continuum}
+      - {file: SquarePeg/BalancedContinuum.lean, symbol: continuum}
+      - {file: SquarePeg/BalancedContinuum.lean, symbol: protected_continuum}
+      - {file: SquarePeg/BalancedCoverage.lean, symbol: vertex_coverage}
+      - {file: SquarePeg/BalancedCoverage.lean, symbol: directions}
+      - {file: SquarePeg/BalancedCoverage.lean, symbol: shape_directions}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_grid_index
+    title: "A discrete winding index on midpoint matches"
+    statement: "The signed grid sum of angular increments times opposite-face windings is invariant under the stated safe homotopies for fine meshes. A quarter with odd initial flux −1 and a sign flip has half-integer index. Four quarters propagate index 2 modulo 4 on each spacing slice for a nonzero alternating test on the root band."
+    status: lean
+    lean:
+      - {file: SquarePeg/TurnIndex.lean, symbol: index}
+      - {file: SquarePeg/TurnStokes.lean, symbol: homotopy}
+      - {file: SquarePeg/TurnParity.lean, symbol: half_index}
+      - {file: SquarePeg/TurnCycle.lean, symbol: charged_of_quarter}
+      - {file: SquarePeg/TurnCycle.lean, symbol: propagate}
+      - {file: SquarePeg/GapCycle.lean, symbol: charged_slice}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_spacing_fields
+    title: "Connected crossings with a varying direction"
+    statement: "A continuous field of target directions in the ambient space and a test with nonzero index force one compact connected crossing along every admissible spacing path where the test stays nonzero on roots. Under square exclusion there are also connected families of strict rhombi spanning all open spacings."
+    status: lean
+    lean:
+      - {file: SquarePeg/GapSlice.lean, symbol: extend}
+      - {file: SquarePeg/CrossingMask.lean, symbol: mask}
+      - {file: SquarePeg/GapContinuation.lean, symbol: continue_field}
+      - {file: SquarePeg/GapContinuation.lean, symbol: preferred_field}
+      - {file: SquarePeg/GapOpenCrossing.lean, symbol: global_crossing}
+      - {file: SquarePeg/GlobalDirections.lean, symbol: all_spacings}
+      - {file: SquarePeg/GlobalDirections.lean, symbol: rhombus_family}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_side_level
+    title: "An exact physical side length through a direction sweep"
+    statement: "Under square exclusion, at every sufficiently small positive side length a compact connected family of midpoint matches at that exact first side realizes all directions of the preferred shape test."
+    status: lean
+    lean:
+      - {file: SquarePeg/PreferredShape.lean, symbol: preferred_ne}
+      - {file: SquarePeg/LevelCrossing.lean, symbol: level}
+      - {file: SquarePeg/PhysicalLevel.lean, symbol: at_level}
+      - {file: SquarePeg/PhysicalLevel.lean, symbol: constant_side}
+      - {file: SquarePeg/SideContinuum.lean, symbol: square_or_covers}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_principal_turns
+    title: "Zero integer offsets and strict lifted angles"
+    statement: "The integral pair of opposite side offsets can be fixed to zero along a connected crossing. An alternating shape coordinate avoids two poles on the entire ordered locus. Lifting the two directions forces strict rhombi with principal turns and rectangles with four actual quarter turns under square exclusion."
+    status: lean
+    lean:
+      - {file: SquarePeg/TurnLabels.lean, symbol: labels_integer}
+      - {file: SquarePeg/TurnLabels.lean, symbol: labels_rot}
+      - {file: SquarePeg/TurnFilter.lean, symbol: code_zero}
+      - {file: SquarePeg/BandLocalization.lean, symbol: zero_pair}
+      - {file: SquarePeg/MeanCorner.lean, symbol: meanLift_ne_endpoints}
+      - {file: SquarePeg/OrderedDeformation.lean, symbol: contract}
+      - {file: SquarePeg/EndArgument.lean, symbol: argument}
+      - {file: SquarePeg/CornerShape.lean, symbol: avoids}
+      - {file: SquarePeg/CornerShape.lean, symbol: lift_pole}
+      - {file: SquarePeg/RayGeometry.lean, symbol: between}
+      - {file: SquarePeg/PrincipalRays.lean, symbol: rhombi}
+      - {file: SquarePeg/PrincipalRays.lean, symbol: rectangles}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_same_side_three
+    title: "Three shapes in one connected family at each small side"
+    statement: "Either a square exists or, for every sufficiently small r > 0, one compact connected set of ordered midpoint matches with first side r and zero turn offsets contains both strict rhombus types and a rectangle with long side r. The connecting set can contain collinear members."
+    status: lean
+    lean:
+      - {file: SquarePeg/PrincipalSweep.lean, symbol: at_size}
+      - {file: SquarePeg/PrincipalSweep.lean, symbol: ContainsThree}
+      - {file: SquarePeg/PrincipalSweep.lean, symbol: coexisting}
+      - {file: SquarePeg/PrincipalSweep.lean, symbol: square_or_three}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_short_rectangle_span
+    title: "Long-first rectangles on short arcs"
+    statement: "Under square exclusion, fixing any upper bound on parameter span gives a positive side threshold δ. For every ε > 0 there is a compact connected family of ordered long-first rectangles on such short arcs with one side below ε and another at least δ."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShortRectangles.lean, symbol: long_geometry}
+      - {file: SquarePeg/ShortRectangles.lean, symbol: short}
+      - {file: SquarePeg/ShortRectangleFamily.lean, symbol: spanning}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_local_projection_square
+    title: "Squares on curves with locally monotone projections"
+    statement: "Every continuous injection of the circle into the plane with a nonzero weakly monotone projection near each point contains a nondegenerate square. Flat stretches are allowed and the directions may differ."
+    status: lean
+    lean:
+      - {file: SquarePeg/FlatRectangle.lean, symbol: flat_segment}
+      - {file: SquarePeg/FlatRectangle.lean, symbol: square}
+      - {file: SquarePeg/ArcProjections.lean, symbol: short_arc}
+      - {file: SquarePeg/LocalProjectionSquare.lean, symbol: square}
+      - {file: SquarePeg/LocalProjectionSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_tip_barrier
+    title: "A local obstruction to connected collapse"
+    statement: "Small rectangles straddling a tip have both outer parameters near it, while a positive side floor keeps them away. Two arbitrarily near record levels of opposite signs for a nonvanishing continuous test preclude a connected collapse. Such local bounds on a finite cover force a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/TipPatch.lean, symbol: Stops}
+      - {file: SquarePeg/TipRecords.lean, symbol: Records}
+      - {file: SquarePeg/TipMargins.lean, symbol: big}
+      - {file: SquarePeg/TipMargins.lean, symbol: small}
+      - {file: SquarePeg/TipBarrier.lean, symbol: barrier}
+      - {file: SquarePeg/TipBarrier.lean, symbol: stop_of_records}
+      - {file: SquarePeg/TipLocalization.lean, symbol: capture}
+      - {file: SquarePeg/TipLocalization.lean, symbol: square}
+      - {file: SquarePeg/TipReversal.lean, symbol: reversed_records}
+      - {file: SquarePeg/RoughTipSquare.lean, symbol: of_local}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rough_tip_square
+    title: "Squares with two graph arms and a bound on repeated heights"
+    statement: "A Jordan curve has a square if every point has a weakly monotone projection neighborhood or two strictly projected arms separated by a line through the tip, with repeated pairs of upper and lower ordinates separated horizontally by at most their vertical gap. Strictly increasing separation in a common outward graph coordinate suffices in the strict two-sided case."
+    status: lean
+    lean:
+      - {file: SquarePeg/RecordTip.lean, symbol: ShortRepeats}
+      - {file: SquarePeg/RecordTip.lean, symbol: Graphs}
+      - {file: SquarePeg/RecordTip.lean, symbol: graphs_of_injective_statistic}
+      - {file: SquarePeg/RecordTip.lean, symbol: records}
+      - {file: SquarePeg/RoughTipSquare.lean, symbol: square}
+      - {file: SquarePeg/RoughTipSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_joint_angle_match
+    title: "Joint zero on an actual positive-size family"
+    statement: "The fixed-side connected family has separate solutions of the equal-side and right-angle equations. Forcing a joint zero or ruling out connected collapse at unrestricted singular points remains open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_interior_disk_turn
+    title: "A dense set of one-sided bounds on lifted turns"
+    statement: "Every open parameter interval contains a contact of an open interior disk. At each such point all sufficiently short pairs of consecutive chords have signed turn below any prescribed positive number."
+    status: lean
+    lean:
+      - {file: SquarePeg/InteriorContacts.lean, symbol: dense}
+      - {file: SquarePeg/InteriorTurn.lean, symbol: cut_lt}
+      - {file: SquarePeg/InteriorTurn.lean, symbol: cut}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: dense_miss}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_rectangle_location
+    title: "One parameter for shrinking rectangles at every local scale"
+    statement: "If a Jordan curve has no square, some single parameter in a calibrated parametrization has the following property in every neighborhood. One compact connected family of rectangles there has four true quarter turns and spans from a positive first side threshold down to below any chosen ε, with the family allowed to depend on ε. Every sufficiently small prescribed long side occurs there."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShortRectangleFamily.lean, symbol: principal}
+      - {file: SquarePeg/TipLocalization.lean, symbol: capture_by_vertex}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: patch}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: Stationary}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: stationary}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: no_barrier}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: exact_sizes}
+      - {file: SquarePeg/RectangleLocation.lean, symbol: square_or_stationary}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_mixed_walls
+    title: "A zero on opposite sides of two record levels"
+    statement: "On a connected set, suppose a continuous test is positive at x=0 and negative at y=0 for continuous scalar coordinates x,y. If the set meets both strict equal-sign quadrants then a test zero occurs with xy<0."
+    status: lean
+    lean:
+      - {file: SquarePeg/TipWalls.lean, symbol: separator_zero}
+      - {file: SquarePeg/TipWalls.lean, symbol: mixed}
+    python: []
+    tests: []
+    source: research/c4-lean-continuation.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_local_record_windows
+    title: "Walls for stationary rectangle collapse"
+    statement: "For separated, separately projected arms at a stationary parameter, every sufficiently close pair of prefix records forces a long horizontal rectangle in one of the two mixed windows."
+    status: lean
+    lean:
+      - {file: SquarePeg/LocalWall.lean, symbol: witness}
+      - {file: SquarePeg/LocalRepeats.lean, symbol: repeats}
+      - {file: SquarePeg/LocalRepeats.lean, symbol: not_stationary}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_compact_coincidence
+    title: "Compact connected sets for simultaneous tests"
+    statement: "If a compact metric family meets all continuous pairs of requests and each witness set is closed, one compact connected subset meets them all. Compact upper-face anchors can be chosen simultaneously under the transfer hypotheses."
+    status: lean
+    lean:
+      - {file: SquarePeg/ForceComponent.lean, symbol: component}
+      - {file: SquarePeg/CompactAnchor.lean, symbol: closed_anchors}
+      - {file: SquarePeg/CompactAnchor.lean, symbol: anchor}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_left_sweep
+    title: "Simultaneous angle and physical size on short arcs"
+    statement: "Under square exclusion every shortness cutoff gives a uniform positive upper side and compact families answering both continuous requests for every smaller positive lower cutoff. Throughout, the second side is no longer than the first."
+    status: lean
+    lean:
+      - {file: SquarePeg/LongSweep.lean, symbol: allowed_of_shape}
+      - {file: SquarePeg/LongSweep.lean, symbol: twice}
+      - {file: SquarePeg/SweepForcing.lean, symbol: relabel}
+      - {file: SquarePeg/SweepForcing.lean, symbol: force_image}
+      - {file: SquarePeg/SweepForcing.lean, symbol: short}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_angle_sections
+    title: "Fixed sizes and separating tests"
+    statement: "A continuous separator of the size faces of a compact forcing family has a connected compact zero subset answering all direction requests. Every fixed side level is an instance."
+    status: lean
+    lean:
+      - {file: SquarePeg/DemandLevels.lean, symbol: connected}
+      - {file: SquarePeg/DemandLevels.lean, symbol: shrink}
+      - {file: SquarePeg/DemandLevels.lean, symbol: slice}
+      - {file: SquarePeg/DemandLevels.lean, symbol: cut}
+      - {file: SquarePeg/DemandLevels.lean, symbol: fixed}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_skipped_contact
+    title: "Skipped vertex contact bounds"
+    statement: "Exterior disk contacts are dense and bound the real turn from below on sufficiently short arcs. The skipped angle has fixed sign on an ordered connected long-first parallelogram family. Two pairs of contacts trap the family locally."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorTurn.lean, symbol: cut_gt}
+      - {file: SquarePeg/InteriorContacts.lean, symbol: dense_exterior}
+      - {file: SquarePeg/SkippedTurn.lean, symbol: bound}
+      - {file: SquarePeg/SkippedTurn.lean, symbol: dichotomy}
+      - {file: SquarePeg/SweepPatch.lean, symbol: patch}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_site
+    title: "A single collapse site for both requests"
+    statement: "Square exclusion for a Jordan curve forces a fixed parameter at which every patch supports all sufficiently small physical size bands and the full semicircle of continuous angle requests. Fixed-size connected subfamilies retain those requests."
+    status: lean
+    lean:
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: square_or_site}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: site}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: levels}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: stationary}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_sweep
+    title: "Nested connected families based at one rectangle"
+    statement: "Inside each sufficiently short closed patch at the chosen parameter the connected components in all positive truncated bands can share one upper-size rectangle. Their union contains only distinct-vertex configurations and is connected."
+    status: lean
+    lean:
+      - {file: SquarePeg/PatchCompact.lean, symbol: compact}
+      - {file: SquarePeg/NestedSweep.lean, symbol: anchor}
+      - {file: SquarePeg/NestedSweep.lean, symbol: nested_rect}
+      - {file: SquarePeg/NestedSweep.lean, symbol: union}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_exit
+    title: "Equal-side exits or collinear transitions"
+    statement: "A connected direction sweep gives a rectangle and two rhombus witnesses at opposite real turn inequalities. A nonprincipal exit forces an actual flat with strictly shorter second side and the corresponding direction."
+    status: lean
+    lean:
+      - {file: SquarePeg/SweepExits.lean, symbol: exits}
+      - {file: SquarePeg/SweepExits.lean, symbol: parallel}
+      - {file: SquarePeg/SweepExits.lean, symbol: antiparallel}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_walls
+    title: "Prescribed outer vertices and fixed outer radius"
+    statement: "At a straddled patch of a collapse site each sufficiently close outer vertex can be fixed separately throughout a full angular sweep. A sign test gives a sweep in one mixed window. With strict projections away from a site the outer radius can be prescribed."
+    status: lean
+    lean:
+      - {file: SquarePeg/SweepWalls.lean, symbol: walls}
+      - {file: SquarePeg/SweepWalls.lean, symbol: fixed_vertices}
+      - {file: SquarePeg/SweepWalls.lean, symbol: mixed}
+      - {file: SquarePeg/RadiusSweep.lean, symbol: separator}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_shift
+    title: "Shifted chords on two separated graphs"
+    statement: "At a collapse site on two graphs the two exits have opposite shift residuals. Every sufficiently near prescribed first or last vertex occurs at a shifted chord match where the vertical drop is strictly less than the horizontal run."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProjectedAngles.lean, symbol: signs}
+      - {file: SquarePeg/SectorTip.lean, symbol: shifted_lt}
+      - {file: SquarePeg/SectorTip.lean, symbol: shifted}
+      - {file: SquarePeg/SectorTip.lean, symbol: prescriptions}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_limits
+    title: "Coupled bounds on radial height ratios"
+    statement: "At a graph collapse site a one-arm uniform lower height ratio is at most 2/11. A common lower bound on both arms is at most (5√5−11)/2. The interval test L(1+H) ≤ H is necessary on either arm for ratios bounded between L and H."
+    status: lean
+    lean:
+      - {file: SquarePeg/SectorAlgebra.lean, symbol: estimate}
+      - {file: SquarePeg/SectorAlgebra.lean, symbol: threshold}
+      - {file: SquarePeg/SectorBounds.lean, symbol: bound}
+      - {file: SquarePeg/SectorLimit.lean, symbol: bounds}
+      - {file: SquarePeg/SectorLimit.lean, symbol: threshold}
+      - {file: SquarePeg/SectorTests.lean, symbol: both}
+      - {file: SquarePeg/SectorTests.lean, symbol: narrow}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_square
+    title: "Square Peg with radial height tests"
+    statement: "A circle embedding has a nondegenerate inscribed square when each point satisfies an earlier local condition or the separated two-graph condition with one of the three radial bounds, in either traversal order. No restriction on repeated heights is needed for the radial alternative."
+    status: lean
+    lean:
+      - {file: SquarePeg/SectorSquare.lean, symbol: flipped}
+      - {file: SquarePeg/SectorSquare.lean, symbol: from_chart}
+      - {file: SquarePeg/SectorSquare.lean, symbol: square}
+      - {file: SquarePeg/SectorSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_shift_crossing
+    title: "A connected family of shifted matches with the inner vertices on opposite arms"
+    statement: "At a separated graph site in the absence of a square, one compact connected family of shifted matches spans a positive side band. In a smaller patch the two inner vertices stay on the respective open arms."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: span}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: inner}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: paired_of_signs}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: paired}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_profile_peaks
+    title: "A finite step bound on peaks at a graph site"
+    statement: "At every sufficiently small scale X the peak heights P and Q obey P²+PQ<2XQ and Q²+PQ<2XP. For any sample of height h at a≤X on the first arm one has nh−n(n−1)Q/2<a for every natural number n."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProfileSteps.lean, symbol: steps}
+      - {file: SquarePeg/ProfileSteps.lean, symbol: leads}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: inward}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: discrete}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: quadratic}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_drop_cost
+    title: "Cumulative bounds on height drops"
+    statement: "For every admissible cost G on the opposite arm, the first peak P through a sufficiently small X satisfies P²<2G(X+P). A record through X of height h at a forces h²+m²≤2G(a+m) for some 0<m<h."
+    status: lean
+    lean:
+      - {file: SquarePeg/DropCost.lean, symbol: record}
+      - {file: SquarePeg/DropCost.lean, symbol: transfer}
+      - {file: SquarePeg/DropCost.lean, symbol: advance}
+      - {file: SquarePeg/DropCost.lean, symbol: approximate}
+      - {file: SquarePeg/DropCost.lean, symbol: excess}
+      - {file: SquarePeg/DropCost.lean, symbol: bound}
+      - {file: SquarePeg/DropCost.lean, symbol: truncated}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_peak_square
+    title: "Square Peg with tests at arbitrarily small graph scales"
+    statement: "A circle embedding has an inscribed square if at each point an earlier local condition holds or a separated graph tip in either traversal violates a peak, discrete, record or cost inequality at arbitrarily small scales."
+    status: lean
+    lean:
+      - {file: SquarePeg/PeakSquare.lean, symbol: valid}
+      - {file: SquarePeg/PeakSquare.lean, symbol: exclude}
+      - {file: SquarePeg/PeakSquare.lean, symbol: from_chart}
+      - {file: SquarePeg/PeakSquare.lean, symbol: square}
+      - {file: SquarePeg/PeakSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_negative_action
+    title: "Negativity of the common interval deficit from negative action samples"
+    statement: "For continuous nondecreasing U,V, a negative triple with smaller outer endpoint x and smaller inner endpoint at least kx for each 0<x≤X forces U(X)−U(0)+V(X)−V(0)<(1−k)X²/2 when k≥0. The existence of such samples is a hypothesis."
+    status: lean
+    lean:
+      - {file: SquarePeg/NegativeAction.lean, symbol: overlap}
+      - {file: SquarePeg/NegativeAction.lean, symbol: decrease}
+      - {file: SquarePeg/NegativeAction.lean, symbol: from_samples}
+      - {file: SquarePeg/NegativeAction.lean, symbol: bound}
+      - {file: SquarePeg/NegativeAction.lean, symbol: axis}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_height_integral
+    title: "Integral of the largest drop across a cut"
+    statement: "For a compact set of height samples, the integral of the nonnegative difference of the past maximum and future minimum gives a cost. Up through the chosen endpoint it bounds half the square of each positive sample height on the other arm under the inward step hypotheses."
+    status: lean
+    lean:
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: high_mono}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: low_mono}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: drop_le}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: loss_at}
+      - {file: SquarePeg/DropIntegral.lean, symbol: integrable}
+      - {file: SquarePeg/DropIntegral.lean, symbol: cost}
+      - {file: SquarePeg/DropIntegral.lean, symbol: bound}
+      - {file: SquarePeg/DropIntegral.lean, symbol: violation}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_moving_defect
+    title: "Continuous deformation of the midpoint and shape equations"
+    statement: "The four-piece index persists when both equations move continuously, provided each zero of the first equation has distinct consecutive vertices and nonzero second equation. Starting at the midpoint equation under square exclusion forces a hit with equal diagonals and nonpositive diagonal dot product."
+    status: lean
+    lean:
+      - {file: SquarePeg/MovingDefect.lean, symbol: factors}
+      - {file: SquarePeg/MovingDefect.lean, symbol: sector_data}
+      - {file: SquarePeg/MovingDefect.lean, symbol: deform}
+      - {file: SquarePeg/MovingDefect.lean, symbol: hit}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ray_escape
+    title: "A connected family with prescribed midpoint displacement"
+    statement: "At each prescribed positive gap sum below one on a square-free chart and for each continuous vector field, a compact connected family joins a midpoint root to full displacement, a consecutive coincidence or perpendicular diagonals. For sufficiently small gap sums this works after relabeling onto short arcs."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayEscape.lean, symbol: mask}
+      - {file: SquarePeg/RayEscape.lean, symbol: crossing}
+      - {file: SquarePeg/RayShort.lean, symbol: disjoint}
+      - {file: SquarePeg/RayShort.lean, symbol: locate}
+      - {file: SquarePeg/RayPatch.lean, symbol: relabel}
+      - {file: SquarePeg/RayPatch.lean, symbol: crossing}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_graph_saddle
+    title: "Sign at the unique transverse critical point"
+    statement: "For continuous heights on the real line vanishing at zero with every secant of absolute slope below one, the transverse critical point is unique at each mean. If the axial difference never vanishes at these points on (0,T), it is strictly positive there."
+    status: lean
+    lean:
+      - {file: SquarePeg/SaddlePoint.lean, symbol: critical}
+      - {file: SquarePeg/SaddlePoint.lean, symbol: unique}
+      - {file: SquarePeg/SaddlePoint.lean, symbol: extent}
+      - {file: SquarePeg/SaddleAction.lean, symbol: value_estimate}
+      - {file: SquarePeg/SaddleAction.lean, symbol: value_nonneg}
+      - {file: SquarePeg/SaddleAxial.lean, symbol: axial_pos_of_primitive}
+      - {file: SquarePeg/SaddleSign.lean, symbol: J_pos}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_branch
+    title: "A projected diagonal identity"
+    statement: "Under the run, slope, height and selection inequalities of RayAlgebra.diagonal, equality of diagonal lengths places both inner abscissae strictly above zero. Perpendicularity then forces the two transverse equations."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayAlgebra.lean, symbol: strict_cones}
+      - {file: SquarePeg/RayAlgebra.lean, symbol: branch}
+      - {file: SquarePeg/RayAlgebra.lean, symbol: diagonal}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_short_trapezoid
+    title: "A long rectangle and an unequal-base trapezoid at the same gap sum"
+    statement: "For any given sufficiently short parameter span bound on a square-free Jordan chart, every sufficiently small positive sum of first and third gaps supports a compact connected family joining a long rectangle to an isosceles trapezoid whose height equals the average of its unequal bases."
+    status: lean
+    lean:
+      - {file: SquarePeg/Trapezoid.lean, symbol: ordered}
+      - {file: SquarePeg/Trapezoid.lean, symbol: bases}
+      - {file: SquarePeg/Trapezoid.lean, symbol: midpoints}
+      - {file: SquarePeg/Trapezoid.lean, symbol: long}
+      - {file: SquarePeg/Trapezoid.lean, symbol: target}
+      - {file: SquarePeg/Trapezoid.lean, symbol: crossing}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_trapezoid_width
+    title: "Square Peg under a local four-point width test"
+    statement: "A circle embedding contains a nondegenerate square if each point has a neighborhood where every ordered list of four distinct image points has some unit direction in which both diagonal projections have absolute value at most half the diameter of the four points."
+    status: lean
+    lean:
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: projection}
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: diameter_lt}
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: wide}
+      - {file: SquarePeg/WidthSquare.lean, symbol: tiny}
+      - {file: SquarePeg/WidthSquare.lean, symbol: site}
+      - {file: SquarePeg/WidthSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
     slide: ZeroSizeCollapseScene
 
   - id: c4_antipodal_offset

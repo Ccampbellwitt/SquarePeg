@@ -1,4 +1,70 @@
 # C4 constraint formalization audit
+## 2026-12-27 • Passes 70–74
+
+[The proof guide](../research/c4-trapezoid-width.md) separates three
+Lean arguments. The integral construction discharges the abstract cost
+condition. The graph saddle sign requires nonvanishing on an interval.
+The [local width theorem](../SquarePeg/WidthSquare.lean) uses neither
+graph assumptions nor negative action samples. It follows from the
+moving midpoint equation, the choice of a field that excludes every
+exit except perpendicular diagonals and a strict estimate on the six
+distances. The strip width is relative to the four vertices. Replacing
+that diameter by the size of a containing neighborhood is unjustified.
+No result here excludes stationary collapse for every Jordan curve.
+
+## 2026-12-27 • Passes 66–69
+
+[Height peaks and drops](../research/c4-height-peaks.md) links the
+Lean steps from a connected family with a prescribed shift to the
+[peak square theorem](../SquarePeg/PeakSquare.lean). The signs of two
+different members determine the inner arm assignments throughout.
+The peak bound uses both arms at the same horizontal cutoff. The cost
+bound needs the opposite arm through X plus the first peak. The
+integral examples are paper applications. The separate negative action
+implication assumes negative samples at all smaller endpoints. That
+hypothesis has yet to be derived for a general counterexample.
+
+## 2026-12-27 • Passes 62–65
+
+[The new guide](../research/c4-nested-sweeps.md) traces the
+localization and radial-height square theorem. Under square exclusion,
+one site carries compact connected families in positive size bands.
+The components can be chosen nested around a common upper rectangle.
+Two continuous requests for size and direction can be met together.
+The two variables describe the first side and the direction of the
+shape vector, whose origin is still missing.
+
+At separated graph tips this forces a shifted chord at every
+prescribed sufficiently close outer vertex, separately on either arm.
+[SectorSquare](../SquarePeg/SectorSquare.lean) excludes a site with
+the stated height bounds, including arbitrary repetitions of heights.
+Neither the bounds nor the trapping hypotheses at a graph tip have
+been established for arbitrary curves. The [spiral arc](../research/c4-double-spiral.md)
+is a paper test of the weaker condition from pass 61.
+
+## 2026-12-27 • Passes 55–61
+
+The [proof guide](../research/c4-lean-continuation.md) traces the
+Lean statements and scope. Jordan separation, the calibrated chart on
+the exact image, both split-lobe lifts and the real exterior pinch
+are now proved. Minimal cuts give interior hits, with a square under
+additional endpoint access and regularity. The two polygon
+certificates rule out inferring access from just the stated local
+parent data.
+
+The discrete index proof works directly for continuous curves.
+The endpoint theorem in [PrincipalSweep](../SquarePeg/PrincipalSweep.lean)
+keeps a common physical side and one connected family, with three
+different witnesses. [RoughTipSquare](../SquarePeg/RoughTipSquare.lean)
+concludes a nondegenerate square under its stated local alternatives.
+[RectangleLocation](../SquarePeg/RectangleLocation.lean) forces
+one site of rectangle concentration under square exclusion. The
+joint zero and exclusion of stationary collapse remain open.
+The paper degree-transfer arguments elsewhere in this audit retain
+their recorded hypotheses.
+
+## Original audit
+
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
 ## December 15 · Critical returns (K113–K115)

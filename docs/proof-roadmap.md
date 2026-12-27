@@ -1,7 +1,24 @@
-# Living proof roadmap — Square Peg conjecture (December 20, 2026)
+# Living proof roadmap — Square Peg conjecture (December 27, 2026)
 **December 15 proof plan with later C4 updates below**
 
-Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update on 2026-12-27. The general conjecture remains open.
+
+**Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md),
+[nested sweeps and graph tips](../research/c4-nested-sweeps.md),
+[height peaks and drops](../research/c4-height-peaks.md)
+and [the trapezoid width test](../research/c4-trapezoid-width.md)
+for passes 55–74 below. Every Jordan curve satisfying the stated local
+projection, repeated-height, radial or peak conditions contains a square.
+A separate square theorem uses local strips with width at most half
+the diameter of each four-point set. For a
+hypothetical unrestricted counterexample we have one connected
+family with three shapes at every sufficiently small fixed first
+side. There must also be one fixed point around which nested families
+of ordered parallelograms meet simultaneous continuous size and shape
+requests in every neighborhood. The remaining problem is to exclude stationary
+collapse or force equal sides and right angles together at positive size.
+
+This is the maintained dependency tree. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -2179,9 +2196,257 @@ separating certificates, and indicators.  Split-lobe
 still fails `NoExtra` and `T`-joining.  Route (2), C4,
 and ROOT remain OPEN.
 
+**Pass 53 • Two anchors and obligatory short crosscuts (paper).**
+[Proof and review](../research/c4-two-anchors-and-crosscuts.md) ·
+[exact polygon check](../research/split-lobe-crosscut.py).
+From a winding-one point, two reference arguments per side and
+transport along clear parameter arcs supply both lifts of pass 44,
+including on boundary pairs. This gives split-lobe ChartData on
+paper. It adds no Lean certificate, NoExtra or parent joining.
+For an actual UnitPair the gap n forces at least |n| interior
+crosscuts with disjoint interiors, each of length at most one,
+each meeting the prediction image of every joining family.
+At such a hit a wall pivot implies leg < 1/√2, while leg ≥ 1
+implies pivot displacement > √2−1. For split-lobe the minimum
+threshold length is (√3−1)/2 by exact projection checks.
+A clearance upper bound is insufficient for a noncollapse end.
+Next study the preimages of a shortest cut, especially whether
+a sequence approaching an end can retain positive leg. Route (2),
+C4 and ROOT remain OPEN.
+
+**Pass 54 • [Endpoint flatness and ordered collapse](../research/c4-cut-endpoint-flatness.md) (paper).**
+On a fixed shortest chord of length δ, genuine predictions approaching
+an endpoint with a tangent line force a square. Otherwise collapse
+requires limsup β ≥ δ/(4(1+δ)), improved to 1/6 off the disk rim.
+An explicit rough Jordan arm permits ordered collapse on a shortest
+cut without the full joining hypotheses. A connected family crosses
+each thin band in the compactified graph, but its limiting crossing
+can be a singleton. Still needed is reach to a controlled endpoint
+from the parent equations. No new Lean certification. C4 and ROOT open.
+
+**Pass 55 • [Two anchored lifts and Jordan separation](../research/c4-lean-continuation.md) (Lean).**
+[AnchorTransport](../SquarePeg/AnchorTransport.lean) and
+[WindingClassification](../SquarePeg/WindingClassification.lean)
+exclude both a common divisor greater than one and two distinct
+nonzero winding values. The unique nonzero winding is the chord
+degree, a sign. [JordanChart](../SquarePeg/JordanChart.lean)
+proves the local winding sign, full complement separation and
+existence of a calibrated chart on the exact range of any circle
+embedding, reversing orientation if needed.
+[SplitLobeAnchors](../SquarePeg/SplitLobeAnchors.lean) completes
+the lift obligation of passes 51–53. The polygon still fails
+NoExtra and joining. The older entries describe the state at
+those passes.
+
+**Pass 56 • [Genuine pinches and shortest cuts](../research/c4-lean-continuation.md) (Lean).**
+For a UnitPair, [ExteriorBridge](../SquarePeg/ExteriorBridge.lean)
+gives opposite-arc contacts on the open prediction segment, with
+an exterior gap and equal phases. The complementary common windings
+are exactly 1 and 0. The simple-loop proof needs the actual closing
+contacts and correct order. It does not validate the broader
+abstract pinch predicate. [CutFamily](../SquarePeg/CutFamily.lean)
+and [CutApplication](../SquarePeg/CutApplication.lean) prove the
+threshold family and actual prediction hits of pass 53 and the
+conditional endpoint test of pass 54, adding the two-cone criterion
+off the rim. Endpoint access is still needed.
+
+**Pass 57 • Compact parent obstructions (paper with exact checks).**
+[Euclid’s polygon](../research/c4-compact-component.md) defeats
+phase-height compatibility with a maximal circle of genuine parents,
+NoExtra, Only and positive floors. [Gauss’s variant](../research/c4-incoherent-component.md)
+also defeats both half-subfamilies. It has extra pivot crossings.
+Erdős independently checked the first component and Euclid the
+second. [Rational regression tests](../tests/test_compact_parent_certificates.py)
+run both certificates. Each polygon has a separate square. The
+protected square-free branch still needs a global argument.
+
+**Pass 58 • [Prescribed means and continuation](../research/c4-lean-continuation.md) (Lean).**
+[DiagonalMeans](../SquarePeg/DiagonalMeans.lean) forces a genuine
+cyclically ordered midpoint match at every pair of admissible
+diagonal parameter means. [BalancedContinuum](../SquarePeg/BalancedContinuum.lean)
+gives a compact connected rotation-invariant family with a positive
+floor on all six distances. The discrete index of
+[TurnCycle](../SquarePeg/TurnCycle.lean) and [GapCycle](../SquarePeg/GapCycle.lean)
+is 2 modulo 4 under the alternating nonvanishing test hypotheses.
+[GapContinuation](../SquarePeg/GapContinuation.lean) gives connected
+crossings for moving ray targets. [LevelCrossing](../SquarePeg/LevelCrossing.lean)
+gives an exact physical level by allowing the target to depend
+continuously on the configuration. No selection of a path of roots
+is used.
+
+**Pass 59 • [Three shapes at one fixed side](../SquarePeg/PrincipalSweep.lean) (Lean).**
+With squares excluded, every sufficiently small positive first
+side admits one compact connected set of ordered midpoint matches
+containing a strict acute rhombus, a strict obtuse rhombus and a
+long-first rectangle. [BandLocalization](../SquarePeg/BandLocalization.lean)
+fixes both integer offsets to zero. Two omitted values of the
+[shape coordinate](../SquarePeg/CornerShape.lean) and a deformation
+in parameter order enforce the required real corner turns. A
+connecting configuration can still be a collinear parallelogram.
+Two separately vanishing tests on this set give no joint zero.
+
+**Pass 60 • [Local projection and graph tip square theorems](../research/c4-lean-continuation.md) (Lean).**
+[ShortRectangleFamily](../SquarePeg/ShortRectangleFamily.lean)
+turns square exclusion into a connected family on arbitrarily
+short arcs spanning from a fixed positive size to below any
+specified smaller size. [Weakly projected neighborhoods](../SquarePeg/LocalProjectionSquare.lean)
+rule this out even with flat stretches. [RecordTip](../SquarePeg/RecordTip.lean)
+and [RoughTipSquare](../SquarePeg/RoughTipSquare.lean) allow
+exceptional points with two separately projected arms, a strict
+separating height and a restriction on repeated pairs of heights.
+Gauss checked Euclid’s record argument, including the case of three
+vertices on one arm. Nondecreasing width alone does not imply the
+formal repeated-height condition. The next task is to localize the
+required connected collapse at a single point and then rule it
+out without the local hypotheses. C4 and ROOT remain open.
+
+**Pass 61 • [A single site of rectangle collapse](../SquarePeg/RectangleLocation.lean) (Lean).**
+Ramanujan’s interior-disk idea gives a dense set of forbidden second
+vertices for sufficiently short rectangles whose four lifted turns
+equal 1/4. [InteriorTurn](../SquarePeg/InteriorTurn.lean) and
+[InteriorContacts](../SquarePeg/InteriorContacts.lean) prove the
+angle bound and density. A finite cover by intervals between these
+contacts and connected projection localize the family of pass 60.
+Under square exclusion some fixed parameter t has a connected size
+crossing in every neighborhood, at all sufficiently small prescribed
+sizes there. No regularity of the curve is assumed. The threshold
+can depend on the neighborhood and the family can depend on the
+lower target. This excludes travel as the sole mechanism. The
+point need not be a vertex. The next question is what forbids
+stationary collapse on an arbitrary embedded arc. ROOT remains open.
+
+**Pass 62 • [Simultaneous shape and size](../research/c4-nested-sweeps.md) (Lean).**
+[SweepForcing](../SquarePeg/SweepForcing.lean) keeps the shape
+direction in the left semicircle. The second side stays bounded by
+the first. Relabeling twice where needed puts the four vertices on
+a short arc. The relabeling extends continuously on the relevant
+compact set, so the requests may depend on the relabeled quadruple.
+[ForceComponent](../SquarePeg/ForceComponent.lean) extracts one
+compact connected set answering every pair of continuous angle and
+size requests. [DemandLevels](../SquarePeg/DemandLevels.lean) then
+cuts by arbitrary continuous separators. [SweepExits](../SquarePeg/SweepExits.lean)
+gives two equal-side witnesses and a principal rectangle. Rotating the
+target towards a missing point can reintroduce an unwanted hit near a
+flat. A nonprincipal endpoint instead forces a genuine intervening flat.
+
+**Pass 63 • [One site and nested components](../SquarePeg/NestedSweep.lean) (Lean).**
+[SkippedTurn](../SquarePeg/SkippedTurn.lean) gives a fixed sign at
+the second vertex for the turn that skips the third. Interior and
+[exterior contacts](../SquarePeg/ExteriorTurn.lean) then trap even
+the nonrectangular members. [LocalizedSweep](../SquarePeg/LocalizedSweep.lean)
+forces one parameter with the full conclusion of pass 62 in every
+neighborhood. [PatchCompact](../SquarePeg/PatchCompact.lean)
+supplies compact positive bands and [CompactAnchor](../SquarePeg/CompactAnchor.lean)
+finds one common upper rectangle. Its components are nested as
+the lower bound decreases to zero. [RadiusSweep](../SquarePeg/RadiusSweep.lean)
+permits a prescribed maximum radius if strict local projections
+hold off the point. The [double spiral](../research/c4-double-spiral.md)
+is a paper counterexample to using the rectangle-only test on an
+open-ended arc. Erdős supplied the construction. Scale checked the
+lifts and excluded its lower exit, with an independent check by
+Erdős. The arc is not a Jordan counterexample.
+
+**Pass 64 • [Wall cuts and shifted chords](../SquarePeg/SweepWalls.lean) (Lean).**
+[LocalRepeats](../SquarePeg/LocalRepeats.lean) localizes horizontal
+rectangles between chosen height records on separately projected
+arms. If all ordered parallelograms straddle the tip, each first or
+last vertex close enough to the tip can be prescribed separately
+throughout a connected direction sweep. A mixed sign test gives a
+sweep confined to one mixed window. For common graph coordinates
+with opposite strict height signs, [ProjectedAngles](../SquarePeg/ProjectedAngles.lean)
+controls a full turn interval through clockwise configurations.
+[SectorTip](../SquarePeg/SectorTip.lean) forces a match at each
+prescribed outer vertex where the horizontal shift equals the
+height lost on the first edge and the remaining drop is strictly
+less than the horizontal run.
+
+**Pass 65 • [Radial height square theorem](../SquarePeg/SectorSquare.lean) (Lean).**
+The [new proof guide](../research/c4-nested-sweeps.md) gives the
+precise options. Euclid proposed coupled inequalities on the two
+radial ratios, independently reviewed by Gauss. The formal proof
+uses [whole neighborhoods](../SquarePeg/SectorLimit.lean) to avoid
+assigning the inner vertices to particular arms. [The algebra](../SquarePeg/SectorAlgebra.lean)
+and [two-sided test](../SquarePeg/SectorTests.lean) exclude a
+uniform lower height ratio above 2/11 on either arm or above
+(5√5−11)/2 on both. A single sufficiently narrow positive ratio
+interval also suffices. The conclusions do not require injectivity
+of the pair of heights. The team checked the angle signs, compact
+selections and algebra separately before integration. The next
+objective is to control vanishing ratios and general stationary
+arcs. The radial bounds alone allow both ratios to vanish.
+The unrestricted joint zero and ROOT remain open.
+
+**Pass 66 • [Connected shifts](../SquarePeg/ShiftCrossing.lean) (Lean).**
+A second application of compact component selection puts the shifted
+matches in a single family spanning the band. Opposite signs from two
+first attainments place the inner vertices on separate open arms.
+[The resulting step](../SquarePeg/ProfileSteps.lean) works at every
+sufficiently small positive abscissa on either arm.
+
+**Pass 67 • [Discrete peak bounds](../SquarePeg/ProfilePeaks.lean) (Lean).**
+For peak heights P,Q through X at such a site, iteration gives
+P²+PQ < 2XQ and the opposite bound. The [proof and examples](../research/c4-height-peaks.md)
+explain what this adds when both height ratios vanish.
+
+**Pass 68 • [Cost of drops](../SquarePeg/DropCost.lean) (Lean).**
+An inward step from a record saves a quadratic term for the overlap
+with the next interval. This proves a cumulative bound without a
+variation hypothesis. [PeakSquare](../SquarePeg/PeakSquare.lean)
+allows violations of any of the tests at arbitrarily small scales.
+Euclid's sparse tent example and Gauss's check of the estimate are
+paper work. Comparable peaks by themselves need not violate a test.
+
+**Pass 69 • [Negative action](../SquarePeg/NegativeAction.lean) (Lean implication).**
+Erdos's common-interval argument gives an area bound at all smaller
+endpoints. A separate witness at each endpoint suffices. The negative
+axis triples need not have been selected from the same component.
+An outstanding task for the signed crossing approach is to supply
+those samples. Another is to test deformations of the midpoint
+equations while retaining control of the boundary. Neither approach
+has closed C4 or ROOT.
+
+**Pass 70 • [Integral of drops](../SquarePeg/DropIntegral.lean) (Lean).**
+The positive difference of the past maximum and future minimum is
+integrable. Its integral satisfies the cost condition of pass 68 on
+every compact height set. The sparse tent estimates remain on paper.
+
+**Pass 71 • [Moving both equations](../SquarePeg/MovingDefect.lean) (Lean).**
+At each prescribed gap sum in (0,1) on a square-free chart, a
+[connected set](../SquarePeg/RayEscape.lean) joins an exact midpoint
+to full displacement, a consecutive coincidence or perpendicular
+diagonals. [Short relabeling](../SquarePeg/RayPatch.lean) lets the
+field depend on the short order at small spacing.
+
+**Pass 72 • [Transverse saddle](../SquarePeg/SaddleSign.lean) (Lean implication).**
+Euclid's strict secant argument gives a unique continuous critical
+pair in the two transverse variables. The axial difference is positive
+if it never vanishes on the specified open interval. Gauss's
+[diagonal calculation](../SquarePeg/RayAlgebra.lean) identifies one
+way to get the transverse equations. Establishing its hypotheses
+along a general crossing is still open.
+
+**Pass 73 • [An unequal-base trapezoid](../SquarePeg/Trapezoid.lean) (Lean).**
+Choose minus the sum of the diagonals as the displacement field.
+Full displacement collapses the outer base, impossible on a short
+arc with positive gap sum. The remaining exit has perpendicular
+diagonals and height equal to the mean of its base lengths. Its
+nonzero displacement prevents concluding it is a square. Scale
+independently checked the geometry. The proof needs connectedness
+without any choice of paths.
+
+**Pass 74 • [Four-point width](../SquarePeg/WidthSquare.lean) (Lean).**
+[The proof guide](../research/c4-trapezoid-width.md) follows the
+argument through the [strict projection estimate](../SquarePeg/TrapezoidWidth.lean).
+Scale suggested the strip criterion. The distance bound is strict
+at unequal bases, so a strip of width at most half the four-point
+diameter suffices locally. An unrestricted counterexample requires
+a fixed point with wider trapezoids in every neighborhood. This point
+need not be the one from pass 62. The next question is whether one
+can control displacement and size simultaneously. C4 and ROOT remain open.
+
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Earlier C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve
