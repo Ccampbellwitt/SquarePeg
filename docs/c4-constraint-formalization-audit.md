@@ -1,4 +1,27 @@
 # C4 constraint formalization audit
+## 2026-12-27 • Passes 55–61
+
+The [proof guide](../research/c4-lean-continuation.md) traces the
+Lean statements and scope. Jordan separation, the calibrated chart on
+the exact image, both split-lobe lifts and the real exterior pinch
+are now proved. Minimal cuts give interior hits, with a square under
+additional endpoint access and regularity. The two polygon
+certificates rule out inferring access from just the stated local
+parent data.
+
+The discrete index proof works directly for continuous curves.
+The endpoint theorem in [PrincipalSweep](../SquarePeg/PrincipalSweep.lean)
+keeps a common physical side and one connected family, with three
+different witnesses. [RoughTipSquare](../SquarePeg/RoughTipSquare.lean)
+concludes a nondegenerate square under its stated local alternatives.
+[RectangleLocation](../SquarePeg/RectangleLocation.lean) forces
+one site of rectangle concentration under square exclusion. The
+joint zero and exclusion of stationary collapse remain open.
+The paper degree-transfer arguments elsewhere in this audit retain
+their recorded hypotheses.
+
+## Original audit
+
 2026-12-13. Goal: formalize the constraint chain, with no sorry, admit, or added axioms. Preserve C4-A and K01–K96. ROOT/C4 OPEN. This is a backlog and scope audit, not a certification that every listed theorem has compiled. Existing main branch supporting lemmas remain in the default build. New module SquarePeg/ConstraintSpace.lean is imported in SquarePeg.lean; check the exact PR head Lean workflow before assigning verified status.
 
 ## December 15 · Critical returns (K113–K115)

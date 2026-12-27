@@ -36,6 +36,13 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+For the chart construction, the fixed-side connected family and the two square theorems,
+start with [JordanChart](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/JordanChart.lean),
+[PrincipalSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PrincipalSweep.lean),
+[LocalProjectionSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/LocalProjectionSquare.lean) and
+[RoughTipSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/RoughTipSquare.lean).
+Both square theorems have local hypotheses. See the [proof guide](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-lean-continuation.md) for their scope.
+
 ```{python}
 #| echo: false
 status = "**No `sorry`, `admit`, `native_decide` or `axiom` found.**" if not bad else "**Found forbidden tokens in:** " + ", ".join(bad)

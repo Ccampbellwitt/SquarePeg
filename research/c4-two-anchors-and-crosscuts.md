@@ -100,8 +100,13 @@ Define on Γ ∩ D
     d(W) = ψ(W,P) − ψ(W,Q) − F(W).
 
 This is a continuous integer because the two α factors cancel.
-Write h(Z) = ψ(A,Z) − ψ(B,Z) for distinct A,B on Γ ∩ D. For
-Z off [A,B] put L(Z) = Arg((Z−A)/(Z−B))/(2π), in (−1/2,1/2).
+For distinct A = γ(a), B = γ(b) on Γ ∩ D, put
+
+    h(Z) = ψ(A,Z) + a − ψ(B,Z) − b.
+
+The terms a and b restore the boundary phases divided out by the
+chart. They cancel in h(P) − h(Q), but the half-integer test requires
+them. For Z off [A,B] put L(Z) = Arg((Z−A)/(Z−B))/(2π), in (−1/2,1/2).
 On I off the segment, h−L is integer valued. Crucially,
 
     (h(P) − L(P)) − (h(Q) − L(Q)) = d(A) − d(B).

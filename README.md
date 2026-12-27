@@ -22,7 +22,7 @@ both.
 
 | Path | Contents |
 | :--- | :--- |
-| `SquarePeg/` | Lean 4 library (Lean v4.20.0, Mathlib v4.20.0, pinned in `lake-manifest.json`): 51 modules, no `sorry`, no axioms beyond `propext`, `Classical.choice`, `Quot.sound` |
+| `SquarePeg/` | Lean 4 library (Lean v4.20.0, Mathlib v4.20.0, pinned in `lake-manifest.json`), no `sorry`, no axioms beyond `propext`, `Classical.choice`, `Quot.sound` |
 | `src/square_peg/` | Python package: the Lean square detector mirrored in Python, exact inscribed squares of rational polygons, exact two-point winding for convex polygons, and the archived certificates rebuilt on the package |
 | `data/results.yml` | Each result, its status (Lean, computational, conditional, open), its Lean declarations, its Python code, and its slide |
 | `writeup/` | Paper-style writeup (`square_peg.qmd`), rendered to HTML on the site and to PDF on each release |
@@ -91,7 +91,14 @@ October and November 2026, not verbatim transcripts. The exact certificates in
 Every result is labelled in [`data/results.yml`](data/results.yml) as proved in Lean,
 an exact computation on examples, conditional on a named hypothesis, or open.
 
-**Proved in Lean.** The square detector; side length controls degeneracy; the
+**Proved in Lean.** Every Jordan curve with a weakly monotone projection near
+each point contains a square. The direction can vary. A [stronger local
+theorem](SquarePeg/RoughTipSquare.lean) also allows two graph arms at a tip
+with a separating line and a bound on repeated pairs of heights. The
+[proof guide](research/c4-lean-continuation.md) gives the exact hypotheses,
+an oscillating example and the remaining obstacle for arbitrary curves.
+
+**Other Lean results.** The square detector; side length controls degeneracy; the
 survival-or-collapse dichotomy for bounded square parameters; a uniform positive lower bound
 on side length gives a square on the limit curve; Lipschitz-graph, strip-width and two-ray
 obstructions to squares; the nonvanishing half of Hugelmeyer's two-point map; and the

@@ -1,7 +1,19 @@
-# Living proof roadmap — Square Peg conjecture (December 20, 2026)
+# Living proof roadmap — Square Peg conjecture (December 27, 2026)
 **December 15 proof plan with later C4 updates below**
 
-Last substantive update: 2026-12-15. This is the maintained dependency tree for proving the full conjecture, not a claim that it is proved. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
+Last substantive update on 2026-12-27. The general conjecture remains open.
+
+**Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md)
+and passes 55–61 below. Every Jordan curve with the specified local
+projections or two-arm tip conditions contains a square. For a
+hypothetical unrestricted counterexample we have one connected
+family with three shapes at every sufficiently small fixed first
+side. There must also be one fixed point around which connected
+rectangle families span all sufficiently small sizes in every
+neighborhood. The remaining problem is to exclude stationary
+collapse or force equal sides and right angles together at positive size.
+
+This is the maintained dependency tree. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
 
 **Goal:** Every continuous injective image of the circle in the plane contains four distinct vertices of a Euclidean square.
 
@@ -2207,9 +2219,100 @@ each thin band in the compactified graph, but its limiting crossing
 can be a singleton. Still needed is reach to a controlled endpoint
 from the parent equations. No new Lean certification. C4 and ROOT open.
 
+**Pass 55 • [Two anchored lifts and Jordan separation](../research/c4-lean-continuation.md) (Lean).**
+[AnchorTransport](../SquarePeg/AnchorTransport.lean) and
+[WindingClassification](../SquarePeg/WindingClassification.lean)
+exclude both a common divisor greater than one and two distinct
+nonzero winding values. The unique nonzero winding is the chord
+degree, a sign. [JordanChart](../SquarePeg/JordanChart.lean)
+proves the local winding sign, full complement separation and
+existence of a calibrated chart on the exact range of any circle
+embedding, reversing orientation if needed.
+[SplitLobeAnchors](../SquarePeg/SplitLobeAnchors.lean) completes
+the lift obligation of passes 51–53. The polygon still fails
+NoExtra and joining. The older entries describe the state at
+those passes.
+
+**Pass 56 • [Genuine pinches and shortest cuts](../research/c4-lean-continuation.md) (Lean).**
+For a UnitPair, [ExteriorBridge](../SquarePeg/ExteriorBridge.lean)
+gives opposite-arc contacts on the open prediction segment, with
+an exterior gap and equal phases. The complementary common windings
+are exactly 1 and 0. The simple-loop proof needs the actual closing
+contacts and correct order. It does not validate the broader
+abstract pinch predicate. [CutFamily](../SquarePeg/CutFamily.lean)
+and [CutApplication](../SquarePeg/CutApplication.lean) prove the
+threshold family and actual prediction hits of pass 53 and the
+conditional endpoint test of pass 54, adding the two-cone criterion
+off the rim. Endpoint access is still needed.
+
+**Pass 57 • Compact parent obstructions (paper with exact checks).**
+[Euclid’s polygon](../research/c4-compact-component.md) defeats
+phase-height compatibility with a maximal circle of genuine parents,
+NoExtra, Only and positive floors. [Gauss’s variant](../research/c4-incoherent-component.md)
+also defeats both half-subfamilies. It has extra pivot crossings.
+Erdős independently checked the first component and Euclid the
+second. [Rational regression tests](../tests/test_compact_parent_certificates.py)
+run both certificates. Each polygon has a separate square. The
+protected square-free branch still needs a global argument.
+
+**Pass 58 • [Prescribed means and continuation](../research/c4-lean-continuation.md) (Lean).**
+[DiagonalMeans](../SquarePeg/DiagonalMeans.lean) forces a genuine
+cyclically ordered midpoint match at every pair of admissible
+diagonal parameter means. [BalancedContinuum](../SquarePeg/BalancedContinuum.lean)
+gives a compact connected rotation-invariant family with a positive
+floor on all six distances. The discrete index of
+[TurnCycle](../SquarePeg/TurnCycle.lean) and [GapCycle](../SquarePeg/GapCycle.lean)
+is 2 modulo 4 under the alternating nonvanishing test hypotheses.
+[GapContinuation](../SquarePeg/GapContinuation.lean) gives connected
+crossings for moving ray targets. [LevelCrossing](../SquarePeg/LevelCrossing.lean)
+gives an exact physical level by allowing the target to depend
+continuously on the configuration. No selection of a path of roots
+is used.
+
+**Pass 59 • [Three shapes at one fixed side](../SquarePeg/PrincipalSweep.lean) (Lean).**
+With squares excluded, every sufficiently small positive first
+side admits one compact connected set of ordered midpoint matches
+containing a strict acute rhombus, a strict obtuse rhombus and a
+long-first rectangle. [BandLocalization](../SquarePeg/BandLocalization.lean)
+fixes both integer offsets to zero. Two omitted values of the
+[shape coordinate](../SquarePeg/CornerShape.lean) and a deformation
+in parameter order enforce the required real corner turns. A
+connecting configuration can still be a collinear parallelogram.
+Two separately vanishing tests on this set give no joint zero.
+
+**Pass 60 • [Local projection and graph tip square theorems](../research/c4-lean-continuation.md) (Lean).**
+[ShortRectangleFamily](../SquarePeg/ShortRectangleFamily.lean)
+turns square exclusion into a connected family on arbitrarily
+short arcs spanning from a fixed positive size to below any
+specified smaller size. [Weakly projected neighborhoods](../SquarePeg/LocalProjectionSquare.lean)
+rule this out even with flat stretches. [RecordTip](../SquarePeg/RecordTip.lean)
+and [RoughTipSquare](../SquarePeg/RoughTipSquare.lean) allow
+exceptional points with two separately projected arms, a strict
+separating height and a restriction on repeated pairs of heights.
+Gauss checked Euclid’s record argument, including the case of three
+vertices on one arm. Nondecreasing width alone does not imply the
+formal repeated-height condition. The next task is to localize the
+required connected collapse at a single point and then rule it
+out without the local hypotheses. C4 and ROOT remain open.
+
+**Pass 61 • [A single site of rectangle collapse](../SquarePeg/RectangleLocation.lean) (Lean).**
+Ramanujan’s interior-disk idea gives a dense set of forbidden second
+vertices for sufficiently short rectangles whose four lifted turns
+equal 1/4. [InteriorTurn](../SquarePeg/InteriorTurn.lean) and
+[InteriorContacts](../SquarePeg/InteriorContacts.lean) prove the
+angle bound and density. A finite cover by intervals between these
+contacts and connected projection localize the family of pass 60.
+Under square exclusion some fixed parameter t has a connected size
+crossing in every neighborhood, at all sufficiently small prescribed
+sizes there. No regularity of the curve is assumed. The threshold
+can depend on the neighborhood and the family can depend on the
+lower target. This excludes travel as the sole mechanism. The
+point need not be a vertex. The next question is what forbids
+stationary collapse on an arbitrary embedded arc. ROOT remains open.
+
 ## Proof tree
 
-**Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
+**Earlier C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
 
 ```text
 ROOT  Arbitrary planar Jordan curve

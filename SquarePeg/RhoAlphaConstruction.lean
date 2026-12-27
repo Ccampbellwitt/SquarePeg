@@ -500,12 +500,11 @@ theorem alphaExtension_iff_exists_nonvanishing_extension :
       rw [hFparam t, bearing_exp]
 
 include hcont hper hinj in
-/-- No calibrated phase exists on the whole plane: the
-loop `t ↦ exp (2πt)` has degree one, but `α ∘ γ` is
-null-homotopic through the contraction `s • γ t`. -/
-theorem not_exists_alpha_univ :
+/-- A nonzero degree on the parameter circle cannot extend across the
+plane. Contract the curve and use invariance of integer argument change. -/
+theorem not_exists_alpha_degree {m : ℤ} (hm : m ≠ 0) :
     ¬ ∃ α : ℂ → Circle, Continuous α ∧
-      ∀ t, α (γ t) = Circle.exp (2 * π * t) := by
+      ∀ t, α (γ t) = Circle.exp (2 * π * ((m : ℝ) * t)) := by
   rintro ⟨α, hαcont, hαparam⟩
   set D : I → ℝ := fun s =>
     change (fun t : I => (α ((s : ℝ) • γ t) : ℂ)) with hD
@@ -537,38 +536,34 @@ theorem not_exists_alpha_univ :
     show change (fun t : I => (α ((0 : ℝ) • γ t) : ℂ)) = 0
     simp only [zero_smul]
     exact change_const _
-  have hD1 : D 1 = 2 * π := by
+  have hD1 : D 1 = 2 * π * m := by
     have hreads : Reads (fun t : I => (α (((1 : I) : ℝ) • γ t) : ℂ))
-        (fun t => 2 * π * (t : ℝ)) := by
-      refine ⟨continuous_const.mul continuous_subtype_val, fun t => ?_⟩
-      have h1 : ((1 : I) : ℝ) • γ (t : ℝ) = γ (t : ℝ) := by simp
-      have hb : bearing ((α (((1 : I) : ℝ) • γ (t : ℝ)) : Circle) : ℂ) =
+        (fun t => 2 * π * ((m : ℝ) * (t : ℝ))) := by
+      refine ⟨by fun_prop, fun t => ?_⟩
+      have hb : bearing ((α (((1 : I) : ℝ) • γ t) : Circle) : ℂ) =
           α (γ (t : ℝ)) := by
-        rw [h1]
+        rw [show ((1 : I) : ℝ) • γ (t : ℝ) = γ (t : ℝ) by simp]
         simpa using bearing_coe_of_norm_one
           (z := ((α (γ (t : ℝ)) : Circle) : ℂ)) (by simp)
       exact (hαparam (t : ℝ)).symm.trans hb.symm
-    show change (fun t : I => (α (((1 : I) : ℝ) • γ t) : ℂ)) = 2 * π
+    show change (fun t : I => (α (((1 : I) : ℝ) • γ t) : ℂ)) = _
     rw [hreads.eval]
-    change 2 * π * 1 - 2 * π * 0 = 2 * π
-    ring
-  obtain ⟨s, -, hs⟩ := intermediate_value_Icc (zero_le_one)
-    hDcont.continuousOn (a := (0 : I)) (b := 1)
-    (by rw [hD0, hD1]; exact ⟨by positivity, by
-      have := Real.pi_pos; linarith⟩ : π ∈ Icc (D 0) (D 1))
-  obtain ⟨n, hn⟩ := hDint s
-  rw [hs] at hn
-  have hπ := Real.pi_pos
-  have hn' : (n : ℝ) = 1 / 2 := by
-    have h2 : (2 : ℝ) * n = 1 := by
-      apply mul_left_cancel₀ (a := π) Real.pi_pos.ne'
-      calc π * (2 * n) = n * (2 * π) := by ring
-        _ = π := hn.symm
-        _ = π * 1 := by ring
-    linarith
-  have : (2 : ℝ) * n = 1 := by rw [hn']; norm_num
-  have h2 : (2 * n : ℤ) = 1 := by exact_mod_cast this
-  omega
+    simp
+  have he := int_const_of_preconnected isPreconnected_univ
+    ((hDcont.div_const (2 * π)).continuousOn)
+    (fun s _ => by
+      obtain ⟨n, hn⟩ := hDint s
+      exact ⟨n, by rw [hn]; field_simp⟩)
+    (mem_univ (1 : I)) (mem_univ (0 : I))
+  rw [hD1, hD0, zero_div, mul_div_cancel_left₀ _ (by positivity : (2 : ℝ)*π ≠ 0)] at he
+  exact hm (by exact_mod_cast he)
+
+include hcont hper hinj in
+/-- Degree one is the calibration used in the chart. -/
+theorem not_exists_alpha_univ :
+    ¬ ∃ α : ℂ → Circle, Continuous α ∧
+      ∀ t, α (γ t) = Circle.exp (2 * π * t) := by
+  simpa using not_exists_alpha_degree hcont hper hinj (m := 1) one_ne_zero
 
 include hcont hper hinj in
 /-- With no winding-1 point, the nonpositive side of the
@@ -596,33 +591,27 @@ theorem not_alphaExtension_of_no_winding_one
     linarith
 
 include hcont hper hinj in
-/-- A winding-1 point is sufficient for `α`, by the
-bearing correction, not by Tietze alone: `bearing (· - Z₀)`
-is continuous on the nonpositive side (which misses `Z₀`)
-and has the same degree along the curve as the calibrated
-phase, so the ratio lifts to a real phase on the curve,
-which Tietze extends.  Calibration is exact pointwise. -/
-theorem alphaExtension_of_winding_one {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
-    (hw : winding γ Z₀ = 1) : AlphaExtension γ := by
+/-- The difference between the parameter phase of matching degree and
+the bearing from the puncture extends as a real function to the plane.
+Keeping this real correction lets us construct the exterior angle anchors. -/
+theorem bearingCorrection_degree {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ) {m : ℤ}
+    (hw : winding γ Z₀ = (m : ℝ)) :
+    ∃ g : ℂ → ℝ, Continuous g ∧ ∀ t, bearing (γ t - Z₀) * Circle.exp (2 * π * g (γ t))
+      = Circle.exp (2 * π * ((m : ℝ) * t)) := by
   classical
   -- Argument lift of `γ - Z₀` over one period.
   have hclear : Clear (fun s : I => γ s - Z₀) :=
     ⟨(hcont.comp continuous_subtype_val).sub continuous_const,
       fun s => sub_ne_zero.mpr (fun h => hZ₀ ⟨s, by simpa using h⟩)⟩
   obtain ⟨ℓ, hℓ⟩ := hclear.lift
-  have hchange : change (fun s : I => γ s - Z₀) = 2 * π := by
-    have h := hw
-    unfold winding at h
-    field_simp at h
-    linarith [Real.pi_pos]
-  have hℓdiff : ℓ 1 - ℓ 0 = 2 * π := by
-    rw [← hℓ.eval, hchange]
-  -- Real phase on the parameter interval correcting bearing.
-  set θI : I → ℝ := fun s => (s : ℝ) - ℓ s / (2 * π) with hθI
+  have hℓdiff : ℓ 1 - ℓ 0 = (m : ℝ) * (2 * π) := by
+    rw [← hℓ.eval]
+    exact (div_eq_iff (by positivity : (2 : ℝ) * π ≠ 0)).mp hw
+  set θI : I → ℝ := fun s => (m : ℝ) * s - ℓ s / (2 * π) with hθI
   have hθIcont : Continuous θI :=
-    continuous_subtype_val.sub (hℓ.1.div_const _)
+    (continuous_const.mul continuous_subtype_val).sub (hℓ.1.div_const _)
   have hθI01 : θI 1 = θI 0 := by
-    show (1 : ℝ) - ℓ 1 / (2 * π) = (0 : ℝ) - ℓ 0 / (2 * π)
+    show (m : ℝ) * 1 - ℓ 1 / (2 * π) = (m : ℝ) * 0 - ℓ 0 / (2 * π)
     have hπ : (2 : ℝ) * π ≠ 0 := by positivity
     field_simp
     linarith
@@ -691,75 +680,100 @@ theorem alphaExtension_of_winding_one {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
     intro t
     have h := ContinuousMap.ext_iff.mp hg ⟨γ t, ⟨t, rfl⟩⟩
     simpa using h
-  -- The corrected phase.
-  refine ⟨fun Z => bearing (Z - Z₀) * Circle.exp (2 * π * g Z), ?_, ?_⟩
-  · rw [continuousOn_iff_continuous_restrict]
-    apply Continuous.mul
-    · apply continuous_bearing
-      · exact continuous_subtype_val.sub continuous_const
-      · rintro ⟨Z, hZ⟩
-        apply sub_ne_zero.mpr
-        intro hZZ₀
-        have hZZ₀' : Z = Z₀ := hZZ₀
-        -- `Z = Z₀` would put `Z₀` on the nonpositive side,
-        -- but its winding is `1`, so `ρ Z₀ > 0`.
-        have hρpos : 0 < windingRho γ Z₀ := by
-          unfold windingRho
-          rw [if_pos hw, one_mul]
-          exact (Metric.infDist_pos_iff_notMem_closure
-            (s := range γ) ⟨γ 0, 0, rfl⟩).mp
-            (fun hmem => hZ₀
-              ((isClosed_range hcont hper hinj).closure_subset hmem))
-        have hZ' : windingRho γ Z ≤ 0 := hZ
-        rw [hZZ₀'] at hZ'
-        linarith
-    · exact Circle.exp.continuous.comp
-        (continuous_const.mul (g.continuous.comp continuous_subtype_val))
-  · intro t
-    -- Reduce to the fractional parameter.
-    have hγfract : γ (Int.fract t) = γ t := by
-      have heq : Int.fract t = t - ⌊t⌋ := by
-        have := Int.fract_add_floor t
-        linarith
-      rw [heq, show t - (⌊t⌋ : ℝ) = t + (-⌊t⌋ : ℤ) by push_cast; ring]
-      exact periodic_int hcont hper hinj t (-⌊t⌋)
-    have hΘt : Θ (γ t) =
-        Int.fract t - ℓ ⟨Int.fract t, Int.fract_nonneg t,
-          (Int.fract_lt_one t).le⟩ / (2 * π) := by
-      have h := hΘγ ⟨Int.fract t, Int.fract_nonneg t,
-        (Int.fract_lt_one t).le⟩
-      rw [show γ ((⟨Int.fract t, Int.fract_nonneg t,
-          (Int.fract_lt_one t).le⟩ : I) : ℝ) = γ t from hγfract] at h
-      exact h
-    show bearing (γ t - Z₀) * Circle.exp (2 * π * g (γ t)) =
-      Circle.exp (2 * π * t)
-    rw [hgγ, hΘt]
-    have hℓexp : Circle.exp
-        (ℓ ⟨Int.fract t, Int.fract_nonneg t, (Int.fract_lt_one t).le⟩) =
-        bearing (γ t - Z₀) := by
-      have h := hℓ.2 ⟨Int.fract t, Int.fract_nonneg t,
-        (Int.fract_lt_one t).le⟩
-      change Circle.exp _ = bearing (γ (Int.fract t) - Z₀) at h
-      rw [hγfract] at h
-      exact h
-    have hexp : Circle.exp (2 * π *
-        (Int.fract t - ℓ ⟨Int.fract t, Int.fract_nonneg t,
-          (Int.fract_lt_one t).le⟩ / (2 * π))) =
-        Circle.exp (2 * π * t) / bearing (γ t - Z₀) := by
-      have hπ : (2 : ℝ) * π ≠ 0 := by positivity
-      rw [show 2 * π * (Int.fract t -
-          ℓ ⟨Int.fract t, Int.fract_nonneg t, (Int.fract_lt_one t).le⟩ /
-            (2 * π)) =
-          2 * π * t - (ℓ ⟨Int.fract t, Int.fract_nonneg t,
-            (Int.fract_lt_one t).le⟩ + ⌊t⌋ * (2 * π)) by
-        have hf : Int.fract t = t - ⌊t⌋ := by
-          have := Int.fract_add_floor t
-          linarith
-        field_simp
-        linear_combination 2 * π * hf]
-      rw [Circle.exp_sub, Circle.exp_add, hℓexp,
-        Circle.exp_int_mul_two_pi, mul_one]
-    rw [hexp, div_eq_inv_mul, ← mul_assoc, mul_inv_cancel, one_mul]
+  refine ⟨g, g.continuous, fun t => ?_⟩
+  -- Reduce to the fractional parameter.
+  have hγfract : γ (Int.fract t) = γ t := by
+    have heq : Int.fract t = t - ⌊t⌋ := by
+      have := Int.fract_add_floor t
+      linarith
+    rw [heq, show t - (⌊t⌋ : ℝ) = t + (-⌊t⌋ : ℤ) by push_cast; ring]
+    exact periodic_int hcont hper hinj t (-⌊t⌋)
+  have hΘt : Θ (γ t) =
+      (m : ℝ) * Int.fract t - ℓ ⟨Int.fract t, Int.fract_nonneg t,
+        (Int.fract_lt_one t).le⟩ / (2 * π) := by
+    have h := hΘγ ⟨Int.fract t, Int.fract_nonneg t,
+      (Int.fract_lt_one t).le⟩
+    rw [show γ ((⟨Int.fract t, Int.fract_nonneg t,
+        (Int.fract_lt_one t).le⟩ : I) : ℝ) = γ t from hγfract] at h
+    exact h
+  show bearing (γ t - Z₀) * Circle.exp (2 * π * g (γ t)) =
+    Circle.exp (2 * π * ((m : ℝ) * t))
+  rw [hgγ, hΘt]
+  have hℓexp : Circle.exp
+      (ℓ ⟨Int.fract t, Int.fract_nonneg t, (Int.fract_lt_one t).le⟩) =
+      bearing (γ t - Z₀) := by
+    have h := hℓ.2 ⟨Int.fract t, Int.fract_nonneg t,
+      (Int.fract_lt_one t).le⟩
+    change Circle.exp _ = bearing (γ (Int.fract t) - Z₀) at h
+    rw [hγfract] at h
+    exact h
+  have he : 2 * π * ((m : ℝ) * Int.fract t -
+      ℓ ⟨Int.fract t, Int.fract_nonneg t, (Int.fract_lt_one t).le⟩ / (2 * π)) =
+      2 * π * ((m : ℝ) * t) - (ℓ ⟨Int.fract t, Int.fract_nonneg t,
+        (Int.fract_lt_one t).le⟩ + ((m * ⌊t⌋ : ℤ) : ℝ) * (2 * π)) := by
+    rw [mul_sub, mul_div_cancel₀ _ (by positivity : (2 : ℝ) * π ≠ 0), Int.cast_mul]
+    have hf : Int.fract t = t - ⌊t⌋ := by
+      have := Int.fract_add_floor t
+      linarith
+    linear_combination 2 * π * (m : ℝ) * hf
+  rw [he, Circle.exp_sub, Circle.exp_add, hℓexp, Circle.exp_int_mul_two_pi,
+    mul_one, mul_div_cancel]
+
+include hcont hper hinj in
+theorem bearingCorrection {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
+    (hw : winding γ Z₀ = 1) :
+    ∃ g : ℂ → ℝ, Continuous g ∧ ∀ t, bearing (γ t - Z₀) * Circle.exp (2 * π * g (γ t))
+      = Circle.exp (2 * π * t) := by
+  simpa using bearingCorrection_degree hcont hper hinj hZ₀ (m := 1) (by simpa using hw)
+
+include hcont hper hinj in
+theorem bearingLift_of_winding_zero {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
+    (hw : winding γ Z₀ = 0) :
+    ∃ g : ℂ → ℝ, Continuous g ∧ ∀ t, Circle.exp (2 * π * g (γ t)) = bearing (γ t - Z₀) := by
+  obtain ⟨g, cg, hg⟩ := bearingCorrection_degree hcont hper hinj hZ₀ (m := 0)
+    (by simpa using hw)
+  refine ⟨fun Z => -g Z, cg.neg, fun t => ?_⟩
+  have h : bearing (γ t - Z₀) * Circle.exp (2 * π * g (γ t)) = 1 := by simpa using hg t
+  rw [mul_neg, Circle.exp_neg]
+  exact (eq_inv_of_mul_eq_one_left h).symm
+
+include hcont hper hinj in
+theorem alphaOnComplement_of_winding {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
+    {m : ℤ} (hw : winding γ Z₀ = (m : ℝ)) :
+    ∃ α : ℂ → Circle, ContinuousOn α {Z₀}ᶜ ∧
+      ∀ t, α (γ t) = Circle.exp (2 * π * ((m : ℝ) * t)) := by
+  obtain ⟨g, cg, hg⟩ := bearingCorrection_degree hcont hper hinj hZ₀ hw
+  refine ⟨fun Z => bearing (Z - Z₀) * Circle.exp (2 * π * g Z), ?_, hg⟩
+  rw [continuousOn_iff_continuous_restrict]
+  apply Continuous.mul
+  · apply continuous_bearing
+    · exact continuous_subtype_val.sub continuous_const
+    · exact fun Z => sub_ne_zero.mpr Z.2
+  · exact Circle.exp.continuous.comp (continuous_const.mul (cg.comp continuous_subtype_val))
+
+include hcont hper hinj in
+theorem alphaOnComplement_of_winding_one {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
+    (hw : winding γ Z₀ = 1) :
+    ∃ α : ℂ → Circle, ContinuousOn α {Z₀}ᶜ ∧ ∀ t, α (γ t) = Circle.exp (2 * π * t) := by
+  simpa using alphaOnComplement_of_winding hcont hper hinj hZ₀ (m := 1) (by simpa using hw)
+
+include hcont hper hinj in
+/-- The calibrated extension restricts to the closed exterior. -/
+theorem alphaExtension_of_winding_one {Z₀ : ℂ} (hZ₀ : Z₀ ∉ range γ)
+    (hw : winding γ Z₀ = 1) : AlphaExtension γ := by
+  obtain ⟨α, cα, hα⟩ := alphaOnComplement_of_winding_one hcont hper hinj hZ₀ hw
+  refine ⟨α, cα.mono ?_, hα⟩
+  intro Z hZ
+  change windingRho γ Z ≤ 0 at hZ
+  show Z ≠ Z₀
+  rintro rfl
+  have hpos : 0 < windingRho γ Z := by
+    unfold windingRho
+    rw [if_pos hw, one_mul]
+    exact (Metric.infDist_pos_iff_notMem_closure
+      (s := range γ) ⟨γ 0, 0, rfl⟩).mp
+      (fun hmem => hZ₀ ((isClosed_range hcont hper hinj).closure_subset hmem))
+  exact (not_le.mpr hpos) hZ
 
 include hcont hper hinj in
 /-- The `α` extension exists iff there is a winding-1
