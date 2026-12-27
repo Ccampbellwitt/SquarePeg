@@ -1,0 +1,6 @@
+Final radii at the symmetry offset 1 197/80 197/80 1
+Unit square directions checked at 20, 110, 200, 290 degrees.
+Residual determinants in (B,C) -1 1 -1 -1
+Rational diameter upper bound 4433/15750 < 0.282 < 1/sqrt(10)
+Diagnostic only, angle 45, winding -1.000000, sampled minimum 0.028286
+Diagnostic only, angle 225, winding -1.000000, sampled minimum 0.053037

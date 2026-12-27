@@ -1,0 +1,2 @@
+Exact checks of both ends and both arms passed for 200 dyadic scales.
+A square of side 1/4 has the four indicated vertices on the curve.

@@ -30,6 +30,8 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.
+
 ## Explore
 
 ::: {.grid}

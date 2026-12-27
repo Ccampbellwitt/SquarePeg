@@ -1,0 +1,7 @@
+All affine pieces pass the strict reversal test at every small slice.
+Equal interior clearances and vertical placements pass at 200 scales.
+The curve has a square of side 1/4.
+Exact vertical test with 35 partition points and 34 open cells.
+Both gains are nonnegative exactly on [1/2, 2161/4320] and [9491/9560, 1].
+The upper gain is strictly positive on both intervals.
+Only the lower gain vanishes there, at the two inner endpoints.

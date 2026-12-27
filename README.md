@@ -38,6 +38,7 @@ both.
 # Lean
 lake exe cache get && lake build
 lake env lean scripts/lean/ReviewChecks.lean   # axiom audit of every SquarePeg declaration
+lake env lean scripts/lean/ArcReturnChecks.lean # focused audit of the connected-chord supplement
 
 # Python
 pip install -e ".[dev,archive]"
@@ -60,6 +61,8 @@ writeup when a `v*` tag is pushed. See `AGENTS.md` for what to keep in sync.
 ## Read the research
 
 **[Living proof roadmap](docs/proof-roadmap.md)** — the active proof tree, failed branches, verified dependencies, next objective, and final conjecture goal.
+
+[Connected angular sweep and simultaneous contacts (December 27)](docs/arc-return-angular-sweep.md) records the new Lean implications, their winding inputs, and the remaining separation problem.
 
 1. [Project overview and strategy](docs/00-project-overview.md)
 2. [Square-detection equations and configuration spaces](docs/01-square-detectors.md)

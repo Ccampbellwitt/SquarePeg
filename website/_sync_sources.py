@@ -22,7 +22,7 @@ from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent
 ROOT = WEBSITE.parent
-REPO = "https://github.com/jkylearmstrong/SquarePeg/blob/main"
+REPO = "https://github.com/Ccampbellwitt/SquarePeg/blob/main"
 EXPLORER_MODULES = ("__init__.py", "geometry.py", "detector.py", "squares.py", "winding.py")
 LINK = re.compile(r"\]\((?!https?:|#|mailto:)([^)#\s]+)(#[^)\s]*)?\)")
 
