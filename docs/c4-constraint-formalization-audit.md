@@ -1,4 +1,16 @@
 # C4 constraint formalization audit
+## 2026-12-27 • Passes 66–69
+
+[Height peaks and drops](../research/c4-height-peaks.md) links the
+Lean steps from a connected family with a prescribed shift to the
+[peak square theorem](../SquarePeg/PeakSquare.lean). The signs of two
+different members determine the inner arm assignments throughout.
+The peak bound uses both arms at the same horizontal cutoff. The cost
+bound needs the opposite arm through X plus the first peak. The
+integral examples are paper applications. The separate negative action
+implication assumes negative samples at all smaller endpoints. That
+hypothesis has yet to be derived for a general counterexample.
+
 ## 2026-12-27 • Passes 62–65
 
 [The new guide](../research/c4-nested-sweeps.md) traces the

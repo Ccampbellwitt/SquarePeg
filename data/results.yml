@@ -8779,6 +8779,82 @@ results:
     source: research/c4-nested-sweeps.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_shift_crossing
+    title: "A connected family of shifted matches with the inner vertices on opposite arms"
+    statement: "At a separated graph site in the absence of a square, one compact connected family of shifted matches spans a positive side band. In a smaller patch the two inner vertices stay on the respective open arms."
+    status: lean
+    lean:
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: span}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: inner}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: paired_of_signs}
+      - {file: SquarePeg/ShiftCrossing.lean, symbol: paired}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_profile_peaks
+    title: "A finite step bound on peaks at a graph site"
+    statement: "At every sufficiently small scale X the peak heights P and Q obey P²+PQ<2XQ and Q²+PQ<2XP. For any sample of height h at a≤X on the first arm one has nh−n(n−1)Q/2<a for every natural number n."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProfileSteps.lean, symbol: steps}
+      - {file: SquarePeg/ProfileSteps.lean, symbol: leads}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: inward}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: discrete}
+      - {file: SquarePeg/ProfilePeaks.lean, symbol: quadratic}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_drop_cost
+    title: "Cumulative bounds on height drops"
+    statement: "For every admissible cost G on the opposite arm, the first peak P through a sufficiently small X satisfies P²<2G(X+P). A record through X of height h at a forces h²+m²≤2G(a+m) for some 0<m<h."
+    status: lean
+    lean:
+      - {file: SquarePeg/DropCost.lean, symbol: record}
+      - {file: SquarePeg/DropCost.lean, symbol: transfer}
+      - {file: SquarePeg/DropCost.lean, symbol: advance}
+      - {file: SquarePeg/DropCost.lean, symbol: approximate}
+      - {file: SquarePeg/DropCost.lean, symbol: excess}
+      - {file: SquarePeg/DropCost.lean, symbol: bound}
+      - {file: SquarePeg/DropCost.lean, symbol: truncated}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_peak_square
+    title: "Square Peg with tests at arbitrarily small graph scales"
+    statement: "A circle embedding has an inscribed square if at each point an earlier local condition holds or a separated graph tip in either traversal violates a peak, discrete, record or cost inequality at arbitrarily small scales."
+    status: lean
+    lean:
+      - {file: SquarePeg/PeakSquare.lean, symbol: valid}
+      - {file: SquarePeg/PeakSquare.lean, symbol: exclude}
+      - {file: SquarePeg/PeakSquare.lean, symbol: from_chart}
+      - {file: SquarePeg/PeakSquare.lean, symbol: square}
+      - {file: SquarePeg/PeakSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_negative_action
+    title: "Negativity of the common interval deficit from negative action samples"
+    statement: "For continuous nondecreasing U,V, a negative triple with smaller outer endpoint x and smaller inner endpoint at least kx for each 0<x≤X forces U(X)−U(0)+V(X)−V(0)<(1−k)X²/2 when k≥0. The existence of such samples is a hypothesis."
+    status: lean
+    lean:
+      - {file: SquarePeg/NegativeAction.lean, symbol: overlap}
+      - {file: SquarePeg/NegativeAction.lean, symbol: decrease}
+      - {file: SquarePeg/NegativeAction.lean, symbol: from_samples}
+      - {file: SquarePeg/NegativeAction.lean, symbol: bound}
+      - {file: SquarePeg/NegativeAction.lean, symbol: axis}
+    python: []
+    tests: []
+    source: research/c4-height-peaks.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_antipodal_offset
     title: "A whole carrier with no centered perpendicular pair"
     statement: "For γ(w)=w+εw² with 0<2|ε|<1, an exact exchange carrier has length 2 and every perpendicular pair there has normalized midpoint separation 2|ε|. This does not exclude squares elsewhere on the curve."

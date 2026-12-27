@@ -100,6 +100,9 @@ A [further square theorem](SquarePeg/SectorSquare.lean) allows repeated
 heights at two-graph tips under bounds on height divided by distance along
 the graph axis. The [nested families guide](research/c4-nested-sweeps.md)
 gives the thresholds, an oscillating example and the obstacle for arbitrary curves.
+The [height tests](research/c4-height-peaks.md) in
+[PeakSquare](SquarePeg/PeakSquare.lean) can also detect an obstruction
+when both height ratios tend to zero.
 
 **Other Lean results.** The square detector; side length controls degeneracy; the
 survival-or-collapse dichotomy for bounded square parameters; a uniform positive lower bound

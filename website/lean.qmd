@@ -47,6 +47,10 @@ give the stronger localization and radial graph theorem.
 See the [first guide](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-lean-continuation.md)
 and the [continuation](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-nested-sweeps.md)
 for the exact local hypotheses.
+[PeakSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PeakSquare.lean)
+adds tests on peak heights and cumulative drops at arbitrarily small scales.
+The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
+also explains the separate negative action hypothesis.
 
 ```{python}
 #| echo: false

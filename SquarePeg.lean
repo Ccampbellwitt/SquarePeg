@@ -725,3 +725,9 @@ import SquarePeg.SectorTip
 import SquarePeg.SectorLimit
 import SquarePeg.SectorTests
 import SquarePeg.SectorSquare
+import SquarePeg.ShiftCrossing
+import SquarePeg.ProfileSteps
+import SquarePeg.ProfilePeaks
+import SquarePeg.DropCost
+import SquarePeg.PeakSquare
+import SquarePeg.NegativeAction

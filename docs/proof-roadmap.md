@@ -4,9 +4,10 @@
 Last substantive update on 2026-12-27. The general conjecture remains open.
 
 **Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md)
-and [nested sweeps and graph tips](../research/c4-nested-sweeps.md)
-for passes 55–65 below. Every Jordan curve satisfying the stated local
-projection, repeated-height or radial graph conditions contains a square. For a
+[nested sweeps and graph tips](../research/c4-nested-sweeps.md)
+and [height peaks and drops](../research/c4-height-peaks.md)
+for passes 55–69 below. Every Jordan curve satisfying the stated local
+projection, repeated-height, radial or peak conditions contains a square. For a
 hypothetical unrestricted counterexample we have one connected
 family with three shapes at every sufficiently small fixed first
 side. There must also be one fixed point around which nested families
@@ -2371,6 +2372,35 @@ selections and algebra separately before integration. The next
 objective is to control vanishing ratios and general stationary
 arcs. The radial bounds alone allow both ratios to vanish.
 The unrestricted joint zero and ROOT remain open.
+
+**Pass 66 • [Connected shifts](../SquarePeg/ShiftCrossing.lean) (Lean).**
+A second application of compact component selection puts the shifted
+matches in a single family spanning the band. Opposite signs from two
+first attainments place the inner vertices on separate open arms.
+[The resulting step](../SquarePeg/ProfileSteps.lean) works at every
+sufficiently small positive abscissa on either arm.
+
+**Pass 67 • [Discrete peak bounds](../SquarePeg/ProfilePeaks.lean) (Lean).**
+For peak heights P,Q through X at such a site, iteration gives
+P²+PQ < 2XQ and the opposite bound. The [proof and examples](../research/c4-height-peaks.md)
+explain what this adds when both height ratios vanish.
+
+**Pass 68 • [Cost of drops](../SquarePeg/DropCost.lean) (Lean).**
+An inward step from a record saves a quadratic term for the overlap
+with the next interval. This proves a cumulative bound without a
+variation hypothesis. [PeakSquare](../SquarePeg/PeakSquare.lean)
+allows violations of any of the tests at arbitrarily small scales.
+Euclid's sparse tent example and Gauss's check of the estimate are
+paper work. Comparable peaks by themselves need not violate a test.
+
+**Pass 69 • [Negative action](../SquarePeg/NegativeAction.lean) (Lean implication).**
+Erdos's common-interval argument gives an area bound at all smaller
+endpoints. A separate witness at each endpoint suffices. The negative
+axis triples need not have been selected from the same component.
+An outstanding task for the signed crossing approach is to supply
+those samples. Another is to test deformations of the midpoint
+equations while retaining control of the boundary. Neither approach
+has closed C4 or ROOT.
 
 ## Proof tree
 

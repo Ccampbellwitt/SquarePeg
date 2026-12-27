@@ -320,3 +320,6 @@ For general arcs the obstruction to a common midpoint and equal
 perpendicular diagonals is still unresolved. Even at two graph
 arms the radial inequalities allow both ratios to tend to zero.
 A proof cannot assume a uniform positive size as the patch shrinks.
+
+The [height peak tests](c4-height-peaks.md) use connected shifted matches
+to treat some tips with both ratios tending to zero.
