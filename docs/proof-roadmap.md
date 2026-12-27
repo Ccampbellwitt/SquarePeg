@@ -2179,6 +2179,24 @@ separating certificates, and indicators.  Split-lobe
 still fails `NoExtra` and `T`-joining.  Route (2), C4,
 and ROOT remain OPEN.
 
+**Pass 53 • Two anchors and obligatory short crosscuts (paper).**
+[Proof and review](../research/c4-two-anchors-and-crosscuts.md) ·
+[exact polygon check](../research/split-lobe-crosscut.py).
+From a winding-one point, two reference arguments per side and
+transport along clear parameter arcs supply both lifts of pass 44,
+including on boundary pairs. This gives split-lobe ChartData on
+paper. It adds no Lean certificate, NoExtra or parent joining.
+For an actual UnitPair the gap n forces at least |n| interior
+crosscuts with disjoint interiors, each of length at most one,
+each meeting the prediction image of every joining family.
+At such a hit a wall pivot implies leg < 1/√2, while leg ≥ 1
+implies pivot displacement > √2−1. For split-lobe the minimum
+threshold length is (√3−1)/2 by exact projection checks.
+A clearance upper bound is insufficient for a noncollapse end.
+Next study the preimages of a shortest cut, especially whether
+a sequence approaching an end can retain positive leg. Route (2),
+C4 and ROOT remain OPEN.
+
 ## Proof tree
 
 **Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
