@@ -2197,6 +2197,16 @@ Next study the preimages of a shortest cut, especially whether
 a sequence approaching an end can retain positive leg. Route (2),
 C4 and ROOT remain OPEN.
 
+**Pass 54 • [Endpoint flatness and ordered collapse](../research/c4-cut-endpoint-flatness.md) (paper).**
+On a fixed shortest chord of length δ, genuine predictions approaching
+an endpoint with a tangent line force a square. Otherwise collapse
+requires limsup β ≥ δ/(4(1+δ)), improved to 1/6 off the disk rim.
+An explicit rough Jordan arm permits ordered collapse on a shortest
+cut without the full joining hypotheses. A connected family crosses
+each thin band in the compactified graph, but its limiting crossing
+can be a singleton. Still needed is reach to a controlled endpoint
+from the parent equations. No new Lean certification. C4 and ROOT open.
+
 ## Proof tree
 
 **Latest C4 research, 2026-12-15** · [Critical returns K113–K115](../research/2026-12-15-c4-critical-returns.md) · [Paired angular transfer K105–K112](../research/2026-12-15-c4-paired-angular-transfer.md) · [Marked kite constraints K97–K104](#c4-g--marked-kite-constraints-and-essential-descent-december-15) · [Marked diagonal contacts](#c4-g--marked-diagonal-contacts-december-15) and [exact exchange length](#c4-g--one-exchange-length-and-ordered-four-contact-families-december-15)
