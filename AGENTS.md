@@ -47,16 +47,31 @@ from paper-level results; do not treat conditional extraction as proved.
 
 For C4 on this branch, start with `docs/codex-c4-handoff-2026-12-14.md` and the linked roadmap and audit. Pursue the stated missing geometric implication, preserve earlier research, and keep C4/ROOT open until the full proof is established. Use only included/free resources; do not purchase credits or incur additional charges.
 
-## Euclid and the six-agent research team
+## Ten-role Square Peg research team
 
-For team proof sessions, keep all six existing roles and include Euclid as a
-seventh researcher. The coordinator should invoke `euclid` using
-[the project profile](.codex/agents/euclid.toml). If custom roles are unavailable,
-give those instructions to a general research subagent. If concurrency is
-limited, run Euclid in a second pass using the team's written findings.
+For team proof sessions the Lead coordinates nine researchers. Aim for the
+following split of research effort across a session. Adjust as needed and
+record material deviations. These percentages are planning targets.
+
+- **60% current proof.** Lead integrates and checks Lean dependencies.
+  Degree handles winding, Connector handles separation, Turn handles angular
+  constraints, Cusp handles singular behavior and Scale handles degeneration.
+  [Euclid](.codex/agents/euclid.toml) attempts an unresolved implication independently.
+- **20% alternative approaches.** [Gauss](.codex/agents/gauss.toml) explores
+  configuration spaces and topological obstructions. [Ramanujan](.codex/agents/ramanujan.toml)
+  develops a separate route. Give both the problem and constraints before
+  sharing proposed solutions to reduce anchoring.
+- **20% adversarial review.** [Erdős](.codex/agents/erdos.toml) seeks
+  counterexamples to proposed lemmas. Pair each key claim with a second
+  reviewer who did not develop it. Rotate this duty across the team.
+
+Use the linked profiles by their file stems. If custom roles are unavailable,
+pass the profile instructions to general research subagents. With limited
+concurrency, run assignments in batches and reserve a final review pass.
+The lead keeps a written record of assignments and results.
 
 - The coordinator shares the current objective, definitions, branch or commit,
-  and the six assignments. Give Euclid one unresolved implication or a
+  and the assignments. Give Euclid one unresolved implication or a
   deliberate independent proof attempt. Avoid duplicating other work by default.
 - Euclid sends the team a precise lemma, its dependencies, a proof or the first
   unproved step, and a test that could falsify it. Flag assumptions that differ
