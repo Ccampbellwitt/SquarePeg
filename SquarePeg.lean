@@ -731,3 +731,14 @@ import SquarePeg.ProfilePeaks
 import SquarePeg.DropCost
 import SquarePeg.PeakSquare
 import SquarePeg.NegativeAction
+import SquarePeg.HeightEnvelope
+import SquarePeg.DropIntegral
+import SquarePeg.RayAlgebra
+import SquarePeg.RayShort
+import SquarePeg.MovingDefect
+import SquarePeg.RayEscape
+import SquarePeg.SaddleData
+import SquarePeg.SaddlePoint
+import SquarePeg.SaddleAction
+import SquarePeg.SaddleAxial
+import SquarePeg.SaddleSign
