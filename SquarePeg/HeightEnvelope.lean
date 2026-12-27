@@ -91,16 +91,18 @@ theorem loss_at (k : IsCompact B) (h : 0 < loss B T x) :
     by_contra! bad
     simp [loss,min_eq_left bad] at h
   have b : B.Nonempty := by
-    by_contra e
+    apply Classical.byContradiction
+    intro e
     rw [not_nonempty_iff_eq_empty.mp e] at lt
     simp [low,lows,future,high,highs,past] at lt
   have ne : (past B x).Nonempty := by
-    by_contra e
+    apply Classical.byContradiction
+    intro e
     have hx : high B x = sInf (Prod.snd '' B) := by
       simp [high,highs,not_nonempty_iff_eq_empty.mp e]
     rw [hx] at lt
-    apply lt.not_ge
-    apply le_csInf ⟨_,mem_insert _ _⟩
+    apply lt.not_le
+    refine le_csInf (s := lows B T x) ⟨_,mem_insert _ _⟩ ?_
     rintro _ (rfl|⟨p,hp,rfl⟩)
     · obtain ⟨p,hp⟩ := b
       exact (csInf_le (k.image continuous_snd).bddBelow ⟨p,hp,rfl⟩).trans
@@ -108,11 +110,12 @@ theorem loss_at (k : IsCompact B) (h : 0 < loss B T x) :
     · exact csInf_le (k.image continuous_snd).bddBelow ⟨p,hp.1,rfl⟩
   obtain ⟨d,hd,eh⟩ := high_at k ne
   have ne' : (future B T x).Nonempty := by
-    by_contra e
+    apply Classical.byContradiction
+    intro e
     have hl : low B T x = sSup (Prod.snd '' B) := by
       simp [low,lows,not_nonempty_iff_eq_empty.mp e]
     rw [hl,eh] at lt
-    exact lt.not_ge (le_csSup (k.image continuous_snd).bddAbove ⟨d,hd.1,rfl⟩)
+    exact lt.not_le (le_csSup (k.image continuous_snd).bddAbove ⟨d,hd.1,rfl⟩)
   obtain ⟨c,hc,el⟩ := low_at k ne'
   exact ⟨d,hd,c,hc,by rw [loss,min_eq_right lt.le,eh,el]⟩
 
