@@ -8855,6 +8855,116 @@ results:
     source: research/c4-height-peaks.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_height_integral
+    title: "Integral of the largest drop across a cut"
+    statement: "For a compact set of height samples, the integral of the nonnegative difference of the past maximum and future minimum gives a cost. Up through the chosen endpoint it bounds half the square of each positive sample height on the other arm under the inward step hypotheses."
+    status: lean
+    lean:
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: high_mono}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: low_mono}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: drop_le}
+      - {file: SquarePeg/HeightEnvelope.lean, symbol: loss_at}
+      - {file: SquarePeg/DropIntegral.lean, symbol: integrable}
+      - {file: SquarePeg/DropIntegral.lean, symbol: cost}
+      - {file: SquarePeg/DropIntegral.lean, symbol: bound}
+      - {file: SquarePeg/DropIntegral.lean, symbol: violation}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_moving_defect
+    title: "Continuous deformation of the midpoint and shape equations"
+    statement: "The four-piece index persists when both equations move continuously, provided each zero of the first equation has distinct consecutive vertices and nonzero second equation. Starting at the midpoint equation under square exclusion forces a hit with equal diagonals and nonpositive diagonal dot product."
+    status: lean
+    lean:
+      - {file: SquarePeg/MovingDefect.lean, symbol: factors}
+      - {file: SquarePeg/MovingDefect.lean, symbol: sector_data}
+      - {file: SquarePeg/MovingDefect.lean, symbol: deform}
+      - {file: SquarePeg/MovingDefect.lean, symbol: hit}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_ray_escape
+    title: "A connected family with prescribed midpoint displacement"
+    statement: "At each prescribed positive gap sum below one on a square-free chart and for each continuous vector field, a compact connected family joins a midpoint root to full displacement, a consecutive coincidence or perpendicular diagonals. For sufficiently small gap sums this works after relabeling onto short arcs."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayEscape.lean, symbol: mask}
+      - {file: SquarePeg/RayEscape.lean, symbol: crossing}
+      - {file: SquarePeg/RayShort.lean, symbol: disjoint}
+      - {file: SquarePeg/RayShort.lean, symbol: locate}
+      - {file: SquarePeg/RayPatch.lean, symbol: relabel}
+      - {file: SquarePeg/RayPatch.lean, symbol: crossing}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_graph_saddle
+    title: "Sign at the unique transverse critical point"
+    statement: "For continuous heights on the real line vanishing at zero with every secant of absolute slope below one, the transverse critical point is unique at each mean. If the axial difference never vanishes at these points on (0,T), it is strictly positive there."
+    status: lean
+    lean:
+      - {file: SquarePeg/SaddlePoint.lean, symbol: critical}
+      - {file: SquarePeg/SaddlePoint.lean, symbol: unique}
+      - {file: SquarePeg/SaddlePoint.lean, symbol: extent}
+      - {file: SquarePeg/SaddleAction.lean, symbol: value_estimate}
+      - {file: SquarePeg/SaddleAction.lean, symbol: value_nonneg}
+      - {file: SquarePeg/SaddleAxial.lean, symbol: axial_pos_of_primitive}
+      - {file: SquarePeg/SaddleSign.lean, symbol: J_pos}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_diagonal_branch
+    title: "A projected diagonal identity"
+    statement: "Under the run, slope, height and selection inequalities of RayAlgebra.diagonal, equality of diagonal lengths places both inner abscissae strictly above zero. Perpendicularity then forces the two transverse equations."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayAlgebra.lean, symbol: strict_cones}
+      - {file: SquarePeg/RayAlgebra.lean, symbol: branch}
+      - {file: SquarePeg/RayAlgebra.lean, symbol: diagonal}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_short_trapezoid
+    title: "A long rectangle and an unequal-base trapezoid at the same gap sum"
+    statement: "For any given sufficiently short parameter span bound on a square-free Jordan chart, every sufficiently small positive sum of first and third gaps supports a compact connected family joining a long rectangle to an isosceles trapezoid whose height equals the average of its unequal bases."
+    status: lean
+    lean:
+      - {file: SquarePeg/Trapezoid.lean, symbol: ordered}
+      - {file: SquarePeg/Trapezoid.lean, symbol: bases}
+      - {file: SquarePeg/Trapezoid.lean, symbol: midpoints}
+      - {file: SquarePeg/Trapezoid.lean, symbol: long}
+      - {file: SquarePeg/Trapezoid.lean, symbol: target}
+      - {file: SquarePeg/Trapezoid.lean, symbol: crossing}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_trapezoid_width
+    title: "Square Peg under a local four-point width test"
+    statement: "A circle embedding contains a nondegenerate square if each point has a neighborhood where every ordered list of four distinct image points has some unit direction in which both diagonal projections have absolute value at most half the diameter of the four points."
+    status: lean
+    lean:
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: projection}
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: diameter_lt}
+      - {file: SquarePeg/TrapezoidWidth.lean, symbol: wide}
+      - {file: SquarePeg/WidthSquare.lean, symbol: tiny}
+      - {file: SquarePeg/WidthSquare.lean, symbol: site}
+      - {file: SquarePeg/WidthSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-trapezoid-width.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_antipodal_offset
     title: "A whole carrier with no centered perpendicular pair"
     statement: "For γ(w)=w+εw² with 0<2|ε|<1, an exact exchange carrier has length 2 and every perpendicular pair there has normalized midpoint separation 2|ε|. This does not exclude squares elsewhere on the curve."

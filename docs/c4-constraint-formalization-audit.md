@@ -1,4 +1,17 @@
 # C4 constraint formalization audit
+## 2026-12-27 • Passes 70–74
+
+[The proof guide](../research/c4-trapezoid-width.md) separates three
+Lean arguments. The integral construction discharges the abstract cost
+condition. The graph saddle sign requires nonvanishing on an interval.
+The [local width theorem](../SquarePeg/WidthSquare.lean) uses neither
+graph assumptions nor negative action samples. It follows from the
+moving midpoint equation, the choice of a field that excludes every
+exit except perpendicular diagonals and a strict estimate on the six
+distances. The strip width is relative to the four vertices. Replacing
+that diameter by the size of a containing neighborhood is unjustified.
+No result here excludes stationary collapse for every Jordan curve.
+
 ## 2026-12-27 • Passes 66–69
 
 [Height peaks and drops](../research/c4-height-peaks.md) links the

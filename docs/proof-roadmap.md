@@ -3,11 +3,14 @@
 
 Last substantive update on 2026-12-27. The general conjecture remains open.
 
-**Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md)
-[nested sweeps and graph tips](../research/c4-nested-sweeps.md)
-and [height peaks and drops](../research/c4-height-peaks.md)
-for passes 55–69 below. Every Jordan curve satisfying the stated local
-projection, repeated-height, radial or peak conditions contains a square. For a
+**Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md),
+[nested sweeps and graph tips](../research/c4-nested-sweeps.md),
+[height peaks and drops](../research/c4-height-peaks.md)
+and [the trapezoid width test](../research/c4-trapezoid-width.md)
+for passes 55–74 below. Every Jordan curve satisfying the stated local
+projection, repeated-height, radial or peak conditions contains a square.
+A separate square theorem uses local strips with width at most half
+the diameter of each four-point set. For a
 hypothetical unrestricted counterexample we have one connected
 family with three shapes at every sufficiently small fixed first
 side. There must also be one fixed point around which nested families
@@ -2401,6 +2404,45 @@ An outstanding task for the signed crossing approach is to supply
 those samples. Another is to test deformations of the midpoint
 equations while retaining control of the boundary. Neither approach
 has closed C4 or ROOT.
+
+**Pass 70 • [Integral of drops](../SquarePeg/DropIntegral.lean) (Lean).**
+The positive difference of the past maximum and future minimum is
+integrable. Its integral satisfies the cost condition of pass 68 on
+every compact height set. The sparse tent estimates remain on paper.
+
+**Pass 71 • [Moving both equations](../SquarePeg/MovingDefect.lean) (Lean).**
+At each prescribed gap sum in (0,1) on a square-free chart, a
+[connected set](../SquarePeg/RayEscape.lean) joins an exact midpoint
+to full displacement, a consecutive coincidence or perpendicular
+diagonals. [Short relabeling](../SquarePeg/RayPatch.lean) lets the
+field depend on the short order at small spacing.
+
+**Pass 72 • [Transverse saddle](../SquarePeg/SaddleSign.lean) (Lean implication).**
+Euclid's strict secant argument gives a unique continuous critical
+pair in the two transverse variables. The axial difference is positive
+if it never vanishes on the specified open interval. Gauss's
+[diagonal calculation](../SquarePeg/RayAlgebra.lean) identifies one
+way to get the transverse equations. Establishing its hypotheses
+along a general crossing is still open.
+
+**Pass 73 • [An unequal-base trapezoid](../SquarePeg/Trapezoid.lean) (Lean).**
+Choose minus the sum of the diagonals as the displacement field.
+Full displacement collapses the outer base, impossible on a short
+arc with positive gap sum. The remaining exit has perpendicular
+diagonals and height equal to the mean of its base lengths. Its
+nonzero displacement prevents concluding it is a square. Scale
+independently checked the geometry. The proof needs connectedness
+without any choice of paths.
+
+**Pass 74 • [Four-point width](../SquarePeg/WidthSquare.lean) (Lean).**
+[The proof guide](../research/c4-trapezoid-width.md) follows the
+argument through the [strict projection estimate](../SquarePeg/TrapezoidWidth.lean).
+Scale suggested the strip criterion. The distance bound is strict
+at unequal bases, so a strip of width at most half the four-point
+diameter suffices locally. An unrestricted counterexample requires
+a fixed point with wider trapezoids in every neighborhood. This point
+need not be the one from pass 62. The next question is whether one
+can control displacement and size simultaneously. C4 and ROOT remain open.
 
 ## Proof tree
 

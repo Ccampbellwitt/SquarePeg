@@ -144,7 +144,9 @@ $$
 
 Both extrema are nondecreasing in $t$, hence integrable on $[0,T]$.
 Their difference is nonnegative and is at least $v(d)-v(c)$ on
-$[d,c]$, giving the cost condition. If $E(t)>0$, some tent contains
+$[d,c]$, giving the cost condition. Pass 70 formalizes this step in
+[DropIntegral](../SquarePeg/DropIntegral.lean) for compact height sets.
+The estimates specific to these tents remain on paper. If $E(t)>0$, some tent contains
 a point of maximum on $[0,t]$, since the minimum on $[t,T]$ is at
 least $t^2$. Then
 $r-r^5\le t$ and $t^2\le(r+r^5)^2+10r^3$.

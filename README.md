@@ -104,6 +104,12 @@ The [height tests](research/c4-height-peaks.md) in
 [PeakSquare](SquarePeg/PeakSquare.lean) can also detect an obstruction
 when both height ratios tend to zero.
 
+[WidthSquare](SquarePeg/WidthSquare.lean) gives a separate sufficient
+condition. Locally, each set of four distinct points must fit inside
+some strip of width at most half its own diameter. The
+[trapezoid proof](research/c4-trapezoid-width.md) explains the
+slightly weaker test on diagonal projections used in Lean.
+
 **Other Lean results.** The square detector; side length controls degeneracy; the
 survival-or-collapse dichotomy for bounded square parameters; a uniform positive lower bound
 on side length gives a square on the limit curve; Lipschitz-graph, strip-width and two-ray
