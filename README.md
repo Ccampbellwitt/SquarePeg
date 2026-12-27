@@ -95,8 +95,11 @@ an exact computation on examples, conditional on a named hypothesis, or open.
 each point contains a square. The direction can vary. A [stronger local
 theorem](SquarePeg/RoughTipSquare.lean) also allows two graph arms at a tip
 with a separating line and a bound on repeated pairs of heights. The
-[proof guide](research/c4-lean-continuation.md) gives the exact hypotheses,
-an oscillating example and the remaining obstacle for arbitrary curves.
+[proof guide](research/c4-lean-continuation.md) explains that result.
+A [further square theorem](SquarePeg/SectorSquare.lean) allows repeated
+heights at two-graph tips under bounds on height divided by distance along
+the graph axis. The [nested families guide](research/c4-nested-sweeps.md)
+gives the thresholds, an oscillating example and the obstacle for arbitrary curves.
 
 **Other Lean results.** The square detector; side length controls degeneracy; the
 survival-or-collapse dichotomy for bounded square parameters; a uniform positive lower bound

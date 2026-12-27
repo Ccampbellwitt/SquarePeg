@@ -4,13 +4,14 @@
 Last substantive update on 2026-12-27. The general conjecture remains open.
 
 **Latest verified results.** Start with the [Lean proof guide](../research/c4-lean-continuation.md)
-and passes 55–61 below. Every Jordan curve with the specified local
-projections or two-arm tip conditions contains a square. For a
+and [nested sweeps and graph tips](../research/c4-nested-sweeps.md)
+for passes 55–65 below. Every Jordan curve satisfying the stated local
+projection, repeated-height or radial graph conditions contains a square. For a
 hypothetical unrestricted counterexample we have one connected
 family with three shapes at every sufficiently small fixed first
-side. There must also be one fixed point around which connected
-rectangle families span all sufficiently small sizes in every
-neighborhood. The remaining problem is to exclude stationary
+side. There must also be one fixed point around which nested families
+of ordered parallelograms meet simultaneous continuous size and shape
+requests in every neighborhood. The remaining problem is to exclude stationary
 collapse or force equal sides and right angles together at positive size.
 
 This is the maintained dependency tree. A branch labeled blocked or refuted is retained to prevent repeated attempts at the same invalid implication.
@@ -2309,6 +2310,67 @@ can depend on the neighborhood and the family can depend on the
 lower target. This excludes travel as the sole mechanism. The
 point need not be a vertex. The next question is what forbids
 stationary collapse on an arbitrary embedded arc. ROOT remains open.
+
+**Pass 62 • [Simultaneous shape and size](../research/c4-nested-sweeps.md) (Lean).**
+[SweepForcing](../SquarePeg/SweepForcing.lean) keeps the shape
+direction in the left semicircle. The second side stays bounded by
+the first. Relabeling twice where needed puts the four vertices on
+a short arc. The relabeling extends continuously on the relevant
+compact set, so the requests may depend on the relabeled quadruple.
+[ForceComponent](../SquarePeg/ForceComponent.lean) extracts one
+compact connected set answering every pair of continuous angle and
+size requests. [DemandLevels](../SquarePeg/DemandLevels.lean) then
+cuts by arbitrary continuous separators. [SweepExits](../SquarePeg/SweepExits.lean)
+gives two equal-side witnesses and a principal rectangle. Rotating the
+target towards a missing point can reintroduce an unwanted hit near a
+flat. A nonprincipal endpoint instead forces a genuine intervening flat.
+
+**Pass 63 • [One site and nested components](../SquarePeg/NestedSweep.lean) (Lean).**
+[SkippedTurn](../SquarePeg/SkippedTurn.lean) gives a fixed sign at
+the second vertex for the turn that skips the third. Interior and
+[exterior contacts](../SquarePeg/ExteriorTurn.lean) then trap even
+the nonrectangular members. [LocalizedSweep](../SquarePeg/LocalizedSweep.lean)
+forces one parameter with the full conclusion of pass 62 in every
+neighborhood. [PatchCompact](../SquarePeg/PatchCompact.lean)
+supplies compact positive bands and [CompactAnchor](../SquarePeg/CompactAnchor.lean)
+finds one common upper rectangle. Its components are nested as
+the lower bound decreases to zero. [RadiusSweep](../SquarePeg/RadiusSweep.lean)
+permits a prescribed maximum radius if strict local projections
+hold off the point. The [double spiral](../research/c4-double-spiral.md)
+is a paper counterexample to using the rectangle-only test on an
+open-ended arc. Erdős supplied the construction. Scale checked the
+lifts and excluded its lower exit, with an independent check by
+Erdős. The arc is not a Jordan counterexample.
+
+**Pass 64 • [Wall cuts and shifted chords](../SquarePeg/SweepWalls.lean) (Lean).**
+[LocalRepeats](../SquarePeg/LocalRepeats.lean) localizes horizontal
+rectangles between chosen height records on separately projected
+arms. If all ordered parallelograms straddle the tip, each first or
+last vertex close enough to the tip can be prescribed separately
+throughout a connected direction sweep. A mixed sign test gives a
+sweep confined to one mixed window. For common graph coordinates
+with opposite strict height signs, [ProjectedAngles](../SquarePeg/ProjectedAngles.lean)
+controls a full turn interval through clockwise configurations.
+[SectorTip](../SquarePeg/SectorTip.lean) forces a match at each
+prescribed outer vertex where the horizontal shift equals the
+height lost on the first edge and the remaining drop is strictly
+less than the horizontal run.
+
+**Pass 65 • [Radial height square theorem](../SquarePeg/SectorSquare.lean) (Lean).**
+The [new proof guide](../research/c4-nested-sweeps.md) gives the
+precise options. Euclid proposed coupled inequalities on the two
+radial ratios, independently reviewed by Gauss. The formal proof
+uses [whole neighborhoods](../SquarePeg/SectorLimit.lean) to avoid
+assigning the inner vertices to particular arms. [The algebra](../SquarePeg/SectorAlgebra.lean)
+and [two-sided test](../SquarePeg/SectorTests.lean) exclude a
+uniform lower height ratio above 2/11 on either arm or above
+(5√5−11)/2 on both. A single sufficiently narrow positive ratio
+interval also suffices. The conclusions do not require injectivity
+of the pair of heights. The team checked the angle signs, compact
+selections and algebra separately before integration. The next
+objective is to control vanishing ratios and general stationary
+arcs. The radial bounds alone allow both ratios to vanish.
+The unrestricted joint zero and ROOT remain open.
 
 ## Proof tree
 

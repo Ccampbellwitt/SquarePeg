@@ -108,9 +108,11 @@ A Manim deck whose every number is computed from the package and checked by the 
 
 **A square under local projection conditions.** Lean proves that every Jordan curve with a weakly monotone projection near each point contains a nondegenerate square. The projection can change direction from one neighborhood to the next. An extension allows a tip with two separately projected arms lying strictly on opposite sides of a line through the tip. Whenever two chords across the arms perpendicular to that line have identical upper and lower heights relative to the line, the distance between the chords must be at most their length. Strictly increasing separation between two such graphs suffices.
 
-**What remains open.** If a Jordan curve had no square, then for each sufficiently small side length one compact connected family of parallelograms at that first side length would contain an acute rhombus, an obtuse rhombus and a rectangle with that longer side. Intermediate configurations can be collinear. Lean also gives one fixed point around which connected rectangle families reach arbitrarily small sizes in every neighborhood. It remains to force a right angle and equal sides in the same member, or rule out the required shrinking families on arbitrary rough arcs.
+**Another option at a rough tip.** Suppose the two arms are graphs above and below a common horizontal axis starting at the tip and going to the right. Divide the absolute height by the horizontal distance from the tip. If this ratio stays uniformly above $2/11$ on one arm, or uniformly above $(5\sqrt{5}-11)/2$ on both, the square theorem allows repeated heights and arbitrarily steep secants.
 
-[Proof guide and precise results](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-lean-continuation.md) · [Lean statements](lean.qmd)
+**What remains open.** If a Jordan curve had no square, then for each sufficiently small side length one compact connected family of parallelograms at that first side length would contain an acute rhombus, an obtuse rhombus and a rectangle with that longer side. Intermediate configurations can be collinear. Lean also gives one fixed point in whose every neighborhood nested connected families meet simultaneous continuous size and shape requests down to arbitrarily small positive sizes. It remains to force a right angle and equal sides in the same member, or rule out the required shrinking families on arbitrary rough arcs.
+
+[Nested families and radial bounds](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-nested-sweeps.md) · [Earlier proof guide](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-lean-continuation.md) · [Lean statements](lean.qmd)
 
 ### Earlier triangle and midpoint routes
 

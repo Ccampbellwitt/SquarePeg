@@ -1,4 +1,22 @@
 # C4 constraint formalization audit
+## 2026-12-27 • Passes 62–65
+
+[The new guide](../research/c4-nested-sweeps.md) traces the
+localization and radial-height square theorem. Under square exclusion,
+one site carries compact connected families in positive size bands.
+The components can be chosen nested around a common upper rectangle.
+Two continuous requests for size and direction can be met together.
+The two variables describe the first side and the direction of the
+shape vector, whose origin is still missing.
+
+At separated graph tips this forces a shifted chord at every
+prescribed sufficiently close outer vertex, separately on either arm.
+[SectorSquare](../SquarePeg/SectorSquare.lean) excludes a site with
+the stated height bounds, including arbitrary repetitions of heights.
+Neither the bounds nor the trapping hypotheses at a graph tip have
+been established for arbitrary curves. The [spiral arc](../research/c4-double-spiral.md)
+is a paper test of the weaker condition from pass 61.
+
 ## 2026-12-27 • Passes 55–61
 
 The [proof guide](../research/c4-lean-continuation.md) traces the

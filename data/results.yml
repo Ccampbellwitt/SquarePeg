@@ -8608,6 +8608,177 @@ results:
     source: research/c4-lean-continuation.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_local_record_windows
+    title: "Walls for stationary rectangle collapse"
+    statement: "For separated, separately projected arms at a stationary parameter, every sufficiently close pair of prefix records forces a long horizontal rectangle in one of the two mixed windows."
+    status: lean
+    lean:
+      - {file: SquarePeg/LocalWall.lean, symbol: witness}
+      - {file: SquarePeg/LocalRepeats.lean, symbol: repeats}
+      - {file: SquarePeg/LocalRepeats.lean, symbol: not_stationary}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_compact_coincidence
+    title: "Compact connected sets for simultaneous tests"
+    statement: "If a compact metric family meets all continuous pairs of requests and each witness set is closed, one compact connected subset meets them all. Compact upper-face anchors can be chosen simultaneously under the transfer hypotheses."
+    status: lean
+    lean:
+      - {file: SquarePeg/ForceComponent.lean, symbol: component}
+      - {file: SquarePeg/CompactAnchor.lean, symbol: closed_anchors}
+      - {file: SquarePeg/CompactAnchor.lean, symbol: anchor}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_left_sweep
+    title: "Simultaneous angle and physical size on short arcs"
+    statement: "Under square exclusion every shortness cutoff gives a uniform positive upper side and compact families answering both continuous requests for every smaller positive lower cutoff. Throughout, the second side is no longer than the first."
+    status: lean
+    lean:
+      - {file: SquarePeg/LongSweep.lean, symbol: allowed_of_shape}
+      - {file: SquarePeg/LongSweep.lean, symbol: twice}
+      - {file: SquarePeg/SweepForcing.lean, symbol: relabel}
+      - {file: SquarePeg/SweepForcing.lean, symbol: force_image}
+      - {file: SquarePeg/SweepForcing.lean, symbol: short}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_angle_sections
+    title: "Fixed sizes and separating tests"
+    statement: "A continuous separator of the size faces of a compact forcing family has a connected compact zero subset answering all direction requests. Every fixed side level is an instance."
+    status: lean
+    lean:
+      - {file: SquarePeg/DemandLevels.lean, symbol: connected}
+      - {file: SquarePeg/DemandLevels.lean, symbol: shrink}
+      - {file: SquarePeg/DemandLevels.lean, symbol: slice}
+      - {file: SquarePeg/DemandLevels.lean, symbol: cut}
+      - {file: SquarePeg/DemandLevels.lean, symbol: fixed}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_skipped_contact
+    title: "Skipped vertex contact bounds"
+    statement: "Exterior disk contacts are dense and bound the real turn from below on sufficiently short arcs. The skipped angle has fixed sign on an ordered connected long-first parallelogram family. Two pairs of contacts trap the family locally."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExteriorTurn.lean, symbol: cut_gt}
+      - {file: SquarePeg/InteriorContacts.lean, symbol: dense_exterior}
+      - {file: SquarePeg/SkippedTurn.lean, symbol: bound}
+      - {file: SquarePeg/SkippedTurn.lean, symbol: dichotomy}
+      - {file: SquarePeg/SweepPatch.lean, symbol: patch}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_site
+    title: "A single collapse site for both requests"
+    statement: "Square exclusion for a Jordan curve forces a fixed parameter at which every patch supports all sufficiently small physical size bands and the full semicircle of continuous angle requests. Fixed-size connected subfamilies retain those requests."
+    status: lean
+    lean:
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: square_or_site}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: site}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: levels}
+      - {file: SquarePeg/LocalizedSweep.lean, symbol: stationary}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_nested_sweep
+    title: "Nested connected families based at one rectangle"
+    statement: "Inside each sufficiently short closed patch at the chosen parameter the connected components in all positive truncated bands can share one upper-size rectangle. Their union contains only distinct-vertex configurations and is connected."
+    status: lean
+    lean:
+      - {file: SquarePeg/PatchCompact.lean, symbol: compact}
+      - {file: SquarePeg/NestedSweep.lean, symbol: anchor}
+      - {file: SquarePeg/NestedSweep.lean, symbol: nested_rect}
+      - {file: SquarePeg/NestedSweep.lean, symbol: union}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_exit
+    title: "Equal-side exits or collinear transitions"
+    statement: "A connected direction sweep gives a rectangle and two rhombus witnesses at opposite real turn inequalities. A nonprincipal exit forces an actual flat with strictly shorter second side and the corresponding direction."
+    status: lean
+    lean:
+      - {file: SquarePeg/SweepExits.lean, symbol: exits}
+      - {file: SquarePeg/SweepExits.lean, symbol: parallel}
+      - {file: SquarePeg/SweepExits.lean, symbol: antiparallel}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sweep_walls
+    title: "Prescribed outer vertices and fixed outer radius"
+    statement: "At a straddled patch of a collapse site each sufficiently close outer vertex can be fixed separately throughout a full angular sweep. A sign test gives a sweep in one mixed window. With strict projections away from a site the outer radius can be prescribed."
+    status: lean
+    lean:
+      - {file: SquarePeg/SweepWalls.lean, symbol: walls}
+      - {file: SquarePeg/SweepWalls.lean, symbol: fixed_vertices}
+      - {file: SquarePeg/SweepWalls.lean, symbol: mixed}
+      - {file: SquarePeg/RadiusSweep.lean, symbol: separator}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_shift
+    title: "Shifted chords on two separated graphs"
+    statement: "At a collapse site on two graphs the two exits have opposite shift residuals. Every sufficiently near prescribed first or last vertex occurs at a shifted chord match where the vertical drop is strictly less than the horizontal run."
+    status: lean
+    lean:
+      - {file: SquarePeg/ProjectedAngles.lean, symbol: signs}
+      - {file: SquarePeg/SectorTip.lean, symbol: shifted_lt}
+      - {file: SquarePeg/SectorTip.lean, symbol: shifted}
+      - {file: SquarePeg/SectorTip.lean, symbol: prescriptions}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_limits
+    title: "Coupled bounds on radial height ratios"
+    statement: "At a graph collapse site a one-arm uniform lower height ratio is at most 2/11. A common lower bound on both arms is at most (5√5−11)/2. The interval test L(1+H) ≤ H is necessary on either arm for ratios bounded between L and H."
+    status: lean
+    lean:
+      - {file: SquarePeg/SectorAlgebra.lean, symbol: estimate}
+      - {file: SquarePeg/SectorAlgebra.lean, symbol: threshold}
+      - {file: SquarePeg/SectorBounds.lean, symbol: bound}
+      - {file: SquarePeg/SectorLimit.lean, symbol: bounds}
+      - {file: SquarePeg/SectorLimit.lean, symbol: threshold}
+      - {file: SquarePeg/SectorTests.lean, symbol: both}
+      - {file: SquarePeg/SectorTests.lean, symbol: narrow}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
+  - id: c4_sector_square
+    title: "Square Peg with radial height tests"
+    statement: "A circle embedding has a nondegenerate inscribed square when each point satisfies an earlier local condition or the separated two-graph condition with one of the three radial bounds, in either traversal order. No restriction on repeated heights is needed for the radial alternative."
+    status: lean
+    lean:
+      - {file: SquarePeg/SectorSquare.lean, symbol: flipped}
+      - {file: SquarePeg/SectorSquare.lean, symbol: from_chart}
+      - {file: SquarePeg/SectorSquare.lean, symbol: square}
+      - {file: SquarePeg/SectorSquare.lean, symbol: square_circle}
+    python: []
+    tests: []
+    source: research/c4-nested-sweeps.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_antipodal_offset
     title: "A whole carrier with no centered perpendicular pair"
     statement: "For γ(w)=w+εw² with 0<2|ε|<1, an exact exchange carrier has length 2 and every perpendicular pair there has normalized midpoint separation 2|ε|. This does not exclude squares elsewhere on the curve."

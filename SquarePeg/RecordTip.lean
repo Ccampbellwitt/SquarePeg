@@ -67,7 +67,7 @@ theorem graphs_of_injective_statistic {α : Type*} {measure : ℝ → ℝ → α
   rw [ab, sub_self, abs_zero]
   exact sub_nonneg.mpr ((hy' c hc).trans (hy a ha)).le
 
-private theorem straddles
+theorem straddles
     {u v : ℂ}
     (hl : StrictMonoOn (fun s => (u * γ s).re) (Icc (t-r) t))
     (hr : StrictMonoOn (fun s => (v * γ s).re) (Icc t (t+r))) :
@@ -89,7 +89,7 @@ private theorem straddles
 
 /-- Multiplication by a nonzero complex number preserves the strict
 side comparison and the orthogonality needed in the horizontal case. -/
-private theorem horizontal {A B D C : ℂ} (hw : w ≠ 0)
+theorem horizontal {A B D C : ℂ} (hw : w ≠ 0)
     (hm : B+C = A+D) (hl : Long ((A,B),(D,C)))
     (he : (w * A).im = (w * B).im) :
     (w * A).re = (w * C).re ∧ (w * B).re = (w * D).re ∧
@@ -149,7 +149,7 @@ private theorem nonzero (hw : w ≠ 0) (hs : Straddles γ t r)
 
 /-- On each side of a strict sign change, take the closest point
 to the tip attaining a chosen level or going beyond it. -/
-private theorem records_for_height {y : ℝ → ℝ} (hy : Continuous y)
+theorem records_for_height {y : ℝ → ℝ} (hy : Continuous y)
     (hr : 0 < r)
     (hl : ∀ s ∈ Ioo (t-r) t, y t < y s)
     (hu : ∀ s ∈ Ioo t (t+r), y s < y t)

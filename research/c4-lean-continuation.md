@@ -6,6 +6,10 @@ Jordan curves, called ROOT in the [roadmap](../docs/proof-roadmap.md),
 remains open. All angles below are measured in turns except where
 radians are indicated.
 
+The [continuation on nested families](c4-nested-sweeps.md) gives
+further square theorems for two graph arms, allowing repeated heights
+under bounds on the ratios of height to outward abscissa.
+
 ## 1. What is proved
 
 Let Γ be a continuous injection of the unit circle into the complex

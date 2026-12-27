@@ -9,10 +9,10 @@ open scoped unitInterval
 
 variable {γ : ℝ → ℂ}
 
-private def middle (D : ChartData γ) (q : Four) : ℝ :=
+def middle (D : ChartData γ) (q : Four) : ℝ :=
   D.χ q.1.2 q.2.1 - D.χ q.2.1 q.1.2 + 1/2
 
-private theorem continuous_middle (D : ChartData γ) :
+theorem continuous_middle (D : ChartData γ) :
     ContinuousOn (middle D) {q | TurnLabels.Ordered γ q} := by
   have hf : ContinuousOn (fun q : Four => D.χ q.1.2 q.2.1)
       {q | TurnLabels.Ordered γ q} := by
