@@ -744,3 +744,5 @@ import SquarePeg.SaddleAxial
 import SquarePeg.SaddleSign
 import SquarePeg.RayPatch
 import SquarePeg.Trapezoid
+import SquarePeg.TrapezoidWidth
+import SquarePeg.WidthSquare
