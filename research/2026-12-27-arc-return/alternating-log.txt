@@ -1,0 +1,3 @@
+All affine pieces pass the strict reversal test at every small slice.
+Equal interior clearances and vertical placements pass at 200 scales.
+The curve has a square of side 1/4.

@@ -26,6 +26,21 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 27 — connected angular sweep and common dilation
+
+[Overview](arc-return-angular-sweep.md) · [Research notes](../research/2026-12-27-arc-return/README.md)
+
+New formal branch in the existing C4 research tree. The two mathematical winding inputs (positive interior winding and essential half-gap residual loop) remain explicit hypotheses in Lean. ROOT and the protected midpoint obligation remain open.
+
+- `moving_angles` gives one compact connected family realizing a connected parameter space of prescribed turns and interior centers with fixed positive residual ratio.
+- `forced_motion` requires one compact connected interior corner image to stay beyond √5 r, reach (1+√2)r and have diameter at least r/√10. `square_of_small_regions` turns its absence into an existence criterion.
+- `scaled_carrier` and `common_scales` force simultaneous contacts at scales below and above 1. `scaled_swap` verifies the inverse scaling algebra.
+- `square_of_slit` handles metric bounds for the thin slit-annulus example. This resolves the earlier obstruction that the boundary-ray test alone could not detect.
+- Paper-level: one inward component realizes all centers, angles and ratios via ordinary degree; tangent chords are necessary off at most one line; short radial returns constrain exceptional centers.
+- Failed shortcut: scale hits below and above 1 do not imply a hit at 1. The two-peak example satisfies both fixed-angle signed degree tests at a single origin but contains no square on those slices. It has a square elsewhere, and the motion criterion detects it. Keep this example separate from a conjecture counterexample.
+
+**Next target.** Use actual interior membership and the all-center connected family to exclude disconnected contact branches while maintaining distinct base vertices, or obtain the protected midpoint contradiction on a positive scale. Do not treat the paper degree and tangency arguments as Lean-verified. See [Lean audit](../scripts/lean/ArcReturnChecks.lean) for the named certified implications.
+
 ## Active midpoint route — proof to completion (December 15, local time)
 
 This is the current short dependency path to ROOT. The original

@@ -13,6 +13,6 @@ listing:
 These notes are a curated reconstruction of the project's research conversations. Keep
 rigorous proofs, computational evidence, speculative ideas and discredited approaches
 clearly distinguished. The consolidated phase logs live in
-[`research/`](https://github.com/jkylearmstrong/SquarePeg/tree/main/research) and the
+[`research/`](https://github.com/Ccampbellwitt/SquarePeg/tree/main/research) and the
 recovered round notes and scripts in
-[`archive/`](https://github.com/jkylearmstrong/SquarePeg/tree/main/archive).
+[`archive/`](https://github.com/Ccampbellwitt/SquarePeg/tree/main/archive).

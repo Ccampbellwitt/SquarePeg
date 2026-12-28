@@ -13,7 +13,7 @@
 # Run `python scripts/sync_results.py` after editing Lean or Python sources; it
 # checks every symbol exists and rewrites line anchors in the source URLs.
 
-repo: https://github.com/jkylearmstrong/SquarePeg
+repo: https://github.com/Ccampbellwitt/SquarePeg
 branch: main
 
 results:
@@ -10195,3 +10195,125 @@ results:
     tests: [tests/test_critical_returns.py]
     source: research/2026-12-15-c4-critical-returns.md
     slide: ZeroSizeCollapseScene
+
+  - id: arc_return_equal_distance_band
+    title: "Connected equal-distance chord band"
+    statement: "For each positive ratio and compact gap band, an inward connected family spans the gap band under square exclusion and the essential residual-loop input."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnEqualInside.lean, symbol: inside_band}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/ChordFamilies.md
+
+  - id: arc_return_weighted_axes
+    title: "Connected exchange of individual corner contacts"
+    statement: "If a compact nonnegative residual locus realizes every positive continuous weighting, it contains a compact connected subset meeting both residual axes. The axes need not meet one another."
+    status: lean
+    lean:
+      - {file: SquarePeg/ArcReturnBridge.lean, symbol: axis_bridge}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/ChordFamilies.md
+
+  - id: arc_return_four_rays
+    title: "Four successive ray conditions"
+    statement: "Under square exclusion with positive interior winding and essential residual phase, four rays 45 degrees apart have strict middle-radius inequalities. Failure at one interior center forces a square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnRays.lean, symbol: four_rays}
+      - {file: SquarePeg/ArcReturnRays.lean, symbol: square_of_no_far_pair}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/ChordFamilies.md
+
+  - id: arc_return_moving_angles
+    title: "Connected angular sweep with moving centers"
+    statement: "A compact connected control space of continuously varying interior centers and prescribed angles has a connected family of inward placements projecting onto it at a fixed positive distance ratio, under the two explicit winding inputs and square exclusion."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnMoving.lean, symbol: moving_angles}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Proof.md
+
+  - id: arc_return_displacement_bound
+    title: "Endpoint corner displacement inequality"
+    statement: "Boundary base radii at least r and directed turns 180 and 270 degrees imply at least one predicted corner moves at least r/sqrt(10)."
+    status: lean
+    lean:
+      - {file: SquarePeg/ArcReturnSpread.lean, symbol: corner_motion}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Proof.md
+
+  - id: arc_return_motion_regions
+    title: "Distant connected region criterion"
+    statement: "Given the two winding inputs and square exclusion, a compact connected interior region stays at least sqrt(5)r away, reaches at least (1+sqrt(2))r, and has diameter at least r/sqrt(10). The absence of such a region forces a nondegenerate square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnSpread.lean, symbol: forced_motion}
+      - {file: SquarePeg/ArcReturnSpread.lean, symbol: square_of_small_regions}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Proof.md
+
+  - id: arc_return_scaled_contacts
+    title: "Two simultaneous common dilations"
+    statement: "Under both winding inputs and square exclusion, two common rescalings of the predicted corners hit the boundary, one strictly below scale one and one strictly above. The base chords belong to one essential family."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnScaling.lean, symbol: scaled_carrier}
+      - {file: SquarePeg/ArcReturnScaling.lean, symbol: common_scales}
+      - {file: SquarePeg/ArcReturnScaling.lean, symbol: common_ratio}
+      - {file: SquarePeg/ArcReturnScaling.lean, symbol: scaled_swap}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Scaling.md
+
+  - id: arc_return_slit_annulus
+    title: "Slit-annulus through-chord obstruction"
+    statement: "Explicit metric bounds exclude a through-chord with both predicted corners strictly inside. With both winding inputs this forces a square. The domain-specific estimates are paper deductions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ArcReturnSlit.lean, symbol: SlitBounds.no_pair}
+      - {file: SquarePeg/ArcReturnSlit.lean, symbol: square_of_slit}
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Slit.md
+
+  - id: arc_return_open_component
+    title: "All centers and turns in one open component"
+    statement: "Paper degree argument selects an open connected component of inward placements meeting every interior center, prescribed turn and positive residual ratio under square exclusion. The degree reduction is not formalized."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Proof.md
+
+  - id: arc_return_tangent_returns
+    title: "Tangent chords and short radial returns"
+    statement: "Paper argument forces a chord perpendicular to an endpoint radius at interior centers outside at most one line, with a short-return condition at exceptional centers under square exclusion."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Visibility.md
+
+  - id: arc_return_two_peak_example
+    title: "Two-angle scaling test cannot force scale one"
+    statement: "Exact arithmetic certifies the radial example comparisons, determinant signs and explicit square. The signed winding calculation is a paper argument; numerical sampling is supplemental."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_arc_return_examples.py]
+    source: research/2026-12-27-arc-return/Degree.md
+
+  - id: arc_return_scale_one_open
+    title: "Positive-size simultaneous unscaled corner contacts"
+    statement: "It remains open to establish a common zero of the two signed residuals with distinct base vertices from the global constraints on inward families."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: research/2026-12-27-arc-return/Proof.md
