@@ -26,6 +26,56 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 28 — joining the lower and upper motions
+
+[Main proof, computation and next problem](joined-motions.md) · [Connected family in Lean](../SquarePeg/JoinedContacts.lean) · [Changing the shape](../research/2026-12-28-defect-sweep/rectangle-motions.md) · [Tilting the base](../research/2026-12-28-defect-sweep/tilted-expansion.md)
+
+**Lean.** From a common winding jump and the separated paths and expansion rule in Oblique.Setup, either a square is located in the product or a single compact connected family of four genuine contacts stays uniformly separated and reaches exits on opposite sides of the starting anchor. The two diagonal midpoints can stay apart on this whole family. A separate stability lemma transfers relative corner bounds to small Lipschitz displacements.
+
+**Reaching zero.** The [extended arc theorem](../SquarePeg/ExtendedContacts.lean) in Lean lets the mark leave the original gap. A uniform horizontal separation and two terminal height bounds force a square when the initial jump persists. The extension only needs to avoid the cut at the starting anchor to retain the old jump. The two-sided extension through both horizontal exits is a paper application of join_motions. An [exact ten-stage path](../tests/test_joined_path.py) on the nonagon passes from the lower exit through the shared anchor and upper exit, crosses the support endpoint, and reaches zero overhang with all six distances greater than 14.
+
+**Exact obstruction.** A [nonagon](../tests/test_full_support_gap.py) has paired winding changes of 1 and 0. All squares avoid its closed recessed arc. The [minimum total overhang](../tests/test_overhang_minimum.py) is 33/85 on each motion in the enlarged fixed-coordinate search. [Midpoint bounds](../tests/test_gap_ratio.py) and [corner error bounds](../tests/test_gap_errors.py) apply at all scales even with the other three marks free on the curve. Both exits can be horizontal.
+
+**Paper.** A local inverse matrix test forces a square of side greater than 17 on the complementary arc, even under small continuous perturbations of the three relevant portions. A separate parity argument transfers three genuine vertices to the complementary arc unless the gap satisfies three strict span inequalities. Neither implication guarantees four contacts for arbitrary complementary arcs. The rectangle and tilted families use additional degree arguments on paper.
+
+**Objective.** Determine how to obtain extended arcs retaining the jump, horizontal separation and terminal heights, or exclude the alternatives when these requirements fail. A second direction is returning the missing corner from the exterior pocket. An argument that requires any one square vertex to stay on this gap from its local data alone is ruled out. C4 and ROOT remain open.
+
+**Review.** The lead formalized the two-motion and stability proofs, developed the unrestricted error bounds and the complementary square calculation, and reviewed the geometric arguments. Erdős supplied the nonagon, its overhang minima and the exit-type inequalities, and checked the rectangle proof and support geometry. Euclid supplied the rectangle proof and reviewed the tilt. Gauss developed the tilt and the complementary parity transfer. Degree, Connector, Scale, Turn and Cusp duties were combined. There was no separate Ramanujan or ten-person review.
+
+## December 28 — moving the support vertex
+
+[Method, proof and exact examples](moving-vertex.md) · [Choosing separated arcs](../research/2026-12-28-defect-sweep/horizontal-record.md) · [Lean theorem](../SquarePeg/HorizontalBases.lean) · [Upper motion](../SquarePeg/UpperSweep.lean)
+
+**Verified in Lean.** Given an initial change of the lifted corner phase, a motion with the remaining three edges avoiding the cut gives an actual square. For a downward motion satisfying the stated boundary conditions and positive separation, either a square occurs in the selected half of the product or both genuine triangle types persist individually to horizontal bases on compact connected sets. A separate sufficient condition gives a square for motion to a highest point with strictly shorter rightward chords. The upper continuation test only imposes boundary signs where its level is positive.
+
+**Paper input and open step.** A support gap with one nonzero winding comes from the earlier signed side argument under square exclusion. A record near the lower endpoint protects the downward motion if the curve is lowest there. This geometric selection is on paper. The two third contacts can be in disjoint families. The upper argument still permits returns of the moving arc into the heights of the gap and long horizontal chords to the right. Exclude these alternatives together using global square exclusion, or obtain the common midpoint elsewhere. C4 and ROOT remain open.
+
+**Four actual contacts.** The [horizontal deformation](../research/2026-12-28-defect-sweep/horizontal-expansion.md) uses three-dimensional degree on paper to reach a connected family with fixed positive separation and prescribed divisions of the overhang. Lean checks the normalized algebra and the lower bound on all six distances. Gauss checked the boundary sum and endpoint limits independently. The existence proof still needs formalization. The paper argument leaves the total overhang positive under square exclusion.
+
+**Exact failures.** The [support polygon](../tests/test_support_escape.py) has a winding jump yet no square at its initial vertex. The [hexagon](../tests/test_horizontal_hexagon.py) satisfies the downward hypotheses and excludes every completing square in that product. Both have a square on another part of the curve.
+
+**Review.** The lead proved the cut, level, contact and upper-motion implications in Lean, checked the examples and reviewed the endpoint geometry. Euclid developed the horizontal descent and bottom record. Gauss checked the endpoint record and explored deformation of the two remaining corners. Erdős checked the level argument, suggested the variable-level continuation and supplied the hexagon. Degree, Connector, Scale, Turn and Cusp duties were combined. No separate Ramanujan or full ten-role review ran.
+
+## December 28 — keeping all six distances positive
+
+[Proof and Lean scope](midpoint-margin.md) · [Support gaps](../research/2026-12-28-defect-sweep/support-gap.md) · [Common rectangle](../research/2026-12-28-defect-sweep/anchor.md) · [All-spacing example](../research/2026-12-28-defect-sweep/spacing-counterexample.md)
+
+**Verified in Lean.** At any sufficiently small positive threshold a, a hypothetical counterexample has an optimal coefficient b>1 for the bound |K|≤a+b|F|. A maximizing configuration has all six distances at least a/2. The coefficient decreases strictly with a. Separately, for any given point there are equal positive perpendicular chords with equidistant midpoints. The scalar test permits a shared endpoint. The optimal configuration and the scalar test need not coincide.
+
+**Paper argument.** A degree changing sign under exchange of supporting contacts would have to jump at a missing segment of the convex hull boundary. A direction-dependent correction of the level equation forces a trapezoid based on the gap's recessed arc and a fixed opposite maximum. The short base has a positive lower bound on this one gap. The proof still needs zero overhang there, or a contradiction to the degree jump. Opposite tangential signs can occur at different base points. Separate direction sweeps, even at every small spacing, can shrink on one Jordan curve.
+
+**Team review.** The lead formalized the margin, optimization and scalar chord arguments and developed the final sheared comparison in the support note. Gauss handled the degree and support jumps. Euclid checked the connection to centered configurations. Erdős supplied the descent idea, the all-spacing example and an independent sign and shear review. The lead checked the connected-set and counterexample calculations. Scale, Turn, Cusp and Connector duties were combined for this follow-up. There was no separate ten-person review. The degree and anchor arguments are on paper. C4 and ROOT remain open.
+
+## December 28 — connected midpoint directions and index transfer
+
+[Geometry, proof and limitation](defect-sweep.md) · [Transfer](../research/2026-12-28-defect-sweep/index-transfer.md) · [Mixed means](../research/2026-12-28-defect-sweep/mixed-depths.md)
+
+**New in Lean.** Under square exclusion, every sufficiently small fixed spacing has a connected family of genuine equal perpendicular diagonal pairs answering continuous requests for the midpoint direction in each fixed closed sector away from the collision cone. At sector parameter −1, the same family realizes all divisions of the two overhangs, including right angles at either end and the earlier trapezoid. The circle alternative uses just continuity and injectivity. The graph branch now transfers the normalized index to the inner chart at one third scale. The three-placement theorem needs only the outer lift and its remaining profile and smooth failure premises. The mixed secant theorem starts from opposite signs at roots of the same return map.
+
+**Open.** Find a zero of the midpoint displacement at positive scale. One designated family can traverse every direction at a fixed nonzero distance. The mixed mountain pass and connected negative family are paper arguments. Test the reflected secant bound at a balanced point against the full index-one hypotheses, since the cone alone permits a product of eight. Deriving the initial graph inputs for a general Jordan curve remains open. Neither C4 nor ROOT is closed.
+
+**Team review.** The lead handled integration and the Lean sector, template and secant arguments. Gauss covered Degree and proved the Lean transfer. Euclid covered Connector and developed the mixed argument. Ramanujan covered Scale, proposed the angular approach and reviewed the mixed proof. Erdős covered Turn and Cusp, checked the new arguments and gave the rotating-offset example. Roles were combined under the concurrency limit. No independent referee or separate ten-person review is claimed.
+
 ## December 28 — connected equal drops and separated exits
 
 [Lean checkpoint and hypotheses](paired-depths.md) · [Index calculation](../SquarePeg/PairedDepthsOuterIndex.lean) · [Equal drops](../SquarePeg/PairedDepthsDiagonal.lean) · [Cutoff multiplicity](../SquarePeg/PairedDepthsSwitch.lean) · [Square criterion](../SquarePeg/PairedDepthsCut.lean)

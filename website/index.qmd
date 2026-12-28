@@ -30,6 +30,14 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**Joining the two motions.** [The joined family and a nonagon](research/joined-motions.md) show that positive separation and a common connected family can coexist with a positive minimum overhang. Letting the mark leave the recessed arc gives a ten-stage path to a square, with all six distances above 14.
+
+**Moving the support vertex.** [Two motions of the same vertex](research/moving-vertex.md) show when a square is forced and why two genuine triangle families can still miss one another.
+
+**Separation and midpoint tests.** [The new proof](research/midpoint-margin.md) keeps all six distances positive in a search over equal perpendicular chords. The optimal bound still allows unequal midpoints.
+
+**Midpoint directions.** A [connected family of equal perpendicular diagonals](research/defect-sweep.md) must realize a range of midpoint directions under square exclusion. The exact midpoint remains open.
+
 **Paired-depth research.** Under explicit hypotheses, Lean connects the two equal-drop equations and finds three placements at a shared cutoff. The fourth contact remains open. The geometric bridge is a paper argument. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
 
 **December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.

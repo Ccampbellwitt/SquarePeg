@@ -52,7 +52,13 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
-The [paired-depth component results](research/paired-depths.md) include the outer index dichotomy, connected equal drops and three placements at one cutoff. The last result assumes two angle lifts and failed smooth cuts. The topological derivation of those inputs remains on paper.
+The [two-motion theorem](research/joined-motions.md) joins compact connected families through the common initial test and verifies all six distance bounds. The extended arc theorem gives a square from a retained jump, horizontal separation and terminal height bounds. The nonagon path uses rational arithmetic. The perturbation argument for the complementary square and the variable-shape arguments use topology on paper.
+
+The [moving vertex proofs](research/moving-vertex.md) give a square under explicit upper-motion conditions and connected families of exact triangles for the lower motion under square exclusion. The initial winding and the selection of separated arcs are inputs to these Lean theorems.
+
+The [positive separation and scalar chord results](research/midpoint-margin.md) include an optimal inequality at each sufficiently small threshold and equal perpendicular chords with equidistant midpoints from a prescribed point.
+
+The [paired-depth component results](research/paired-depths.md) include the outer index dichotomy, connected equal drops and three placements at one cutoff. The [new transfer and direction sweep](research/defect-sweep.md) recover the inner lift on a smaller chart and constrain midpoint directions on every hypothetical counterexample. The graph result still needs the outer lift and failed smooth cuts.
 
 [WidthSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/WidthSquare.lean) proves a separate
 square theorem from a [four-point projection condition](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-trapezoid-width.md).
