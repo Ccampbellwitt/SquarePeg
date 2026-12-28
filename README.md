@@ -63,7 +63,7 @@ writeup when a `v*` tag is pushed. See `AGENTS.md` for what to keep in sync.
 
 **[Living proof roadmap](docs/proof-roadmap.md)** — the active proof tree, failed branches, verified dependencies, next objective, and final conjecture goal.
 
-[Paired-depth research and Codex handoff (December 28)](docs/paired-depths.md) records the conditional variation, equal-drop and shared-cutoff results, paper-level dependencies and next proof obligation.
+[Paired-depth research and Codex handoff (December 28)](docs/paired-depths.md) explains how one outer angle lift gives paired cuts, an exact-action family and an earlier stationary placement at the same shift. Localization and fourth contact remain open.
 
 [Connected angular sweep and simultaneous contacts (December 27)](docs/arc-return-angular-sweep.md) records the new Lean implications, their winding inputs, and the remaining separation problem.
 

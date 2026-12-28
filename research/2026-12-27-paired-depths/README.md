@@ -21,7 +21,9 @@ The following earlier paper arguments are included to preserve the research path
 
 These notes retain their original verification scope and may refer to standalone supplementary modules or checks from their original archives. This PR integrates the latest overlapping 22 proof modules and its 100 public component theorems. It does not import the older standalone modules in their entirety. Historical paper claims remain subject to review. Exact-example scripts retained here are separate from the Lean library.
 
-## Current verification boundary
+## Verification boundary at the December 27 checkpoint
+
+See the [December 28 Lean continuation](../../docs/paired-depths.md) for the subsequent signed index transfer, finite cubical argument, exact action and fixed-shift placement. The table records the original scope of these notes.
 
 The latest Lean modules have the `SquarePeg.PairedDepths*` module prefix and namespace `SquarePeg.ArcReturn.PairedDepths`. Earlier standalone notes use the former unqualified module names. Their theorem stems are unchanged. A focused audit is available at [PairedDepthsChecks.lean](../../scripts/lean/PairedDepthsChecks.lean). It prints the hypotheses of the principal declarations and the axiom dependencies of the 100 public component theorems. The repository's general axiom audit and checker replay remain applicable.
 

@@ -26,21 +26,31 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 28 — forced paired cuts and exact action
+
+[Lean checkpoint](paired-depths.md) · [Finite-grid proof and team review](../research/2026-12-28-paired-depths-grid.md) · [Index transfer](../SquarePeg/PairedDepthsTransfer.lean) · [Common cutoffs](../SquarePeg/PairedDepthsForcedCuts.lean) · [Action family](../SquarePeg/PairedDepthsExactTrace.lean) · [Same-shift consequence](../SquarePeg/PairedDepthsFixedShift.lean)
+
+**Lean progress.** For continuous cone profiles with primitives, one outer `CornerLift` on a chart of size L now gives the inner lift, every smooth failure and `PairedCuts` through any positive T with 12T ≤ L. The proof uses a finite cubical Euler bound and cancellation on the selected top face. The independent inner and smooth-failure inputs of the preceding checkpoint have been discharged. The Jordan-to-outer-lift implication remains open in Lean.
+
+**Same placement.** A compact connected family at positive depths reaches both the upper cutoff and exact zero action. The points may differ. The family keeps the inner equation, positive outer gap and maximum-depth contact rule. At the zero-action point, an earlier stationary placement with both gap equations has precisely the same signed shift. The two changes there are nonzero opposites.
+
+**Next objective.** Couple the equal drops and stationary placements while keeping the actual graph marks. A connected family with both gap equations spanning opposite signs of the left change would suffice. Matching the shift, summing the two changes, or interpolating on the two negative segments does not preserve the individual zero equations. The three-stationary-point lemma needs an additional ordered pair on opposite inner angle sheets. General C4 and ROOT remain open.
+
 ## December 28 — connected equal drops and separated exits
 
 [Lean checkpoint and hypotheses](paired-depths.md) · [Index calculation](../SquarePeg/PairedDepthsOuterIndex.lean) · [Equal drops](../SquarePeg/PairedDepthsDiagonal.lean) · [Cutoff multiplicity](../SquarePeg/PairedDepthsSwitch.lean) · [Square criterion](../SquarePeg/PairedDepthsCut.lean)
 
-Lean now excludes every outer index except zero and one. With the outer lift the two diagonal equal-drop equations occur on one compact connected set. Under both lifts and the smooth failure hypotheses, a smaller shared cutoff has two positive exits and a negative placement. The smooth limit is formalized. The global nonzero index, transfer to the inner chart and topological production of smooth failures remain open in Lean.
+Lean now excludes every outer index except zero and one. With the outer lift the two diagonal equal-drop equations occur on one compact connected set. Under both lifts and the smooth failure hypotheses, a smaller shared cutoff has two positive exits and a negative placement. The smooth limit is formalized. At that checkpoint the global nonzero index, transfer to the inner chart and topological production of smooth failures were still pending. The continuation above establishes the latter two.
 
 The next objective is to force a fourth contact at positive size. Independent witnesses at the same cutoff cannot justify an intermediate-value argument. Even the positive witnesses can lie in separate components of the nonnegative inner locus within a band. The grid and suspension lemmas are ingredients for the index transfer. C4 and ROOT remain open.
 
-**Team review.** Lead integrated the Lean proofs. Connector developed the negative family and reviewed the first contact lemmas. Euclid developed the bent comparison, checked by Turn and Erdős. Turn reviewed the contact rule and band separation. Degree and Gauss examined the index argument, Scale checked compactness, and Cusp and Ramanujan explored folded arms and the general width approach. Their topological extensions remain on paper. The final index and grid modules have no separate mathematical review yet.
+**Team review.** Lead integrated the Lean proofs. Connector developed the negative family and reviewed the first contact lemmas. Euclid developed the bent comparison, checked by Turn and Erdős. Turn reviewed the contact rule and band separation. Degree and Gauss examined the index argument, Scale checked compactness, and Cusp and Ramanujan explored folded arms and the general width approach. Their topological extensions remain on paper. The index transfer and finite grid continuation received additional internal review in the next pass.
 
 ## December 27 — paired depths, shared variation and Codex handoff
 
 [Overview](paired-depths.md) · [Full research notes](../research/2026-12-27-paired-depths/README.md) · [Team handoff](codex-c4-handoff-2026-12-27-paired-depths.md)
 
-Separate local route under supporting-ray and conical graph assumptions. The 22 new Lean modules certify the analytic/component implications, including joint low points and cumulative variation from the explicit `PairedCuts` premise. The paper derivation of this premise uses the nonzero sector degree, a lifted level count, a deformation to the larger depth and a clamped gradient index. These steps are not established in Lean. The four earlier graph tests remain paper-level square criteria supported by the scalar Lean estimates. The already verified local projection, sector, peak/drop and width theorems on main remain independent.
+Separate local route under supporting-ray and conical graph assumptions. The 22 new Lean modules certify the analytic/component implications, including joint low points and cumulative variation from the explicit `PairedCuts` premise. The paper derivation of this premise uses the nonzero sector degree, a lifted level count, a deformation to the larger depth and a clamped gradient index. The next checkpoint proves the local paired-cut implication with a finite-grid argument. The four earlier graph tests remain paper-level square criteria supported by the scalar Lean estimates. The already verified local projection, sector, peak/drop and width theorems on main remain independent.
 
 - The common-cut premise yields cumulative falls greater than (√2−1)T and rises greater than ((√5−1)/2)T for both arms combined, at every small depth T, through the continuous variation budget. Lean verifies `forced_falls` and `forced_rises`.
 - Paper-level: the outer, inner and mixed depth degree transfers impose restrictions on past records and future minima. Their witnesses can differ from common-cut exits.
