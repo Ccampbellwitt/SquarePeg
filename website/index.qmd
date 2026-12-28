@@ -30,6 +30,20 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**Three supporting right angles force a square.** This includes a Jordan curve contained in a nonobtuse triangle and passing through its three vertices. [The argument and its limits](research/protected-transfers.md) use the published odd winding theorem.
+
+**Finite transfers.** [One connected region](research/protected-transfers.md) lets us connect selected configurations by moving one mark at a time. A positive separation holds across the specified range of support directions. The unresolved case allows the side to shrink to zero.
+
+**Selecting and changing arcs.** [Tilted supports](research/slanted-selection.md) give a common separation bound and a full interval between two contacts under the winding and square exclusion hypotheses. An eleven-vertex example explains why one may need to leave the selected gap.
+
+**Joining the two motions.** [The joined family and a nonagon](research/joined-motions.md) show that positive separation and a common connected family can coexist with a positive minimum overhang. Letting the mark leave the recessed arc gives a ten-stage path to a square, with all six distances above 14.
+
+**Moving the support vertex.** [Two motions of the same vertex](research/moving-vertex.md) show when a square is forced and why two genuine triangle families can still miss one another.
+
+**Separation and midpoint tests.** [The new proof](research/midpoint-margin.md) keeps all six distances positive in a search over equal perpendicular chords. The optimal bound still allows unequal midpoints.
+
+**Midpoint directions.** A [connected family of equal perpendicular diagonals](research/defect-sweep.md) must realize a range of midpoint directions under square exclusion. The exact midpoint remains open.
+
 **Paired-depth research.** From an outer angle lift on continuous conical graphs with primitives, Lean now proves paired cuts, connected families reaching prescribed actions and a fixed-shift passage through all shares. A separate result constrains equal diagonals and their midpoints. Producing the lift from the curve and proving fourth contact remain open. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
 
 **December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.

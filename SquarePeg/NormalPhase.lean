@@ -97,9 +97,20 @@ theorem depth_cont : Continuous (fun p : Circle × ℂ => depth p.1 p.2) :=
   Complex.continuous_re.comp (continuous_snd.div (continuous_coe continuous_fst)
     (fun p => p.1.coe_ne_zero))
 
-theorem direction_adjustment (hγ : Continuous γ) (inj : Function.Injective γ)
-    (hq : Continuous q) (hc : Continuous c) (hn : Continuous n) (ne : ∀ x, q x ≠ c x)
+omit [TopologicalSpace X] in
+theorem slit_of_face (inj : Function.Injective γ) (ne : ∀ x, q x ≠ c x)
     (face : ∀ x, 0 ≤ depth (n x) (γ (c x) - γ (q x))) :
+    ∀ x, (γ (c x) - γ (q x)) / (n x : ℂ) ∈ Complex.slitPlane := by
+  intro x
+  apply Complex.mem_slitPlane_iff.mpr
+  rcases (face x).eq_or_lt with eq|lt
+  · exact .inr (fun e => div_ne_zero (sub_ne_zero.mpr (inj.ne (ne x).symm))
+      (n x).coe_ne_zero (Complex.ext eq.symm e))
+  exact .inl lt
+
+theorem direction_adjustment_slit (hγ : Continuous γ) (inj : Function.Injective γ)
+    (hq : Continuous q) (hc : Continuous c) (hn : Continuous n) (ne : ∀ x, q x ≠ c x)
+    (slit : ∀ x, (γ (c x) - γ (q x)) / (n x : ℂ) ∈ Complex.slitPlane) :
     ∃ (r : Circle → Circle) (l : X → ℝ), Continuous r ∧ (r = id ∨ r = Inv.inv) ∧
       Continuous l ∧ ∀ x, q x * Circle.exp (l x) = r (n x) := by
   let d := fun x => γ (c x) - γ (q x)
@@ -107,14 +118,9 @@ theorem direction_adjustment (hγ : Continuous γ) (inj : Function.Injective γ)
   let v := fun x => d x / (n x : ℂ)
   have cv : Continuous v :=
     ((hγ.comp hc).sub (hγ.comp hq)).div (continuous_coe hn) (fun x => (n x).coe_ne_zero)
-  have slit (x) : v x ∈ Complex.slitPlane := by
-    apply Complex.mem_slitPlane_iff.mpr
-    have a : 0 ≤ (v x).re := face x
-    rcases a.eq_or_lt with eq|lt
-    · exact .inr (fun e => div_ne_zero (nz x) (n x).coe_ne_zero (Complex.ext eq.symm e))
-    exact .inl lt
   have ca : Continuous (fun x => Complex.arg (v x)) :=
-    continuous_iff_continuousAt.mpr fun x => (Complex.continuousAt_arg (slit x)).comp cv.continuousAt
+    continuous_iff_continuousAt.mpr fun x =>
+      (Complex.continuousAt_arg (show v x ∈ Complex.slitPlane from slit x)).comp cv.continuousAt
   have ratio (x) : Circle.exp (Complex.arg (v x)) = bearing (d x) / n x := by
     apply Circle.ext
     apply mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (nz x)))
@@ -133,21 +139,28 @@ theorem direction_adjustment (hγ : Continuous γ) (inj : Function.Injective γ)
     rw [Circle.exp_sub,ratio,h]
     simp [div_eq_mul_inv,mul_comm,mul_assoc,mul_left_comm]
 
+theorem direction_adjustment (hγ : Continuous γ) (inj : Function.Injective γ)
+    (hq : Continuous q) (hc : Continuous c) (hn : Continuous n) (ne : ∀ x, q x ≠ c x)
+    (face : ∀ x, 0 ≤ depth (n x) (γ (c x) - γ (q x))) :
+    ∃ (r : Circle → Circle) (l : X → ℝ), Continuous r ∧ (r = id ∨ r = Inv.inv) ∧
+      Continuous l ∧ ∀ x, q x * Circle.exp (l x) = r (n x) :=
+  direction_adjustment_slit hγ inj hq hc hn ne (slit_of_face inj ne face)
+
 /-- The ordered parameters on an indexed half-turn. -/
 def halfTest (F : Circle → Circle → Circle) (z : Circle) : Circle :=
   F z (z * Circle.exp π)
 
 /-- Up to a real argument, the test on this family is the test on
 a half-turn indexed by the normal or by its inverse. -/
-theorem normal_phase (hγ : Continuous γ) (inj : Function.Injective γ)
+theorem normal_phase_slit (hγ : Continuous γ) (inj : Function.Injective γ)
     (hq : Continuous q) (hc : Continuous c) (hn : Continuous n) (ne : ∀ x, q x ≠ c x)
-    (face : ∀ x, 0 ≤ depth (n x) (γ (c x) - γ (q x)))
+    (slit : ∀ x, (γ (c x) - γ (q x)) / (n x : ℂ) ∈ Complex.slitPlane)
     {F : Circle → Circle → Circle}
     (cf : ContinuousOn (fun p : Circle × Circle => F p.1 p.2) {p | p.1 ≠ p.2}) :
     ∃ (U : Circle → Circle) (b : X → ℝ),
       (U = halfTest F ∨ U = halfTest F ∘ Inv.inv) ∧ Continuous b ∧
       ∀ x, Circle.exp (b x) = U (n x) / F (q x) (c x) := by
-  obtain ⟨r,l,_,orientation,cl,last⟩ := direction_adjustment hγ inj hq hc hn ne face
+  obtain ⟨r,l,_,orientation,cl,last⟩ := direction_adjustment_slit hγ inj hq hc hn ne slit
   obtain ⟨d,cd,op⟩ := chord_gap hq hc ne
   let A : X × I → Circle := fun p => q p.1 * Circle.exp (p.2.val * l p.1)
   let t : X × I → ℝ := fun p => (1-p.2.val)*d p.1 + p.2.val*π
@@ -175,5 +188,15 @@ theorem normal_phase (hγ : Continuous γ) (inj : Function.Injective γ)
   · have a : A (x,1) = r (n x) := by simpa [A] using last x
     have g : A (x,0) = q x := by simp [A]
     simpa [H,B,a,g,t,(op x).2,halfTest] using eb x
+
+theorem normal_phase (hγ : Continuous γ) (inj : Function.Injective γ)
+    (hq : Continuous q) (hc : Continuous c) (hn : Continuous n) (ne : ∀ x, q x ≠ c x)
+    (face : ∀ x, 0 ≤ depth (n x) (γ (c x) - γ (q x)))
+    {F : Circle → Circle → Circle}
+    (cf : ContinuousOn (fun p : Circle × Circle => F p.1 p.2) {p | p.1 ≠ p.2}) :
+    ∃ (U : Circle → Circle) (b : X → ℝ),
+      (U = halfTest F ∨ U = halfTest F ∘ Inv.inv) ∧ Continuous b ∧
+      ∀ x, Circle.exp (b x) = U (n x) / F (q x) (c x) :=
+  normal_phase_slit hγ inj hq hc hn ne (slit_of_face inj ne face) cf
 
 end SquarePeg.Support

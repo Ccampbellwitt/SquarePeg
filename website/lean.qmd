@@ -52,6 +52,18 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
+
+The [finite transfer proofs](research/protected-transfers.md) select one component under the winding and square exclusion hypotheses. They bound the number of one-mark moves with positive separation and check a separate signed-flow theorem. The theorem `square_of_three_supports` checks the implication from three supporting right angles using the external winding input. The construction of an infinite route, its limiting behavior and the exact three-contact limit families are paper arguments.
+
+The [tilted support proofs](research/slanted-selection.md) check the common length bound, an interval with both predictions inside, a geometric excursion at both ends and transfer to another arc. Essential winding is an explicit input. The general selection of an escape remains open.
+
+The [two-motion theorem](research/joined-motions.md) joins compact connected families through the common initial test and verifies all six distance bounds. The extended arc theorem gives a square from a retained jump, horizontal separation and terminal height bounds. The nonagon path uses rational arithmetic. The perturbation argument for the complementary square and the variable-shape arguments use topology on paper.
+
+The [moving vertex proofs](research/moving-vertex.md) give a square under explicit upper-motion conditions and connected families of exact triangles for the lower motion under square exclusion. The initial winding and the selection of separated arcs are inputs to these Lean theorems.
+
+The [positive separation and scalar chord results](research/midpoint-margin.md) include an optimal inequality at each sufficiently small threshold and equal perpendicular chords with equidistant midpoints from a prescribed point.
+
+
 The [paired-depth results](research/paired-depths.md) derive the inner index and failed smooth cuts from an outer angle lift on continuous conical graphs with primitives. A finite cubical count gives three placements at one cutoff. For a prescribed action, either a connected set of exact placements joins the endpoint shares or two retreats have identical outer marks in separate classes. Lean also verifies a fixed-shift passage and an equal-diagonal alternative. In the connected branch the two gap equations are met separately. The winding comparison at index zero still leaves localization to a nonzero chart and fourth contact open.
 
 [WidthSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/WidthSquare.lean) proves a separate
