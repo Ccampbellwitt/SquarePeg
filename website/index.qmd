@@ -30,6 +30,12 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**An obtuse triangle.** [The opposite arc theorem](research/graph-cap.md) forces a square if the curve lies in the triangle, visits all three vertices and stays within the stated strip along the arc opposite the obtuse vertex. No smoothness is required.
+
+**A second mark in a prescribed interval.** [Finite marked arcs](research/graph-cap.md) give a square test using supporting lines and transverse inequalities. This test allows folds on every arc. The six-sided example in the note explains the limitation of a single normal at each mark.
+
+**Two supporting corners and a graph arm at each.** [A paper proof](research/graph-cap.md) allows the opposite arm at each corner to fold arbitrarily often. It uses a graph of Lipschitz constant less than $\sqrt 2-1$ along a direction inside each supporting right angle.
+
 **Three supporting right angles force a square.** This includes a Jordan curve contained in a nonobtuse triangle and passing through its three vertices. [The argument and its limits](research/protected-transfers.md) use the published odd winding theorem.
 
 **Finite transfers.** [One connected region](research/protected-transfers.md) lets us connect selected configurations by moving one mark at a time. A positive separation holds across the specified range of support directions. The unresolved case allows the side to shrink to zero.

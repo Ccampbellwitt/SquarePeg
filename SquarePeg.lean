@@ -1027,3 +1027,13 @@ import SquarePeg.ProtectedTransfers
 import SquarePeg.ThreeMarks
 import SquarePeg.RightAngleSupport
 import SquarePeg.ThreeSupports
+import SquarePeg.GraphCone
+import SquarePeg.GraphInverseStep
+import SquarePeg.GraphContact
+import SquarePeg.GraphCap
+import SquarePeg.AnchorCount
+import SquarePeg.AnchorScore
+import SquarePeg.AnchorBands
+import SquarePeg.RankThree
+import SquarePeg.VertexStrip
+import SquarePeg.OppositeStrip

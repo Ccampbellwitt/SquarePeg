@@ -11000,3 +11000,63 @@ results:
     python: []
     tests: []
     source: docs/protected-transfers.md
+
+  - id: graph_cap_geometry
+    title: "A graph contact yields a genuine square"
+    statement: "The compact cap estimate bounds the second coordinate by m times the first under explicit successor conditions. Under the graph slope and cone bounds, a small boundary contact uses two positive graph parameters and gives a square with nonzero radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/GraphCone.lean, symbol: initial}
+      - {file: SquarePeg/GraphCone.lean, symbol: compact_bound}
+      - {file: SquarePeg/GraphCone.lean, symbol: strict_compact_bound}
+      - {file: SquarePeg/GraphContact.lean, symbol: positive_parameters}
+      - {file: SquarePeg/GraphContact.lean, symbol: square_of_small_contact}
+      - {file: SquarePeg/GraphContact.lean, symbol: square_of_small_inverse}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: graph_cap_obstructions
+    title: "Inverse displacement and two compact cap contradictions"
+    statement: "For a graph on the real line with 1-2m-m² positive, the inverse step exists and strictly increases both depth along the axis and a tilted linear functional. The cap contradictions take area preservation, strict area loss on omitted interior points or inverse inclusion for the chosen placements as explicit inputs. The geometric application to two supporting corners is a paper proof."
+    status: lean
+    lean:
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: slice_bound}
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: inverse_unique}
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: exists_inverse_step}
+      - {file: SquarePeg/GraphCap.lean, symbol: slope_exists}
+      - {file: SquarePeg/GraphCap.lean, symbol: no_inward_cap}
+      - {file: SquarePeg/GraphCap.lean, symbol: no_outward_cap}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: anchored_rank_supports
+    title: "One balanced crossing realizes every interior rank of a finite anchor set"
+    statement: "With the embedding, defining function and external winding input under square exclusion, a single separated balanced crossing realizes each rank from 2 to N-1. A supporting normal at each marked point with the required transverse inequality at just one fixed rank suffices for a nondegenerate square."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorCount.lean, symbol: crossing_zero}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_formula}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_zero}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_separate}
+      - {file: SquarePeg/AnchorBands.lean, symbol: balanced_ranks}
+      - {file: SquarePeg/AnchorBands.lean, symbol: square_of_rank_supports}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: opposite_strip_square
+    title: "The opposite arc strip test for two supporting corners"
+    statement: "Under the embedding, defining function and winding input, two supporting right angles, a third vertex at the origin and explicit cone and opposite arc inequalities force a square. For an obtuse triangle with base at height -h, the sufficient strip width is h²/(h+L), with L the larger horizontal distance from the apex to a base endpoint. A separate rank criterion allows the separating direction to depend on the ordered pair."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorBands.lean, symbol: square_of_rank_separation}
+      - {file: SquarePeg/RankThree.lean, symbol: rank_three}
+      - {file: SquarePeg/VertexStrip.lean, symbol: vertical_contacts}
+      - {file: SquarePeg/VertexStrip.lean, symbol: strict_strip}
+      - {file: SquarePeg/VertexStrip.lean, symbol: vertex_strip}
+      - {file: SquarePeg/OppositeStrip.lean, symbol: square_of_opposite_strip}
+    python: []
+    tests: []
+    source: docs/graph-cap.md

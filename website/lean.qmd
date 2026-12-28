@@ -53,6 +53,10 @@ The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-hei
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
 
+The [finite mark results](research/graph-cap.md) use the external winding input to obtain one connected crossing for every interior rank and to prove the implication from the support inequalities. The implication from the opposite arc strip inequality and the pair-dependent separation test are also checked. The variable choice of partner intervals remains a paper argument.
+
+The [two-corner argument](research/graph-cap.md) has Lean checks for the cone estimate, inverse step, exclusion of extended graph contacts and two compactness arguments. The area identity, local domain inclusions and selection of the corner remain on paper.
+
 The [finite transfer proofs](research/protected-transfers.md) select one component under the winding and square exclusion hypotheses. They bound the number of one-mark moves with positive separation and check a separate signed-flow theorem. The theorem `square_of_three_supports` checks the implication from three supporting right angles using the external winding input. The construction of an infinite route, its limiting behavior and the exact three-contact limit families are paper arguments.
 
 The [tilted support proofs](research/slanted-selection.md) check the common length bound, an interval with both predictions inside, a geometric excursion at both ends and transfer to another arc. Essential winding is an explicit input. The general selection of an escape remains open.
