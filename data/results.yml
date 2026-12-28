@@ -10570,3 +10570,113 @@ results:
     python: []
     tests: []
     source: research/2026-12-28-paired-depths-shares.md
+
+  - id: paired_depths_fixed_passage
+    title: "All shares on a fixed signed shift"
+    statement: "For continuous cone profiles with primitives, a positive outer corner lift forces one interval of inner marks on the inner equation at a fixed shift. Its outer gap has constant strict sign. The passage hits every continuous share request on the full placement. Zero action is guaranteed at the reference contact only."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsPrior.lean, symbol: AllShares.compact_prior}
+      - {file: SquarePeg/PairedDepthsPrior.lean, symbol: AllShares.exists_prior}
+      - {file: SquarePeg/PairedDepthsPrior.lean, symbol: AllShares.prior_strict}
+      - {file: SquarePeg/PairedDepthsSignedShares.lean, symbol: signed_share_pair}
+      - {file: SquarePeg/PairedDepthsRootLabel.lean, symbol: root_label}
+      - {file: SquarePeg/PairedDepthsShiftArc.lean, symbol: forced_shift_arc}
+      - {file: SquarePeg/PairedDepthsForcedPassage.lean, symbol: forced_shift_passage}
+      - {file: SquarePeg/PairedDepthsShiftPassage.lean, symbol: hit}
+      - {file: SquarePeg/PairedDepthsShiftPassage.lean, symbol: equal}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: paired_depths_stationary_excursion
+    title: "Stationary signs and strict ordering of actions"
+    statement: "A negative excursion between the two exact retreats supplies stationary endpoints with opposite left changes. The product of the change in action and the change in inward outer offset is strictly positive. The corresponding outer interval is genuine and carries its own passage. Neither sign of its interior gap is prescribed."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsSheetStationary.lean, symbol: sheet_or_three_stationary}
+      - {file: SquarePeg/PairedDepthsShiftArc.lean, symbol: ShiftLine.InsideRun.three}
+      - {file: SquarePeg/PairedDepthsExcursion.lean, symbol: lower_max}
+      - {file: SquarePeg/PairedDepthsExcursion.lean, symbol: max_drop}
+      - {file: SquarePeg/PairedDepthsExcursion.lean, symbol: drop}
+      - {file: SquarePeg/PairedDepthsExcursionOrder.lean, symbol: negative_order}
+      - {file: SquarePeg/PairedDepthsExcursionOrder.lean, symbol: positive_order}
+      - {file: SquarePeg/PairedDepthsShiftAction.lean, symbol: negative_order}
+      - {file: SquarePeg/PairedDepthsShiftAction.lean, symbol: positive_order}
+      - {file: SquarePeg/PairedDepthsNegativeExcursion.lean, symbol: reference_action}
+      - {file: SquarePeg/PairedDepthsNegativeExcursion.lean, symbol: extra}
+      - {file: SquarePeg/PairedDepthsDualLine.lean, symbol: Excursion.dual_marks}
+      - {file: SquarePeg/PairedDepthsDualArc.lean, symbol: InsideRun.ordered}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: paired_depths_transverse_family
+    title: "A connected family for each separating test"
+    statement: "For a labelled pair of exact retreats at common outer marks in the chart, each continuous test agreeing in sign with the first change at nonzero stationary points has a compact connected zero set meeting each gap equation separately. This set avoids simultaneous gap zeros."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsLabelRun.lean, symbol: ShiftLine.Labelled.inside}
+      - {file: SquarePeg/PairedDepthsTransverseStrip.lean, symbol: transverse_strip}
+      - {file: SquarePeg/PairedDepthsMovingStrip.lean, symbol: move_marks}
+      - {file: SquarePeg/PairedDepthsTransverseFamily.lean, symbol: ShiftLine.transverse}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: paired_depths_balanced_diagonals
+    title: "Equal diagonals and the remaining square conditions"
+    statement: "Under the local lift and cone hypotheses, either a positive inner placement has equal diagonals with negative dot product and distinct midpoints, or a connected equal-diagonal family at nonzero shift has a balanced witness. The balanced witness is a nonsquare rectangle or has perpendicular diagonals with different midpoints."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsDiagonalShare.lean, symbol: diagonal_order}
+      - {file: SquarePeg/PairedDepthsDiagonalShare.lean, symbol: AllShares.diagonal_pair}
+      - {file: SquarePeg/PairedDepthsDiagonalAlternative.lean, symbol: forced_diagonal_alternative}
+      - {file: SquarePeg/PairedDepthsDiagonalTest.lean, symbol: equalTest_stationary}
+      - {file: SquarePeg/PairedDepthsDiagonalTest.lean, symbol: equalTest_iff}
+      - {file: SquarePeg/PairedDepthsDiagonalTest.lean, symbol: defects}
+      - {file: SquarePeg/PairedDepthsDiagonalTestBalance.lean, symbol: equalTest_perpendicular}
+      - {file: SquarePeg/PairedDepthsDiagonalTestBalance.lean, symbol: equalTest_rectangle}
+      - {file: SquarePeg/PairedDepthsDiagonalTestBalance.lean, symbol: equalTest_defect_bound}
+      - {file: SquarePeg/PairedDepthsDiagonalTestBalance.lean, symbol: Diagonal.balanced}
+      - {file: SquarePeg/PairedDepthsBalancedFamily.lean, symbol: DoubleRetreat.diagonal_family}
+      - {file: SquarePeg/PairedDepthsBalancedFamily.lean, symbol: forced_diagonal_geometry}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: paired_depths_supporting_strip
+    title: "A corrected phase strip and a supporting direction"
+    statement: "Under the stated winding, boundary and no-square hypotheses, any continuous real phase correction off the diagonal admits a connected high-turn strip of corrected hits. Given avoidance of the selected ray tips and finite angular coverage, a single supporting direction separates its two marks."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsRays.lean, symbol: Setting}
+      - {file: SquarePeg/PairedDepthsRays.lean, symbol: Ray}
+      - {file: SquarePeg/PairedDepthsRays.lean, symbol: Covers}
+      - {file: SquarePeg/PairedDepthsRays.lean, symbol: Strip}
+      - {file: SquarePeg/PairedDepthsCorrectedStrip.lean, symbol: corrected_strip}
+      - {file: SquarePeg/PairedDepthsSlit.lean, symbol: select_ray}
+      - {file: SquarePeg/PairedDepthsRayMotion.lean, symbol: ray_avoid}
+      - {file: SquarePeg/PairedDepthsRayMotion.lean, symbol: ray_avoid_closed}
+      - {file: SquarePeg/PairedDepthsRayMotion.lean, symbol: ray_cone}
+      - {file: SquarePeg/PairedDepthsHalfCap.lean, symbol: covers_level}
+      - {file: SquarePeg/PairedDepthsRayNear.lean, symbol: ray_near}
+      - {file: SquarePeg/PairedDepthsRayNear.lean, symbol: far_bound}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: paired_depths_zero_tip
+    title: "Zero index and a real branch for the rotated residual"
+    statement: "At a supported graph tip the local graph description supplies a signed patch. Under the localization hypotheses, index zero gives a continuous argument of the rotated residual in the same open quadrant on both axes. The global existence of a positive-index patch remains open."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsRaySupport.lean, symbol: strict_support}
+      - {file: SquarePeg/PairedDepthsPatch.lean, symbol: make_patch}
+      - {file: SquarePeg/PairedDepthsTipContact.lean, symbol: tip_outer_nonzero}
+      - {file: SquarePeg/PairedDepthsTipJump.lean, symbol: arg_split_cont}
+      - {file: SquarePeg/PairedDepthsTipRow.lean, symbol: record_row}
+      - {file: SquarePeg/PairedDepthsTipAxis.lean, symbol: axis_lift}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-intervals.md

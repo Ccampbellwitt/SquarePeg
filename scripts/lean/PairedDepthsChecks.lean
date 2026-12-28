@@ -6,6 +6,15 @@ import SquarePeg.PairedDepthsInterpolation
 import SquarePeg.PairedDepthsStationary
 import SquarePeg.PairedDepthsLocalSquare
 import SquarePeg.PairedDepthsSharePair
+import SquarePeg.PairedDepthsForcedPassage
+import SquarePeg.PairedDepthsTransverseFamily
+import SquarePeg.PairedDepthsBalancedFamily
+import SquarePeg.PairedDepthsCorrectedStrip
+import SquarePeg.PairedDepthsSlit
+import SquarePeg.PairedDepthsRayMotion
+import SquarePeg.PairedDepthsRayNear
+import SquarePeg.PairedDepthsPatch
+import SquarePeg.PairedDepthsTipAxis
 #print SquarePeg.ArcReturn.PairedDepths.PairedCuts
 #print SquarePeg.ArcReturn.PairedDepths.CoversRises
 
@@ -332,12 +341,59 @@ import SquarePeg.PairedDepthsSharePair
 #check SquarePeg.ArcReturn.PairedDepths.forced_outer_trace
 #check SquarePeg.ArcReturn.PairedDepths.forced_all_shares
 #check SquarePeg.ArcReturn.PairedDepths.forced_share_alternative
+#check SquarePeg.ArcReturn.PairedDepths.sheet_or_three_stationary
+#check SquarePeg.ArcReturn.PairedDepths.ShiftLine.dichotomy
+#check SquarePeg.ArcReturn.PairedDepths.forced_shift_arc
+#check SquarePeg.ArcReturn.PairedDepths.forced_shift_passage
+#check SquarePeg.ArcReturn.PairedDepths.ShiftPassage.hit
+#check SquarePeg.ArcReturn.PairedDepths.GraphAction.negative_order
+#check SquarePeg.ArcReturn.PairedDepths.GraphAction.positive_order
+#check SquarePeg.ArcReturn.PairedDepths.ShiftLine.InsideRun.ordered
+#check SquarePeg.ArcReturn.PairedDepths.transverse_strip
+#check SquarePeg.ArcReturn.PairedDepths.ShiftLine.transverse
+#check SquarePeg.ArcReturn.PairedDepths.equalTest_rectangle
+#check SquarePeg.ArcReturn.PairedDepths.equalTest_perpendicular
+#check SquarePeg.ArcReturn.PairedDepths.equalTest_defect_bound
+#check SquarePeg.ArcReturn.PairedDepths.diagonal_order
+#check SquarePeg.ArcReturn.PairedDepths.AllShares.diagonal_pair
+#check SquarePeg.ArcReturn.PairedDepths.forced_diagonal_alternative
+#check SquarePeg.ArcReturn.PairedDepths.DoubleRetreat.diagonal_family
+#check SquarePeg.ArcReturn.PairedDepths.forced_diagonal_geometry
+#check SquarePeg.ArcReturn.PairedDepths.Localization.corrected_strip
+#check SquarePeg.ArcReturn.PairedDepths.Localization.select_ray
+#check SquarePeg.ArcReturn.PairedDepths.Localization.ray_avoid
+#check SquarePeg.ArcReturn.PairedDepths.Localization.covers_level
+#check SquarePeg.ArcReturn.PairedDepths.Localization.make_patch
+#check SquarePeg.ArcReturn.PairedDepths.Localization.axis_lift
 
 #print axioms SquarePeg.ArcReturn.PairedDepths.ActionTrace.exit
 #print axioms SquarePeg.ArcReturn.PairedDepths.ActionTrace.segments
 #print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.alternative
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.compact_prior
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.diagonal_pair
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.exact_shift
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.exists_prior
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.prior_segments
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.prior_strict
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.sheets
+#print axioms SquarePeg.ArcReturn.PairedDepths.AllShares.split
 #print axioms SquarePeg.ArcReturn.PairedDepths.CornerLift.positive_index
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.balanced
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.defects
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.dot_eq
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.dot_sides
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.first_eq
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.meanSpan_eq
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.meanSpan_pos
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.midDiff_eq
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.second_eq
+#print axioms SquarePeg.ArcReturn.PairedDepths.Diagonal.sides
+#print axioms SquarePeg.ArcReturn.PairedDepths.DirectedPair.label_or_diagonal
+#print axioms SquarePeg.ArcReturn.PairedDepths.DoubleRetreat.diagonal_family
 #print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.interval
+#print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.prior
+#print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.prior_range
+#print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.prior_strict
 #print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.share
 #print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.stationary_point
 #print axioms SquarePeg.ArcReturn.PairedDepths.EarlierSegments.trace
@@ -358,6 +414,14 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.FlowCut.regular
 #print axioms SquarePeg.ArcReturn.PairedDepths.FlowCut.slopes
 #print axioms SquarePeg.ArcReturn.PairedDepths.FlowCut.tangent
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.drop
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.first_bound
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.lower_max
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.max_drop
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.negative_order
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.positive_order
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.reverse_inner
+#print axioms SquarePeg.ArcReturn.PairedDepths.GraphAction.reverse_outer
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.Collar.transport
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.Connects.edge
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.Connects.mono
@@ -546,7 +610,72 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.up_of_ne
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.wall_sub
 #print axioms SquarePeg.ArcReturn.PairedDepths.Lattice.weight_prism
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.Patch.field_real
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.Patch.tip_bounds
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.TipBranch.normalized
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.TipBranch.of_range
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.TipBranch.split
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.TipBranch.transport
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.arg_split_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.arg_sub_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.axis_lift
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.cap_near
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.col_mem
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.corrected_strip
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.covers_cap
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.covers_level
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.depth_local
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.far_bound
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_descend
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_horizontal
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_im
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_im_neg
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_im_zero
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_nonzero
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_re
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_real_zero
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_record
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.field_vertical
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.fourth_local
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.horizontal_mem
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.inner_axis
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.inner_contact
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_im
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_nonzero
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_pos
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_re
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.lower_record
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.make_patch
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.nearCoord_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.nearCoord_le
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.nearCoord_one
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.principal_bottom
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.principal_vertical
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.ray_avoid
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.ray_avoid_closed
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.ray_cone
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.ray_near
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.record_lower
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.record_row
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.rot_im
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.rot_re
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.rotated_horizontal
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.rotated_record
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.rotated_vertical
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.row_mem
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.select_ray
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.strict_support
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.third_local
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.tip_height
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.tip_outer_nonzero
+#print axioms SquarePeg.ArcReturn.PairedDepths.Localization.vertical_mem
 #print axioms SquarePeg.ArcReturn.PairedDepths.NonnegativeInner.strict_gap
+#print axioms SquarePeg.ArcReturn.PairedDepths.PositiveDiagonal.geometry
+#print axioms SquarePeg.ArcReturn.PairedDepths.RootLabel.approach
+#print axioms SquarePeg.ArcReturn.PairedDepths.RootLabel.opposite
+#print axioms SquarePeg.ArcReturn.PairedDepths.SeparatesSigns.at_root
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.Valid.u_cont
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.action_cont
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.action_point
@@ -584,6 +713,54 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.uniform_ends
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.zero_failed
 #print axioms SquarePeg.ArcReturn.PairedDepths.ShiftChart.zero_top
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.covers
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.dual_marks
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.extra
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.ne
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.nonpos
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.outer_arc
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.reference_action
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.returns
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Excursion.side
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.InsideRun.excursion
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.InsideRun.ordered
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.InsideRun.three
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.Labelled.inside
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.at_inner
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.at_stationary
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.at_sum
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.continuous_A
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.continuous_B
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.continuous_placement
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.dichotomy
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.dual_sum
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.endpoint_arc
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.graph_action
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.label_pair
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_end
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_fixed
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_inner
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_marks
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.move_start
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.negative_order
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.nonzero
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.passage
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.placement_gap
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.placement_marks
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.positive_order
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.prior_ne
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.prior_signs
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.returning_identity
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.stationary
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.sum
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.surface_identity
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.transverse
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftLine.values
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftPassage.equal
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftPassage.gap
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftPassage.hit
+#print axioms SquarePeg.ArcReturn.PairedDepths.ShiftPassage.sum
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryBounds.bounded
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryBounds.open_set
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryInterval.bounded
@@ -598,9 +775,12 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryWindow.stationary
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryWindow.step_mem
 #print axioms SquarePeg.ArcReturn.PairedDepths.StationaryWindow.stop
+#print axioms SquarePeg.ArcReturn.PairedDepths.TransverseFamily.balanced
 #print axioms SquarePeg.ArcReturn.PairedDepths.actionBand_closed
 #print axioms SquarePeg.ArcReturn.PairedDepths.actionBand_zero
+#print axioms SquarePeg.ArcReturn.PairedDepths.action_retreat_deriv
 #print axioms SquarePeg.ArcReturn.PairedDepths.action_trace_limit
+#print axioms SquarePeg.ArcReturn.PairedDepths.arc_or_run
 #print axioms SquarePeg.ArcReturn.PairedDepths.arm_oscillation
 #print axioms SquarePeg.ArcReturn.PairedDepths.both_arms_oscillate
 #print axioms SquarePeg.ArcReturn.PairedDepths.change_sum
@@ -612,11 +792,27 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.compact_connected_limit
 #print axioms SquarePeg.ArcReturn.PairedDepths.depthAction_cont
 #print axioms SquarePeg.ArcReturn.PairedDepths.depthAction_terrain
+#print axioms SquarePeg.ArcReturn.PairedDepths.diagonal_endpoints
+#print axioms SquarePeg.ArcReturn.PairedDepths.diagonal_order
+#print axioms SquarePeg.ArcReturn.PairedDepths.diagonal_share
+#print axioms SquarePeg.ArcReturn.PairedDepths.earlierResidual_add
 #print axioms SquarePeg.ArcReturn.PairedDepths.earlierResidual_stationary
 #print axioms SquarePeg.ArcReturn.PairedDepths.earlier_deficit
 #print axioms SquarePeg.ArcReturn.PairedDepths.earlier_segments
 #print axioms SquarePeg.ArcReturn.PairedDepths.earlier_segments_aux
 #print axioms SquarePeg.ArcReturn.PairedDepths.earlier_stationary
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_cont
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_defect_bound
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_dot
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_dot_factor
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_dot_neg
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_dot_pos
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_iff
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_norm
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_perpendicular
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_rectangle
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_separates
+#print axioms SquarePeg.ArcReturn.PairedDepths.equalTest_stationary
 #print axioms SquarePeg.ArcReturn.PairedDepths.exists_shift_flow
 #print axioms SquarePeg.ArcReturn.PairedDepths.exists_velocity
 #print axioms SquarePeg.ArcReturn.PairedDepths.face_index
@@ -624,6 +820,8 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.first_nonnegative_after
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_action_trace
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_all_shares
+#print axioms SquarePeg.ArcReturn.PairedDepths.forced_diagonal_alternative
+#print axioms SquarePeg.ArcReturn.PairedDepths.forced_diagonal_geometry
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_failure
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_fixed_shift
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_low_point
@@ -632,11 +830,15 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_paired_cuts
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_share_alternative
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_shared_exits
+#print axioms SquarePeg.ArcReturn.PairedDepths.forced_shift_arc
+#print axioms SquarePeg.ArcReturn.PairedDepths.forced_shift_passage
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_smooth_top
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_stationary_interval
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_three
 #print axioms SquarePeg.ArcReturn.PairedDepths.forced_top_failures
+#print axioms SquarePeg.ArcReturn.PairedDepths.gap_oscillation
 #print axioms SquarePeg.ArcReturn.PairedDepths.inherit_inner
+#print axioms SquarePeg.ArcReturn.PairedDepths.inner_between_actions
 #print axioms SquarePeg.ArcReturn.PairedDepths.inner_index
 #print axioms SquarePeg.ArcReturn.PairedDepths.inner_nonzero
 #print axioms SquarePeg.ArcReturn.PairedDepths.last_nonnegative_before
@@ -648,15 +850,21 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.no_height_test
 #print axioms SquarePeg.ArcReturn.PairedDepths.outer_trace_limit
 #print axioms SquarePeg.ArcReturn.PairedDepths.outward_deriv
+#print axioms SquarePeg.ArcReturn.PairedDepths.prior_closed
 #print axioms SquarePeg.ArcReturn.PairedDepths.profile_primitive
 #print axioms SquarePeg.ArcReturn.PairedDepths.ratio_spread
+#print axioms SquarePeg.ArcReturn.PairedDepths.root_label
 #print axioms SquarePeg.ArcReturn.PairedDepths.section_continuous
 #print axioms SquarePeg.ArcReturn.PairedDepths.section_finish
 #print axioms SquarePeg.ArcReturn.PairedDepths.section_mem
 #print axioms SquarePeg.ArcReturn.PairedDepths.section_start
 #print axioms SquarePeg.ArcReturn.PairedDepths.section_sum
 #print axioms SquarePeg.ArcReturn.PairedDepths.share_alternative
+#print axioms SquarePeg.ArcReturn.PairedDepths.sheet_or_three_stationary
 #print axioms SquarePeg.ArcReturn.PairedDepths.shift_flow_bound
+#print axioms SquarePeg.ArcReturn.PairedDepths.sign_arc
+#print axioms SquarePeg.ArcReturn.PairedDepths.sign_gap_between
+#print axioms SquarePeg.ArcReturn.PairedDepths.signed_share_pair
 #print axioms SquarePeg.ArcReturn.PairedDepths.smooth_chart_deriv
 #print axioms SquarePeg.ArcReturn.PairedDepths.smooth_chart_u
 #print axioms SquarePeg.ArcReturn.PairedDepths.smooth_chart_valid
@@ -690,5 +898,6 @@ import SquarePeg.PairedDepthsSharePair
 #print axioms SquarePeg.ArcReturn.PairedDepths.three_stationary
 #print axioms SquarePeg.ArcReturn.PairedDepths.transfer_grid
 #print axioms SquarePeg.ArcReturn.PairedDepths.transfer_index
+#print axioms SquarePeg.ArcReturn.PairedDepths.transverse_strip
 #print axioms SquarePeg.ArcReturn.PairedDepths.zero_action_trace
 #print axioms SquarePeg.ArcReturn.PairedDepths.zero_outer_trace

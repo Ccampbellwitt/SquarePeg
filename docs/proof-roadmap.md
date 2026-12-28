@@ -26,6 +26,14 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 28 — fixed shifts and equal diagonals
+
+[Proof and review](../research/2026-12-28-paired-depths-intervals.md) · [Fixed shift](../SquarePeg/PairedDepthsForcedPassage.lean) · [Equal diagonals](../SquarePeg/PairedDepthsBalancedFamily.lean) · [Local branch comparison](../SquarePeg/PairedDepthsTipAxis.lean)
+
+**Lean progress.** With the outer lift, cone profiles and primitives, a single fixed shift carries a passage covering all continuous share requests. A separate alternative gives either equal diagonals with negative dot product at a positive inner placement or a connected equal-diagonal family reaching the inner and outer equations separately at nonzero shift. At a balanced witness in that family one square condition still fails. The action ordering between stationary endpoints is strict. Zero action at the reference marks does not establish zero action on the passage.
+
+**Next objective.** Control variation of the shift to force midpoint coincidence and orthogonality together at positive size. The connected family in the second alternative avoids simultaneous gap zeros. On the global side, the corrected strip, supporting-ray estimates and index-zero comparison still need to be joined into a localization proof. Neither the universal winding inputs nor a positive-index chart for an arbitrary Jordan curve are established here.
+
 ## December 28 — exact contacts with prescribed shares
 
 [Proof and review](../research/2026-12-28-paired-depths-shares.md) · [Ordered flow](../SquarePeg/PairedDepthsFlowODE.lean) · [Two simultaneous tests](../SquarePeg/PairedDepthsOuterTrace.lean) · [Shared outer marks](../SquarePeg/PairedDepthsSharePair.lean) · [Stationary continuation](../SquarePeg/PairedDepthsStationary.lean) · [Local arm tests](../SquarePeg/PairedDepthsLocalSquare.lean)

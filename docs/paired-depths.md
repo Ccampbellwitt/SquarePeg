@@ -30,6 +30,12 @@ The outer field evaluates $(A,B)$ at $h=f(s)+g(t)$. An outer `CornerLift` on a c
 - **Same signed shift.** `forced_fixed_shift` gives a zero-action exit with the full retreat, two outer-gap roots using exactly its inner marks, and another placement with both inner marks strictly earlier, the same $D$ and $p=q=0$. At that earlier placement $A=-B\ne0$. `forced_stationary_interval` gives a whole connected stationary family covering nearby shifts. The sign of $A$ is constant there.
 - **Arm tests.** `both_arms_oscillate` excludes the four local tests on either arm, including one-sided rise bounds and narrow sectors. For actual graph arms `square_or_index_or_oscillation` retains the zero-index alternative.
 
+- **One fixed shift.** `forced_shift_passage` gives an interval on the inner equation covering every continuous share on the placement. The gap has one strict sign. The interval can leave zero action.
+- **Equal diagonals.** `forced_diagonal_geometry` gives either a positive-gap placement with equal diagonals and negative dot product or a connected equal-diagonal family at nonzero shift that meets the two gap equations separately. At equal absolute gaps in this family, either the rectangle has unequal sides or the perpendicular diagonals have different midpoints.
+- **Global components.** Under the winding and boundary inputs in `Localization.Setting`, Lean verifies a corrected phase strip. It also verifies direction selection with tip avoidance and a local comparison at index zero. The step producing index one remains open.
+
+[Fixed shifts and equal diagonals](../research/2026-12-28-paired-depths-intervals.md) records the geometric implications and the localization hypotheses.
+
 The [finite-grid proof](../research/2026-12-28-paired-depths-grid.md) and [angular shares and stationary windows](../research/2026-12-28-paired-depths-shares.md) explain the counts, the limiting argument and the remaining contact problem. Run `lake build` and `lake env lean scripts/lean/PairedDepthsChecks.lean` to check the development.
 
 ## What would force a square
