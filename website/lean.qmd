@@ -52,7 +52,7 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
-The [paired-depth component results](research/paired-depths.md) include shared shortening and cumulative directional variation estimates. In Lean, the common-cut condition is an explicit premise; the topological derivation remains on paper.
+The [paired-depth component results](research/paired-depths.md) include the outer index dichotomy, connected equal drops and three placements at one cutoff. The last result assumes two angle lifts and failed smooth cuts. The topological derivation of those inputs remains on paper.
 
 [WidthSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/WidthSquare.lean) proves a separate
 square theorem from a [four-point projection condition](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-trapezoid-width.md).
