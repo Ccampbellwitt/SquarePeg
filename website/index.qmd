@@ -30,6 +30,8 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**Paired-depth research.** The new component implications constrain cumulative rises and falls at a common cutoff, under explicit hypotheses in Lean. The geometric bridge is a paper argument. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
+
 **December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.
 
 ## Explore

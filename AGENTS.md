@@ -45,7 +45,9 @@ from paper-level results; do not treat conditional extraction as proved.
 
 ## Current Codex research handoff
 
-For C4 on this branch, start with `docs/codex-c4-handoff-2026-12-14.md` and the linked roadmap and audit. Pursue the stated missing geometric implication, preserve earlier research, and keep C4/ROOT open until the full proof is established. Use only included/free resources; do not purchase credits or incur additional charges.
+For the paired-depth route, start with [the December 27 Codex handoff](docs/codex-c4-handoff-2026-12-27-paired-depths.md) and use the current ten-role team. Its geometric bridge remains a paper-level task and the general C4 goal remains open.
+
+For the original C4 route, start with `docs/codex-c4-handoff-2026-12-14.md` and the linked roadmap and audit. Pursue the stated missing geometric implication, preserve earlier research, and keep C4/ROOT open until the full proof is established. Use only included/free resources; do not purchase credits or incur additional charges.
 
 ## Ten-role Square Peg research team
 

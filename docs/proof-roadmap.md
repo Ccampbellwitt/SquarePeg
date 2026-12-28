@@ -26,6 +26,17 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 27 — paired depths, shared variation and Codex handoff
+
+[Overview](paired-depths.md) · [Full research notes](../research/2026-12-27-paired-depths/README.md) · [Team handoff](codex-c4-handoff-2026-12-27-paired-depths.md)
+
+Separate local route under supporting-ray and conical graph assumptions. The 22 new Lean modules certify the analytic/component implications, including joint low points and cumulative variation from the explicit `PairedCuts` premise. The paper derivation of this premise uses the nonzero sector degree, a lifted level count, a deformation to the larger depth and a clamped gradient index. These steps are not established in Lean. The four earlier graph tests remain paper-level square criteria supported by the scalar Lean estimates. The already verified local projection, sector, peak/drop and width theorems on main remain independent.
+
+- The common-cut premise yields cumulative falls greater than (√2−1)T and rises greater than ((√5−1)/2)T for both arms combined, at every small depth T, through the continuous variation budget. Lean verifies `forced_falls` and `forced_rises`.
+- Paper-level: the outer, inner and mixed depth degree transfers impose restrictions on past records and future minima. Their witnesses can differ from common-cut exits.
+- Failed shortcut: simultaneous low means can occur on two square-free monotone local arcs without the true placement equations. An exact zero also does not follow from independent cancelling residuals or iterating a single return.
+- **Next target:** audit the paper bridge and force a single positive-size placement with both residuals zero using the actual shared geometry and the equal-drop contacts. Compare the older `ProfileSteps.Leads`, `PeakSquare` and `DropIntegral` constraints under a justified parameter correspondence. Keep the original C4 objective in force. Neither ROOT nor C4 is solved.
+
 ## December 27 — connected angular sweep and common dilation
 
 [Overview](arc-return-angular-sweep.md) · [Research notes](../research/2026-12-27-arc-return/README.md)
