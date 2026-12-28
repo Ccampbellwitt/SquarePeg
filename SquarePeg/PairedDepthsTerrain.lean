@@ -23,10 +23,17 @@ def Tangent (D : Vec → Vec) (x : Vec) : Prop := D x 1 = 0 ∧ D x 2 = 0
 def Blocked (D : Vec → Vec) (x : Vec) : Prop :=
   ∀ i, (x i < 1 → D x i ≤ 0) ∧ (0 < x i → 0 ≤ D x i)
 
+/-- An ordinary coordinate slope, allowing a strictly increasing
+reparametrization of each edge. Only the sign of the scale factor is
+used, so it need not have a uniform positive lower bound. -/
+def EdgeComparison (U : Vec → ℝ) (D : Vec → Vec) : Prop :=
+  ∀ a i s, ∃ t ∈ Icc (0:ℝ) 1, ∃ k > (0:ℝ),
+    U (change a i (a i + s)) - U a = D (change a i (a i + t*s)) i * s * k
+
 structure RegularBox (U : Vec → ℝ) (D : Vec → Vec) : Prop where
   cont : Continuous U
   slopes : Continuous D
-  deriv : ∀ x i, HasDerivAt (fun t => U (change x i t)) (D x i) (x i)
+  edges : EdgeComparison U D
   critical : ∀ x ∈ domain, (∀ i, D x i = 0) → x 0 = 0 ∧ U x = 0
   left : ∀ x ∈ domain, x 2 = 0 → 0 < U x ∧ D x 2 < 0
   right : ∀ x ∈ domain, x 2 = 1 → 0 < U x ∧ 0 < D x 2

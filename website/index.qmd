@@ -30,7 +30,7 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
-**Paired-depth research.** From an outer angle lift on continuous conical graphs with primitives, Lean now proves paired cuts and a connected family reaching zero action. A stationary placement occurs earlier at the same shift. Producing the lift from the curve and proving fourth contact remain open. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
+**Paired-depth research.** From an outer angle lift on continuous conical graphs with primitives, Lean now proves paired cuts, connected families reaching prescribed actions and stationary placements covering nearby shifts. Producing the lift from the curve and proving fourth contact remain open. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
 
 **December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.
 

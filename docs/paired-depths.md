@@ -1,10 +1,10 @@
 # Paired depths, exact action and the fourth contact
 
-**The unrestricted Square Peg Conjecture is open.** The December 28 Lean results start with an angular hypothesis on one pair of conical graphs. They derive common-depth exits and a connected family reaching exact zero action. The general curve still has to supply the chart and the angular hypothesis. The family still has to yield a fourth contact.
+**The unrestricted Square Peg Conjecture is open.** The December 28 Lean results start with an angular hypothesis on one pair of conical graphs. They derive common-depth exits, connected families reaching prescribed actions and an alternative for two exact placements with shared outer marks. The general curve still has to supply the chart and the angular hypothesis. The family still has to yield a fourth contact.
 
 ## What the hypothesis says
 
-Let $f,g$ be continuous on $\mathbb R$, zero at nonpositive arguments and strictly between $0$ and $y$ at $y>0$. Let $F'=f$ and $G'=g$. These are the hypotheses on the extended profiles used in Lean. Write $D=t-s$, $r=s-h$, $x=t-h$ and $T=\max(s,t)$. The residuals and action are
+Let $f,g$ be continuous on $\mathbb R$, zero at nonpositive arguments and strictly between $0$ and $y$ at $y>0$. Let $F'=f$ and $G'=g$. These are the hypotheses on the extended profiles used in Lean. Write $D=t-s$, $r=s-h$, $x=t-h$ and use $T$ for a prescribed cutoff. The actual maximum depth of a placement is $\max(s,t)$. The residuals and action are
 
 $$
 \begin{aligned}
@@ -25,13 +25,16 @@ The outer field evaluates $(A,B)$ at $h=f(s)+g(t)$. An outer `CornerLift` on a c
 - **Shared depths.** For $0<T$ and $12T\le L$, `forced_smooth_top` gives a failed shortening for each $0<\varepsilon<T$. The limit gives `forced_shared_exits` and `forced_paired_cuts` at every cutoff in $(0,T]$. The cumulative budget estimates `forced_falls` and `forced_rises` can therefore be applied under their additional budget hypotheses. Their linear constants are $\sqrt{2}-1$ and $(\sqrt{5}-1)/2$.
 - **Three placements.** `forced_three` finds a cutoff strictly between $0$ and $T$ with two distinct positive exits and a negative placement. The sign refers to $p$. All satisfy $q=0$ and the same switch rule, $A=0$ for $D>0$ and $B=0$ for $D<0$, with $AB\ge0$ at a tie.
 - **Exact action.** `forced_action_trace` places a compact connected family in a fixed positive depth band $[a,T]$. Throughout, $q=0$, $p>0$, $A,B\ge0$ and the switch rule holds. One point has cutoff $T$. A possibly different point satisfies $W=0$, and the family stays in $W\ge0$. More generally, the theorem allows small nonnegative action levels and continuous tests of the placement, with an explicit lower bound and prescribed top value. Each request may give a different family.
-- **Same signed shift.** `forced_fixed_shift` gives a zero-action exit with the full retreat, two outer-gap roots using exactly its inner marks, and another placement with both inner marks strictly earlier, the same $D$ and $p=q=0$. At that earlier placement $A=-B\ne0$.
+- **Two simultaneous tests.** In a common band $a\le\max(s,t)\le2T$, `forced_outer_trace` allows any continuous $\theta(s,t)\in[0,1]$ and an action request $R(s,t,h)$ bounded below by a small level $c\ge0$ and equal to $c$ when $\min(s,t)\le T\le\max(s,t)$. On a compact connected set, $q=0$, $p>0$, $A=\theta p$, $B=(1-\theta)p$ and $W\ge R$. The set reaches $W=R$ and contains a placement straddling $T$. The maximum-depth switch above is specific to the earlier family.
+- **Identical outer marks.** `forced_share_alternative` considers all the exact contacts $W=R$ in this band. Either a connected subset joins $A=0$ to $B=0$, or there are two different retreats at exactly the same $(s,t)$ in two separated classes, with an ordered pair of shares $A/p$. The latter alternative includes the possibility of equal shares.
+- **Same signed shift.** `forced_fixed_shift` gives a zero-action exit with the full retreat, two outer-gap roots using exactly its inner marks, and another placement with both inner marks strictly earlier, the same $D$ and $p=q=0$. At that earlier placement $A=-B\ne0$. `forced_stationary_interval` gives a whole connected stationary family covering nearby shifts. The sign of $A$ is constant there.
+- **Arm tests.** `both_arms_oscillate` excludes the four local tests on either arm, including one-sided rise bounds and narrow sectors. For actual graph arms `square_or_index_or_oscillation` retains the zero-index alternative.
 
-The [finite-grid proof and review record](../research/2026-12-28-paired-depths-grid.md) explains the counts, the limiting argument and the remaining contact problem. Run `lake build` and `lake env lean scripts/lean/PairedDepthsChecks.lean` to check the development.
+The [finite-grid proof](../research/2026-12-28-paired-depths-grid.md) and [angular shares and stationary windows](../research/2026-12-28-paired-depths-shares.md) explain the counts, the limiting argument and the remaining contact problem. Run `lake build` and `lake env lean scripts/lean/PairedDepthsChecks.lean` to check the development.
 
 ## What would force a square
 
-A connected family satisfying `CommonLevel` at one cutoff and spanning both signs of $p$ would suffice by `square_of_common_level`. Another sufficient condition is a connected family with $p=q=0$ and opposite signs of $A$, by `square_of_stationary_family`. Both criteria require genuine marks on the same curve. Sharing a cutoff or a shift does not supply the required connectedness. The two positive exits can even be separated inside the nonnegative inner locus in a closed band.
+A connected family satisfying `CommonLevel` at one cutoff and spanning both signs of $p$ would suffice by `square_of_common_level`. Another sufficient condition is a connected family with $p=q=0$ and opposite signs of $A$, by `square_of_stationary_family`. `square_of_stationary_windows` gives one sufficient pair of endpoint height bounds on a connected family of earlier windows. The two separated classes at a common outer pair need not represent opposite inner angles. These criteria require genuine marks on the same curve. Sharing a cutoff or a shift does not supply the required connectedness. The two positive exits can even be separated inside the nonnegative inner locus in a closed band.
 
 ## Earlier sources
 

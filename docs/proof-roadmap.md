@@ -26,6 +26,14 @@ This is the maintained dependency tree. A branch labeled blocked or refuted is r
 
 **Active objective (C4, fixed):** On the same hypothetical square-free Jordan curve, force common midpoint on an actual equal perpendicular pair with positive length, or a scale-sensitive contradiction to concentration. Use the global protected midpoint constraint and genuine connector/turnaround geometry. C4a/C4b/C4c and all prior branches remain available. Do not substitute unrelated conditional certificates for this missing implication.
 
+## December 28 — exact contacts with prescribed shares
+
+[Proof and review](../research/2026-12-28-paired-depths-shares.md) · [Ordered flow](../SquarePeg/PairedDepthsFlowODE.lean) · [Two simultaneous tests](../SquarePeg/PairedDepthsOuterTrace.lean) · [Shared outer marks](../SquarePeg/PairedDepthsSharePair.lean) · [Stationary continuation](../SquarePeg/PairedDepthsStationary.lean) · [Local arm tests](../SquarePeg/PairedDepthsLocalSquare.lean)
+
+**Lean progress.** Under the same positive outer index hypothesis, each arm violates four local tests on every neighborhood of the tip. A common positive band supports every continuous angular rule on the two outer marks and every allowed action request on the triple. For fixed action request, either one connected set of exact contacts joins the two endpoint shares or two different retreats use identical outer marks in separate classes. Each exact zero-action hit also yields a connected family with both gap equations zero across a nontrivial interval of shifts.
+
+**Next objective.** Couple the exact contacts to the equal drops. Establish a continuation that forces opposite residual signs while preserving both equations. Local shift continuation has a single sign. A clopen split alone does not give opposite argument sheets. A continuous angular rule need not admit a continuous flow, so the proof takes a compact limit of physical placements for Lipschitz approximations. The general curve still needs a nonzero chart or another global argument. C4 and ROOT remain open.
+
 ## December 28 — forced paired cuts and exact action
 
 [Lean checkpoint](paired-depths.md) · [Finite-grid proof and team review](../research/2026-12-28-paired-depths-grid.md) · [Index transfer](../SquarePeg/PairedDepthsTransfer.lean) · [Common cutoffs](../SquarePeg/PairedDepthsForcedCuts.lean) · [Action family](../SquarePeg/PairedDepthsExactTrace.lean) · [Same-shift consequence](../SquarePeg/PairedDepthsFixedShift.lean)

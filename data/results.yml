@@ -10500,3 +10500,73 @@ results:
     python: []
     tests: []
     source: docs/paired-depths.md
+
+  - id: paired_depths_profile_tests
+    title: "Obstructions on both arms of a positive-index chart"
+    statement: "On continuous cone profiles with a positive outer lift, the zero angle share yields a failed shortening at every sufficiently small right cut. Each arm violates all four local tests on every initial interval. On actual graph arms the alternatives are a square, a zero-index lift, or an index-one lift with these oscillations."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsOutgoing.lean, symbol: forced_outgoing}
+      - {file: SquarePeg/PairedDepthsOutgoing.lean, symbol: forced_low_point}
+      - {file: SquarePeg/PairedDepthsProfileClamp.lean, symbol: CornerLift.swapOuter}
+      - {file: SquarePeg/PairedDepthsProfileClamp.lean, symbol: CornerLift.clampOuter}
+      - {file: SquarePeg/PairedDepthsProfileClamp.lean, symbol: profile_primitive}
+      - {file: SquarePeg/PairedDepthsOscillation.lean, symbol: both_arms_oscillate}
+      - {file: SquarePeg/PairedDepthsLocalSquare.lean, symbol: square_or_index_or_oscillation}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-shares.md
+
+  - id: paired_depths_angular_flow
+    title: "Ordered cuts for continuous outer angle rules"
+    statement: "A bounded velocity uniformly Lipschitz in the right mark admits a globally ordered continuous flow. Freezing the initial shift chart gives the required edge comparisons with a positive rescaling. Lipschitz approximations permit limits for continuous angular tests on the physical outer pair."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsTerrain.lean, symbol: EdgeComparison}
+      - {file: SquarePeg/PairedDepthsChartLevels.lean, symbol: prescribed_trace}
+      - {file: SquarePeg/PairedDepthsFlowODE.lean, symbol: exists_shift_flow}
+      - {file: SquarePeg/PairedDepthsVelocity.lean, symbol: exists_velocity}
+      - {file: SquarePeg/PairedDepthsFlowEdge.lean, symbol: edges}
+      - {file: SquarePeg/PairedDepthsFlowRegular.lean, symbol: exists_approx}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-shares.md
+
+  - id: paired_depths_outer_trace
+    title: "Connected families with prescribed outer shares and action"
+    statement: "For continuous cone profiles, primitives and an outer lift with positive T and 12T at most L, one positive band supports every continuous share in [0,1] on the outer pair and every allowed action test on the depth triple. A compact connected set keeps q zero, p positive and both changes in the requested proportions, reaches the requested action, and includes a placement straddling T."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsFlowTrace.lean, symbol: approximate_trace}
+      - {file: SquarePeg/PairedDepthsOuterTrace.lean, symbol: outer_trace_limit}
+      - {file: SquarePeg/PairedDepthsOuterTrace.lean, symbol: forced_outer_trace}
+      - {file: SquarePeg/PairedDepthsOuterTrace.lean, symbol: zero_outer_trace}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-shares.md
+
+  - id: paired_depths_share_alternative
+    title: "Connected endpoint shares or identical outer marks"
+    statement: "At each prescribed action in the stated band, a compact connected subset of exact contacts joins the endpoint shares or there are two different retreats at exactly the same outer marks in separate clopen classes with ordered shares. The classes need not be opposite inner angle sheets."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsShareSeparation.lean, symbol: fiber_separator}
+      - {file: SquarePeg/PairedDepthsShareSeparation.lean, symbol: share_alternative}
+      - {file: SquarePeg/PairedDepthsExactContacts.lean, symbol: forced_all_shares}
+      - {file: SquarePeg/PairedDepthsSharePair.lean, symbol: forced_share_alternative}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-shares.md
+
+  - id: paired_depths_stationary_interval
+    title: "Earlier stationary placements over an interval of shifts"
+    statement: "From an exact zero-action exit one obtains a compact connected family with both gap equations zero on a nontrivial shift interval around the original shift. The inner marks are strictly earlier. The outer lift forces a single strict sign on that family. A separate square criterion requires a connected family of windows and opposite endpoint height bounds."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsStationaryProjection.lean, symbol: projection}
+      - {file: SquarePeg/PairedDepthsStationaryInterval.lean, symbol: EarlierSegments.interval}
+      - {file: SquarePeg/PairedDepthsStationary.lean, symbol: forced_stationary_interval}
+      - {file: SquarePeg/PairedDepthsStationary.lean, symbol: square_of_stationary_windows}
+    python: []
+    tests: []
+    source: research/2026-12-28-paired-depths-shares.md

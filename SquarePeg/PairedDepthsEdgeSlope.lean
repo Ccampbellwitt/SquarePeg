@@ -2,9 +2,9 @@ import SquarePeg.PairedDepthsMesh
 
 /-! # From continuous derivatives to parallel grid comparisons
 
-We use the ordinary one-variable mean value theorem along each edge.
-Only continuity of the partial derivatives is used in passing to the
-limit, so no second derivatives or genericity hypotheses enter.
+The one-variable mean value theorem gives edge comparisons for
+coordinate derivatives. Positive reparametrizations preserve the
+comparisons used in the limiting grid argument.
 -/
 
 noncomputable section
@@ -27,11 +27,13 @@ theorem Up.unit {x : Vec} (h : Up D x i d) : d = 1 ∨ d = -1 :=
 @[simp] theorem change_apply (a : Vec) (i : Axis) (t : ℝ) :
     change a i t i = t := if_pos rfl
 
-theorem slice_deriv (r : RegularBox U D) (a : Vec) (i : Axis) (t : ℝ) :
+theorem slice_deriv
+    (r : ∀ x i, HasDerivAt (fun t => U (change x i t)) (D x i) (x i)) (a : Vec) (i : Axis) (t : ℝ) :
     HasDerivAt (fun b => U (change a i b)) (D (change a i t) i) t := by
-  simpa only [change_twice,change_apply] using r.deriv (change a i t) i
+  simpa only [change_twice,change_apply] using r (change a i t) i
 
-theorem edge_mvt (r : RegularBox U D) (a : Vec) (i : Axis) (s : ℝ) :
+theorem edge_mvt
+    (r : ∀ x i, HasDerivAt (fun t => U (change x i t)) (D x i) (x i)) (a : Vec) (i : Axis) (s : ℝ) :
     ∃ t ∈ Icc (0:ℝ) 1,
       U (change a i (a i + s)) - U a = D (change a i (a i + t*s)) i * s := by
   let F := fun t => U (change a i (a i + t*s))
@@ -46,10 +48,17 @@ theorem edge_mvt (r : RegularBox U D) (a : Vec) (i : Axis) (s : ℝ) :
   exact ⟨t,Ioo_subset_Icc_self ht,by simpa [F,G] using e.symm⟩
 
 
+theorem edges_of_deriv
+    (r : ∀ x i, HasDerivAt (fun t => U (change x i t)) (D x i) (x i)) :
+    EdgeComparison U D := by
+  intro a i s
+  obtain ⟨t,ht,e⟩ := edge_mvt r a i s
+  exact ⟨t,ht,1,zero_lt_one,by rw [mul_one,e]⟩
+
 theorem increasing_edge (r : RegularBox U D) {a : ℕ → Vec} {x : Vec}
     (ta : Tendsto a fine (𝓝 x)) (u : Up D x i d) :
     ∀ᶠ n in fine, U (a n) < U (change (a n) i (a n i + (d:ℝ)/n)) := by
-  choose z hz he using fun n : ℕ => edge_mvt r (a n) i ((d:ℝ)/n)
+  choose z hz k hk he using fun n : ℕ => r.edges (a n) i ((d:ℝ)/n)
   obtain ⟨w,_,tw⟩ := fine_limit isCompact_Icc (Eventually.of_forall hz)
   have tc := (change_cont i).continuousAt.tendsto.comp
     (ta.prodMk_nhds ((ta.apply_nhds i).add (tw.mul (mesh_zero (d:ℝ)))))
@@ -59,10 +68,11 @@ theorem increasing_edge (r : RegularBox U D) {a : ℕ → Vec} {x : Vec}
   rcases u with ⟨rfl,l⟩|⟨rfl,l⟩
   · filter_upwards [fine_pos,td.eventually_const_lt l] with n hn h
     rw [← sub_pos,he]
-    exact mul_pos h (by positivity)
+    exact mul_pos (mul_pos h (by positivity)) (hk n)
   filter_upwards [fine_pos,td.eventually_lt_const l] with n hn h
   rw [← sub_pos,he]
-  exact mul_pos_of_neg_of_neg h (div_neg_of_neg_of_pos (by norm_num) (by positivity))
+  exact mul_pos (mul_pos_of_neg_of_neg h
+    (div_neg_of_neg_of_pos (by norm_num) (by positivity))) (hk n)
 
 
 def Rising (F : Node → ℝ) (v : Node) (i : Axis) (d : ℤ) :=
