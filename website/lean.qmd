@@ -52,7 +52,7 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
-The [paired-depth component results](research/paired-depths.md) include the outer index dichotomy, connected equal drops and three placements at one cutoff. The last result assumes two angle lifts and failed smooth cuts. The topological derivation of those inputs remains on paper.
+The [paired-depth results](research/paired-depths.md) derive the inner index and failed smooth cuts from an outer angle lift on continuous conical graphs with primitives. A finite cubical count gives three placements at one cutoff. For a prescribed action, either a connected set of exact placements joins the endpoint shares or two retreats have identical outer marks in separate classes. Lean also verifies a fixed-shift passage and an equal-diagonal alternative. In the connected branch the two gap equations are met separately. The winding comparison at index zero still leaves localization to a nonzero chart and fourth contact open.
 
 [WidthSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/WidthSquare.lean) proves a separate
 square theorem from a [four-point projection condition](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-trapezoid-width.md).
