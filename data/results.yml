@@ -10384,3 +10384,46 @@ results:
     python: []
     tests: []
     source: docs/codex-c4-handoff-2026-12-27-paired-depths.md
+
+  - id: paired_depths_outer_index
+    title: "Outer angle index on a conical graph chart"
+    statement: "For continuous cone profiles with nonvanishing outer field on a positive punctured chart, the normalized outer index is zero or one. A nonzero index must equal one. The grid and suspension lemmas check individual ingredients of an index transfer."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsOuterIndex.lean, symbol: outer_dichotomy}
+      - {file: SquarePeg/PairedDepthsOuterIndex.lean, symbol: outer_index_one}
+      - {file: SquarePeg/PairedDepthsSignedGrid.lean, symbol: grid_invariant}
+      - {file: SquarePeg/PairedDepthsGridIndex.lean, symbol: equal_grid_index}
+      - {file: SquarePeg/PairedDepthsInterpolation.lean, symbol: suspension_size}
+      - {file: SquarePeg/PairedDepthsInterpolation.lean, symbol: suspension_zero}
+    python: []
+    tests: []
+    source: docs/paired-depths.md
+
+  - id: paired_depths_joined_drops
+    title: "Connected equal drops and contact choices"
+    statement: "With continuous cone profiles and the outer angle lift, one compact connected diagonal family between opposite past records meets the outer and inner equations. At each fixed maximum depth a separate connected family obeys the contact rule on the negative side."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsFamily.lean, symbol: contact_family}
+      - {file: SquarePeg/PairedDepthsDiagonal.lean, symbol: joined_drops}
+      - {file: SquarePeg/PairedDepthsDiagonal.lean, symbol: mixed_drop}
+      - {file: SquarePeg/PairedDepthsProfiles.lean, symbol: profile_tests}
+      - {file: SquarePeg/PairedDepthsCut.lean, symbol: negative_cutoff}
+    python: []
+    tests: []
+    source: docs/paired-depths.md
+
+  - id: paired_depths_separated_exits
+    title: "Two positive exits and one negative placement at one cutoff"
+    statement: "Given both angle lifts, continuous cone profiles with primitives and failed smooth cuts throughout a small interval, a smaller cutoff admits two distinct positive exits and a negative placement satisfying the same inner equation and contact rule. A connected common level spanning both signs would give a square."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsLimit.lean, symbol: exit_of_top_failures}
+      - {file: SquarePeg/PairedDepthsExitBands.lean, symbol: exit_band_separation}
+      - {file: SquarePeg/PairedDepthsSwitch.lean, symbol: split_exits}
+      - {file: SquarePeg/PairedDepthsSwitch.lean, symbol: three_at_cut}
+      - {file: SquarePeg/PairedDepthsCut.lean, symbol: square_of_common_level}
+    python: []
+    tests: []
+    source: docs/paired-depths.md
