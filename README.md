@@ -39,6 +39,7 @@ both.
 lake exe cache get && lake build
 lake env lean scripts/lean/ReviewChecks.lean   # axiom audit of every SquarePeg declaration
 lake env lean scripts/lean/ArcReturnChecks.lean # focused audit of the connected-chord supplement
+lake env lean scripts/lean/PairedDepthsChecks.lean # audit of paired-depth component implications
 
 # Python
 pip install -e ".[dev,archive]"
@@ -61,6 +62,8 @@ writeup when a `v*` tag is pushed. See `AGENTS.md` for what to keep in sync.
 ## Read the research
 
 **[Living proof roadmap](docs/proof-roadmap.md)** — the active proof tree, failed branches, verified dependencies, next objective, and final conjecture goal.
+
+[Paired-depth research and Codex handoff (December 27)](docs/paired-depths.md) records the new conditional variation estimates, paper-level dependencies and next proof obligation.
 
 [Connected angular sweep and simultaneous contacts (December 27)](docs/arc-return-angular-sweep.md) records the new Lean implications, their winding inputs, and the remaining separation problem.
 

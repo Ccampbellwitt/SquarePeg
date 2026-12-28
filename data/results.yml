@@ -10317,3 +10317,70 @@ results:
     python: []
     tests: []
     source: research/2026-12-27-arc-return/Proof.md
+
+  - id: paired_depths_shift_tests
+    title: "Uniform shortening under four local height tests"
+    statement: "Scalar Lean implications ensure positivity along all outgoing stationary shifts at arbitrarily small selected depths, under the named Lipschitz, rise, ray-height, or nearby-height hypotheses. The topological square-existence deduction remains paper-level."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsBox.lean, symbol: every_outgoing_shift}
+      - {file: SquarePeg/PairedDepthsEarlierLow.lean, symbol: local_height_cut}
+    python: []
+    tests: []
+    source: research/2026-12-27-paired-depths/SquarePeg_All_Shifts.md
+
+  - id: paired_depths_mean_deficit
+    title: "Mean height deficit from failed shortening"
+    statement: "At a lower support cut with the stated cone, placement and nonpositive potential hypotheses, the mean shortage and earlier-point bounds are explicit Lean implications."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsDeficit.lean, symbol: actual_mean_deficit}
+      - {file: SquarePeg/PairedDepthsEarlierLow.lean, symbol: earlier_low_point}
+    python: []
+    tests: []
+    source: research/2026-12-27-paired-depths/SquarePeg_All_Shifts.md
+
+  - id: paired_depths_shared_interval
+    title: "Common low point and recovery estimate"
+    statement: "Given the common-cut integral premise and the stated endpoint equations, Lean gives a simultaneous combined fall and recovery at one offset, and a strengthened rise estimate at some offset."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsJointMass.lean, symbol: shared_depression}
+      - {file: SquarePeg/PairedDepthsRecovery.lean, symbol: forced_rise_point}
+    python: []
+    tests: []
+    source: research/2026-12-27-paired-depths/SquarePeg_Paired_Depths.md
+
+  - id: paired_depths_variation_budget
+    title: "Cumulative directional variation from common cuts"
+    statement: "Assuming PairedCuts, continuous graph primitives and a continuous cumulative increment budget, Lean forces a strict linear bound at every small depth. The fall constant satisfies k squared plus 2k at most 1, and the rise constant satisfies k squared plus k at most 1."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsTravel.lean, symbol: PairedCuts}
+      - {file: SquarePeg/PairedDepthsTravel.lean, symbol: forced_falls}
+      - {file: SquarePeg/PairedDepthsRecovery.lean, symbol: forced_rises}
+    python: []
+    tests: []
+    source: research/2026-12-27-paired-depths/SquarePeg_Paired_Depths.md
+
+  - id: paired_depths_geometry_bridge
+    title: "Common-cut exit and simultaneous record restrictions"
+    statement: "A paper-level route with supporting-ray and local graph hypotheses derives PairedCuts by sector degree, lifted levels and the clamped gradient index; separate degree transfers give record restrictions. Lean checks selected scalar identities and boundary exclusions. The geometric and topological bridge is not a Lean theorem."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PairedDepthsOuter.lean, symbol: outer_cut_geometry}
+      - {file: SquarePeg/PairedDepthsMatched.lean, symbol: suspension_bound}
+      - {file: SquarePeg/PairedDepthsMatched.lean, symbol: mixed_left_edge}
+      - {file: SquarePeg/PairedDepthsMatched.lean, symbol: mixed_right_edge}
+    python: []
+    tests: []
+    source: research/2026-12-27-paired-depths/SquarePeg_Paired_Depths.md
+
+  - id: paired_depths_contact_coupling_open
+    title: "Common positive-size fourth boundary contact"
+    statement: "Couple the genuine equal-drop and common-cut configurations at a single active tip to force a fourth boundary contact. The paper route still assumes supporting rays and local graph arms. C4 and ROOT remain open."
+    status: open
+    lean: []
+    python: []
+    tests: []
+    source: docs/codex-c4-handoff-2026-12-27-paired-depths.md
