@@ -6,6 +6,16 @@ import SquarePeg.FoldedRays
 import SquarePeg.GapSector
 import SquarePeg.MovingProbes
 import SquarePeg.NormalSweep
+import SquarePeg.InwardPassage
+import SquarePeg.RhombusSweep
+import SquarePeg.CollapseJunction
+import SquarePeg.SpiralClosure
+import SquarePeg.SpiralCancellation
+import SquarePeg.NestedTransport
+import SquarePeg.MarkedHeight
+import SquarePeg.SpiralSupportWall
+import SquarePeg.LiftedRise
+import SquarePeg.PivotPassage
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -214,3 +224,208 @@ open SquarePeg
 #print axioms NormalSweep.sector_bound
 #print axioms NormalSweep.ray_sector
 #print axioms NormalSweep.ray_errors
+
+#print axioms InwardPassage.ratio
+#print axioms InwardPassage.perp
+#print axioms InwardPassage.equal_test
+#print axioms InwardPassage.solve
+#print axioms InwardPassage.recovered
+#print axioms InwardPassage.clearance
+#print axioms InwardPassage.no_adjacent
+#print axioms InwardPassage.real_floor
+#print axioms InwardPassage.centered_rhombus
+#print axioms InwardPassage.real_center
+#print axioms InwardPassage.apex_offsets
+#print axioms InwardPassage.sight_products
+#print axioms InwardPassage.sight_bounds
+#print axioms InwardPassage.sight_end
+#print axioms InwardPassage.reflected
+#print axioms InwardPassage.diagonal_coordinates
+#print axioms InwardPassage.gaps
+#print axioms InwardPassage.mean_bound
+#print axioms InwardPassage.all_gaps
+#print axioms InwardPassage.windows
+#print axioms InwardPassage.comparison
+#print axioms InwardPassage.exact_center
+#print axioms InwardPassage.square_at_crossing
+#print axioms InwardPassage.square_on_family
+#print axioms InwardPassage.physical_window
+#print axioms InwardPassage.center_coordinates
+#print axioms InwardPassage.physical_size
+
+#print axioms RhombusSweep.coordinates
+#print axioms RhombusSweep.cross_heights
+#print axioms RhombusSweep.horizontal_gaps
+#print axioms RhombusSweep.vertical_band
+#print axioms RhombusSweep.one_pair
+#print axioms RhombusSweep.homotopy_gap
+#print axioms RhombusSweep.ratio_bounds
+#print axioms RhombusSweep.transverse
+#print axioms RhombusSweep.span
+#print axioms RhombusSweep.width_floor
+#print axioms RhombusSweep.shape_equation
+#print axioms RhombusSweep.flat_sign
+#print axioms RhombusSweep.flat_model
+#print axioms RhombusSweep.flat_uniqueness
+#print axioms RhombusSweep.diagonal_ratio
+#print axioms RhombusSweep.strict_imbalance
+#print axioms RhombusSweep.rhombus_sides
+#print axioms RhombusSweep.diagonal_identity
+#print axioms RhombusSweep.positive_diagonals
+#print axioms RhombusSweep.protected_ratio
+#print axioms RhombusSweep.square_length
+#print axioms RhombusSweep.square_at_ratio_one
+#print axioms RhombusSweep.connected_square
+
+#print axioms CollapseJunction.reverse_base
+#print axioms CollapseJunction.reverse_errors
+#print axioms CollapseJunction.reverse_gap
+#print axioms CollapseJunction.reverse_twice
+#print axioms CollapseJunction.compose_centers
+#print axioms CollapseJunction.sector_swap
+#print axioms CollapseJunction.centers
+#print axioms CollapseJunction.four_sides
+#print axioms CollapseJunction.vectors
+#print axioms CollapseJunction.normalized_gap
+#print axioms CollapseJunction.signed_gap
+#print axioms CollapseJunction.imaginary_unit
+#print axioms CollapseJunction.square_here
+#print axioms CollapseJunction.no_bridge
+#print axioms CollapseJunction.rescale
+#print axioms CollapseJunction.matched_scale
+#print axioms CollapseJunction.spiral_floors
+#print axioms CollapseJunction.spiral_gap
+#print axioms CollapseJunction.monotone_exclusion
+#print axioms CollapseJunction.parity_transfer
+#print axioms CollapseJunction.unmatched
+#print axioms CollapseJunction.clear_contact
+#print axioms CollapseJunction.acute_observers
+#print axioms CollapseJunction.chord_clearance
+#print axioms CollapseJunction.paired_reach
+#print axioms CollapseJunction.disk_mouth
+#print axioms CollapseJunction.two_circle_hits
+
+#print axioms SpiralClosure.turn
+#print axioms SpiralClosure.midpoint
+#print axioms SpiralClosure.diagonal
+#print axioms SpiralClosure.ratio
+#print axioms SpiralClosure.perpendicular
+#print axioms SpiralClosure.leg
+#print axioms SpiralClosure.other_leg
+#print axioms SpiralClosure.leg_floor
+#print axioms SpiralClosure.six_bounds
+#print axioms SpiralClosure.square
+#print axioms SpiralClosure.spans
+#print axioms SpiralClosure.band
+#print axioms SpiralClosure.counted_square
+#print axioms SpiralClosure.force_compensation
+#print axioms SpiralClosure.sign_sectors
+#print axioms SpiralClosure.mixture
+#print axioms SpiralClosure.outside_turning
+#print axioms SpiralClosure.bisector_dist
+#print axioms SpiralClosure.inside_turning
+#print axioms SpiralClosure.root_two
+#print axioms SpiralClosure.stop_radius
+#print axioms SpiralClosure.ray_floor
+#print axioms SpiralClosure.branch_floor
+#print axioms SpiralClosure.completion
+
+#print axioms SpiralCancellation.transport
+#print axioms SpiralCancellation.double_sweep
+#print axioms SpiralCancellation.observer_turns
+#print axioms SpiralCancellation.first_barrier
+#print axioms SpiralCancellation.second_barrier
+#print axioms SpiralCancellation.acute_ratio
+#print axioms SpiralCancellation.blocks
+#print axioms SpiralCancellation.joints
+#print axioms SpiralCancellation.passage_scale
+#print axioms SpiralCancellation.opposite_charges
+
+#print axioms NestedTransport.same_first
+#print axioms NestedTransport.same_second
+#print axioms NestedTransport.strict_order
+#print axioms NestedTransport.same_side
+#print axioms NestedTransport.pivot_exit
+#print axioms NestedTransport.pivot_geometry
+#print axioms NestedTransport.lifted_rise
+#print axioms NestedTransport.radial_return
+#print axioms NestedTransport.turning_obstruction
+#print axioms NestedTransport.cap_floor
+#print axioms MarkedHeight.same_degree_at_equality
+#print axioms MarkedHeight.rotated_chords
+#print axioms MarkedHeight.seed_sheet
+#print axioms MarkedHeight.outer_derivative
+#print axioms MarkedHeight.outer_order
+#print axioms MarkedHeight.inner_crossing
+#print axioms MarkedHeight.comparison_barrier
+#print axioms MarkedHeight.strip_bounds
+#print axioms MarkedHeight.height_square
+#print axioms MarkedHeight.marked_transfer
+#print axioms MarkedHeight.height_range
+#print axioms MarkedHeight.family_square
+#print axioms MarkedHeight.middle_cap_square
+#print axioms SpiralSupportWall.upper_support
+#print axioms SpiralSupportWall.lower_support
+#print axioms SpiralSupportWall.paired_support
+#print axioms SpiralSupportWall.lower_side
+#print axioms SpiralSupportWall.radial_faces
+#print axioms SpiralSupportWall.partner_square
+#print axioms SpiralSupportWall.transport_hit
+#print axioms SpiralSupportWall.projection_deriv
+#print axioms SpiralSupportWall.projection_le
+#print axioms SpiralSupportWall.tilted_bound
+#print axioms SpiralSupportWall.linear_identity
+#print axioms SpiralSupportWall.decay_obstruction
+#print axioms SpiralSupportWall.aligned_loss
+#print axioms SpiralSupportWall.tail_bound
+#print axioms SpiralSupportWall.noise_secant
+#print axioms SpiralSupportWall.opposite_radii
+#print axioms SpiralSupportWall.farthest_rise
+#print axioms SpiralSupportWall.rise_sector
+#print axioms SpiralSupportWall.rise_angle
+#print axioms SpiralSupportWall.aligned_unit
+#print axioms SpiralSupportWall.quarter_squeeze
+#print axioms LiftedRise.K_pos
+#print axioms LiftedRise.K_sq
+#print axioms LiftedRise.common_lift
+#print axioms LiftedRise.lift_drop
+#print axioms LiftedRise.minimum_exit
+#print axioms LiftedRise.no_collision
+#print axioms LiftedRise.predicted
+#print axioms LiftedRise.negative_quarter
+#print axioms LiftedRise.face_norms
+#print axioms LiftedRise.small_face
+#print axioms LiftedRise.large_face
+#print axioms LiftedRise.rise_either_arc
+#print axioms LiftedRise.pivot_exit
+#print axioms LiftedRise.forced_rise
+#print axioms LiftedRise.positive_quarter
+#print axioms LiftedRise.quarter_excess
+#print axioms LiftedRise.quarter_deficit
+#print axioms LiftedRise.level_before_cut
+#print axioms LiftedRise.two_levels
+#print axioms LiftedRise.perpendicular_rise
+#print axioms LiftedRise.rise_step
+#print axioms LiftedRise.high_start
+#print axioms PivotPassage.resolve
+#print axioms PivotPassage.anchor_face
+#print axioms PivotPassage.other_face
+#print axioms PivotPassage.norm_pos_ray
+#print axioms PivotPassage.norm_neg_ray
+#print axioms PivotPassage.anchor_radii
+#print axioms PivotPassage.other_radii
+#print axioms PivotPassage.lifted_indices
+#print axioms PivotPassage.opposite_index
+#print axioms PivotPassage.radial_excess
+#print axioms PivotPassage.band_exclusion
+#print axioms PivotPassage.radius_pair
+#print axioms PivotPassage.pivot_norms
+#print axioms PivotPassage.pivot_stays_inside
+#print axioms PivotPassage.side_floor
+#print axioms PivotPassage.component_floor
+#print axioms PivotPassage.lifted_endpoint
+#print axioms PivotPassage.positive_hit
+#print axioms PivotPassage.second_pivot
+#print axioms PivotPassage.component_balance
+#print axioms PivotPassage.positive_component
+#print axioms PivotPassage.pair_reconnect
