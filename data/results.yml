@@ -12152,3 +12152,38 @@ results:
     python: []
     tests: []
     source: docs/angle-passage.md
+
+  - id: side_positive_transfer
+    title: "Positive components under side truncations"
+    statement: "With compatible clopen weights, a positive component receives one from the preceding space. Compactness gives a common seed from finite prefixes. The conditional side alternative and paired cut inequalities take the degree and lifted turns as inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SidePassage.lean, symbol: active_closed}
+      - {file: SquarePeg/SidePassage.lean, symbol: active_piece}
+      - {file: SquarePeg/SidePassage.lean, symbol: lift_positive}
+      - {file: SquarePeg/SidePassage.lean, symbol: common_seed}
+      - {file: SquarePeg/SidePassage.lean, symbol: observer_turns}
+      - {file: SquarePeg/SidePassage.lean, symbol: paired_cuts}
+      - {file: SquarePeg/SidePassage.lean, symbol: slit_exclusion}
+      - {file: SquarePeg/SidePassage.lean, symbol: side_alternative}
+    python: []
+    tests: []
+    source: docs/side-passage.md
+
+  - id: side_cap_ratios
+    title: "Relative side cutoff on the 216 degree model"
+    statement: "Outward integer intervals give squared apex radius strictly below 25 times squared side for all 164 noncollapsed model triples before filtering. The nine selected base roots have signed sum one."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_angle_lifts.py]
+    source: docs/side-passage.md
+
+  - id: side_contact_or_second_point
+    title: "A second point is necessary for collapse without an angular reversal bound"
+    statement: "Paper proof for the prescribed limiting 216 degree tip. The marked positive continuation reaches a square unless straight exterior segment lengths tend to zero on an entire side of a second point. Distinct one-sided limiting directions at every other point suffice. Arbitrary Jordan joins remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/side-passage.md

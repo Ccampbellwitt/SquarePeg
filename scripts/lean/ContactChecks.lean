@@ -17,6 +17,7 @@ import SquarePeg.SpiralSupportWall
 import SquarePeg.LiftedRise
 import SquarePeg.PivotPassage
 import SquarePeg.AnglePassage
+import SquarePeg.SidePassage
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -450,3 +451,12 @@ open SquarePeg
 #print axioms AnglePassage.extend_ray
 #print axioms AnglePassage.observer_bound
 #print axioms AnglePassage.positive_contact
+
+#print axioms SidePassage.active_closed
+#print axioms SidePassage.active_piece
+#print axioms SidePassage.lift_positive
+#print axioms SidePassage.common_seed
+#print axioms SidePassage.observer_turns
+#print axioms SidePassage.paired_cuts
+#print axioms SidePassage.slit_exclusion
+#print axioms SidePassage.side_alternative
