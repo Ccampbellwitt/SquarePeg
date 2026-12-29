@@ -583,6 +583,14 @@ import SquarePeg.NestedEarlier
 import SquarePeg.NestedInherit
 import SquarePeg.NestedStrict
 import SquarePeg.NestedOrder
+import SquarePeg.NestedGap
+import SquarePeg.NestedChain
+import SquarePeg.NestedDot
+import SquarePeg.NestedTurn
+import SquarePeg.NestedSmall
+import SquarePeg.NestedDrop
+import SquarePeg.NestedDescent
+import SquarePeg.NestedEntry
 import SquarePeg.AnchoredChargeTransfer
 import SquarePeg.CenteredComponent
 import SquarePeg.EndpointOrder

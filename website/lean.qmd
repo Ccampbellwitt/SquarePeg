@@ -36,6 +36,13 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[Successive bracketing](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/NestedDescent.lean)
+forces a positive-size square if the two complementary triangle families can
+be continued in an infinite chain on one calibrated curve. The proof keeps
+a whole interval of first marks while the second marks move. Constructing
+the chain for a general counterexample remains open. See the
+[proof guide](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/2026-12-29-successive-brackets.md).
+
 For the chart construction, the fixed-side connected family and the local square theorems,
 start with [JordanChart](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/JordanChart.lean),
 [PrincipalSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PrincipalSweep.lean),
