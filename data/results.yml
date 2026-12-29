@@ -12106,3 +12106,49 @@ results:
     python: []
     tests: []
     source: docs/pivot-passage.md
+
+  - id: marked_diagonal_turns
+    title: "Signed ray counts and a component with positive initial degree"
+    statement: "Given lifted ray counts, winding bounds and angular reversal strictly below the two ray clearances, the exit data are inconsistent for every integer turn. With compactness and a positive additive initial index satisfying continuation, a single positively supported component contains the fourth contact with a positive side floor."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnglePassage.lean, symbol: positive_local}
+      - {file: SquarePeg/AnglePassage.lean, symbol: meets}
+      - {file: SquarePeg/AnglePassage.lean, symbol: finite_charge}
+      - {file: SquarePeg/AnglePassage.lean, symbol: forbidden_phase}
+      - {file: SquarePeg/AnglePassage.lean, symbol: lost_mark}
+      - {file: SquarePeg/AnglePassage.lean, symbol: collapsed_limit}
+      - {file: SquarePeg/AnglePassage.lean, symbol: negative_frame}
+      - {file: SquarePeg/AnglePassage.lean, symbol: angle_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: separated_ray}
+      - {file: SquarePeg/AnglePassage.lean, symbol: radius_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: observer_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: ray_nonneg}
+      - {file: SquarePeg/AnglePassage.lean, symbol: b_index}
+      - {file: SquarePeg/AnglePassage.lean, symbol: c_index}
+      - {file: SquarePeg/AnglePassage.lean, symbol: no_exit}
+      - {file: SquarePeg/AnglePassage.lean, symbol: side_and_diagonals}
+      - {file: SquarePeg/AnglePassage.lean, symbol: extend_ray}
+      - {file: SquarePeg/AnglePassage.lean, symbol: observer_bound}
+      - {file: SquarePeg/AnglePassage.lean, symbol: positive_contact}
+    python: []
+    tests: []
+    source: docs/angle-rays.md
+
+  - id: marked_diagonal_seed
+    title: "The enlarged angular slice on the exact spiral"
+    statement: "Among 164 normalized triples, 122 have interior predictions. All 122 avoid every opposite-ray lift by more than 0.328 degrees. The cyclic order and winding filters select nine base roots with signed sum one."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_angle_lifts.py]
+    source: docs/angle-seed.md
+
+  - id: marked_diagonal_continuation
+    title: "Folded spiral arms with at most 45 degrees of reversal"
+    statement: "For the prescribed exact or limiting 216 degree spiral, the marked continuation reaches an inscribed square on one component under both angular reversal bounds. The paper proof also allows a larger angle from the global phase range. The planar signed-ray and degree arguments remain on paper. Arbitrary reversals and unrestricted Jordan curves remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/angle-passage.md

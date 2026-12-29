@@ -16,6 +16,7 @@ import SquarePeg.MarkedHeight
 import SquarePeg.SpiralSupportWall
 import SquarePeg.LiftedRise
 import SquarePeg.PivotPassage
+import SquarePeg.AnglePassage
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -429,3 +430,23 @@ open SquarePeg
 #print axioms PivotPassage.component_balance
 #print axioms PivotPassage.positive_component
 #print axioms PivotPassage.pair_reconnect
+
+#print axioms AnglePassage.positive_local
+#print axioms AnglePassage.meets
+#print axioms AnglePassage.finite_charge
+#print axioms AnglePassage.forbidden_phase
+#print axioms AnglePassage.lost_mark
+#print axioms AnglePassage.collapsed_limit
+#print axioms AnglePassage.negative_frame
+#print axioms AnglePassage.angle_margin
+#print axioms AnglePassage.separated_ray
+#print axioms AnglePassage.radius_margin
+#print axioms AnglePassage.observer_margin
+#print axioms AnglePassage.ray_nonneg
+#print axioms AnglePassage.b_index
+#print axioms AnglePassage.c_index
+#print axioms AnglePassage.no_exit
+#print axioms AnglePassage.side_and_diagonals
+#print axioms AnglePassage.extend_ray
+#print axioms AnglePassage.observer_bound
+#print axioms AnglePassage.positive_contact

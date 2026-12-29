@@ -36,6 +36,8 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[AnglePassage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/AnglePassage.lean) checks positive degree localization, the signed-ray case split for all integer turns, and the resulting square under the [geometric and degree inputs](research/angle-passage.md). The computation of those inputs remains on paper.
+
 [PivotPassage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PivotPassage.lean) checks the two angular exits, radial comparisons, component selection by signed degree, side bound and square extraction with the degree and separation inputs supplied by the [paper argument](research/pivot-passage.md).
 
 [LiftedRise](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/LiftedRise.lean) checks angle separation and the radial gain forced by a segment crossing. The [continuation argument](research/lifted-rise.md) supplies the remaining geometric inputs on paper.

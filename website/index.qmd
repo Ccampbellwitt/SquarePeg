@@ -30,6 +30,8 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**A fourth corner on one connected family.** The [marked diagonal argument](research/angle-passage.md) reaches a square for the prescribed 216° spiral tip when neither arm reverses by more than 45°. There is no radial growth bound. The unrestricted conjecture remains open.
+
 **Continuing through a pivot.** The [new angular tests](research/pivot-passage.md) prove a positive square on the [alternating example](research/pivot-example.md) even though the [entire alternating component](research/pivot-detour.md) keeps the predicted corner inside. The unrestricted problem remains open.
 
 **Outward radial rises.** The [lifted angle argument](research/lifted-rise.md) forces a square if the radius does not increase at exactly plus or minus 90 degrees on the indicated incoming arc. A [connected example](research/quarter-rise-example.md) shows why a rise alone is possible. The general conjecture stays open.

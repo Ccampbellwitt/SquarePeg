@@ -1075,3 +1075,4 @@ import SquarePeg.MarkedHeight
 import SquarePeg.SpiralSupportWall
 import SquarePeg.LiftedRise
 import SquarePeg.PivotPassage
+import SquarePeg.AnglePassage
