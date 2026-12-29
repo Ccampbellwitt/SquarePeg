@@ -134,4 +134,39 @@ theorem side_alternative (d : Weight K ℤ) {p : K} (hp : PositiveAt d p)
       (Or.inl (tri t)) (corner t)⟩
   exact Or.inr ⟨t,ht,ends t hj q⟩
 
+/-- In the two-graph chart, Q is right of C and C is right of A.
+The square converts these horizontal comparisons to strict heights. -/
+theorem graph_heights {A B C Q : ℂ}
+    (tri : C-A = Complex.I*(B-A)) (corner : Q = B+(C-A))
+    (ac : A.re < C.re) (cq : C.re < Q.re) :
+    B.im < A.im ∧ A.im < C.im := by
+  have r := congrArg Complex.re tri
+  have i := congrArg Complex.im tri
+  have q := congrArg Complex.re corner
+  simp only [Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.mul_re,
+    Complex.mul_im, Complex.I_re, Complex.I_im, zero_mul, one_mul] at r i q
+  constructor <;> linarith
+
+/-- The two projections of a shrinking connected family would supply
+both a higher and a lower predecessor at every positive abscissa. -/
+theorem no_double_predecessors {a : ℝ} (ha : 0 < a) {f : ℝ → ℝ}
+    (cf : ContinuousOn f (Icc 0 a))
+    (lower : ∀ x ∈ Ioc (0:ℝ) a, ∃ y ∈ Ico (0:ℝ) x, f y < f x)
+    (higher : ∀ x ∈ Ioc (0:ℝ) a, ∃ y ∈ Ico (0:ℝ) x, f x < f y) :
+    False := by
+  obtain ⟨t,ht,hi⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr ha.le) cf
+  obtain ⟨u,hu,lo⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr ha.le) cf
+  have et : t = 0 := by
+    by_contra ne
+    obtain ⟨y,hy,e⟩ := higher t ⟨lt_of_le_of_ne ht.1 (Ne.symm ne),ht.2⟩
+    exact (not_le_of_gt e) (hi ⟨hy.1,hy.2.le.trans ht.2⟩)
+  have eu : u = 0 := by
+    by_contra ne
+    obtain ⟨y,hy,e⟩ := lower u ⟨lt_of_le_of_ne hu.1 (Ne.symm ne),hu.2⟩
+    exact (not_le_of_gt e) (lo ⟨hy.1,hy.2.le.trans hu.2⟩)
+  subst t
+  subst u
+  obtain ⟨y,hy,e⟩ := lower a ⟨ha,le_rfl⟩
+  exact (not_le_of_gt e) ((hi ⟨ha.le,le_rfl⟩).trans (lo ⟨hy.1,hy.2.le⟩))
+
 end SquarePeg.SidePassage

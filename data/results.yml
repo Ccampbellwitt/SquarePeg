@@ -12187,3 +12187,14 @@ results:
     python: []
     tests: []
     source: docs/side-passage.md
+
+  - id: side_cusp_extrema
+    title: "Excluding a second collapse between continuous graphs"
+    statement: "The paper angle chart forces two projections on the same lower graph. Lean checks the height comparison and impossibility of both strict predecessor inequalities on an entire initial interval."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SidePassage.lean, symbol: graph_heights}
+      - {file: SquarePeg/SidePassage.lean, symbol: no_double_predecessors}
+    python: []
+    tests: []
+    source: docs/side-cusps.md

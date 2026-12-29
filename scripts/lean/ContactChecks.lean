@@ -460,3 +460,5 @@ open SquarePeg
 #print axioms SidePassage.paired_cuts
 #print axioms SidePassage.slit_exclusion
 #print axioms SidePassage.side_alternative
+#print axioms SidePassage.graph_heights
+#print axioms SidePassage.no_double_predecessors
