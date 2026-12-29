@@ -5570,6 +5570,30 @@ results:
     source: research/2026-12-20-c4-transport.md
     slide: ZeroSizeCollapseScene
 
+  - id: c4_successive_brackets
+    title: "Successive bracketing families force a common nonzero diagonal"
+    statement: "For one calibrated curve with ChartData, an infinite chain of protected F and E families alternating under the stated wall bracketing relation forces a positive gap in both closures of the marked pairs and hence a nondegenerate square. The wall and direction may change. The existing conditional selection supplies one step. Realization of a chain on a hypothetical counterexample is open."
+    status: lean
+    lean:
+      - {file: SquarePeg/NestedEntry.lean, symbol: Families.layer}
+      - {file: SquarePeg/NestedChain.lean, symbol: Layer}
+      - {file: SquarePeg/NestedGap.lean, symbol: Shields.same_gap}
+      - {file: SquarePeg/NestedChain.lean, symbol: layer_bound}
+      - {file: SquarePeg/NestedGap.lean, symbol: drop_separation}
+      - {file: SquarePeg/NestedDrop.lean, symbol: Layer.drop}
+      - {file: SquarePeg/NestedDot.lean, symbol: triangle_dots}
+      - {file: SquarePeg/NestedTurn.lean, symbol: short_sweep}
+      - {file: SquarePeg/NestedSmall.lean, symbol: small_excluded}
+      - {file: SquarePeg/NestedDescent.lean, symbol: descend}
+      - {file: SquarePeg/NestedDescent.lean, symbol: finite_layers}
+      - {file: SquarePeg/NestedDescent.lean, symbol: common_of_layers}
+      - {file: SquarePeg/NestedGap.lean, symbol: CommonMarks.square}
+      - {file: SquarePeg/NestedDescent.lean, symbol: square_of_layers}
+    python: []
+    tests: []
+    source: research/2026-12-29-successive-brackets.md
+    slide: ZeroSizeCollapseScene
+
   - id: c4_transport_returns
     title: "Connected short returns if matching fails"
     statement: "At a UnitPair on a square-free curve, failure of the common interval matching forces one connected compact set blocking every path in the closed unit disk from D to C. All its points arise from actual open-arc returns of radius at most 1/√2 under the two predictions and their reflections. With the local exclusion one may require opposite signs in the matching."
