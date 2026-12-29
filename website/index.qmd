@@ -30,6 +30,14 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**One family with four contacts.** [The new proof](research/connected-contacts.md) connects both strict side comparisons at a fixed positive length, with the same vertex labels. The desired diagonal equations hold at both ends. At the equal-sided placement a diagonal can still have the wrong length. Lean also checks that square exclusion forces the two errors to wind around zero on a connected family.
+
+**Opposite signs at the same scale.** [A winding obstruction](research/bend-barrier.md) rules out a connected sweep of sharp bends at a sufficiently accurate two-ray scale. The [matching argument](research/matched-ends.md) gives four distinct boundary contacts at prescribed small lengths after a deformation to a parallelogram. The required equality of sides remains open. [Two parameters](research/two-landings.md) improve the earlier bound of four on the selected ends of opposite-sign crossings.
+
+**Arms that fold or turn.** [Three small-scale tests](research/arms-at-small-scales.md) give a cusp criterion and a bound for turning arms. The third test and the separate [restriction on crossing endpoints](research/crossing-ends.md) require no supporting corners. Simultaneous collapse is still possible in these arguments.
+
+**When the apex stays fixed.** [Exact polygons and two return tests](research/apex-transfer.md) show why the two endpoint contacts can coexist without any square through the apex. A width inequality or a slope test can force a square elsewhere. The [degree argument](research/acute-triples.md) keeps three genuine contacts while the two upper marks straddle a prescribed point.
+
 **An obtuse triangle.** [The opposite arc theorem](research/graph-cap.md) forces a square if the curve lies in the triangle, visits all three vertices and stays within the stated strip along the arc opposite the obtuse vertex. No smoothness is required.
 
 **A second mark in a prescribed interval.** [Finite marked arcs](research/graph-cap.md) give a square test using supporting lines and transverse inequalities. This test allows folds on every arc. The six-sided example in the note explains the limitation of a single normal at each mark.

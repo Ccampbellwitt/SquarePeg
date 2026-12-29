@@ -1037,3 +1037,16 @@ import SquarePeg.AnchorBands
 import SquarePeg.RankThree
 import SquarePeg.VertexStrip
 import SquarePeg.OppositeStrip
+import SquarePeg.PartnerCoverage
+import SquarePeg.SuccessiveContacts
+import SquarePeg.ApexTransfer
+import SquarePeg.ReturnSlope
+import SquarePeg.AcuteReturns
+import SquarePeg.AnnularWindow
+import SquarePeg.RayTriangle
+import SquarePeg.CuspChain
+import SquarePeg.ArmShortcuts
+import SquarePeg.LegOrder
+import SquarePeg.BendBarrier
+import SquarePeg.PairedSigns
+import SquarePeg.ContactTurn

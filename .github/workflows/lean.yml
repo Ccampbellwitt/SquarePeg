@@ -39,6 +39,12 @@ jobs:
         run: lake env lean scripts/lean/PairedDepthsChecks.lean
       - name: Marked arc and graph cap audit
         run: lake env lean scripts/lean/GraphChecks.lean
+      - name: Apex and small-scale corner audit
+        run: lake env lean scripts/lean/CornerChecks.lean
+      - name: Opposite-sign and contact geometry audit
+        run: lake env lean scripts/lean/PairChecks.lean
+      - name: Connected four-contact family audit
+        run: lake env lean scripts/lean/ContactChecks.lean
       - name: Replay SquarePeg declarations with lean4checker
         run: |
           git clone --depth 1 --branch v4.20.0 https://github.com/leanprover/lean4checker "$RUNNER_TEMP/lean4checker"

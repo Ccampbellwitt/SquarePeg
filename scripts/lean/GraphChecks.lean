@@ -1,3 +1,5 @@
+import SquarePeg.AcuteReturns
+import SquarePeg.ReturnSlope
 import SquarePeg.OppositeStrip
 import SquarePeg.AnchorBands
 import SquarePeg.GraphCap
@@ -46,3 +48,21 @@ open SquarePeg
 #print axioms Quadrant.strict_strip
 #print axioms Quadrant.vertex_strip
 #print axioms Quadrant.square_of_opposite_strip
+#print axioms Quadrant.same_at_mark
+#print axioms Quadrant.partner_coverage
+#print axioms Quadrant.successive_contact_witness
+#print axioms Quadrant.successive_contact_bound
+#print axioms Quadrant.contact_tail_of_halves
+#print axioms Quadrant.successive_contact_width
+#print axioms Quadrant.contact_step_right
+#print axioms Quadrant.contact_step_left
+#print axioms Quadrant.successive_contacts_right
+#print axioms Quadrant.successive_contacts_left
+#print axioms Quadrant.successive_contacts_example
+#print axioms Quadrant.BlocksReturn.exclude
+#print axioms Quadrant.pentagon_bounds
+#print axioms Quadrant.SlopeBlock.exclude
+#print axioms Quadrant.ReturnTest.exclude
+#print axioms Quadrant.square_of_return_tests
+#print axioms Quadrant.local_slope_improves
+#print axioms Quadrant.horizontal_contact

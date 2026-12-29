@@ -36,6 +36,8 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[ContactTurn](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/ContactTurn.lean) proves the fixed-side alternatives from a continuous injection. See `square_or_detour` for both strict comparisons on one connected family and `square_or_turns` for the obstruction to a continuous argument. The [proof guide](research/connected-contacts.md) explains the missing simultaneous equality.
+
 For the chart construction, the fixed-side connected family and the local square theorems,
 start with [JordanChart](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/JordanChart.lean),
 [PrincipalSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PrincipalSweep.lean),
@@ -52,6 +54,12 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
+
+The [disk obstruction](research/bend-barrier.md) and [matching proof](research/matched-ends.md) have a focused audit in `scripts/lean/PairChecks.lean`. Lean checks the disk inequality, winding contradiction under continuity, radial maximum, diagonal geometry, separation and intermediate value implications. The selection of connected sets, comparison of winding numbers and the [interval proof](research/odd-interval.md) remain paper arguments.
+
+The [small-scale calculations](research/arms-at-small-scales.md) verify the annular bounds, record steps, signs and length estimates for the two-ray argument, and finite descent. The selection of [contact chains](research/corner-chains.md), the planar separation arguments and the [finite set of endpoints](research/crossing-ends.md) are on paper. The audit is in `scripts/lean/CornerChecks.lean`.
+
+The [apex analysis](research/apex-transfer.md) verifies a common partner order, the vertical contact bounds and the slope test in triangle coordinates with the winding assumption. The local corner argument and the [exact triple families](research/acute-triples.md) are paper proofs. Lean checks the corresponding local inequality and the equal-height step with explicit inputs.
 
 The [finite mark results](research/graph-cap.md) use the external winding input to obtain one connected crossing for every interior rank and to prove the implication from the support inequalities. The implication from the opposite arc strip inequality and the pair-dependent separation test are also checked. The variable choice of partner intervals remains a paper argument.
 
