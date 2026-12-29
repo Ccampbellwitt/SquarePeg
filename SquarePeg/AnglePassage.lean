@@ -384,7 +384,8 @@ theorem positive_contact (d : Weight K ℤ) (pos : 0 < d.val univ)
     (corner : ∀ t, Q t = B t+(C t-A t))
     (sep : ∀ t, A t ≠ B t)
     (X : K → ℂ)
-    (segment : ∀ t, ∃ s : ℝ, 0 < s ∧ s < 1 ∧ X t = (1-(s:ℂ))*A t+s*Q t)
+    (segment : ∀ t ∈ J, Q t ∉ G →
+      ∃ s : ℝ, 0 < s ∧ s < 1 ∧ X t = (1-(s:ℂ))*A t+s*Q t)
     (exit : ∀ t ∈ J, Q t ∉ G → ∃ r : ℝ, 0 < r ∧
       (A t = -(r:ℂ)*Q t ∨ X t = -(r:ℂ)*Q t))
     (counts : ∀ t ∈ J, Q t ∉ G → ∀ r : ℝ, 0 < r →
@@ -403,7 +404,7 @@ theorem positive_contact (d : Weight K ℤ) (pos : 0 < d.val univ)
     have opp : ∃ r : ℝ, 0 < r ∧ A t = -(r:ℂ)*Q t := by
       obtain ⟨r,hr,e|e⟩ := exit t hj no
       · exact ⟨r,hr,e⟩
-      · obtain ⟨s,hs,h1,line⟩ := segment t
+      · obtain ⟨s,hs,h1,line⟩ := segment t hj no
         obtain ⟨l,_,hl,eq⟩ := extend_ray hs h1 hr line e
         exact ⟨l,hl,eq⟩
     obtain ⟨r,hr,eq⟩ := opp
