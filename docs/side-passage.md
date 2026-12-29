@@ -2,7 +2,7 @@
 
 December 29, 2026
 
-**Result.** For a positive Jordan curve with the prescribed 216° spiral at $P$, including limiting phases, one marked family detected by positive initial degree either reaches the fourth boundary contact at positive size or crosses every sufficiently small side length away from $P$. In the second case there is a point $Z\ne P$ on the boundary such that, along at least one side approaching $Z$, the maximum length of a straight exterior segment tends to zero. In particular a square is forced if at every other point the two one-sided secants have distinct limiting directions. At each other point one can instead use the weaker exterior test in §5 or the [two-graph test](side-cusps.md), even at a cusp with coincident directions. No estimate on the angular reversal of either arm is used.
+**Result.** For a positive Jordan curve with the prescribed 216° spiral at $P$, including limiting phases, one marked family detected by positive initial degree either reaches the fourth boundary contact at positive size or crosses every sufficiently small side length away from $P$. In the second case there is a point $Z\ne P$ on the boundary such that, along at least one side approaching $Z$, the maximum length of a straight exterior segment tends to zero. In particular a square is forced if at every other point the two one-sided secants have distinct limiting directions. At each other point one can instead use the exterior test in §5, [a single 1-Lipschitz exterior access arc](side-access.md), or the [two-graph test](side-cusps.md), even at a cusp with coincident directions. No estimate on the angular reversal of either arm is used.
 
 This is a paper proof. The unrestricted joining arc and the general Square Peg conjecture remain open. [Explicit examples](side-exits.md) show why simply deleting the reversal hypothesis from the earlier pointwise exclusion fails.
 
@@ -39,12 +39,12 @@ It compares the upper bound of $|A|^2$ with the lower bound of $25|B-A|^2$ befor
 To see the separation, normalize at the tip by the model similarities
 to $s=1$. In any fixed closed cap all four points have bounded radii, and no
 two square vertices coalesce. In a limit of vanishing phase errors the
-three boundary marks are on the model arms or at zero; $Q$ belongs to
+three boundary marks are on the model arms or at zero. The prediction $Q$ belongs to
 the closed model domain or is zero. If $Q=0$, then
 $B=(1+i)A/2$, $C=(1-i)A/2$, contrary to the two allowed phases at equal
 radius. If $A=0$ then $C=iB$, equally impossible. If $B=0$ or $C=0$,
 rescale further to $|Q|=1$. The two lost-mark checks in §5 of the
-marked seed calculation apply even without a lower bound on $w$:
+marked seed calculation apply even without a lower bound on $w$ because
 $T_A-T_Q\in[-216,216]$ fixes the relevant residue to $90$ or $-90$.
 The resulting $T_C$ or $T_B$ is forbidden. Thus the surviving limit is
 a noncollapsed model triangle. No model hit has $Q$ on the boundary,
@@ -218,7 +218,11 @@ For large $n$, choose the component of $T_n\cap\{s\le t\}$ containing the chosen
 
 One can localize this test further. Every apex on $S$ has $E(A)<\infty$ by §3. Its connected image stays in one component of this set. In testing a candidate $Z$ one may restrict to the closure of that component. A fixed mark with a clear ray to infinity cannot be crossed by the apex.
 
-## 6. A geometric class with no bound on polar folds
+## 6. Geometric classes with no bound on polar folds
+
+A [single exterior segment](side-access.md) at the proposed second point gives the two barrier sequences by a crosscut argument. Even an exterior path given locally by a 1-Lipschitz graph works after a shear. The shear is used only to construct the cuts. The 405° comparison is in the original metric. Another [argument by extrema](side-cusps.md) covers two continuous graphs on a common half-interval, regardless of whether the exterior lies between them.
+
+Here is a direct application requiring no choice of an access path in the hypotheses.
 
 Suppose at $Z\ne P$ the directions from $Z$ along the two arms have limits $v_1,v_2$ with $v_1\ne v_2$. The arms need not be graphs or differentiable. Exactly one of the two open angular gaps is locally exterior on every closed subinterval of directions within it. To see this, take disjoint narrow sectors about the limiting rays and a small disk meeting no other boundary. Points on opposite gaps lie on opposite sides. Indeed join them by a short circular test arc crossing one sector. The mod-two intersection with its arm is one, by the change from radius zero to radius larger than the test radius with both angular ends avoided. This parity can be computed by a polygonal approximation relative to the two test points, since the winding difference is stable. The other arm and the distant return miss the test arc. Shrinking the sectors proves the assertion.
 
@@ -230,6 +234,6 @@ This proves the square conclusion for a limiting 216° tip with distinct one-sid
 
 [SidePassage.lean](../SquarePeg/SidePassage.lean) treats closedness, localization and transfer of positive support, compact selection from finite prefixes, the numerical consequences of the observer lifts and the conditional alternative on one truncation. The degree construction, geometric isolation, crossings and the exterior barriers are paper proofs. The [interval calculation](../tests/test_angle_lifts.py) is a finite computation.
 
-Parallel work covered positive localization and the slit proof, geometry and the two-arm barrier, and counterexamples and observer turns. The lead checked the signs, combined the arguments, gave the one-sided vanishing proof and prepared the formal statements. The topology and geometry derivations were checked independently. A second geometry review checked the graph cusp argument and vertical angle branches. The full ten-role rotation did not run.
+Parallel work covered positive localization and the slit proof, geometry and the two-arm barrier, and counterexamples and observer turns. The lead checked the signs, combined the arguments, gave the one-sided vanishing proof and prepared the formal statements. The topology and geometry derivations were checked independently. A second geometry review checked the graph cusp argument and vertical angle branches. The two-sided access lemma received independent topology and geometry checks, followed by a separate check of the shear bound. The full ten-role rotation did not run.
 
-The remaining obstruction is a second point with vanishing straight exterior reach on an entire approaching side. One must rule out a transfer there using square exclusion or force a fourth contact before reaching it. The calculation does not show that every Jordan curve admits the starting spiral.
+The remaining obstruction is a second point with vanishing straight exterior reach on an entire approaching side. It has no 1-Lipschitz exterior access in any orthonormal chart and no two-graph cusp chart. One must rule out a transfer there using square exclusion or force a fourth contact before reaching it. The calculation does not show that every Jordan curve admits the starting spiral.

@@ -462,3 +462,5 @@ open SquarePeg
 #print axioms SidePassage.side_alternative
 #print axioms SidePassage.graph_heights
 #print axioms SidePassage.no_double_predecessors
+#print axioms SidePassage.shear_slopes
+#print axioms SidePassage.barrier_dot

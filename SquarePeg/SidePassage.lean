@@ -169,4 +169,18 @@ theorem no_double_predecessors {a : ℝ} (ha : 0 < a) {f : ℝ → ℝ}
   obtain ⟨y,hy,e⟩ := lower a ⟨ha,le_rfl⟩
   exact (not_le_of_gt e) ((hi ⟨ha.le,le_rfl⟩).trans (lo ⟨hy.1,hy.2.le⟩))
 
+/-- Any two forward slopes after pulling back a straight exterior slit
+lie in an interval of width two. Their direction vectors are nonobtuse. -/
+theorem shear_slopes {m a b : ℝ} (al : m-1 ≤ a) (ah : a ≤ m+1)
+    (bl : m-1 ≤ b) (bh : b ≤ m+1) : 0 ≤ 1+a*b := by
+  have h := mul_nonneg (show 0 ≤ 2+a-b by linarith) (show 0 ≤ 2-a+b by linarith)
+  nlinarith [sq_nonneg (a+b)]
+
+/-- Nonnegative successive dot product gives strict radial growth
+and the dot-product bound used at radii s and sqrt(2)*s. -/
+theorem barrier_dot {x y u v s : ℝ} (r : x^2+y^2 = s^2)
+    (h : 0 ≤ x*u+y*v) (move : 0 < u^2+v^2) :
+    s^2 < (x+u)^2+(y+v)^2 ∧ s^2 ≤ x*(x+u)+y*(y+v) := by
+  constructor <;> nlinarith
+
 end SquarePeg.SidePassage

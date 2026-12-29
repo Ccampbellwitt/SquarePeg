@@ -12198,3 +12198,14 @@ results:
     python: []
     tests: []
     source: docs/side-cusps.md
+
+  - id: side_exterior_access
+    title: "A single exterior access graph rules out transfer"
+    statement: "One 1-Lipschitz exterior access graph at a proposed second point supplies barriers on both arms. Lean checks the slope and dot-product bounds. Crosscut separation, the shear construction and the observer argument are on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SidePassage.lean, symbol: shear_slopes}
+      - {file: SquarePeg/SidePassage.lean, symbol: barrier_dot}
+    python: []
+    tests: []
+    source: docs/side-access.md
