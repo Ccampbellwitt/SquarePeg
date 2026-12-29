@@ -11591,3 +11591,58 @@ results:
     python: []
     tests: []
     source: docs/spiral-probes.md
+
+  - id: normal_sweep_lemmas
+    title: "Signed excess and separated four-contact tests"
+    statement: "In the normalized frame the opposite-side ratio determines the signed errors, diagonal turn and collision distances. An essential phase on a compact metric space supplies connected passages. A connected real slice bracketing one supplies the square."
+    status: lean
+    lean:
+      - {file: SquarePeg/NormalSweep.lean, symbol: midpoint}
+      - {file: SquarePeg/NormalSweep.lean, symbol: opposite_side}
+      - {file: SquarePeg/NormalSweep.lean, symbol: diagonal_factor}
+      - {file: SquarePeg/NormalSweep.lean, symbol: orthogonal}
+      - {file: SquarePeg/NormalSweep.lean, symbol: lengths}
+      - {file: SquarePeg/NormalSweep.lean, symbol: equal_iff}
+      - {file: SquarePeg/NormalSweep.lean, symbol: midpoint_iff}
+      - {file: SquarePeg/NormalSweep.lean, symbol: joint_iff}
+      - {file: SquarePeg/NormalSweep.lean, symbol: square_frame}
+      - {file: SquarePeg/NormalSweep.lean, symbol: axis_frame}
+      - {file: SquarePeg/NormalSweep.lean, symbol: short_base}
+      - {file: SquarePeg/NormalSweep.lean, symbol: radius}
+      - {file: SquarePeg/NormalSweep.lean, symbol: left_end}
+      - {file: SquarePeg/NormalSweep.lean, symbol: right_end}
+      - {file: SquarePeg/NormalSweep.lean, symbol: leg_clearance}
+      - {file: SquarePeg/NormalSweep.lean, symbol: legs}
+      - {file: SquarePeg/NormalSweep.lean, symbol: axis_clearance}
+      - {file: SquarePeg/NormalSweep.lean, symbol: hub_coordinates}
+      - {file: SquarePeg/NormalSweep.lean, symbol: shear_identity}
+      - {file: SquarePeg/NormalSweep.lean, symbol: reciprocal}
+      - {file: SquarePeg/NormalSweep.lean, symbol: leg_product}
+      - {file: SquarePeg/NormalSweep.lean, symbol: passage}
+      - {file: SquarePeg/NormalSweep.lean, symbol: side_ratio}
+      - {file: SquarePeg/NormalSweep.lean, symbol: diagonal_turn}
+      - {file: SquarePeg/NormalSweep.lean, symbol: common_midpoint}
+      - {file: SquarePeg/NormalSweep.lean, symbol: signed_slice}
+      - {file: SquarePeg/NormalSweep.lean, symbol: signed_square}
+      - {file: SquarePeg/NormalSweep.lean, symbol: collision}
+      - {file: SquarePeg/NormalSweep.lean, symbol: end_swap}
+      - {file: SquarePeg/NormalSweep.lean, symbol: side_squares}
+      - {file: SquarePeg/NormalSweep.lean, symbol: band_clearance}
+      - {file: SquarePeg/NormalSweep.lean, symbol: signed_gap}
+      - {file: SquarePeg/NormalSweep.lean, symbol: kite}
+      - {file: SquarePeg/NormalSweep.lean, symbol: fixed_excess_zero}
+      - {file: SquarePeg/NormalSweep.lean, symbol: sector_bound}
+      - {file: SquarePeg/NormalSweep.lean, symbol: ray_sector}
+      - {file: SquarePeg/NormalSweep.lean, symbol: ray_errors}
+    python: []
+    tests: []
+    source: docs/normal-sweep.md
+
+  - id: normal_sweep_application
+    title: "Two signs and the middle collision at fixed base length"
+    statement: "Under exclusion of squares of side at least L in the specified range, either the signed real slice has negative excess or both half circles are forced at every smaller ratio. The perpendicular family also forces both signs on its equal-diagonal slice. Obtaining a single real crossing remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/normal-sweep.md

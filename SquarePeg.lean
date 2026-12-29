@@ -1064,3 +1064,4 @@ import SquarePeg.SignedMidpoint
 import SquarePeg.FoldedRays
 import SquarePeg.GapSector
 import SquarePeg.MovingProbes
+import SquarePeg.NormalSweep
