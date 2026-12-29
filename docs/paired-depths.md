@@ -42,6 +42,10 @@ The [finite-grid proof](../research/2026-12-28-paired-depths-grid.md) and [angul
 
 A connected family satisfying `CommonLevel` at one cutoff and spanning both signs of $p$ would suffice by `square_of_common_level`. Another sufficient condition is a connected family with $p=q=0$ and opposite signs of $A$, by `square_of_stationary_family`. `square_of_stationary_windows` gives one sufficient pair of endpoint height bounds on a connected family of earlier windows. The two separated classes at a common outer pair need not represent opposite inner angles. These criteria require genuine marks on the same curve. Sharing a cutoff or a shift does not supply the required connectedness. The two positive exits can even be separated inside the nonnegative inner locus in a closed band.
 
+## A second index argument
+
+[The defect sweep](defect-sweep.md) includes the [grid transfer](../SquarePeg/PairedDepthsGridTransfer.lean). With continuous cone profiles the outer corner lift on $L$ supplies both lifts on $R$ when $0<R$ and $3R\le L$. The [one-lift corollary](../SquarePeg/PairedDepthsOneLift.lean) therefore gives the three placements under $6T\le L$ and the remaining smooth failure and primitive hypotheses. The [reflected secant theorem](../SquarePeg/PairedDepthsSecant.lean) is a separate alternative at one mean, conditional on two opposite-sign mixed roots. The derivation of those roots remains on paper.
+
 ## Earlier sources
 
 - [Paired depths and shared variation](../research/2026-12-27-paired-depths/SquarePeg_Paired_Depths.md)

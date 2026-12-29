@@ -30,6 +30,46 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**Moving the interior point.** [One curve can realize all four readings](research/spiral-probes.md) around every interior point. Square exclusion imposes [a stronger winding requirement](research/moving-probes.md) and would put every interior point on the short side of an inscribed rectangle. A [connected sweep](research/polar-sweep.md) gives a size guarantee for curves fitting in a strip whose width equals an interior disk’s diameter.
+
+**Both signs on one family.** [The fixed-gap argument](research/gap-sector.md) makes each midpoint projection change sign on the same connected family. The zeros may be different. A separate angular test gives a square with a lower bound on its side if the angles between the distant points fail to cover a neighborhood of 45 degrees. A [second argument](research/alternating-arms.md) excludes alternating graph arms in a narrow cone.
+
+**One exact diagonal family.** [The new argument](research/folded-rays.md) keeps equal perpendicular diagonals through a strict change of one midpoint sign at any prescribed sufficiently small positive diagonal length. A hypothetical square-free curve must also have many deep returns at any sufficiently small scale fitting the separated rays test. A change of one coordinate can still miss the common midpoint.
+
+**Signed midpoint crossing.** [The fixed-label argument](research/signed-midpoint.md) forces both signs on a single connected family for four cyclic arcs in a specified elliptic shell. For arbitrary curves the proof gives alternatives. The common midpoint remains open in general.
+
+**One exact bisection.** [The current proof](research/shared-chord.md) gives a positive-size alternative. Either a square exists at or above a prescribed small cutoff or a connected family spans an interval of lengths with equal perpendicular diagonals and one diagonal line through the other midpoint. A separate Lean result gives a shared-base alternative for the original parallelograms. The second bisection remains open.
+
+**Simultaneous diagonal equations.** [Moving two contacts on opposite arcs](research/opposite-arcs.md) gives a connected family with one positive base length and four distinct marks. Under square exclusion, equal and perpendicular diagonals occur together. Their midpoints can differ.
+
+**One family with four contacts.** [The new proof](research/connected-contacts.md) connects both strict side comparisons at a fixed positive length, with the same vertex labels. The desired diagonal equations hold at both ends. At the equal-sided placement a diagonal can still have the wrong length. Lean also checks that square exclusion forces the two errors to wind around zero on a connected family.
+
+**Opposite signs at the same scale.** [A winding obstruction](research/bend-barrier.md) rules out a connected sweep of sharp bends at a sufficiently accurate two-ray scale. The [matching argument](research/matched-ends.md) gives four distinct boundary contacts at prescribed small lengths after a deformation to a parallelogram. The required equality of sides remains open. [Two parameters](research/two-landings.md) improve the earlier bound of four on the selected ends of opposite-sign crossings.
+
+**Arms that fold or turn.** [Three small-scale tests](research/arms-at-small-scales.md) give a cusp criterion and a bound for turning arms. The third test and the separate [restriction on crossing endpoints](research/crossing-ends.md) require no supporting corners. Simultaneous collapse is still possible in these arguments.
+
+**When the apex stays fixed.** [Exact polygons and two return tests](research/apex-transfer.md) show why the two endpoint contacts can coexist without any square through the apex. A width inequality or a slope test can force a square elsewhere. The [degree argument](research/acute-triples.md) keeps three genuine contacts while the two upper marks straddle a prescribed point.
+
+**An obtuse triangle.** [The opposite arc theorem](research/graph-cap.md) forces a square if the curve lies in the triangle, visits all three vertices and stays within the stated strip along the arc opposite the obtuse vertex. No smoothness is required.
+
+**A second mark in a prescribed interval.** [Finite marked arcs](research/graph-cap.md) give a square test using supporting lines and transverse inequalities. This test allows folds on every arc. The six-sided example in the note explains the limitation of a single normal at each mark.
+
+**Two supporting corners and a graph arm at each.** [A paper proof](research/graph-cap.md) allows the opposite arm at each corner to fold arbitrarily often. It uses a graph of Lipschitz constant less than $\sqrt 2-1$ along a direction inside each supporting right angle.
+
+**Three supporting right angles force a square.** This includes a Jordan curve contained in a nonobtuse triangle and passing through its three vertices. [The argument and its limits](research/protected-transfers.md) use the published odd winding theorem.
+
+**Finite transfers.** [One connected region](research/protected-transfers.md) lets us connect selected configurations by moving one mark at a time. A positive separation holds across the specified range of support directions. The unresolved case allows the side to shrink to zero.
+
+**Selecting and changing arcs.** [Tilted supports](research/slanted-selection.md) give a common separation bound and a full interval between two contacts under the winding and square exclusion hypotheses. An eleven-vertex example explains why one may need to leave the selected gap.
+
+**Joining the two motions.** [The joined family and a nonagon](research/joined-motions.md) show that positive separation and a common connected family can coexist with a positive minimum overhang. Letting the mark leave the recessed arc gives a ten-stage path to a square, with all six distances above 14.
+
+**Moving the support vertex.** [Two motions of the same vertex](research/moving-vertex.md) show when a square is forced and why two genuine triangle families can still miss one another.
+
+**Separation and midpoint tests.** [The new proof](research/midpoint-margin.md) keeps all six distances positive in a search over equal perpendicular chords. The optimal bound still allows unequal midpoints.
+
+**Midpoint directions.** A [connected family of equal perpendicular diagonals](research/defect-sweep.md) must realize a range of midpoint directions under square exclusion. The exact midpoint remains open.
+
 **Paired-depth research.** From an outer angle lift on continuous conical graphs with primitives, Lean now proves paired cuts, connected families reaching prescribed actions and a fixed-shift passage through all shares. A separate result constrains equal diagonals and their midpoints. Producing the lift from the curve and proving fourth contact remain open. See [the research checkpoint](research/paired-depths.md) and [Codex handoff](research/codex-c4-handoff-2026-12-27-paired-depths.md).
 
 **December 27 research update.** Connected angular sweep, forced corner motion and simultaneous dilation are now available as Lean implications with explicit winding hypotheses. See [the new research overview](research/arc-return-angular-sweep.md). The conjecture remains open.
