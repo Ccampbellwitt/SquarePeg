@@ -36,6 +36,20 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[MovingProbes](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/MovingProbes.lean) checks selection on an essential component, concentration, power and overhang formulas for the [moving probe argument](research/moving-probes.md). The parity step and the construction of the example are on paper.
+
+[GapSector](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/GapSector.lean) checks compact selection from adaptive requests and the sharp distance and angle bounds for the [distant pair test](research/gap-sector.md). The degree input is on paper.
+
+[FoldedRays](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/FoldedRays.lean) checks the two midpoint projections, the common-start motion test, and scalar bounds for the radial and graph arguments. The [degree and winding steps](research/folded-rays.md) are on paper.
+
+[SignedMidpoint](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/SignedMidpoint.lean) proves connected sign reversal from an adaptive coincidence assumption, rigidity on circles, the elliptic shell boundary inequality and a two-ray test. The [degree argument](research/signed-midpoint.md) supplying the assumption in the four-arc case is on paper.
+
+[ChordSplit](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/ChordSplit.lean) proves `square_or_pairs` and `square_or_bracket`. The new shared-base result retains an alternative in which the base direction has no continuous real angle. The [proof notes](research/shared-chord.md) distinguish the Lean geometry of one bisection from the paper degree argument.
+
+[ArcBalance](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/ArcBalance.lean) proves `square_or_sweep` from a circle embedding. It keeps one rotation and a fixed base length across both triangle roles and the equal perpendicular diagonal placement. [The proof](research/opposite-arcs.md) separates the remaining midpoint question from the verified implications.
+
+[ContactTurn](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/ContactTurn.lean) proves the fixed-side alternatives from a continuous injection. See `square_or_detour` for both strict comparisons on one connected family and `square_or_turns` for the obstruction to a continuous argument. The [proof guide](research/connected-contacts.md) explains the missing simultaneous equality.
+
 [Successive bracketing](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/NestedDescent.lean)
 forces a positive-size square if the two complementary triangle families can
 be continued in an infinite chain on one calibrated curve. The proof keeps
@@ -59,6 +73,28 @@ adds tests on peak heights and cumulative drops at arbitrarily small scales.
 The [proof](https://github.com/Ccampbellwitt/SquarePeg/blob/main/research/c4-height-peaks.md)
 also explains the separate negative action hypothesis.
 [DropIntegral](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/DropIntegral.lean) constructs the integral cost.
+
+The [disk obstruction](research/bend-barrier.md) and [matching proof](research/matched-ends.md) have a focused audit in `scripts/lean/PairChecks.lean`. Lean checks the disk inequality, winding contradiction under continuity, radial maximum, diagonal geometry, separation and intermediate value implications. The selection of connected sets, comparison of winding numbers and the [interval proof](research/odd-interval.md) remain paper arguments.
+
+The [small-scale calculations](research/arms-at-small-scales.md) verify the annular bounds, record steps, signs and length estimates for the two-ray argument, and finite descent. The selection of [contact chains](research/corner-chains.md), the planar separation arguments and the [finite set of endpoints](research/crossing-ends.md) are on paper. The audit is in `scripts/lean/CornerChecks.lean`.
+
+The [apex analysis](research/apex-transfer.md) verifies a common partner order, the vertical contact bounds and the slope test in triangle coordinates with the winding assumption. The local corner argument and the [exact triple families](research/acute-triples.md) are paper proofs. Lean checks the corresponding local inequality and the equal-height step with explicit inputs.
+
+The [finite mark results](research/graph-cap.md) use the external winding input to obtain one connected crossing for every interior rank and to prove the implication from the support inequalities. The implication from the opposite arc strip inequality and the pair-dependent separation test are also checked. The variable choice of partner intervals remains a paper argument.
+
+The [two-corner argument](research/graph-cap.md) has Lean checks for the cone estimate, inverse step, exclusion of extended graph contacts and two compactness arguments. The area identity, local domain inclusions and selection of the corner remain on paper.
+
+The [finite transfer proofs](research/protected-transfers.md) select one component under the winding and square exclusion hypotheses. They bound the number of one-mark moves with positive separation and check a separate signed-flow theorem. The theorem `square_of_three_supports` checks the implication from three supporting right angles using the external winding input. The construction of an infinite route, its limiting behavior and the exact three-contact limit families are paper arguments.
+
+The [tilted support proofs](research/slanted-selection.md) check the common length bound, an interval with both predictions inside, a geometric excursion at both ends and transfer to another arc. Essential winding is an explicit input. The general selection of an escape remains open.
+
+The [two-motion theorem](research/joined-motions.md) joins compact connected families through the common initial test and verifies all six distance bounds. The extended arc theorem gives a square from a retained jump, horizontal separation and terminal height bounds. The nonagon path uses rational arithmetic. The perturbation argument for the complementary square and the variable-shape arguments use topology on paper.
+
+The [moving vertex proofs](research/moving-vertex.md) give a square under explicit upper-motion conditions and connected families of exact triangles for the lower motion under square exclusion. The initial winding and the selection of separated arcs are inputs to these Lean theorems.
+
+The [positive separation and scalar chord results](research/midpoint-margin.md) include an optimal inequality at each sufficiently small threshold and equal perpendicular chords with equidistant midpoints from a prescribed point.
+
+
 The [paired-depth results](research/paired-depths.md) derive the inner index and failed smooth cuts from an outer angle lift on continuous conical graphs with primitives. A finite cubical count gives three placements at one cutoff. For a prescribed action, either a connected set of exact placements joins the endpoint shares or two retreats have identical outer marks in separate classes. Lean also verifies a fixed-shift passage and an equal-diagonal alternative. In the connected branch the two gap equations are met separately. The winding comparison at index zero still leaves localization to a nonzero chart and fourth contact open.
 
 [WidthSquare](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/WidthSquare.lean) proves a separate

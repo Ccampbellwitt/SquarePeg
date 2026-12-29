@@ -86,9 +86,9 @@ theorem balanced_side_floor (D : ChartData γ) :
 /-- A spacing path with quantitative margins for a prescribed
 small side. All roots at the ends satisfy the margins, regardless
 of the direction that will be tested. -/
-theorem side_path (D : ChartData γ) :
+theorem side_path_half (D : ChartData γ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ r ∈ Ioo (0:ℝ) δ, ∃ b : I → ℝ, Continuous b ∧
-      (∀ t, b t ∈ Ioo (0:ℝ) 1) ∧ ∃ d : ℝ, 0 < d ∧
+      (∀ t, b t ∈ Ioo (0:ℝ) 1) ∧ (∀ t, b t ≤ 1/2) ∧ ∃ d : ℝ, 0 < d ∧
       (∀ q ∈ roots γ (b 0), side q - r ≤ -d) ∧
       (∀ q ∈ roots γ (b 1), d ≤ side q - r) := by
   obtain ⟨δ,hd,h⟩ := balanced_side_floor D
@@ -108,13 +108,27 @@ theorem side_path (D : ChartData γ) :
     · linarith [mul_le_of_le_one_right (sub_nonneg.mpr hab.le) t.property.2]
   have b0 : b 0 = a := by simp [b]
   have b1 : b 1 = 1/2 := by simp [b]
-  refine ⟨b,cb,hb,_,lt_min (half_pos hr.1) (sub_pos.mpr hr.2),?_,?_⟩
+  refine ⟨b,cb,hb,?_,_,lt_min (half_pos hr.1) (sub_pos.mpr hr.2),?_,?_⟩
+  · intro t
+    unfold b
+    linarith [mul_le_of_le_one_right (sub_nonneg.mpr hab.le) t.property.2]
   · intro q hq
     rw [b0] at hq
     linarith only [small a ⟨ha,hae⟩ q hq,min_le_left (r/2) (δ-r)]
   · intro q hq
     rw [b1] at hq
     linarith only [h q hq,min_le_right (r/2) (δ-r)]
+
+theorem side_path (D : ChartData γ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ r ∈ Ioo (0:ℝ) δ, ∃ b : I → ℝ, Continuous b ∧
+      (∀ t, b t ∈ Ioo (0:ℝ) 1) ∧ ∃ d : ℝ, 0 < d ∧
+      (∀ q ∈ roots γ (b 0), side q - r ≤ -d) ∧
+      (∀ q ∈ roots γ (b 1), d ≤ side q - r) := by
+  obtain ⟨δ,hd,h⟩ := side_path_half D
+  refine ⟨δ,hd,?_⟩
+  intro r hr
+  obtain ⟨b,cb,hb,_,rest⟩ := h r hr
+  exact ⟨b,cb,hb,rest⟩
 
 /-- The side length is fixed throughout the connected family,
 while the gap sum occupies a compact interval inside (0,1).

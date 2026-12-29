@@ -73,13 +73,16 @@ private theorem move_eval (D : ChartData γ) (t : I) {a b : ℝ} (d c : ℝ)
       ((γ a, γ (a+(1-(t : ℝ))*(b-a))), (γ d, γ c)) := by
   simp only [move, gap, D.gap_eq hab hba, shift_eval D]
 
-theorem contract (D : ChartData γ) :
+theorem contract_along (D : ChartData γ) :
     ∃ f : I × Four → Four,
       ContinuousOn f ((Set.univ : Set I) ×ˢ {q | TurnLabels.Ordered γ q}) ∧
       (∀ q, TurnLabels.Ordered γ q → f (0,q)=q) ∧
       (∀ q, TurnLabels.Ordered γ q → f (1,q)=((q.1.1,q.1.1),q.2)) ∧
+      (∀ (t : I) {a b : ℝ} (d c : ℝ), a < b → b < a+1 →
+        f (t, ((γ a, γ b), (γ d, γ c))) =
+          ((γ a, γ (a+(1-(t : ℝ))*(b-a))), (γ d, γ c))) ∧
       ∀ t : I, t ≠ 1 → ∀ q, TurnLabels.Ordered γ q → TurnLabels.Ordered γ (f (t,q)) := by
-  refine ⟨move D, ?_, ?_, ?_, ?_⟩
+  refine ⟨move D, ?_, ?_, ?_, fun t _ _ d c => move_eval D t d c, ?_⟩
   · let S := (Set.univ : Set I) ×ˢ {q | Ordered γ q}
     have hg : ContinuousOn (fun p : I × Four => gap D p.2) S :=
       (continuous_gap D).comp continuous_snd.continuousOn (fun _ hp => hp.2)
@@ -106,6 +109,15 @@ theorem contract (D : ChartData γ) :
     have ht' : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 (fun h => ht (Subtype.ext h))
     exact ⟨a,_,d,c,lt_add_of_pos_right _ (mul_pos (sub_pos.mpr ht') (sub_pos.mpr hab)),
       by nlinarith [mul_nonneg t.property.1 (sub_nonneg.mpr hab.le)], hdc,hca,rfl⟩
+
+theorem contract (D : ChartData γ) :
+    ∃ f : I × Four → Four,
+      ContinuousOn f ((Set.univ : Set I) ×ˢ {q | TurnLabels.Ordered γ q}) ∧
+      (∀ q, TurnLabels.Ordered γ q → f (0,q)=q) ∧
+      (∀ q, TurnLabels.Ordered γ q → f (1,q)=((q.1.1,q.1.1),q.2)) ∧
+      ∀ t : I, t ≠ 1 → ∀ q, TurnLabels.Ordered γ q → TurnLabels.Ordered γ (f (t,q)) := by
+  obtain ⟨f,c,h₀,h₁,_,h⟩ := contract_along D
+  exact ⟨f,c,h₀,h₁,h⟩
 
 end SquarePeg.OrderedDeformation
 end

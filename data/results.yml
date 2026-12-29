@@ -10704,3 +10704,890 @@ results:
     python: []
     tests: []
     source: research/2026-12-28-paired-depths-intervals.md
+
+  - id: defect_sector_sweep
+    title: "Midpoint direction sweep at fixed spacing"
+    statement: "For a Jordan curve without a square, one compact connected family realizes every continuous midpoint direction request in a fixed admissible sector at each sufficiently small spacing. In the central sector this yields all overhang splits with one orientation."
+    status: lean
+    lean:
+      - {file: SquarePeg/DefectSector.lean, symbol: collision_bound}
+      - {file: SquarePeg/DefectSweep.lean, symbol: sweep}
+      - {file: SquarePeg/DefectTemplate.lean, symbol: templates}
+      - {file: SquarePeg/DefectTemplate.lean, symbol: circle_alternative}
+    python: []
+    tests: []
+    source: docs/defect-sweep.md
+
+  - id: paired_depths_grid_inner_lift
+    title: "Index transfer and three placements from one lift"
+    statement: "For continuous cone profiles the outer lift supplies the inner lift on a chart of at most one third the depth. With the remaining primitive and failed-cut assumptions the three placements follow from the outer lift alone."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsGridTransfer.lean, symbol: same_index}
+      - {file: SquarePeg/PairedDepthsGridTransfer.lean, symbol: transfer_corners}
+      - {file: SquarePeg/PairedDepthsOneLift.lean, symbol: three_at_cut_of_outer}
+    python: []
+    tests: []
+    source: research/2026-12-28-defect-sweep/index-transfer.md
+
+  - id: paired_depths_mixed_secants
+    title: "Square or steep reflected secant"
+    statement: "Given opposite signs at two mixed roots on one mean slice of continuous cone profiles, either there is a square or each intervening balanced point has reflected secant product above four with one endpoint."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedDepthsSecant.lean, symbol: secant_identity}
+      - {file: SquarePeg/PairedDepthsSecant.lean, symbol: square_or_steep}
+    python: []
+    tests: []
+    source: research/2026-12-28-defect-sweep/mixed-depths.md
+
+  - id: midpoint_positive_threshold
+    title: "Optimal midpoint bound at a prescribed positive separation"
+    statement: "If a Jordan curve has no square, at every sufficiently small positive threshold a there is a unique optimal coefficient b greater than one. All six distances at a maximizing tuple are at least a/2. A projected midpoint equation attains coefficient norm 1/b and excludes every smaller norm above that threshold."
+    status: lean
+    lean:
+      - {file: SquarePeg/MidpointMargin.lean, symbol: separation}
+      - {file: SquarePeg/MidpointMargin.lean, symbol: finish}
+      - {file: SquarePeg/MidpointMargin.lean, symbol: seed}
+      - {file: SquarePeg/MidpointSupport.lean, symbol: supporting}
+      - {file: SquarePeg/MidpointSupport.lean, symbol: circle_support}
+      - {file: SquarePeg/MidpointThreshold.lean, symbol: best_at}
+      - {file: SquarePeg/MidpointThreshold.lean, symbol: best_strict}
+      - {file: SquarePeg/MidpointThreshold.lean, symbol: family}
+    python: []
+    tests: []
+    source: docs/midpoint-margin.md
+
+  - id: scalar_chord_complement
+    title: "Equal perpendicular chords with a prescribed endpoint sum"
+    statement: "For every nonconstant continuous scalar reading on a Jordan curve there are two positive equal perpendicular chords, each with endpoint values summing to the extrema sum. For every prescribed point two equal perpendicular chords have equidistant midpoints. The two chords may have an endpoint in common."
+    status: lean
+    lean:
+      - {file: SquarePeg/ScalarChords.lean, symbol: cut}
+      - {file: SquarePeg/ScalarMidpoints.lean, symbol: complementary}
+      - {file: SquarePeg/ScalarMidpoints.lean, symbol: equidistant}
+    python: []
+    tests: []
+    source: docs/midpoint-margin.md
+
+  - id: moving_vertex_square
+    title: "A square on two separated arcs from a winding change"
+    statement: "Given a nonzero initial relative winding of the corner test, if the other three edges avoid the cut, some pair of bases completes an exact square at the prescribed positive separation. Height and strip inequalities suffice for an upward motion."
+    status: lean
+    lean:
+      - {file: SquarePeg/GapDeformation.lean, symbol: hit}
+      - {file: SquarePeg/MovingVertex.lean, symbol: Located.square}
+      - {file: SquarePeg/MovingVertex.lean, symbol: moving}
+      - {file: SquarePeg/MovingVertex.lean, symbol: strip_escape}
+    python: []
+    tests: [tests/test_support_escape.py]
+    source: docs/moving-vertex.md
+
+  - id: moving_vertex_horizontal
+    title: "Horizontal bases and a connected family for each corner ratio"
+    statement: "For two separated arcs satisfying Sweep, either a square occurs with the moving endpoint at least as high as the other, or a connected family of horizontal bases attains both corner contacts. For each continuous positive ratio there is also a connected set preserving it from the starting edge to the horizontal level."
+    status: lean
+    lean:
+      - {file: SquarePeg/LevelContacts.lean, symbol: clipped_hit}
+      - {file: SquarePeg/LevelContacts.lean, symbol: spanning}
+      - {file: SquarePeg/LevelContacts.lean, symbol: carry}
+      - {file: SquarePeg/HorizontalBases.lean, symbol: Sweep.horizontal}
+      - {file: SquarePeg/HorizontalBases.lean, symbol: Sweep.ratio}
+    python: []
+    tests: [tests/test_support_escape.py]
+    source: docs/moving-vertex.md
+
+  - id: moving_vertex_triangles
+    title: "Genuine triangle contacts from the support to a horizontal base"
+    statement: "Under Sweep, a square with nonnegative height difference or two connected families of triangles are forced. Each family retains its own specified third contact throughout. The separated arcs can still exclude every square in their product."
+    status: lean
+    lean:
+      - {file: SquarePeg/TriangleTracks.lean, symbol: barrier}
+      - {file: SquarePeg/TriangleTracks.lean, symbol: Sweep.triangles}
+    python: []
+    tests: [tests/test_horizontal_hexagon.py]
+    source: docs/moving-vertex.md
+
+  - id: moving_vertex_upper
+    title: "A square from an upper motion with bounded rightward chords"
+    statement: "Assume a nonzero jump on the initial arc with its endpoints on the right support. If the anchor starts strictly to its left, moves to a highest point and stays above the arc by at least a positive distance exceeding all rightward horizontal chords from it, a square of at least that side length exists."
+    status: lean
+    lean:
+      - {file: SquarePeg/UpperSweep.lean, symbol: cut_hit}
+      - {file: SquarePeg/UpperSweep.lean, symbol: upper_square}
+    python: []
+    tests: [tests/test_horizontal_hexagon.py]
+    source: docs/moving-vertex.md
+
+  - id: moving_vertex_upper_track
+    title: "The third corner persists up to the boundary of the allowed directions"
+    statement: "For a continuous two-corner test with an initial jump, an initial level bound and strict exclusions only on the positive-level portions of the other three edges, either both residuals vanish at positive level or one connected family keeps the second residual zero from the starting edge to level zero."
+    status: lean
+    lean:
+      - {file: SquarePeg/UpperTracks.lean, symbol: upper_track}
+    python: []
+    tests: []
+    source: docs/moving-vertex.md
+
+  - id: moving_vertex_horizontal_expansion
+    title: "Diagonal and separation identities for a horizontal expansion"
+    statement: "In normalized coordinates with nonnegative left and right overhangs, the prescribed deformation gives equal perpendicular diagonals. Every distance is at least the base length and the midpoints agree exactly when both overhangs vanish. The existence argument uses degree on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/HorizontalExpansion.lean, symbol: diagonals}
+      - {file: SquarePeg/HorizontalExpansion.lean, symbol: mismatch}
+      - {file: SquarePeg/HorizontalExpansion.lean, symbol: separated}
+      - {file: SquarePeg/HorizontalExpansion.lean, symbol: coincide}
+    python: []
+    tests: []
+    source: docs/moving-vertex.md
+
+  - id: joined_motion_winding
+    title: "A common winding forces one connected family across two motions"
+    statement: "Two continuous cubes with a common initial test of nonzero circulation and the stated interior, compactness and exit conditions have a compact connected set of active zeros meeting both exits."
+    status: lean
+    lean:
+      - {file: SquarePeg/FluxBridge.lean, symbol: local_zero}
+      - {file: SquarePeg/JoinedFlux.lean, symbol: no_partition}
+      - {file: SquarePeg/TwoMotions.lean, symbol: join_motions}
+      - {file: SquarePeg/JumpFlux.lean, symbol: jump_flux}
+    python: []
+    tests: []
+    source: docs/joined-motions.md
+
+  - id: joined_motion_geometry
+    title: "Four separated contacts on one family between the lower and upper motions"
+    statement: "For the support strip, winding jump, separated paths and continuous expansion rule in Oblique.Setup, either the selected product contains a square or one compact connected family with equal perpendicular diagonals reaches both exits and a common support contact. All six distances are at least half the separation bound. The overhang on the second alternative has a positive minimum."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObliqueContacts.lean, symbol: midpoint_bound}
+      - {file: SquarePeg/ObliqueContacts.lean, symbol: separated}
+      - {file: SquarePeg/MotionData.lean, symbol: points}
+      - {file: SquarePeg/MotionEdges.lean, symbol: circulation_ne}
+      - {file: SquarePeg/JoinedContacts.lean, symbol: square_or_crossing}
+    python: []
+    tests: [tests/test_full_support_gap.py, tests/test_overhang_minimum.py]
+    source: docs/joined-motions.md
+
+  - id: joined_motion_stability
+    title: "Stability of a relative lower bound on the two prediction errors"
+    statement: "A relative corner error bound excludes a square with that labeling after a Lipschitz displacement of size ε when ε(1+2C)<1. The polygon constant is checked separately by rational enumeration."
+    status: lean
+    lean:
+      - {file: SquarePeg/CornerStability.lean, symbol: obstruction}
+    python: []
+    tests: [tests/test_gap_errors.py]
+    source: docs/joined-motions.md
+
+  - id: joined_motion_nonagon
+    title: "Both support motions can miss every square through a closed recessed arc"
+    statement: "On a specific simple nonagon with paired winding, the total nonnegative overhang on both motions has minimum 33/85. Every equal perpendicular pair meeting the arc has midpoint distance at least 1/175 of its diagonal length. An exact square lies completely on the complementary arc."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_full_support_gap.py, tests/test_overhang_minimum.py, tests/test_gap_ratio.py, tests/test_gap_errors.py]
+    source: docs/joined-motions.md
+
+  - id: extended_contacts_square
+    title: "Allowing the mark to leave the gap forces a square under height and separation bounds"
+    statement: "For an Extended test with a winding jump, uniform positive horizontal separation, a low endpoint on the right support and the two terminal height inequalities, there is a square of side at least the separation. Unless the initial probe already vanishes, a compact connected family of true contacts reaches zero overhang."
+    status: lean
+    lean:
+      - {file: SquarePeg/FreeHeight.lean, symbol: horizontal_margin}
+      - {file: SquarePeg/FreeHeight.lean, symbol: from_initial}
+      - {file: SquarePeg/ExtendedContacts.lean, symbol: continuation}
+      - {file: SquarePeg/ExtendedContacts.lean, symbol: square}
+    python: []
+    tests: [tests/test_joined_path.py]
+    source: docs/joined-motions.md
+
+  - id: extended_contacts_nonagon
+    title: "Ten affine stages from the lower exit through the upper exit to zero overhang"
+    statement: "On the nonagon, one equal-split path stays on four actual contacts with all six distances greater than 14. It crosses the shared support and both horizontal exits, then leaves the gap and finishes at an exact square."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_joined_path.py]
+    source: docs/joined-motions.md
+
+  - id: circle_excludes_extended_jump
+    title: "A circle cannot meet the extended arc jump hypotheses"
+    statement: "The difference of squared radii is unchanged by translating a chord by its quarter turn. The circle forces simultaneous zeros and excludes the required jump, even if the original path has joint zeros."
+    status: lean
+    lean:
+      - {file: SquarePeg/CircleJump.lean, symbol: radius_difference}
+      - {file: SquarePeg/CircleJump.lean, symbol: no_extended_jump}
+      - {file: SquarePeg/SupportEscape.lean, symbol: support_escape}
+    python: []
+    tests: [tests/test_gap_apices.py]
+    source: docs/slanted-selection.md
+
+  - id: slanted_arc_selection
+    title: "A uniformly separated passage between opposite contacts for a range of support directions"
+    statement: "Assuming square exclusion and essential winding, every sufficiently negative slope selects a single gap with a jump. Opposite third contacts bound a passage with both predictions inside. The base and probe have positive lower bounds independent of the slope. For signed distance the moving contact positions are separated by the probe bound."
+    status: lean
+    lean:
+      - {file: SquarePeg/NormalPhase.lean, symbol: normal_phase_slit}
+      - {file: SquarePeg/SlantedSweep.lean, symbol: sweep}
+      - {file: SquarePeg/SlantedSeparation.lean, symbol: uniform_separation}
+      - {file: SquarePeg/SlantedScale.lean, symbol: uniform_gap_scale}
+      - {file: SquarePeg/SlantedSelection.lean, symbol: selection}
+      - {file: SquarePeg/UniformSelection.lean, symbol: uniform_selection}
+      - {file: SquarePeg/InsideInterval.lean, symbol: uniform_inside_intervals}
+      - {file: SquarePeg/ContactDistance.lean, symbol: separated_passage}
+    python: []
+    tests: []
+    source: docs/slanted-selection.md
+
+  - id: slanted_arc_excursion
+    title: "Both endpoints of the same support gap impose a strict excursion"
+    statement: "Given separated support fibers and the winding input under square exclusion, ruling out the specified simultaneous excursion at both ends suffices for a square. No global selection of terminal heights is assumed."
+    status: lean
+    lean:
+      - {file: SquarePeg/SlantedExcursion.lean, symbol: excursion_bound}
+      - {file: SquarePeg/SlantedExcursion.lean, symbol: forced_excursion}
+      - {file: SquarePeg/SlantedExcursion.lean, symbol: square_of_confined}
+    python: []
+    tests: []
+    source: docs/slanted-selection.md
+
+  - id: slanted_arc_transfer
+    title: "Transfer of a jump to a complementary interval"
+    statement: "For a nonvanishing rectangular probe with a jumping initial row and a terminal row without a net jump, one wall jumps. Given closed safe marks on the walls, a single complementary interval contains a full passage. A second product with three safe edges forces a zero in one of the products."
+    status: lean
+    lean:
+      - {file: SquarePeg/GapTransfer.lean, symbol: transfer}
+      - {file: SquarePeg/GapTransfer.lean, symbol: transfer_interval}
+      - {file: SquarePeg/GapTransfer.lean, symbol: two_stage}
+    python: []
+    tests: [tests/test_tilted_spike.py]
+    source: docs/slanted-selection.md
+
+  - id: slanted_polygon_certificates
+    title: "Exact obstructions and recovery on a different arc"
+    statement: "A hexagon obstructs terminal heights in the original support frame. On the eleven-vertex example no square touches the first three recessed arcs. The fourth carries an explicit square after changing the anchor. Rational bounds verify the wall and perturbation estimates used in the paper argument."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_gap_apices.py, tests/test_tilted_spike.py]
+    source: docs/slanted-selection.md
+
+  - id: protected_component_passages
+    title: "One component and finitely many moves between balanced readings"
+    statement: "Under square exclusion and essential winding, one open component supplies complementary contact passages for all sufficiently negative tilts. The balanced readings connect to one reference pair by uniformly many rectangular steps with positive side length and strict interior margins. The jump is localized to this component. No fourth boundary contact is asserted."
+    status: lean
+    lean:
+      - {file: SquarePeg/QuadrantComponent.lean, symbol: essential_component}
+      - {file: SquarePeg/UniformBridges.lean, symbol: mark_essential}
+      - {file: SquarePeg/UniformBridges.lean, symbol: all_bridges}
+      - {file: SquarePeg/FiniteTransfers.lean, symbol: two_moves}
+      - {file: SquarePeg/FiniteTransfers.lean, symbol: finite_component_transfers}
+      - {file: SquarePeg/ComponentPassage.lean, symbol: localized_passage}
+      - {file: SquarePeg/ProtectedTransfers.lean, symbol: protected_passages}
+    python: []
+    tests: []
+    source: docs/protected-transfers.md
+
+  - id: protected_prescribed_transfers
+    title: "Continuous phase requests inside the selected component"
+    statement: "Given the essential localized test, a compact connected parameter family of loops through the half-turn admits a compact connected set of hits for any continuous open-quadrant angle request. Its side and both positive readings have a common positive lower bound. The bound depends on the family and request."
+    status: lean
+    lean:
+      - {file: SquarePeg/PrescribedTransfers.lean, symbol: requested_family}
+      - {file: SquarePeg/PrescribedTransfers.lean, symbol: balanced_slab}
+    python: []
+    tests: []
+    source: docs/protected-transfers.md
+
+  - id: finite_signed_transfer
+    title: "A finite route for conserved signed jumps"
+    statement: "For a finite antisymmetric integer flow with positive divergence at the source and balance away from source and sink, the sink is reachable in at most the number of vertices minus one positive steps. The geometric construction of the flow is on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/SignedTransfers.lean, symbol: cell_balance}
+      - {file: SquarePeg/SignedTransfers.lean, symbol: internal_cancel}
+      - {file: SquarePeg/SignedTransfers.lean, symbol: bounded_route}
+    python: []
+    tests: []
+    source: docs/protected-transfers.md
+
+  - id: three_supporting_right_angles
+    title: "Three supporting right angles force an inscribed square"
+    statement: "Given the defining function, an embedding and the external winding input under square exclusion, three distinct points at each of which the entire curve lies in a closed right angle imply an inscribed square. One essential component would supply a balanced configuration using one of the three points as a base mark, impossible at any of the three supporting angles."
+    status: lean
+    lean:
+      - {file: SquarePeg/ThreeMarks.lean, symbol: two_arcs}
+      - {file: SquarePeg/ThreeMarks.lean, symbol: three_marks}
+      - {file: SquarePeg/RightAngleSupport.lean, symbol: RightAngleSupport.of_curve}
+      - {file: SquarePeg/RightAngleSupport.lean, symbol: RightAngleSupport.exclude}
+      - {file: SquarePeg/ThreeSupports.lean, symbol: square_of_three_supports}
+    python: []
+    tests: []
+    source: docs/protected-transfers.md
+
+  - id: graph_cap_geometry
+    title: "A graph contact yields a genuine square"
+    statement: "The compact cap estimate bounds the second coordinate by m times the first under explicit successor conditions. Under the graph slope and cone bounds, a small boundary contact uses two positive graph parameters and gives a square with nonzero radius."
+    status: lean
+    lean:
+      - {file: SquarePeg/GraphCone.lean, symbol: initial}
+      - {file: SquarePeg/GraphCone.lean, symbol: compact_bound}
+      - {file: SquarePeg/GraphCone.lean, symbol: strict_compact_bound}
+      - {file: SquarePeg/GraphContact.lean, symbol: positive_parameters}
+      - {file: SquarePeg/GraphContact.lean, symbol: square_of_small_contact}
+      - {file: SquarePeg/GraphContact.lean, symbol: square_of_small_inverse}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: graph_cap_obstructions
+    title: "Inverse displacement and two compact cap contradictions"
+    statement: "For a graph on the real line with 1-2m-m² positive, the inverse step exists and strictly increases both depth along the axis and a tilted linear functional. The cap contradictions take area preservation, strict area loss on omitted interior points or inverse inclusion for the chosen placements as explicit inputs. The geometric application to two supporting corners is a paper proof."
+    status: lean
+    lean:
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: slice_bound}
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: inverse_unique}
+      - {file: SquarePeg/GraphInverseStep.lean, symbol: exists_inverse_step}
+      - {file: SquarePeg/GraphCap.lean, symbol: slope_exists}
+      - {file: SquarePeg/GraphCap.lean, symbol: no_inward_cap}
+      - {file: SquarePeg/GraphCap.lean, symbol: no_outward_cap}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: anchored_rank_supports
+    title: "One balanced crossing realizes every interior rank of a finite anchor set"
+    statement: "With the embedding, defining function and external winding input under square exclusion, a single separated balanced crossing realizes each rank from 2 to N-1. A supporting normal at each marked point with the required transverse inequality at just one fixed rank suffices for a nondegenerate square."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorCount.lean, symbol: crossing_zero}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_formula}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_zero}
+      - {file: SquarePeg/AnchorScore.lean, symbol: score_separate}
+      - {file: SquarePeg/AnchorBands.lean, symbol: balanced_ranks}
+      - {file: SquarePeg/AnchorBands.lean, symbol: square_of_rank_supports}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: opposite_strip_square
+    title: "The opposite arc strip test for two supporting corners"
+    statement: "Under the embedding, defining function and winding input, two supporting right angles, a third vertex at the origin and explicit cone and opposite arc inequalities force a square. For an obtuse triangle with base at height -h, the sufficient strip width is h²/(h+L), with L the larger horizontal distance from the apex to a base endpoint. A separate rank criterion allows the separating direction to depend on the ordered pair."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnchorBands.lean, symbol: square_of_rank_separation}
+      - {file: SquarePeg/RankThree.lean, symbol: rank_three}
+      - {file: SquarePeg/VertexStrip.lean, symbol: vertical_contacts}
+      - {file: SquarePeg/VertexStrip.lean, symbol: strict_strip}
+      - {file: SquarePeg/VertexStrip.lean, symbol: vertex_strip}
+      - {file: SquarePeg/OppositeStrip.lean, symbol: square_of_opposite_strip}
+    python: []
+    tests: []
+    source: docs/graph-cap.md
+
+  - id: apex_partner_coverage
+    title: "One order works on the entire arc between two supporting corners"
+    statement: "Under square exclusion and the external winding input, one order gives a partner on the other open arc at every point on the chosen open arc, with both predictions strictly inside. The two supporting corners are excluded as marks."
+    status: lean
+    lean:
+      - {file: SquarePeg/PartnerCoverage.lean, symbol: same_at_mark}
+      - {file: SquarePeg/PartnerCoverage.lean, symbol: partner_coverage}
+    python: []
+    tests: []
+    source: docs/apex-transfer.md
+
+  - id: apex_successive_contacts
+    title: "Successive vertical contacts force a width inequality"
+    statement: "At an apex and subsequent upper contacts, one ordered partner assignment forces a strict inequality at every admissible return count. Only the reachable part of the opposite arc needs the later excursion bound."
+    status: lean
+    lean:
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: successive_contact_witness}
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: successive_contact_bound}
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: successive_contact_width}
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: contact_step_right}
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: contact_step_left}
+      - {file: SquarePeg/SuccessiveContacts.lean, symbol: successive_contacts_example}
+      - {file: SquarePeg/ApexTransfer.lean, symbol: BlocksReturn.exclude}
+      - {file: SquarePeg/ApexTransfer.lean, symbol: pentagon_bounds}
+    python: []
+    tests: []
+    source: docs/apex-transfer.md
+
+  - id: apex_return_square
+    title: "Two return tests force a square even beyond the uniform strip"
+    statement: "In triangle coordinates with two supporting corners and the winding input, either the finite contact bound or the slope bound may be used independently in each direction. The tilted maximum excludes an entire ordered assignment. The local variant at two acute corners uses an additional paper argument."
+    status: lean
+    lean:
+      - {file: SquarePeg/ReturnSlope.lean, symbol: SlopeBlock.exclude}
+      - {file: SquarePeg/ReturnSlope.lean, symbol: ReturnTest.exclude}
+      - {file: SquarePeg/ReturnSlope.lean, symbol: square_of_return_tests}
+      - {file: SquarePeg/AcuteReturns.lean, symbol: local_slope_improves}
+    python: []
+    tests: []
+    source: docs/apex-transfer.md
+
+  - id: apex_transfer_polygons
+    title: "Full winding passages with no square using the apex"
+    statement: "Exact rational edge intersections verify a pentagon and two examples with both base orders. Each loop winds once and each polygon has an explicit square elsewhere."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_obtuse_apex.py, tests/test_obtuse_both_roles.py]
+    source: docs/apex-transfer.md
+
+  - id: acute_arc_triples
+    title: "Exact three-contact families straddling any mark between acute supports"
+    statement: "Under square exclusion a paper degree argument selects an ordered family on each arm. A compact part straddles each given mark. Lean verifies the horizontal placement given the connected family and endpoint inequalities. The fourth vertex is strictly interior."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AcuteReturns.lean, symbol: horizontal_contact}
+    python: []
+    tests: []
+    source: docs/acute-triples.md
+
+  - id: acute_annulus
+    title: "Sharp radial interval and angular gap for one ordered placement"
+    statement: "The diagonal inequalities of a square in a sector of aperture β below π/2 give the sharp factor cos β/(1+sin β) on radii. In coordinates with a prescribed upper and lower support on the annulus, the signed tangent of the angular gap is strictly less than M/(1+M) for M the upper slope. Sector localization is on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnnularWindow.lean, symbol: square_diagonal_identities}
+      - {file: SquarePeg/AnnularWindow.lean, symbol: square_annular_window}
+      - {file: SquarePeg/AnnularWindow.lean, symbol: annular_slope_bound}
+      - {file: SquarePeg/AnnularWindow.lean, symbol: annular_slope_obstruction}
+      - {file: SquarePeg/AnnularWindow.lean, symbol: annular_gap_bound}
+    python: []
+    tests: []
+    source: docs/arms-at-small-scales.md
+
+  - id: cusp_records
+    title: "Positive record steps force a transverse displacement at a cusp"
+    statement: "A sequence of positive depths tending to zero with relative steps tending to zero has arbitrarily late records. The step gain is at least the squared step divided by depth. Lean verifies this bound, the determinant identity and the strict exit contradiction. The construction of contact chains and the local application are paper proofs."
+    status: lean
+    lean:
+      - {file: SquarePeg/CuspChain.lean, symbol: contact_identity}
+      - {file: SquarePeg/CuspChain.lean, symbol: positive_record}
+      - {file: SquarePeg/CuspChain.lean, symbol: step_growth}
+      - {file: SquarePeg/CuspChain.lean, symbol: cusp_records}
+      - {file: SquarePeg/CuspChain.lean, symbol: no_record_in_band}
+    python: []
+    tests: []
+    source: docs/corner-chains.md
+
+  - id: acute_middle_ray_geometry
+    title: "An acute middle contact in a two-ray approximation"
+    statement: "With the radial ordering and side-to-error inequality, the three determinant signs are forced. Lean also checks the length of an acute shortcut, the label span bound, exclusion at a narrow cut and finite descent. Degree, signed local membership and the no-support theorem are on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/RayTriangle.lean, symbol: before_of_close}
+      - {file: SquarePeg/RayTriangle.lean, symbol: ordered_signs}
+      - {file: SquarePeg/RayTriangle.lean, symbol: shortcut_length}
+      - {file: SquarePeg/ArmShortcuts.lean, symbol: separation_budget}
+      - {file: SquarePeg/ArmShortcuts.lean, symbol: same_arm_span}
+      - {file: SquarePeg/ArmShortcuts.lean, symbol: no_clean_endpoint}
+      - {file: SquarePeg/ArmShortcuts.lean, symbol: finite_descent}
+    python: []
+    tests: []
+    source: docs/arms-at-small-scales.md
+
+  - id: crossing_ends
+    title: "Four parameters constrain the ends of opposite-sign global crossings"
+    statement: "Under square exclusion, choose a full crossing of each leg for one missing sign. Four chosen landing parameters then contain one entire end set of each global leg crossing for the opposite sign. The no-support argument uses lifts and planar separation on paper. Coincident terminal parameters allow collapse."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/crossing-ends.md
+
+  - id: leg_order_signs
+    title: "Balancing the two missing signs within one cyclic order"
+    statement: "Lean checks the constant boundary values of the normalized leg equation, its root condition, the parity implication from cancellation in each order and the endpoint-set implication. The degree computation on the two cylinders is a paper argument. It selects opposite signs in one cyclic order for global crossings under square exclusion."
+    status: lean
+    lean:
+      - {file: SquarePeg/LegOrder.lean, symbol: ends}
+      - {file: SquarePeg/LegOrder.lean, symbol: root}
+      - {file: SquarePeg/LegOrder.lean, symbol: both_signs}
+      - {file: SquarePeg/LegOrder.lean, symbol: one_end}
+    python: []
+    tests: []
+    source: docs/arms-at-small-scales.md
+
+  - id: single_arm_disk_barrier
+    title: "Two tangent disks exclude a connected sweep of short acute bends"
+    statement: "The chord of an acute angle misses the segment from its vertex to a tangent disk center under the endpoint dot product bounds. Lean also checks coverage bounds, the winding contradiction and the radial maximum argument. The geometric winding comparison and its no-support applications are on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/BendBarrier.lean, symbol: acute_misses_disk_segment}
+      - {file: SquarePeg/BendBarrier.lean, symbol: tangent_band}
+      - {file: SquarePeg/BendBarrier.lean, symbol: no_winding_jump}
+      - {file: SquarePeg/BendBarrier.lean, symbol: no_radial_reversal}
+    python: []
+    tests: []
+    source: docs/bend-barrier.md
+
+  - id: paired_contact_geometry
+    title: "Positive-length consequences of a connected family and the diagonal law"
+    statement: "Lean checks the shared ordered-base implication, sharp side bounds and diagonal identity, equality targets, intermediate value steps and extra contact inequalities. The family construction uses degree on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/PairedSigns.lean, symbol: complementary_pair}
+      - {file: SquarePeg/PairedSigns.lean, symbol: second_diagonal}
+      - {file: SquarePeg/PairedSigns.lean, symbol: square_targets}
+      - {file: SquarePeg/PairedSigns.lean, symbol: side_bounds}
+      - {file: SquarePeg/PairedSigns.lean, symbol: fourth_contact}
+      - {file: SquarePeg/PairedSigns.lean, symbol: equal_on_one_family}
+      - {file: SquarePeg/PairedSigns.lean, symbol: extra_mark}
+      - {file: SquarePeg/PairedSigns.lean, symbol: missing_position}
+    python: []
+    tests: []
+    source: docs/matched-ends.md
+
+  - id: local_pairing_in_one_order
+    title: "Opposite signs in one neighborhood and four-contact deformations"
+    statement: "Under square exclusion, in every neighborhood of one point there are connected paired families at equal prescribed small lengths or equal gaps, separately. A deformation gives four-contact parallelograms with the diagonal law. Equal sides on one such family remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/matched-ends.md
+
+  - id: odd_interval_exclusion
+    title: "The same paired point fails the ordered two-ray test"
+    statement: "Under square exclusion, finite intersections of intervals excluding the guarded pairing have zero limiting parity. An odd neighborhood can still be found arbitrarily close to a point outside all such intervals. The ordered two-ray condition is impossible there at sufficiently small scales."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/odd-interval.md
+
+  - id: two_landings
+    title: "Two chosen parameters control opposite-sign crossings"
+    statement: "Under square exclusion a single set of at most two parameters contains one whole landing set of each opposite-sign global leg crossing. This paper argument does not place both contacts at the same ordered pair."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/two-landings.md
+
+  - id: one_landing_graph
+    title: "A common-direction landing with one small-slope graph"
+    statement: "A straddling family with local coverage and prescribed left component cannot land at a common-direction cusp with one graph of slope bound less than sqrt(2)-1 under square exclusion. The landing selection and cap argument are on paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/landing-cap.md
+
+  - id: connected_euclidean_contact_phase
+    title: "Fixed positive side with four ordered contacts and both diagonal-law branches"
+    statement: "A continuous injection of the circle has an inscribed square or, at every sufficiently small prescribed positive YZ length, one compact connected family with a positive minimum separation and both signs on the diagonal law. The intervening equal-side mark can miss the law. One family with no continuous real argument for the two Euclidean errors contains connected passages on both sides of the diagonal law."
+    status: lean
+    lean:
+      - {file: SquarePeg/ContactTurn.lean, symbol: continuous_err}
+      - {file: SquarePeg/ContactTurn.lean, symbol: err_rot}
+      - {file: SquarePeg/ContactTurn.lean, symbol: err_ne}
+      - {file: SquarePeg/ContactTurn.lean, symbol: field}
+      - {file: SquarePeg/ContactTurn.lean, symbol: compact_targets}
+      - {file: SquarePeg/ContactTurn.lean, symbol: at_level}
+      - {file: SquarePeg/ContactTurn.lean, symbol: fixed_side}
+      - {file: SquarePeg/ContactTurn.lean, symbol: square_or_passage}
+      - {file: SquarePeg/ContactTurn.lean, symbol: errors}
+      - {file: SquarePeg/ContactTurn.lean, symbol: raw_ne}
+      - {file: SquarePeg/ContactTurn.lean, symbol: continuous_arc}
+      - {file: SquarePeg/ContactTurn.lean, symbol: arc_unit}
+      - {file: SquarePeg/ContactTurn.lean, symbol: on_arc}
+      - {file: SquarePeg/ContactTurn.lean, symbol: law_iff}
+      - {file: SquarePeg/ContactTurn.lean, symbol: detour}
+      - {file: SquarePeg/ContactTurn.lean, symbol: square_or_detour}
+      - {file: SquarePeg/ContactTurn.lean, symbol: square_or_turns}
+      - {file: SquarePeg/ContactTurn.lean, symbol: sight}
+      - {file: SquarePeg/ContactTurn.lean, symbol: sample_errors}
+      - {file: SquarePeg/ContactTurn.lean, symbol: sample_inverse}
+      - {file: SquarePeg/ContactTurn.lean, symbol: requested_phase}
+      - {file: SquarePeg/ContactTurn.lean, symbol: inside_turns}
+      - {file: SquarePeg/ContactTurn.lean, symbol: square_or_both_passages}
+    python: []
+    tests: []
+    source: docs/connected-contacts.md
+
+  - id: localized_contact_turn
+    title: "One point for the two diagonal-law branches"
+    statement: "Under square exclusion there is one point with a compact connected witness in each neighborhood on every sufficiently small positive size band. The witness realizes all continuous size and angle requests on the specified semicircle. The connected set can leave the diagonal law."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/connected-contacts.md
+
+  - id: ordered_opposite_arc_tests
+    title: "Two opposite arcs with a common rotation and simultaneous diagonal equations"
+    statement: "For a Jordan embedding, square exclusion forces at every sufficiently small fixed positive base length a connected family with all distances protected. It contains both complementary exact triangle roles and an equal perpendicular diagonal placement. The latter may lack a common midpoint. Every continuous pair of coefficient requests in the specified square is met."
+    status: lean
+    lean:
+      - {file: SquarePeg/OrderedDeformation.lean, symbol: contract_along}
+      - {file: SquarePeg/ArcBalance.lean, symbol: nested_order}
+      - {file: SquarePeg/ArcBalance.lean, symbol: protected_order}
+      - {file: SquarePeg/ArcBalance.lean, symbol: motion}
+      - {file: SquarePeg/ArcBalance.lean, symbol: must_hit}
+      - {file: SquarePeg/ArcBalance.lean, symbol: response}
+      - {file: SquarePeg/ArcBalance.lean, symbol: factor}
+      - {file: SquarePeg/ArcBalance.lean, symbol: bearing_product}
+      - {file: SquarePeg/ArcBalance.lean, symbol: direction}
+      - {file: SquarePeg/ArcBalance.lean, symbol: arms_eq}
+      - {file: SquarePeg/ArcBalance.lean, symbol: blends}
+      - {file: SquarePeg/ArcBalance.lean, symbol: square_or_simultaneous}
+      - {file: SquarePeg/ArcBalance.lean, symbol: diagonal_match}
+      - {file: SquarePeg/ArcBalance.lean, symbol: diagonals_zero}
+      - {file: SquarePeg/ArcBalance.lean, symbol: midpoint_finish}
+      - {file: SquarePeg/ArcBalance.lean, symbol: sweep_of_answers}
+      - {file: SquarePeg/ArcBalance.lean, symbol: square_or_sweep}
+      - {file: SquarePeg/ArcBalance.lean, symbol: example_identities}
+      - {file: SquarePeg/ArcBalance.lean, symbol: example_separation}
+    python: []
+    tests: []
+    source: docs/opposite-arcs.md
+
+  - id: same_vector_split
+    title: "Repeated oriented chord with separate components"
+    statement: "Paper argument under square exclusion. For sufficiently short fixed chords on the restricted winding family, at some common oriented vector two starts in the same role are in distinct components of the curve intersected with its translate."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/opposite-arcs.md
+
+  - id: shared_chord_bracket
+    title: "Shared base on the short-gap winding family"
+    statement: "Under square exclusion at each sufficiently small fixed positive side, every continuous real reading on a selected parallelogram family has a connected set of equal-reading pairs with nonliftable relative signed error. Either the side bearing itself has no real argument or two placements share one base and strictly bracket the two predicted corners. The recombined placement can have coincident diagonal endpoints."
+    status: lean
+    lean:
+      - {file: SquarePeg/PhysicalLevel.lean, symbol: side_path_half}
+      - {file: SquarePeg/ContactTurn.lean, symbol: fixed_side_half}
+      - {file: SquarePeg/ContactTurn.lean, symbol: square_or_short_turns}
+      - {file: SquarePeg/ChordSplit.lean, symbol: dominant}
+      - {file: SquarePeg/ChordSplit.lean, symbol: scaled}
+      - {file: SquarePeg/ChordSplit.lean, symbol: equal_height}
+      - {file: SquarePeg/ChordSplit.lean, symbol: relative_pairs}
+      - {file: SquarePeg/ChordSplit.lean, symbol: continuous_phase}
+      - {file: SquarePeg/ChordSplit.lean, symbol: square_or_pairs}
+      - {file: SquarePeg/ChordSplit.lean, symbol: opposite}
+      - {file: SquarePeg/ChordSplit.lean, symbol: exact_average}
+      - {file: SquarePeg/ChordSplit.lean, symbol: same_vector}
+      - {file: SquarePeg/ChordSplit.lean, symbol: short_splice}
+      - {file: SquarePeg/ChordSplit.lean, symbol: split_ratio}
+      - {file: SquarePeg/ChordSplit.lean, symbol: ratio_bracket}
+      - {file: SquarePeg/ChordSplit.lean, symbol: shared_base}
+      - {file: SquarePeg/ChordSplit.lean, symbol: square_or_bracket}
+      - {file: SquarePeg/ChordSplit.lean, symbol: difference}
+      - {file: SquarePeg/ChordSplit.lean, symbol: component_formula}
+      - {file: SquarePeg/ChordSplit.lean, symbol: one_bisection}
+      - {file: SquarePeg/ChordSplit.lean, symbol: both_bisections}
+    python: []
+    tests: []
+    source: docs/shared-chord.md
+
+  - id: fixed_base_bisection
+    title: "One bisection with equal perpendicular diagonals at fixed base length"
+    statement: "Paper degree argument under square exclusion. On a compact connected family at fixed positive side with four distinct contacts and equal perpendicular diagonals, one projected midpoint difference changes sign while the other retains its strict sign. The coordinate calculation and square implication are formalized."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/shared-chord.md
+
+  - id: signed_midpoint_geometry
+    title: "Fixed-label signed midpoint crossing"
+    statement: "An adaptive signed-offset coincidence on a compact set of genuine ordered configurations forces a connected family attaining both signs with one uniform separation bound, one bisection, and equal perpendicular diagonals throughout. A common-circle configuration already has zero offset. Includes the elliptic shell boundary inequality and two-ray intersection test."
+    status: lean
+    lean:
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: projections}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: side_identity}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: sign_by_edges}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: axis_ne}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: square_at_zero}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: signed_continuous}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: exact_crossing}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: monotone_obstruction}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: circle_zero}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: closed_kites}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: select_crossing}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: protected_crossing}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: shell_estimates}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: shell_bound}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: no_shell_face}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: no_two_ray_tip}
+      - {file: SquarePeg/SignedMidpoint.lean, symbol: acute_view}
+    python: []
+    tests: []
+    source: docs/signed-midpoint.md
+
+  - id: signed_midpoint_alternatives
+    title: "Sign reversal, a family of squares, or small one-sided kites"
+    statement: "Paper degree argument for cyclic configurations. Failure of a strict crossing and of an invariant square continuum forces connected nonpositive kite crossings of every sufficiently small spacing band. A separate four-arc elliptic shell condition suffices for strict reversal. The unrestricted common midpoint is open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/signed-midpoint.md
+
+  - id: folded_rays_geometry
+    title: "Common chord motions and radial bounds for widening trapezoids"
+    statement: "An essential relative direction forces zeros of compatible complex motions on compact pairs with the same real start. Also checks the two projections in the exact diagonal sweep, the scalar depth and inward gaps, and the inverse increment and cone estimates."
+    status: lean
+    lean:
+      - {file: SquarePeg/FoldedRays.lean, symbol: chord_sums}
+      - {file: SquarePeg/FoldedRays.lean, symbol: sight}
+      - {file: SquarePeg/FoldedRays.lean, symbol: ray_distance}
+      - {file: SquarePeg/FoldedRays.lean, symbol: depth_bound}
+      - {file: SquarePeg/FoldedRays.lean, symbol: det_budget}
+      - {file: SquarePeg/FoldedRays.lean, symbol: determinants}
+      - {file: SquarePeg/FoldedRays.lean, symbol: center_bounds}
+      - {file: SquarePeg/FoldedRays.lean, symbol: inward_gap}
+      - {file: SquarePeg/FoldedRays.lean, symbol: first_exit}
+      - {file: SquarePeg/FoldedRays.lean, symbol: center_clearance}
+      - {file: SquarePeg/FoldedRays.lean, symbol: inverse_increment}
+      - {file: SquarePeg/FoldedRays.lean, symbol: cone_gain}
+      - {file: SquarePeg/FoldedRays.lean, symbol: motion_zero}
+      - {file: SquarePeg/FoldedRays.lean, symbol: common_start}
+      - {file: SquarePeg/FoldedRays.lean, symbol: adjusted_motion}
+      - {file: SquarePeg/FoldedRays.lean, symbol: corrected_nonzero}
+      - {file: SquarePeg/FoldedRays.lean, symbol: sweep_projections}
+      - {file: SquarePeg/FoldedRays.lean, symbol: sweep_sight}
+      - {file: SquarePeg/FoldedRays.lean, symbol: past_axis}
+      - {file: SquarePeg/FoldedRays.lean, symbol: sector_collision}
+    python: []
+    tests: []
+    source: docs/folded-rays.md
+
+  - id: folded_rays_alternative
+    title: "An exact diagonal sector and repeated radial returns"
+    statement: "Paper argument under square exclusion. A connected set with both diagonal equations covers a sector of midpoint directions approaching 135 degrees across each small band. At one landing, narrow separated ray approximations at a sparse scale require many deep returns. Two distinct limiting directions, or a shared direction with one sufficiently flat graph, are excluded there. The common midpoint remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/folded-rays.md
+
+  - id: gap_sector_geometry
+    title: "Midpoint signs on one family and bounds on a distant pair"
+    statement: "Selection of two strict sign changes at positive separation given adaptive readings. Formulas for the rotation, collision test, strict radial and angular bounds, narrow cones and flux implications."
+    status: lean
+    lean:
+      - {file: SquarePeg/GapSector.lean, symbol: second_continuous}
+      - {file: SquarePeg/GapSector.lean, symbol: coordinates}
+      - {file: SquarePeg/GapSector.lean, symbol: ordered}
+      - {file: SquarePeg/GapSector.lean, symbol: projections}
+      - {file: SquarePeg/GapSector.lean, symbol: sector}
+      - {file: SquarePeg/GapSector.lean, symbol: only_collision}
+      - {file: SquarePeg/GapSector.lean, symbol: signs_of_requests}
+      - {file: SquarePeg/GapSector.lean, symbol: same_family}
+      - {file: SquarePeg/GapSector.lean, symbol: expansion}
+      - {file: SquarePeg/GapSector.lean, symbol: point_formula}
+      - {file: SquarePeg/GapSector.lean, symbol: polar_identity}
+      - {file: SquarePeg/GapSector.lean, symbol: product_bound}
+      - {file: SquarePeg/GapSector.lean, symbol: far_radius}
+      - {file: SquarePeg/GapSector.lean, symbol: angle_bounds}
+      - {file: SquarePeg/GapSector.lean, symbol: pair_obstruction}
+      - {file: SquarePeg/GapSector.lean, symbol: polar_product}
+      - {file: SquarePeg/GapSector.lean, symbol: sharp_far}
+      - {file: SquarePeg/GapSector.lean, symbol: narrow_cone}
+      - {file: SquarePeg/GapSector.lean, symbol: flux_switch}
+      - {file: SquarePeg/GapSector.lean, symbol: flux_decay}
+      - {file: SquarePeg/GapSector.lean, symbol: recover_pair}
+      - {file: SquarePeg/GapSector.lean, symbol: polar_square}
+      - {file: SquarePeg/GapSector.lean, symbol: cutoff_side}
+      - {file: SquarePeg/GapSector.lean, symbol: excess_law}
+      - {file: SquarePeg/GapSector.lean, symbol: equal_excess}
+      - {file: SquarePeg/GapSector.lean, symbol: strict_excess}
+    python: []
+    tests: []
+    source: docs/gap-sector.md
+
+  - id: gap_sector_application
+    title: "A fixed gap and a test using two distant boundary points"
+    statement: "Paper argument under square exclusion. A prescribed forward gap keeps W and X apart while both midpoint projections change sign on one connected family. Around each interior point there must be two boundary points farther than 1+sqrt(2) times the nearest radius with angular distance strictly between 45 and 90 degrees. If 45 degrees is not an interior point of the set of angles between far points then a square with side at least sqrt(2) times the nearest radius follows. The general case remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/gap-sector.md
+
+  - id: alternating_arms_application
+    title: "Changing graph arms at the selected landing"
+    statement: "Paper area comparison excludes one graph per small dyadic window in a specified narrow cone even when the graph arm switches. No general graph hypothesis is established."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/alternating-arms.md
+
+  - id: moving_probe_lemmas
+    title: "Phase targets, concentration and inscribed rectangles"
+    statement: "An essential circle map on a compact metric space has a single component meeting all continuously lifted targets. Scalar results include the acute angle estimate, squared-radius transfer, overhang and strip bounds, and the rectangle and trapezoid identities."
+    status: lean
+    lean:
+      - {file: SquarePeg/MovingProbes.lean, symbol: moving_target}
+      - {file: SquarePeg/MovingProbes.lean, symbol: phase_component}
+      - {file: SquarePeg/MovingProbes.lean, symbol: concentration}
+      - {file: SquarePeg/MovingProbes.lean, symbol: tracking}
+      - {file: SquarePeg/MovingProbes.lean, symbol: arm_bounds}
+      - {file: SquarePeg/MovingProbes.lean, symbol: corner_products}
+      - {file: SquarePeg/MovingProbes.lean, symbol: acute_band}
+      - {file: SquarePeg/MovingProbes.lean, symbol: transfer}
+      - {file: SquarePeg/MovingProbes.lean, symbol: power_balance}
+      - {file: SquarePeg/MovingProbes.lean, symbol: excess_bound}
+      - {file: SquarePeg/MovingProbes.lean, symbol: central_angle}
+      - {file: SquarePeg/MovingProbes.lean, symbol: angle_products}
+      - {file: SquarePeg/MovingProbes.lean, symbol: longer}
+      - {file: SquarePeg/MovingProbes.lean, symbol: depth_margin}
+      - {file: SquarePeg/MovingProbes.lean, symbol: overhang}
+      - {file: SquarePeg/MovingProbes.lean, symbol: restored_corner}
+      - {file: SquarePeg/MovingProbes.lean, symbol: oblique}
+      - {file: SquarePeg/MovingProbes.lean, symbol: strip_impossible}
+      - {file: SquarePeg/MovingProbes.lean, symbol: true_triangle}
+      - {file: SquarePeg/MovingProbes.lean, symbol: radial_segment}
+      - {file: SquarePeg/MovingProbes.lean, symbol: diagonal_disk}
+      - {file: SquarePeg/MovingProbes.lean, symbol: interior_mark}
+      - {file: SquarePeg/MovingProbes.lean, symbol: side_formula}
+      - {file: SquarePeg/MovingProbes.lean, symbol: side_lower}
+      - {file: SquarePeg/MovingProbes.lean, symbol: upper_radius}
+      - {file: SquarePeg/MovingProbes.lean, symbol: attached}
+      - {file: SquarePeg/MovingProbes.lean, symbol: box_transfer}
+      - {file: SquarePeg/MovingProbes.lean, symbol: rectangle_diagonals}
+      - {file: SquarePeg/MovingProbes.lean, symbol: rectangle_defect}
+      - {file: SquarePeg/MovingProbes.lean, symbol: central_overhang}
+      - {file: SquarePeg/MovingProbes.lean, symbol: half_turn_leg}
+      - {file: SquarePeg/MovingProbes.lean, symbol: uniform_base}
+      - {file: SquarePeg/MovingProbes.lean, symbol: trapezoid_diagonals}
+      - {file: SquarePeg/MovingProbes.lean, symbol: trapezoid_products}
+      - {file: SquarePeg/MovingProbes.lean, symbol: common_zero}
+      - {file: SquarePeg/MovingProbes.lean, symbol: protected_box}
+    python: []
+    tests: []
+    source: docs/moving-probes.md
+
+  - id: moving_probe_application
+    title: "The radial error winds on one component"
+    statement: "Under square exclusion the residual phase is essential even for continuously assigned interior probes. Tracking a marked point produces exact right isosceles triangles at arbitrarily small scales. At a half turn a further deformation gives true rectangles with the probe on a short side. An offset from W retains positive size at the boundary. The global contradiction is open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/moving-probes.md
+
+  - id: moving_cut_power
+    title: "A connected polar sweep and a strip criterion"
+    statement: "The paper argument derives a sweep from 135 to 225 degrees with balanced sums of squared radii. At 180 degrees strict overhang forces a square of side at least sqrt(2) times the interior radius for a curve in a strip twice that radius wide."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/polar-sweep.md
+
+  - id: spiral_reading_example
+    title: "A Jordan curve with all the local polar readings"
+    statement: "The two-turn ribbon construction gives an open neighborhood of the four readings with uniform positive margins about every interior point. It contains a square and tests only the pointwise inference."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/spiral-probes.md
