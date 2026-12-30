@@ -26,6 +26,7 @@ import SquarePeg.DiagonalFibers
 import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
+import SquarePeg.JordanRows
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -569,3 +570,13 @@ open SquarePeg
 #print axioms RadialReach.no_outer_P
 #print axioms RadialReach.ray_lift
 #print axioms FoldTransport.SectionData.geometric_compare
+#print axioms JordanRows.shift
+#print axioms JordanRows.total
+#print axioms JordanRows.reading
+#print axioms JordanRows.mapped_around
+#print axioms JordanRows.mapped_reading
+#print axioms JordanRows.miss
+#print axioms JordanRows.Collar.bc
+#print axioms JordanRows.Collar.ac
+#print axioms JordanRows.Collar.ckd
+#print axioms JordanRows.Collar.cks
