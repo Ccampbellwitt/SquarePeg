@@ -78,4 +78,54 @@ theorem incoming_gap {x y p q : ℝ} (hx : 0 < x) (cone : x ≤ y)
     0 < y+p+q ∧ y+p+q < x+p-q := by
   constructor <;> linarith
 
+/-- The excess vanishes at either end of the marked diagonal. -/
+theorem chord_excess {A B C Q Y : ℂ} {μ : ℝ}
+    (hc : C = A + Complex.I * (B - A)) (hq : Q = B + C - A)
+    (hy : Y = A + (μ : ℂ) * (Q - A)) :
+    ‖B-Y‖^2 = ‖C-Y‖^2 ∧
+    ‖B-C‖^2 - 2 * ‖B-Y‖^2 = 4 * μ * (1-μ) * ‖B-A‖^2 := by
+  rw [hy,hq,hc]
+  simp only [Complex.sq_norm,Complex.normSq_apply,Complex.mul_re,Complex.mul_im,
+    Complex.sub_re,Complex.sub_im,Complex.add_re,Complex.add_im,Complex.ofReal_re,
+    Complex.ofReal_im,Complex.I_re,Complex.I_im]
+  constructor <;> ring
+
+/-- Only the earlier pairs specified by the relation are tested.
+The observer can change with ε, but the compact positive-side family is fixed.
+The mark is separated from A pointwise, so the zero occurs at Q. -/
+theorem observer_contact {K : Type*} [TopologicalSpace K] [CompactSpace K] [Nonempty K]
+    {A B C Q Y : K → ℂ} {μ : K → ℝ} {Γ : Set ℂ}
+    {earlier : ℂ → ℂ → ℂ → Prop}
+    (cb : Continuous B) (cc : Continuous C) (cy : Continuous Y)
+    (hc : ∀ k, C k = A k + Complex.I * (B k - A k))
+    (hq : ∀ k, Q k = B k + C k - A k)
+    (hy : ∀ k, Y k = A k + (μ k : ℂ) * (Q k - A k))
+    (bd : ∀ k, Y k ∈ Γ) (side : ∀ k, 0 < ‖B k - A k‖)
+    (mark : ∀ k, 0 < μ k ∧ μ k ≤ 1)
+    (order : ∀ k, earlier (B k) (C k) (Y k))
+    (small : ∀ ε : ℝ, 0 < ε → ∃ R ∈ Set.range Y, ∀ b c : ℂ,
+      earlier b c R → ‖b-R‖^2 = ‖c-R‖^2 → ‖b-c‖^2 - 2 * ‖b-R‖^2 < ε) :
+    ∃ k, Q k = Y k ∧ Q k ∈ Γ ∧ 0 < ‖B k - A k‖ := by
+  let e : K → ℝ := fun k => ‖B k-C k‖^2 - 2 * ‖B k-Y k‖^2
+  have ce : Continuous e :=
+    ((cb.sub cc).norm.pow 2).sub (continuous_const.mul ((cb.sub cy).norm.pow 2))
+  obtain ⟨k,_,best⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty ce.continuousOn
+  have low : e k ≤ 0 := by
+    by_contra! pos
+    obtain ⟨_,⟨v,rfl⟩,bound⟩ := small (e k) pos
+    have equal := (chord_excess (hc v) (hq v) (hy v)).1
+    exact (not_lt.mpr (best (Set.mem_univ v))) (bound _ _ (order v) equal)
+  have hit : μ k = 1 := by
+    refine le_antisymm (mark k).2 (le_of_not_gt ?_)
+    intro lt
+    have pos := mul_pos (mul_pos (mul_pos (by norm_num : (0:ℝ) < 4) (mark k).1)
+      (sub_pos.mpr lt)) (sq_pos_of_pos (side k))
+    unfold e at low
+    rw [(chord_excess (hc k) (hq k) (hy k)).2] at low
+    exact (not_lt.mpr low) pos
+  have eq : Q k = Y k := by
+    rw [hy k,hit,Complex.ofReal_one,one_mul]
+    ring
+  exact ⟨k,eq,eq.symm ▸ bd k,side k⟩
+
 end SquarePeg.ReturnSector

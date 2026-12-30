@@ -12749,3 +12749,14 @@ results:
     python: []
     tests: [tests/test_chord_sweep.py]
     source: docs/chord-sweep.md
+
+  - id: returning_observer_visits
+    title: "The earlier arc seen from a second diagonal mark"
+    statement: "On the marked 45 degree return, the second diagonal projection covers the returning arc. At every sufficiently near outgoing observer an earlier equal-radius pair turns clockwise more than 90 degrees. When the apex also sweeps the observer, at most five earlier marks give more than 270 degrees of angular variation. Approaching the threshold on one fixed positive-side family forces fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: chord_excess}
+      - {file: SquarePeg/ReturnSector.lean, symbol: observer_contact}
+    python: []
+    tests: [tests/test_record_return.py]
+    source: docs/record-return.md

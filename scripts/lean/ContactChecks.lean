@@ -707,3 +707,5 @@ open SquarePeg
 #print axioms JointAssembly.cofinal_cluster
 #print axioms ReturnSector.outgoing_gap
 #print axioms ReturnSector.incoming_gap
+#print axioms ReturnSector.chord_excess
+#print axioms ReturnSector.observer_contact
