@@ -24,6 +24,8 @@ import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
 import SquarePeg.DiagonalFibers
 import SquarePeg.FoldTransport
+import SquarePeg.CommonSection
+import SquarePeg.RadialReach
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -555,3 +557,13 @@ open SquarePeg
 #print axioms FoldTransport.Cut.rotate_row
 #print axioms FoldTransport.compare_rows
 #print axioms FoldTransport.marked_compare
+#print axioms FoldTransport.SectionData.grid
+#print axioms FoldTransport.SectionData.partition_exists
+#print axioms FoldTransport.SectionData.Partition.total
+#print axioms FoldTransport.SectionData.Partition.matched
+#print axioms FoldTransport.SectionData.common_section
+#print axioms RadialReach.norm_sq_strict
+#print axioms RadialReach.avoids_C
+#print axioms RadialReach.strict_reach
+#print axioms RadialReach.norm_sq_reach
+#print axioms RadialReach.no_outer_P

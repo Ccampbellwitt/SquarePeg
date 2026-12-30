@@ -1083,3 +1083,5 @@ import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
 import SquarePeg.DiagonalFibers
 import SquarePeg.FoldTransport
+import SquarePeg.CommonSection
+import SquarePeg.RadialReach
