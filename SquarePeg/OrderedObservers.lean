@@ -96,6 +96,44 @@ theorem ordered_transport {K : Type*} [MetricSpace K] [CompactSpace K]
   obtain ⟨x,hx⟩ := isolate U o h d
   exact no_fixed_point p ps x hx
 
+open LocalDegree AnglePassage
+
+/-- Even if the total weight is zero, the ordered obstruction forces
+a positive piece. The planar tube extension supplies the last hypothesis. -/
+theorem positive_piece {K : Type*} [MetricSpace K]
+    (d : Weight K ℤ) (bal : d.val univ = 0)
+    (p : ℕ × ℕ) (ps : List (ℕ × ℕ))
+    (extendRows : (∀ U, IsClopen U → d.val U = 0) →
+      ∃ x, run (word (p :: ps)) x = x) :
+    ∃ U, IsClopen U ∧ 0 < d.val U := by
+  by_contra h
+  have nonpos : ∀ U, IsClopen U → d.val U ≤ 0 := by
+    intro U c
+    exact le_of_not_gt (fun pos => h ⟨U,c,pos⟩)
+  obtain ⟨x,hx⟩ := extendRows (by
+    intro U c
+    have a := d.add U Uᶜ c c.compl disjoint_compl_right
+    rw [union_compl_self, bal] at a
+    exact le_antisymm (nonpos U c) (by linarith [nonpos Uᶜ c.compl]))
+  exact no_fixed_point p ps x hx
+
+/-- Positive clopen degree persists on one component meeting the
+model ends and the target. Neither endpoint set needs to be finite. -/
+theorem positive_transport {K : Type*} [MetricSpace K] [CompactSpace K]
+    (d : Weight K ℤ) (bal : d.val univ = 0)
+    (p : ℕ × ℕ) (ps : List (ℕ × ℕ))
+    (extendRows : (∀ U, IsClopen U → d.val U = 0) →
+      ∃ x, run (word (p :: ps)) x = x)
+    {I J : Set K} (ci : IsClosed I) (cj : IsClosed J)
+    (away : ∀ U, IsClopen U → Disjoint U I → d.val U = 0)
+    (conserve : ∀ U, IsClopen U → Disjoint U J → d.val U = 0) :
+    ∃ x, PositiveAt d x ∧ (connectedComponent x ∩ I).Nonempty ∧
+      (connectedComponent x ∩ J).Nonempty := by
+  obtain ⟨U,c,h⟩ := positive_piece d bal p ps extendRows
+  obtain ⟨x,_,a⟩ := SidePassage.active_piece d c h
+  exact ⟨x,a,meets a ci (fun V v e => (away V v e).le),
+    meets a cj (fun V v e => (conserve V v e).le)⟩
+
 /-- Remove only the small configurations outside the relative cap.
 U is the open interval of observer positions and V includes its ends.
 The strict inequalities describe the same set as the weak ones. -/
@@ -110,7 +148,8 @@ theorem remove_small {K : Type*} [TopologicalSpace K] {U V : Set K}
     ext x
     constructor
     · rintro ⟨u,h⟩
-      exact ⟨sub u, le_of_lt h⟩
+      change 200*s x < r x at h
+      exact ⟨sub u, h.le⟩
     · rintro ⟨v,h⟩
       change 200*s x ≤ r x at h
       have sb : s x ≤ b := by linarith [small x v]

@@ -480,3 +480,5 @@ open SquarePeg
 #print axioms OrderedObservers.second_heights
 #print axioms OrderedObservers.second_turn
 #print axioms OrderedObservers.phase_separation
+#print axioms OrderedObservers.positive_piece
+#print axioms OrderedObservers.positive_transport
