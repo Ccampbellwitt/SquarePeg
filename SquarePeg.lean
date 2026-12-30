@@ -1082,3 +1082,4 @@ import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
 import SquarePeg.DiagonalFibers
+import SquarePeg.FoldTransport

@@ -23,6 +23,7 @@ import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
 import SquarePeg.DiagonalFibers
+import SquarePeg.FoldTransport
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -543,3 +544,14 @@ open SquarePeg
 #print axioms DiagonalFibers.forbidden_order
 #print axioms DiagonalFibers.no_repeated_step
 #print axioms DiagonalFibers.later_diagonal
+#print axioms FoldTransport.same_triangle
+#print axioms FoldTransport.box_swap
+#print axioms FoldTransport.box_zero
+#print axioms FoldTransport.Chain.telescope
+#print axioms FoldTransport.Chain.expand
+#print axioms FoldTransport.Chain.reciprocity
+#print axioms FoldTransport.Cut.segment
+#print axioms FoldTransport.Cut.section_sum
+#print axioms FoldTransport.Cut.rotate_row
+#print axioms FoldTransport.compare_rows
+#print axioms FoldTransport.marked_compare
