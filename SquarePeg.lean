@@ -1091,3 +1091,4 @@ import SquarePeg.OutwardRay
 import SquarePeg.ReturnBand
 import SquarePeg.SideBridge
 import SquarePeg.JordanSide
+import SquarePeg.CapSector

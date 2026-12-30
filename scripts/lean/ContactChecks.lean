@@ -32,6 +32,7 @@ import SquarePeg.OutwardRay
 import SquarePeg.ReturnBand
 import SquarePeg.SideBridge
 import SquarePeg.JordanSide
+import SquarePeg.CapSector
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -626,3 +627,5 @@ open SquarePeg
 #print axioms JordanSide.inner_rim
 #print axioms JordanSide.rim_marker
 #print axioms JordanSide.physical_compare
+#print axioms CapSector.bounds
+#print axioms CapSector.sector
