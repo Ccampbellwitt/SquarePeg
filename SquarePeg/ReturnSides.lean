@@ -114,18 +114,18 @@ theorem alternating_of_switch {l u rd ed ef rf t w : ℝ}
   rcases ht with tl|ut <;> rcases hw with wl|uw
   · rcases lt_or_gt_of_ne ne with tw|wt
     · have h : t < w ∧ w < rd ∧ rd < ed := ⟨tw,wl.trans ldr,rde⟩
-      exact Or.inl (by unfold AlternatingOrder; tauto)
+      exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl h))))
     · have h : w < t ∧ t < ef ∧ ef < rf := ⟨wt,tl.trans lfe,efr⟩
-      exact Or.inr (by unfold AlternatingOrder; tauto)
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))
   · have h : t < ef ∧ ef < rf ∧ rf < w := ⟨tl.trans lfe,efr,rfu.trans uw⟩
-    exact Or.inr (by unfold AlternatingOrder; tauto)
+    exact Or.inr (Or.inr (Or.inr (Or.inl h)))
   · have h : w < rd ∧ rd < ed ∧ ed < t := ⟨wl.trans ldr,rde,edu.trans ut⟩
-    exact Or.inl (by unfold AlternatingOrder; tauto)
+    exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
   · rcases lt_or_gt_of_ne ne with tw|wt
     · have h : rd < ed ∧ ed < t ∧ t < w := ⟨rde,edu.trans ut,tw⟩
-      exact Or.inl (by unfold AlternatingOrder; tauto)
+      exact Or.inl (Or.inl h)
     · have h : ef < rf ∧ rf < w ∧ w < t := ⟨efr,rfu.trans uw,wt⟩
-      exact Or.inr (by unfold AlternatingOrder; tauto)
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
 
 theorem alternating_unordered {X Y : Set (ℝ × ℝ)} {a c b d : ℝ}
     (kx : IsCompact X) (nx : IsConnected X) (ky : IsCompact Y) (ny : IsConnected Y)
