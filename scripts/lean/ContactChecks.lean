@@ -31,6 +31,7 @@ import SquarePeg.PhysicalSideIndex
 import SquarePeg.OutwardRay
 import SquarePeg.ReturnBand
 import SquarePeg.SideBridge
+import SquarePeg.JordanSide
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -617,3 +618,11 @@ open SquarePeg
 #print axioms SideBridge.same_mass
 #print axioms SideBridge.compare_initial
 #print axioms ReturnBand.across_observers
+#print axioms JordanSide.prior_rim
+#print axioms JordanSide.rim_pos
+#print axioms JordanSide.rim_floor
+#print axioms JordanSide.H_cont
+#print axioms JordanSide.inner_walls
+#print axioms JordanSide.inner_rim
+#print axioms JordanSide.rim_marker
+#print axioms JordanSide.physical_compare

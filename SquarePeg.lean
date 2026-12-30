@@ -1090,3 +1090,4 @@ import SquarePeg.PhysicalSideIndex
 import SquarePeg.OutwardRay
 import SquarePeg.ReturnBand
 import SquarePeg.SideBridge
+import SquarePeg.JordanSide
