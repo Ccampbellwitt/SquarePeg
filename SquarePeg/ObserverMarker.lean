@@ -78,11 +78,11 @@ theorem three_arc_level (wA wB wC : I → ℝ)
   rcases nonzero_marker mass with a | b | c
   · obtain ⟨k,t,h0,h1,e⟩ := level_interior cA (i := iA) (j := jA)
       (r := 1/4) (s := -1/4) (by norm_num) (by norm_num)
-      a0 (by simpa [sub_eq_add_neg] using a1) (by omega)
+      a0 (by linarith only [a1]) (by omega)
     exact ⟨k,t,h0,h1,.inl e⟩
   · obtain ⟨k,t,h0,h1,e⟩ := level_interior cB (i := iB) (j := jB)
       (r := -1/8) (s := -1/8) (by norm_num) (by norm_num)
-      (by simpa [sub_eq_add_neg] using b0) (by simpa [sub_eq_add_neg] using b1)
+      (by linarith only [b0]) (by linarith only [b1])
       (by omega)
     exact ⟨k,t,h0,h1,.inr (.inl e)⟩
   · obtain ⟨k,t,h0,h1,e⟩ := level_interior cC (i := iC) (j := jC)
