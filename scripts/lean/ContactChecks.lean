@@ -34,6 +34,12 @@ import SquarePeg.SideBridge
 import SquarePeg.JordanSide
 import SquarePeg.CapSector
 import SquarePeg.JordanCarrier
+import SquarePeg.JointSlice
+import SquarePeg.JointBoundary
+import SquarePeg.PhysicalWinding
+import SquarePeg.PhysicalCells
+import SquarePeg.JointGrid
+import SquarePeg.JointForm
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -643,3 +649,39 @@ open SquarePeg
 #print axioms JordanCarrier.rawInner_cont
 #print axioms JordanCarrier.rawOuter_cont
 #print axioms JordanCarrier.local_cluster
+#print axioms JointSlice.fine
+#print axioms JointSlice.sign_near
+#print axioms JointSlice.germ
+#print axioms JointSlice.adjusted_near
+#print axioms JointSlice.edge_radius
+#print axioms JointSlice.column_near
+#print axioms JointBoundary.embed_cont
+#print axioms JointBoundary.embed_inj
+#print axioms JointBoundary.exists_gate
+#print axioms JointBoundary.gate_column
+#print axioms PhysicalWinding.edge_change
+#print axioms PhysicalWinding.safe_edge
+#print axioms PhysicalWinding.exists_gate
+#print axioms PhysicalWinding.Gate.continuous
+#print axioms PhysicalWinding.Gate.joint_zero
+#print axioms PhysicalWinding.Gate.circulation_eq
+#print axioms PhysicalWinding.index_scale
+#print axioms PhysicalWinding.Gate.singleton
+#print axioms PhysicalWinding.part_sum
+#print axioms PhysicalWinding.weighted_winding
+#print axioms PhysicalCells.continuous_raw
+#print axioms PhysicalCells.local_cells
+#print axioms PhysicalCells.unchanged
+#print axioms PhysicalCells.gated_cells
+#print axioms PhysicalCells.gated_total
+#print axioms PhysicalCells.physical_cells
+#print axioms JointGrid.unique
+#print axioms JointGrid.product
+#print axioms JointGrid.continuous_det
+#print axioms JointGrid.selector_exists
+#print axioms JointGrid.jordan_degree
+#print axioms JointGrid.both_rows
+#print axioms JointGrid.supported_iff
+#print axioms JointGrid.prescribed
+#print axioms JointForm.entry_eq
+#print axioms JointForm.total_eq

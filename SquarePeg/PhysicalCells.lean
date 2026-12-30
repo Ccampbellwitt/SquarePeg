@@ -38,9 +38,9 @@ private theorem fine (P : ℕ → Window → Window → Window → Window → Pr
   have full : (univ : Set Window) ⊆ ⋃₀ cover := by
     intro x _
     obtain ⟨S,hS,h⟩ := localP x
-    obtain ⟨U,sub,op,m⟩ := _root_.mem_nhds_iff.mp hS
-    exact mem_sUnion.mpr ⟨U,⟨op,fun a ha b hb c hc d hd =>
-      h a (sub ha) b (sub hb) c (sub hc) d (sub hd)⟩,m⟩
+    obtain ⟨r,hr,sub⟩ := Metric.mem_nhds_iff.mp hS
+    exact mem_sUnion.mpr ⟨ball x r,⟨isOpen_ball,fun a ha b hb c hc d hd =>
+      h a (sub ha) b (sub hb) c (sub hc) d (sub hd)⟩,mem_ball_self hr⟩
   obtain ⟨ε,hε,small⟩ := lebesgue_number_lemma_of_metric_sUnion isCompact_univ
     (fun _ hU => hU.1) full
   filter_upwards [eventually_gt_atTop (0:ℕ),

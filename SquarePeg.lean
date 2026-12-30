@@ -1094,6 +1094,8 @@ import SquarePeg.JordanSide
 import SquarePeg.CapSector
 import SquarePeg.JordanCarrier
 import SquarePeg.JointSlice
-import SquarePeg.PhysicalWinding
 import SquarePeg.JointBoundary
+import SquarePeg.PhysicalWinding
 import SquarePeg.PhysicalCells
+import SquarePeg.JointGrid
+import SquarePeg.JointForm

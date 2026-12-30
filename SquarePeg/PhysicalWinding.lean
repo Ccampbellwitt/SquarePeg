@@ -121,8 +121,8 @@ theorem exists_gate (k : ℤ) : Nonempty (Gate L k) := by
   obtain ⟨u,zero,one,_⟩ := exists_continuous_zero_one_of_isClosed
     (cl.compl.isClosed.isCompact.image cp).isClosed
     (cl.isClosed.isCompact.image cp).isClosed s
-  refine ⟨fun x => 2 * u x - 1,
-    (continuous_const.mul u.continuous).sub continuous_const,?_⟩
+  refine ⟨⟨fun x => 2 * u x - 1,
+    (continuous_const.mul u.continuous).sub continuous_const,?_⟩⟩
   intro x
   change 2 * u (p x) - 1 = _
   by_cases h : L.m x = k
@@ -287,10 +287,11 @@ theorem weighted_winding (L : Label D) (B : ∀ k, Gate L k) :
   haveI : CompactSpace (Kept D) :=
     isCompact_iff_compactSpace.mp (isClosed_le continuous_const
       (D.cg.comp continuous_subtype_val)).isCompact
-  let s := ((isCompact_range L.cm).finite inferInstance).toFinset.erase 0
+  have fin := (isCompact_range L.cm).finite inferInstance
+  let s := fin.toFinset.erase 0
   have nz : 0 ∉ s := Finset.notMem_erase _ _
   have all (z : Kept D) (h : L.m z ≠ 0) : L.m z ∈ s :=
-    Finset.mem_erase.mpr ⟨h,Set.Finite.mem_toFinset.mpr (mem_range_self z)⟩
+    Finset.mem_erase.mpr ⟨h,fin.mem_toFinset.mpr (mem_range_self z)⟩
   have eq : L.index = (part L s).index := by
     apply Label.index_congr
     intro z _
