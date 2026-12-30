@@ -614,6 +614,7 @@ open SquarePeg
 #print axioms PhysicalSideIndex.Label.read_on
 #print axioms PhysicalSideIndex.Label.trace_cont
 #print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_recut
 #print axioms PhysicalSideIndex.Label.index_congr
 #print axioms PhysicalSideIndex.Label.index_add
 #print axioms PhysicalSideIndex.Label.index_zero

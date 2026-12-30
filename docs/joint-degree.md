@@ -364,3 +364,15 @@ with opposite local signs. The marked equation includes a zero interval,
 a negative crossing and a tangency. Meshes both through and off the base
 zeros test the orientation and the distinction between cancellation and
 positive local support. This test does not establish the geometric inputs.
+
+## 7. Tightening the common-row physical cutoff
+
+[PhysicalSideIndex.Label.index_recut](../SquarePeg/PhysicalSideIndex.lean)
+compares two collars with identical residual, a pointwise tighter
+physical cutoff and consistent restricted labels. If on the common
+row all discarded labels vanish, their zero-extended row readings
+agree and the explicit scalar indices coincide. This source-level
+formal implication is subject to CI verification. It strengthens
+the available cutoff bookkeeping; it does not establish conservation
+when the physical level itself moves through selected joint zeros,
+nor does it remove the geometric chart hypotheses in §§1–5.
