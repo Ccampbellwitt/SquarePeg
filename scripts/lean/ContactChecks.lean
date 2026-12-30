@@ -616,3 +616,4 @@ open SquarePeg
 #print axioms ReturnBand.detour
 #print axioms SideBridge.same_mass
 #print axioms SideBridge.compare_initial
+#print axioms ReturnBand.across_observers

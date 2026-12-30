@@ -89,4 +89,62 @@ theorem detour {C V W : ℂ} {m N p K : ℝ} (radius : ‖C‖ = m)
   rw [sub_add_cancel,radius] at triangle
   linarith only [small,triangle,turning,mul_le_mul_of_nonneg_left width' pos]
 
+
+/-- The crossing direction is reversed here. The test changes sign
+across the connected base B for every observer t. One connected set of
+joint zeros covers all observers, even if B is not path connected. -/
+theorem across_observers (cf : Continuous f) (a b : B)
+    (lo : ∀ t, f (a,t) < 0) (hi : ∀ t, 0 < f (b,t)) :
+    ∃ S : Set (B × I), IsCompact S ∧ IsConnected S ∧ Prod.snd '' S = univ ∧
+      ∀ x ∈ S, f x = 0 := by
+  let L (x : B × I) : ℝ := 3*(x.2:ℝ)-1
+  have cL : Continuous L := by unfold L; fun_prop
+  let P (x : B × I) : B × I := (x.1,projIcc 0 1 zero_le_one (L x))
+  have cP : Continuous P := continuous_fst.prodMk (continuous_projIcc.comp cL)
+  let K := {x | f (P x) = 0}
+  have closed : IsClosed K := isClosed_eq (cf.comp cP) continuous_const
+  let R (x : B × I) (t _v : I) := L x = (t:ℝ)
+  have force : Forces K R := by
+    intro u _v cu _
+    let F (x : B × I) := (u x:ℝ) - L x
+    have c : Continuous F := (continuous_subtype_val.comp cu).sub cL
+    have start (y : B) : 0 < F (y,0) := by
+      change 0 < (u (y,0):ℝ) - (3*0-1)
+      linarith [(u (y,0)).2.1]
+    have stop (y : B) : F (y,1) < 0 := by
+      change (u (y,1):ℝ) - (3*1-1) < 0
+      linarith [(u (y,1)).2.2]
+    obtain ⟨T,_,kt,full⟩ := DiagonalFibers.connected_lift a c start stop
+    obtain ⟨x,hx,ex⟩ := (show a ∈ (fun z : LocalDegree.Zeros F => z.val.1) '' T by
+      rw [full]; trivial)
+    obtain ⟨y,hy,ey⟩ := (show b ∈ (fun z : LocalDegree.Zeros F => z.val.1) '' T by
+      rw [full]; trivial)
+    have c' : Continuous (fun z : LocalDegree.Zeros F => f (P z.val)) :=
+      (cf.comp cP).comp continuous_subtype_val
+    have left : f (P x.val) < 0 := by
+      change x.val.1 = a at ex
+      change f (x.val.1,projIcc 0 1 zero_le_one (L x.val)) < 0
+      rw [ex]
+      exact lo _
+    have right : 0 < f (P y.val) := by
+      change y.val.1 = b at ey
+      change 0 < f (y.val.1,projIcc 0 1 zero_le_one (L y.val))
+      rw [ey]
+      exact hi _
+    obtain ⟨z,_,eq⟩ := kt.isPreconnected.intermediate_value hx hy c'.continuousOn
+      (show (0:ℝ) ∈ Icc _ _ from ⟨left.le,right.le⟩)
+    exact ⟨z.val,eq,(sub_eq_zero.mp z.property).symm⟩
+  obtain ⟨J,sj,cj,kj,forceJ⟩ := ForceComponent.component closed.isCompact
+    (R := R) (fun u v cu _ => closed.inter
+      (isClosed_eq cL (continuous_subtype_val.comp cu))) force
+  refine ⟨P '' J,cj.image cP,kj.image _ cP.continuousOn,eq_univ_of_forall ?_,?_⟩
+  · intro t
+    obtain ⟨x,hx,e⟩ := forceJ (fun _ => t) (fun _ => 0) continuous_const continuous_const
+    change L x = (t:ℝ) at e
+    refine ⟨P x,⟨x,hx,rfl⟩,?_⟩
+    change projIcc 0 1 zero_le_one (L x) = t
+    rw [e,projIcc_val]
+  rintro _ ⟨x,hx,rfl⟩
+  exact sj hx
+
 end SquarePeg.ReturnBand
