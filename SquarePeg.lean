@@ -1114,3 +1114,5 @@ import SquarePeg.ReverseLimit
 import SquarePeg.SelectedJump
 import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage
+import SquarePeg.ProbePolygon
+import SquarePeg.ProbeSeed
