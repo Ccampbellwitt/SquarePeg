@@ -1086,3 +1086,4 @@ import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
 import SquarePeg.JordanRows
+import SquarePeg.SideIndex

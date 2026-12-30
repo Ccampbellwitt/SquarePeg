@@ -254,5 +254,210 @@ structure ClearFor (γ : ℝ → ℂ) (selected : Set (w.Keys γ)) : Prop where
   inD : ∀ u (h : w.side γ (leftS u) = 0), w.ks γ ⟨leftS u,h⟩ ∈ selected →
     ∃ r ∈ Ioo (w.b (leftD 0)) (w.b (leftD 1)), γ r = w.base γ (leftS u)
 
+
+structure WeightData (γ : ℝ → ℂ) where
+  selected : Set (w.Keys γ)
+  clear : w.ClearFor γ selected
+  m : w.Keys γ → ℤ
+  cm : Continuous m
+  support : ∀ x, m x ≠ 0 → x ∈ selected
+
+namespace WeightData
+variable {w} (m : w.WeightData γ)
+
+def jd (z : Zeros (w.diag γ)) := m.m (w.kd γ z)
+def js (z : Zeros (w.side γ)) := m.m (w.ks γ z)
+
+def diagonal (D : ChartData γ) : SectionData where
+  L := mapped (γ w.l) (closePath D (w.cb.comp cLeftD))
+  f := w.diag γ
+  cf := w.cdiag D
+  j := m.jd
+  cj := m.cm.comp (w.ckd D)
+  high z e := by
+    by_contra h
+    exact (m.clear.offD z (m.support _ h)).1 e
+  wall z e := by
+    by_contra h
+    exact (m.clear.offD z (m.support _ h)).2.1 e
+  p := leftD
+  cp := cLeftD
+  ends t edge h := by
+    by_contra ne
+    have a := m.clear.offD ⟨leftD t,h⟩ (m.support _ ne)
+    exact edge.elim a.1 (a.2.2 rfl)
+
+def lateral (D : ChartData γ) : SectionData where
+  L := closePath D (w.ca.comp cLeftS)
+  f := w.side γ
+  cf := w.cside D
+  j := m.js
+  cj := m.cm.comp (w.cks D)
+  high z e := by
+    by_contra h
+    exact (m.clear.offS z (m.support _ h)).1 e
+  wall z e := by
+    by_contra h
+    exact (m.clear.offS z (m.support _ h)).2.1 e
+  p := leftS
+  cp := cLeftS
+  ends t edge h := by
+    by_contra ne
+    have a := m.clear.offS ⟨leftS t,h⟩ (m.support _ ne)
+    rcases edge with rfl|rfl
+    · exact a.2.2 rfl unitInterval.symm_zero
+    exact a.1 unitInterval.symm_one
+
+theorem diagonal_inside (D : ChartData γ) :
+    (m.diagonal D).ReadsInside (m.lateral D) := by
+  intro t nz
+  change windingRho γ (predict (γ (w.c (leftD t))) (γ (w.b (leftD t)))) ≠ 0 at nz
+  rw [w.cd] at nz
+  change _ ∧ _ = if windingRho γ (predict (γ (w.c (leftD t))) (γ (w.b (leftD t)))) ≤ 0 then 0 else 2*π
+  rw [w.cd]
+  exact reading D (w.ca.comp cLeftS) nz
+
+theorem lateral_inside (D : ChartData γ) :
+    (m.lateral D).ReadsInside (m.diagonal D) := by
+  intro t nz
+  change windingRho γ (recover (γ (w.c (leftS t))) (γ (w.a (leftS t)))) ≠ 0 at nz
+  rw [w.cs] at nz
+  change _ ∧ _ = if windingRho γ (recover (γ (w.c (leftS t))) (γ (w.a (leftS t)))) ≤ 0 then 0 else 2*π
+  rw [w.cs]
+  exact mapped_reading D (w.cb.comp cLeftD) (γ w.l) _ nz
+
+theorem agreement (D : ChartData γ) : (m.diagonal D).Agrees (m.lateral D) := by
+  have zd (t) (a : (m.diagonal D).L.U t ∈ (m.lateral D).L.trace) :
+      w.diag γ (leftD t) = 0 := by
+    by_contra ne
+    exact (m.diagonal_inside D t ne).1 a
+  have zs (u) (a : (m.lateral D).L.U u ∈ (m.diagonal D).L.trace) :
+      w.side γ (leftS u) = 0 := by
+    by_contra ne
+    exact (m.lateral_inside D u ne).1 a
+  refine ⟨?_,?_,?_⟩
+  · intro t u eq
+    have x := zd t (eq.symm ▸ (m.lateral D).L.u u)
+    have y := zs u (eq ▸ (m.diagonal D).L.u t)
+    refine ⟨x,y,?_⟩
+    change m.m (w.kd γ ⟨leftD t,x⟩) = m.m (w.ks γ ⟨leftS u,y⟩)
+    apply congrArg m.m
+    apply Subtype.ext
+    change (γ (w.b (leftD t)),w.c (leftD t)) =
+      (recover (γ (w.c (leftS u))) (γ (w.a (leftS u))),w.c (leftS u))
+    rw [w.cd,w.cs]
+    exact Prod.ext ((same_triangle _ _ _).mp eq.symm) rfl
+  · intro t u eq
+    have x := zd t (eq.symm ▸ (m.lateral D).L.v u)
+    refine ⟨x,?_⟩
+    by_contra ne
+    obtain ⟨r,hr,e⟩ := m.clear.inS t x (m.support _ ne)
+    rw [apex,w.cd] at e
+    exact miss D (w.ca.comp cLeftS) hr.1 hr.2 w.slen u (e.trans eq)
+  intro t u eq
+  have y := zs u (eq ▸ (m.diagonal D).L.v t)
+  refine ⟨y,?_⟩
+  by_contra ne
+  obtain ⟨r,hr,e⟩ := m.clear.inD u y (m.support _ ne)
+  rw [base,w.cs] at e
+  have b := (same_triangle (γ w.l) (γ (w.a (leftS u)))
+    ((closePath D (w.cb.comp cLeftD)).V t)).mp eq.symm
+  exact miss D (w.cb.comp cLeftD) hr.1 hr.2 w.dlen t (e.trans b.symm)
+
+/-- The actual Jordan tests on two independent low gap rows agree. -/
+theorem jordan_rows (D : ChartData γ) :
+    degree (w.cdiag D) (m.cm.comp (w.ckd D)) low_cont =
+    degree (w.cside D) (m.cm.comp (w.cks D)) low_cont := by
+  apply SectionData.common_section (m.diagonal D) (m.lateral D) rfl rfl
+    (Prod.ext rfl unitInterval.symm_zero) (Prod.ext rfl unitInterval.symm_one)
+    (m.diagonal_inside D) (m.lateral_inside D) (m.agreement D)
+
+end WeightData
+
+include D in
+theorem key_pair (x : w.Keys γ) : x.val.1 ∈ range γ ∧ x.val.1 ≠ γ x.val.2 := by
+  rcases x with ⟨u,(⟨z,rfl⟩|⟨z,rfl⟩)⟩
+  · exact ⟨mem_range_self _,D.inj _ _ (w.bc z).1 (w.bc z).2⟩
+  refine ⟨(LiftRedundancy.windingRho_eq_zero_iff D.cont D.periodic D.inj _).mp z.property,?_⟩
+  change recover (γ (w.c z)) (γ (w.a z)) ≠ γ (w.c z)
+  intro e
+  have h := (same_triangle (γ (w.c z)) (γ (w.a z)) (γ (w.c z))).mpr e.symm
+  have k : predict (γ (w.c z)) (γ (w.c z)) = γ (w.c z) := by unfold predict; ring
+  exact D.inj _ _ (w.ac z).1 (w.ac z).2 (h.trans k).symm
+
+def gap (D : ChartData γ) (x : w.Keys γ) :=
+  D.χ x.val.1 (γ x.val.2) - D.χ (γ x.val.2) x.val.1 + 1/2
+
+theorem gap_cont (D : ChartData γ) : Continuous (w.gap D) := by
+  have hc : Continuous (fun x : w.Keys γ => γ x.val.2) :=
+    D.cont.comp (continuous_snd.comp continuous_subtype_val)
+  have hb : Continuous (fun x : w.Keys γ => x.val.1) :=
+    continuous_fst.comp continuous_subtype_val
+  have a : Continuous (fun x : w.Keys γ => D.χ x.val.1 (γ x.val.2)) :=
+    D.χcont.comp_continuous (hb.prodMk hc) (fun x =>
+      ⟨D.ext_range (w.key_pair D x).1,mem_range_self _,(w.key_pair D x).2⟩)
+  have b : Continuous (fun x : w.Keys γ => D.χ (γ x.val.2) x.val.1) :=
+    D.χcont.comp_continuous (hc.prodMk hb) (fun x =>
+      ⟨D.ext_range (mem_range_self _),(w.key_pair D x).1,(w.key_pair D x).2.symm⟩)
+  exact (a.sub b).add continuous_const
+
+def X (D : ChartData γ) (x : w.Keys γ × I) :=
+  γ (x.1.val.2 - (1 - (x.2:ℝ)) * w.gap D x.1)
+
+theorem X_diag (D : ChartData γ) (z : Zeros (w.diag γ)) (t : I) :
+    w.X D (w.kd γ z,t) = γ (line (w.b z) (w.c z) t) := by
+  have e : w.gap D (w.kd γ z) = w.c z - w.b z := D.gap_eq (w.bc z).1 (w.bc z).2
+  change γ (w.c z - (1-(t:ℝ)) * w.gap D (w.kd γ z)) = _
+  rw [e]
+  congr 1
+  unfold line
+  ring
+
+/-- The third residual det(Q-A,X-A) over the union of the actual
+base zeros, with Q = B+C-A. -/
+def marker (D : ChartData γ) (x : w.Keys γ × I) : ℝ :=
+  let B := x.1.val.1
+  let C := γ x.1.val.2
+  let A := predict C B
+  let Q := B+C-A
+  (Q-A).re * (w.X D x-A).im - (Q-A).im * (w.X D x-A).re
+
+theorem marker_cont (D : ChartData γ) : Continuous (w.marker D) := by
+  have hc := D.cont
+  have hg := w.gap_cont D
+  unfold marker X predict
+  fun_prop
+
+def chosen (D : ChartData γ) (U : Set (Zeros (w.marker D))) : Set (w.Keys γ) :=
+  (fun z : Zeros (w.marker D) => z.val.1) '' U
+
+def weights (D : ChartData γ) {U : Set (Zeros (w.marker D))} (cl : IsClopen U)
+    (ends : ∀ z ∈ U, z.val.2 ≠ 0 ∧ z.val.2 ≠ 1)
+    (clear : w.ClearFor γ (w.chosen D U)) : w.WeightData γ where
+  selected := w.chosen D U
+  clear := clear
+  m x := DiagonalFibers.mass (w.marker_cont D) x U
+  cm := by
+    simp_rw [fun x => DiagonalFibers.mass_eq (w.marker_cont D) x cl]
+    exact marked_degree (w.marker_cont D) cl ends
+  support x ne := by
+    by_contra h
+    have empty : DiagonalFibers.includeRoot (w.marker D) x ⁻¹' U = ∅ :=
+      eq_empty_of_forall_notMem (fun z hz => h ⟨_,hz,rfl⟩)
+    apply ne
+    unfold DiagonalFibers.mass
+    rw [empty]
+    exact Weight.empty _
+
+/-- For a single clopen part of the joint determinant roots, use its
+own signed fiber degree on both Jordan windows. -/
+theorem jordan_marked_compare (D : ChartData γ) {U : Set (Zeros (w.marker D))}
+    (cl : IsClopen U) (ends : ∀ z ∈ U, z.val.2 ≠ 0 ∧ z.val.2 ≠ 1)
+    (clear : w.ClearFor γ (w.chosen D U)) :
+    let m := w.weights D cl ends clear
+    degree (w.cdiag D) (m.cm.comp (w.ckd D)) low_cont =
+    degree (w.cside D) (m.cm.comp (w.cks D)) low_cont :=
+  (w.weights D cl ends clear).jordan_rows D
+
 end Collar
 end SquarePeg.JordanRows

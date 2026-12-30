@@ -27,6 +27,7 @@ import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
 import SquarePeg.JordanRows
+import SquarePeg.SideIndex
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -580,3 +581,19 @@ open SquarePeg
 #print axioms JordanRows.Collar.ac
 #print axioms JordanRows.Collar.ckd
 #print axioms JordanRows.Collar.cks
+#print axioms JordanRows.Collar.WeightData.diagonal_inside
+#print axioms JordanRows.Collar.WeightData.lateral_inside
+#print axioms JordanRows.Collar.WeightData.agreement
+#print axioms JordanRows.Collar.WeightData.jordan_rows
+#print axioms JordanRows.Collar.key_pair
+#print axioms JordanRows.Collar.gap_cont
+#print axioms JordanRows.Collar.X_diag
+#print axioms JordanRows.Collar.marker_cont
+#print axioms JordanRows.Collar.jordan_marked_compare
+#print axioms SideIndex.Label.read_on
+#print axioms SideIndex.Label.trace_cont
+#print axioms SideIndex.Label.index_eq_row
+#print axioms SideIndex.Label.index_congr
+#print axioms SideIndex.Label.index_add
+#print axioms SideIndex.Label.index_zero
+#print axioms SideIndex.Label.marked_congr

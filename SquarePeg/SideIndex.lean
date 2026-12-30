@@ -1,114 +1,215 @@
-import SquarePeg.AlignedIncidence
-import SquarePeg.BandLift
+import SquarePeg.CommonSection
 
-/-! Relative phase of the two successive sides of one genuine triangle.
-This lift uses the two missing-corner residuals, not the chord direction.
-All angles in this file are in radians. -/
+/-! A scalar index for a physical cutoff. Here the second coordinate
+increases from a gap strictly below the cutoff to the common gap row.
+Only the retained side of the physical cutoff carries multiplicities. -/
 
 noncomputable section
 namespace SquarePeg.SideIndex
-open Set AlignedIncidence Exchange
-open scoped Real unitInterval
+open Set LocalDegree TurningSectors FoldTransport
+open scoped unitInterval
 
-abbrev Strip := ℝ × ↥(Ioo (0 : ℝ) 1)
+/-- In the diagonal chart f is the inside-positive residual and g is
+the physical side minus its initial level. No graph condition on g. -/
+structure Collar where
+  f : Window → ℝ
+  g : Window → ℝ
+  cf : Continuous f
+  cg : Continuous g
+  bottom : ∀ z : Zeros f, z.val.2 = 0 → g z.val < 0
 
-def shift (u : Strip) : Strip := (u.1 + 1, u.2)
+abbrev Kept (D : Collar) := {z : Zeros D.f // 0 ≤ D.g z.val}
 
-def probe (ρ : ℂ → ℝ) (A B : ℂ) : ℂ :=
-  ρ (A + Complex.I * (B - A)) + ρ (B + Complex.I * (B - A)) * Complex.I
+structure Label (D : Collar) where
+  m : Kept D → ℤ
+  cm : Continuous m
+  walls : ∀ z : Kept D, z.val.val.1 = 0 ∨ z.val.val.1 = 1 → m z = 0
+  rim : ∀ z : Kept D, z.val.val.2 = 1 → D.g z.val.val = 0 → m z = 0
 
-def side (γ : ℝ → ℂ) (ρ : ℂ → ℝ) (u : Strip) : ℂ :=
-  probe ρ (γ u.1) (γ (u.1 + u.2.val))
-
-private theorem periods {X : Type*} [TopologicalSpace X]
-    (f : X → ℝ) (hf : Continuous f) (he : ∀ x, Circle.exp (f x) = 1) :
-    ∃ n : X → ℤ, Continuous n ∧ ∀ x, f x = n x * (2 * π) := by
-  choose n hn using fun x => Circle.exp_eq_one.mp (he x)
-  refine ⟨n, Int.isClosedEmbedding_coe_real.toIsEmbedding.continuous_iff.mpr ?_, hn⟩
-  have h : (Int.cast ∘ n : X → ℝ) = fun x => f x / (2 * π) := by
-    funext x
-    rw [hn, mul_div_cancel_right₀ _ (by positivity : (2:ℝ) * π ≠ 0)]
-    rfl
-  rw [h]
-  exact hf.div_const _
-
-private def origin : Strip := (0, ⟨1/2, by constructor <;> norm_num⟩)
-
-private def contract (p : I × Strip) : Strip :=
-  ((1 - p.1.val) * p.2.1,
-    ⟨(1 - p.1.val) * p.2.2.val + p.1.val * (1/2), by
-      exact (convex_Ioo (𝕜 := ℝ) (0:ℝ) 1) p.2.2.property
-        (show (1/2:ℝ) ∈ Ioo 0 1 by constructor <;> norm_num)
-        (sub_nonneg.mpr p.1.property.2) p.1.property.1 (sub_add_cancel _ _)⟩)
-
-/-- A single angle on the full strip and a common integer deck increment. -/
-theorem strip_lift (γ : ℝ → ℂ) (ρ : ℂ → ℝ)
-    (hc : Continuous γ) (hr : Continuous ρ)
-    (hp : ∀ s, γ (s+1) = γ s) (hn : ∀ u, side γ ρ u ≠ 0) :
-    ∃ (θ : Strip → ℝ) (m : ℤ), Continuous θ ∧
-      (∀ u, Circle.exp (θ u) = bearing (side γ ρ u)) ∧
-      ∀ u, θ (shift u) = θ u + m * (2 * π) := by
-  have hs : Continuous (side γ ρ) := by unfold side probe; fun_prop
-  have ht : Continuous contract := by
-    unfold contract
-    exact Continuous.prodMk (by fun_prop) (Continuous.subtype_mk (by fun_prop) _)
-  have h0 (u : Strip) : contract (0,u) = u := by simp [contract]
-  have h1 (u : Strip) : contract (1,u) = origin := by simp [contract, origin]
-  obtain ⟨θ,hθ,he⟩ := contraction_lift contract ht origin h0 h1 _ (continuous_bearing hs hn)
-  have hshift : Continuous shift := by unfold shift; fun_prop
-  have hd (u : Strip) : Circle.exp (θ (shift u) - θ u) = 1 := by
-    rw [Circle.exp_sub, he, he]
-    have per : side γ ρ (shift u) = side γ ρ u := by
-      unfold side shift
-      dsimp only
-      rw [hp, add_right_comm u.1 1, hp]
-    rw [per, div_self']
-  obtain ⟨n,hc',hd'⟩ := periods _ ((hθ.comp hshift).sub hθ) hd
-  letI : PreconnectedSpace ↥(Ioo (0:ℝ) 1) :=
-    isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
-  refine ⟨θ,n origin,hθ,he,?_⟩
-  intro u
-  have e := isPreconnected_univ.constant hc'.continuousOn (mem_univ u) (mem_univ origin)
-  have hh := hd' u
-  rw [e] at hh
-  exact (sub_eq_iff_eq_add'.mp hh)
-
-private theorem bearing_quarter {z : ℂ} (hz : z ≠ 0) :
-    bearing (Complex.I * z) = bearing z * Circle.exp (π/2) := by
-  have eq (a : ℂ) : (‖a‖ : ℂ) * (bearing a : ℂ) = a :=
-    Complex.norm_mul_exp_arg_mul_I _
-  have h := eq (Complex.I * z)
-  rw [norm_mul, Complex.norm_I, one_mul] at h
-  apply Circle.ext
-  apply mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz))
-  rw [h, Circle.coe_mul, ← mul_assoc, eq, Circle.coe_exp, Complex.ofReal_div,
-    Complex.ofReal_ofNat, Complex.exp_pi_div_two_mul_I, mul_comm]
-
-/-- On A,B,Q the second side rotates the actual residual by precisely i.
-Both components use the identical fourth point. -/
-theorem triangle (ρ : ℂ → ℝ) (A B Q : ℂ)
-    (h : Q = B + Complex.I * (B - A)) (ha : ρ A = 0) (hq : ρ Q = 0) :
-    probe ρ B Q = Complex.I * probe ρ A B := by
-  have ea : B + Complex.I * (Q - B) = A := by
-    rw [h, add_sub_cancel_left, ← mul_assoc, Complex.I_mul_I]
-    ring
-  have ep : Q + Complex.I * (Q - B) = A + Complex.I * (B - A) := by
-    rw [h, add_sub_cancel_left, ← mul_assoc, Complex.I_mul_I]
-    ring
-  unfold probe
-  rw [ea, ha, ep, ← h, hq]
-  simp [mul_comm]
-
-/-- Continuous integer label on any family of successive legs, including
-families with no connectedness or regularity assumptions. -/
-theorem relative {X : Type*} [TopologicalSpace X] (z : Strip → ℂ)
-    (θ : Strip → ℝ) (hθ : Continuous θ) (he : ∀ u, Circle.exp (θ u) = bearing (z u))
-    (p q : X → Strip) (hp : Continuous p) (hq : Continuous q)
-    (hn : ∀ x, z (p x) ≠ 0) (hr : ∀ x, z (q x) = Complex.I * z (p x)) :
-    ∃ n : X → ℤ, Continuous n ∧ ∀ x, θ (q x) - θ (p x) - π/2 = n x * (2 * π) := by
-  apply periods _ (((hθ.comp hq).sub (hθ.comp hp)).sub continuous_const)
+private theorem paste {X : Type*} [MetricSpace X] {g : X → ℝ} (cg : Continuous g)
+    {a : X → ℤ} (ca : ContinuousOn a {x | 0 ≤ g x})
+    (off : ∀ x, g x < 0 → a x = 0) (edge : ∀ x, g x = 0 → a x = 0) :
+    Continuous a := by
+  have c : Continuous (fun x => if 0 ≤ g x then a x else (0 : ℤ)) :=
+    continuous_if_le continuous_const cg ca continuousOn_const
+      (fun x h => edge x h.symm)
+  apply c.congr
   intro x
-  dsimp only [Function.comp_apply]
-  rw [sub_sub, Circle.exp_sub, Circle.exp_add, he, he, hr, bearing_quarter (hn x), div_self']
+  split
+  · rfl
+  next h => exact (off x (lt_of_not_ge h)).symm
 
+namespace Label
+variable {D : Collar} (L M N : Label D)
+
+/-- The zero extension can jump at the physical level. -/
+def read (z : Zeros D.f) : ℤ :=
+  if h : 0 ≤ D.g z.val then L.m ⟨z,h⟩ else 0
+
+theorem read_on : ContinuousOn L.read {z | 0 ≤ D.g z.val} := by
+  apply continuousOn_iff_continuous_restrict.mpr
+  apply L.cm.congr
+  intro z
+  change L.m z = L.read z.val
+  rw [read,dif_pos z.property]
+
+def top (D : Collar) (z : Zeros (D.f ∘ low)) : Zeros D.f := ⟨low z.val,z.property⟩
+
+theorem trace_cont : Continuous (L.read ∘ top D) := by
+  have c : Continuous (top D) :=
+    (low_cont.comp continuous_subtype_val).subtype_mk _
+  apply paste (g := fun z => D.g (top D z).val)
+    (D.cg.comp (continuous_subtype_val.comp c))
+    (L.read_on.comp c.continuousOn (fun _ h => h))
+  · intro z h
+    change L.read (top D z) = 0
+    rw [read,dif_neg (not_le.mpr h)]
+  intro z h
+  change L.read (top D z) = 0
+  rw [read,dif_pos h.ge]
+  exact L.rim _ rfl h
+
+def rowTest : Test (D.f ∘ low) where
+  cont := D.cf.comp low_cont
+  lifts := convex_liftable (convex_Icc (0:ℝ) 1) 0
+  j := L.read ∘ top D
+  cj := L.trace_cont
+  p := 0
+  q := 1
+
+/-- The other three edges have zero retained jump. The sign takes the
+top in increasing first coordinate, opposite its boundary orientation. -/
+def index : ℤ := L.rowTest.weight.val univ
+
+/-- The scalar physical index uses only the trace on the common row.
+The two rectangles need not have the same residual away from the row. -/
+theorem index_eq_row (E : SectionData)
+    (same : ∀ t, E.f (low t) = D.f (low t))
+    (labels : ∀ t, ∀ e : E.f (low t) = 0, ∀ d : D.f (low t) = 0,
+      E.j ⟨low t,e⟩ = L.read ⟨low t,d⟩) :
+    L.index = E.row := by
+  let p : Zeros (D.f ∘ low) → Zeros (E.f ∘ low) :=
+    fun z => ⟨z.val,(same z.val).trans z.property⟩
+  have cp : Continuous p := continuous_subtype_val.subtype_mk _
+  have h := L.rowTest.compatible (test E.cf E.cj low_cont) id continuous_id
+    same rfl rfl p cp (fun _ => rfl) (fun z => labels z.val (p z).property z.property)
+    univ isClopen_univ
+  rw [preimage_univ] at h
+  exact h.symm
+
+private theorem boundary_zero (P : Potential D.f)
+    (bot : ∀ z : Zeros D.f, z.val.2 = 0 → P.jump z = 0)
+    (walls : ∀ z : Zeros D.f, z.val.1 = 0 ∨ z.val.1 = 1 → P.jump z = 0) :
+    P.index (0,1) (1,1) = 0 := by
+  have b : P.index (0,0) (1,0) = 0 :=
+    P.index_zero D.cf (isPreconnected_range (continuous_id.prodMk continuous_const :
+      Continuous (fun t : I => (t,(0:I))))) ⟨0,rfl⟩ ⟨1,rfl⟩
+      (fun z hz => bot z (by obtain ⟨t,ht⟩ := hz; exact congrArg Prod.snd ht.symm))
+  have w (x : I) (hx : x = 0 ∨ x = 1) : P.index (x,0) (x,1) = 0 := by
+    apply P.index_zero D.cf (isPreconnected_range (fiber_cont x)) ⟨0,rfl⟩ ⟨1,rfl⟩
+    intro z hz
+    obtain ⟨t,ht⟩ := hz
+    have eq : z.val.1 = x := congrArg Prod.fst ht.symm
+    exact walls z (by rw [eq]; exact hx)
+  have l := w 0 (.inl rfl)
+  have r := w 1 (.inr rfl)
+  unfold Potential.index at b l r ⊢
+  omega
+
+/-- Equality is required only at the physical joint zeros. The two
+selections can differ throughout the open retained region. -/
+theorem index_congr (agree : ∀ z : Kept D, D.g z.val.val = 0 → L.m z = M.m z) :
+    L.index = M.index := by
+  let j := fun z : Zeros D.f => L.read z - M.read z
+  have cj : Continuous j := by
+    apply paste (g := fun z : Zeros D.f => D.g z.val)
+      (D.cg.comp continuous_subtype_val) (L.read_on.sub M.read_on)
+    · intro z h
+      change D.g z.val < 0 at h
+      change L.read z - M.read z = 0
+      simp only [read,dif_neg (not_le.mpr h),sub_self]
+    intro z h
+    change D.g z.val = 0 at h
+    change L.read z - M.read z = 0
+    rw [read,read,dif_pos h.ge,dif_pos h.ge,agree ⟨z,h.ge⟩ h,sub_self]
+  have bot (z : Zeros D.f) (hz : z.val.2 = 0) : j z = 0 := by
+    simp only [j,read,dif_neg (not_le.mpr (D.bottom z hz)),sub_self]
+  obtain ⟨P,e⟩ := cylinder D.cf cj bot
+  have zero : P.index (0,1) (1,1) = 0 := by
+    apply boundary_zero (D := D) P (fun z hz => (e z).trans (bot z hz))
+    intro z hz
+    rw [e]
+    unfold j read
+    by_cases h : 0 ≤ D.g z.val
+    · rw [dif_pos h,dif_pos h,L.walls ⟨z,h⟩ hz,M.walls ⟨z,h⟩ hz,sub_self]
+    rw [dif_neg h,dif_neg h,sub_self]
+  obtain ⟨Q,q⟩ := M.rowTest.lifts.realize M.rowTest.cont M.rowTest.cj
+  let R := P.pull low low_cont
+  have add (z : Zeros (D.f ∘ low)) : (R.add Q).jump z = L.rowTest.j z := by
+    have a : R.jump z = L.rowTest.j z - M.rowTest.j z := e (top D z)
+    have b := q z
+    simp only [Potential.jump,Potential.add] at a b ⊢
+    omega
+  have r : R.index 0 1 = 0 := zero
+  unfold index
+  rw [L.rowTest.total _ add,M.rowTest.total Q q,Potential.index_add]
+  change R.index 0 1 + Q.index 0 1 = Q.index 0 1
+  rw [r,zero_add]
+
+/-- Additivity for signed multiplicities, including negative weights. -/
+theorem index_add (sum : ∀ z : Kept D, N.m z = L.m z + M.m z) :
+    N.index = L.index + M.index := by
+  obtain ⟨P,p⟩ := L.rowTest.lifts.realize L.rowTest.cont L.rowTest.cj
+  obtain ⟨Q,q⟩ := M.rowTest.lifts.realize M.rowTest.cont M.rowTest.cj
+  have add (z : Zeros (D.f ∘ low)) : (P.add Q).jump z = N.rowTest.j z := by
+    have e : (P.add Q).jump z = P.jump z + Q.jump z := by
+      simp only [Potential.jump,Potential.add]
+      omega
+    rw [e,p,q]
+    change L.read (top D z) + M.read (top D z) = N.read (top D z)
+    by_cases h : 0 ≤ D.g (top D z).val
+    · simp only [read,dif_pos h,sum]
+    simp only [read,dif_neg h,zero_add]
+  unfold index
+  rw [N.rowTest.total _ add,L.rowTest.total P p,M.rowTest.total Q q,Potential.index_add] <;> rfl
+
+theorem index_zero (empty : ∀ z : Kept D, D.g z.val.val = 0 → L.m z = 0) :
+    L.index = 0 := by
+  let O : Label D := ⟨fun _ => 0,continuous_const,fun _ _ => rfl,fun _ _ _ => rfl⟩
+  have e := L.index_congr O (fun z h => empty z h)
+  have a := O.index_add O O (fun _ => by change (0:ℤ) = 0 + 0; norm_num)
+  omega
+
+/-- A signed label from the actual clopen marked fibers over the retained
+base. The edge conditions concern masses, so cancellation is allowed. -/
+def marked {H : Kept D × I → ℝ} (ch : Continuous H) {U : Set (Zeros H)}
+    (cl : IsClopen U) (ends : ∀ z ∈ U, z.val.2 ≠ 0 ∧ z.val.2 ≠ 1)
+    (walls : ∀ z : Kept D, z.val.val.1 = 0 ∨ z.val.val.1 = 1 →
+      DiagonalFibers.mass ch z U = 0)
+    (rim : ∀ z : Kept D, z.val.val.2 = 1 → D.g z.val.val = 0 →
+      DiagonalFibers.mass ch z U = 0) : Label D where
+  m z := DiagonalFibers.mass ch z U
+  cm := (marked_degree ch cl ends).congr fun z => (DiagonalFibers.mass_eq ch z cl).symm
+  walls := walls
+  rim := rim
+
+/-- Agreement of the marked selections themselves is needed only at
+zeros over the original physical slice. -/
+theorem marked_congr {H : Kept D × I → ℝ} (ch : Continuous H)
+    (U V : Set (Zeros H))
+    (u : ∀ z, L.m z = DiagonalFibers.mass ch z U)
+    (v : ∀ z, M.m z = DiagonalFibers.mass ch z V)
+    (same : ∀ z : Zeros H, D.g z.val.1.val.val = 0 → (z ∈ U ↔ z ∈ V)) :
+    L.index = M.index := by
+  apply L.index_congr M
+  intro z hz
+  have eq : DiagonalFibers.includeRoot H z ⁻¹' U =
+      DiagonalFibers.includeRoot H z ⁻¹' V := by
+    ext x
+    exact same (DiagonalFibers.includeRoot H z x) hz
+  rw [u,v]
+  unfold DiagonalFibers.mass
+  rw [eq]
+
+end Label
 end SquarePeg.SideIndex
