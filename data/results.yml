@@ -12622,3 +12622,121 @@ results:
     python: []
     tests: []
     source: docs/interior-excursion.md
+
+  - id: joint_marked_columns
+    title: "Markers at exact and nearby base points"
+    statement: "Under sign separation on the joint zero set, signed samples on nearby determinant fibers recover the marked index even for intervals of zeros. A simultaneous lift reads the signed mass in its terminal angle."
+    status: conditional
+    lean:
+      - {file: SquarePeg/JointSlice.lean, symbol: fine}
+      - {file: SquarePeg/JointSlice.lean, symbol: sign_near}
+      - {file: SquarePeg/JointSlice.lean, symbol: germ}
+      - {file: SquarePeg/JointSlice.lean, symbol: adjusted_near}
+      - {file: SquarePeg/JointSlice.lean, symbol: edge_radius}
+      - {file: SquarePeg/JointSlice.lean, symbol: column_near}
+      - {file: SquarePeg/JointBoundary.lean, symbol: embed_cont}
+      - {file: SquarePeg/JointBoundary.lean, symbol: embed_inj}
+      - {file: SquarePeg/JointBoundary.lean, symbol: exists_gate}
+      - {file: SquarePeg/JointBoundary.lean, symbol: gate_column}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_cont}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_ne_zero}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_change}
+      - {file: SquarePeg/FiberAngle.lean, symbol: endpoint}
+      - {file: SquarePeg/FiberAngle.lean, symbol: family}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: joint_physical_grid
+    title: "Cubical form and the two gap rows"
+    statement: "The selected physical grid index eventually equals the Jordan weight and both low row indices under the cleared collar hypotheses. Disjoint selections need cover the union only at the physical cutoff to give additivity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: edge_change}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: safe_edge}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: exists_gate}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.continuous}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.joint_zero}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.circulation_eq}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: index_scale}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.singleton}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: part_sum}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: weighted_winding}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: continuous_raw}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: local_cells}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: unchanged}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: gated_cells}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: gated_total}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: physical_cells}
+      - {file: SquarePeg/JointGrid.lean, symbol: unique}
+      - {file: SquarePeg/JointGrid.lean, symbol: product}
+      - {file: SquarePeg/JointGrid.lean, symbol: continuous_det}
+      - {file: SquarePeg/JointGrid.lean, symbol: selector_exists}
+      - {file: SquarePeg/JointGrid.lean, symbol: jordan_degree}
+      - {file: SquarePeg/JointGrid.lean, symbol: both_rows}
+      - {file: SquarePeg/JointGrid.lean, symbol: supported_iff}
+      - {file: SquarePeg/JointGrid.lean, symbol: prescribed}
+      - {file: SquarePeg/JointForm.lean, symbol: entry_eq}
+      - {file: SquarePeg/JointForm.lean, symbol: total_eq}
+      - {file: SquarePeg/JointAssembly.lean, symbol: weights}
+      - {file: SquarePeg/JointAssembly.lean, symbol: total_weight}
+      - {file: SquarePeg/JointAssembly.lean, symbol: marker_ends}
+      - {file: SquarePeg/JointAssembly.lean, symbol: physical_lift}
+      - {file: SquarePeg/JointAssembly.lean, symbol: cofinal_cluster}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: return_sector_algebra
+    title: "Angular and transverse inequalities"
+    statement: "The dot minus determinant identity excludes a common outward sheet under the angular upper bound. The missed-chord bound forces a quantitative displacement of the moving middle mark at 45 degrees."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: corner}
+      - {file: SquarePeg/ReturnSector.lean, symbol: outward}
+      - {file: SquarePeg/ReturnSector.lean, symbol: incompatible}
+      - {file: SquarePeg/ReturnSector.lean, symbol: radial_gap}
+      - {file: SquarePeg/ReturnSector.lean, symbol: moving_dot}
+      - {file: SquarePeg/ReturnSector.lean, symbol: transverse}
+      - {file: SquarePeg/ReturnSector.lean, symbol: strong_transverse}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/return-sector.md
+
+  - id: initial_joint_brouwer
+    title: "The original degree on every clopen selection at the starting tip"
+    statement: "On paper under the stated cap and persistent cluster hypotheses the original initial degree equals the sum of retained cluster weights for each clopen selection and at every smaller truncation. The proof uses one common window and a signed marker homotopy."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: nested_return_quadrant
+    title: "A paired return quadrant and a transverse displacement"
+    statement: "At a 45 degree gap the surviving order forces a connected return and prediction pairing over a closed quadrant without a small relative gain assumption. At 45 degrees the moving middle mark stays a definite fraction of the prediction displacement off that line. Strict nesting remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/return-sector.md
+
+  - id: outgoing_limit_quadrant
+    title: "An outgoing sweep of at least 270 degrees"
+    statement: "On the original clipped family with a limiting gap from 0 to 45 degrees, the outgoing arm alone has every limiting direction from 90 through 360 degrees. The proof uses the late diagonal hit or a cone maximum of the middle projection."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: outgoing_gap}
+      - {file: SquarePeg/ReturnSector.lean, symbol: incoming_gap}
+    python: []
+    tests: []
+    source: docs/outgoing-limit.md
+
+  - id: separated_local_quadrants
+    title: "Separated quadrants with positive individual degree"
+    statement: "One explicit Jordan curve admits local separated quarter circles, the specified marked winding labels and degree +1 at individual roots on infinitely many scales. Its displayed families omit the maximizing middle mark required by the original continuation."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_nested_quadrant.py]
+    source: docs/nested-quadrant.md

@@ -1,4 +1,5 @@
 import SquarePeg.JointForm
+import SquarePeg.FiberAngle
 
 /-! Excision on the physical slice. Partition the marked zeros so
 distinct markers of the same triangle can carry different labels. -/
@@ -93,5 +94,63 @@ theorem total_weight (v : IsClopen V) (B : Selector T V) :
   unfold HasDegree at h
   filter_upwards [h] with n hn
   exact (total_eq _ _ _ _).trans hn
+
+/-- The first and last values of the actual diagonal determinant.
+The middle parameter need not give a transverse marker. -/
+private theorem corner_signs (a b c : ℂ) (e : a = FoldTransport.predict c b) :
+    let v := b+c-a-a
+    (v.re * (b-a).im - v.im * (b-a).re = -(‖a-c‖^2)) ∧
+    (v.re * (c-a).im - v.im * (c-a).re = ‖a-c‖^2) := by
+  rw [(FoldTransport.same_triangle c a b).mp e]
+  simp only [FoldTransport.recover, Complex.sq_norm, Complex.normSq_apply,
+    Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im,
+    Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im]
+  constructor <;> ring
+
+theorem marker_ends (z : Kept (inner A w hd)) (hz : (inner A w hd).g z.val.val = 0) :
+    H A w hd (z,0) = -(d^2) ∧ H A w hd (z,1) = d^2 := by
+  have len : ‖vertex w γ z.val.val - γ (w.c z.val.val)‖ = d :=
+    sub_eq_zero.mp hz
+  have e := corner_signs (vertex w γ z.val.val) (γ (prior w z.val.val))
+    (γ (w.c z.val.val)) rfl
+  rw [len] at e
+  simpa only [H,observer,JordanRows.line_start,JordanRows.line_end] using e
+
+/-- On every physical Jordan fiber, the selector and the three
+original residuals determine the final lift, with no choice of roots. -/
+theorem physical_lift (v : IsClopen V) (B : Selector T V) :
+    let Z := {z : Kept (inner A w hd) // (inner A w hd).g z.val.val = 0}
+    ∃ θ : Z × I → ℝ, Continuous θ ∧ ∀ z : Z,
+      Mirror.Reads (FiberAngle.signal B z.val) (fun t => θ (z,t)) ∧
+      θ (z,0) = PhysicalWinding.branch (FiberAngle.signal B z.val 0) ∧
+      θ (z,1) = PhysicalWinding.branch (FiberAngle.signal B z.val 1) -
+        2 * Real.pi * ((T.label v).m z.val : ℝ) := by
+  let Z := {z : Kept (inner A w hd) // (inner A w hd).g z.val.val = 0}
+  exact FiberAngle.family (H_cont A w hd) (T.ic v) B
+    (a := fun z : Z => z.val) continuous_subtype_val (fun z => z.property)
+    (fun z => (marker_ends z.val z.property).1.trans_lt (neg_neg_of_pos (sq_pos_of_pos hd)))
+
+/-- A single cluster works cofinally for the prescribed support points.
+The carrier space can change at each cutoff. -/
+theorem cofinal_cluster [Fintype ι] {K : ℕ → Type*} [∀ n, MetricSpace (K n)]
+    (p : ∀ n, K n) (Tn : ∀ n, Data A w hd (K n))
+    (Ln : ∀ n, ι → Data A w hd (K n))
+    (hp : ∀ n, AnglePassage.PositiveAt (Tn n).weight (p n))
+    (dis : ∀ n, ∀ V : Set (K n), IsClopen V → ∀ i j, i ≠ j →
+      Disjoint (inside A w hd ((Ln n i).restrict V)) (inside A w hd ((Ln n j).restrict V)))
+    (cover : ∀ n, ∀ V : Set (K n), IsClopen V → ∀ x ∈ level (H A w hd),
+      x ∈ inside A w hd ((Tn n).restrict V) ↔
+        ∃ i ∈ (Finset.univ : Finset ι), x ∈ inside A w hd ((Ln n i).restrict V)) :
+    ∃ i, ∀ N : ℕ, ∃ n ≥ N, AnglePassage.PositiveAt (Ln n i).weight (p n) := by
+  have each (n : ℕ) : ∃ i, AnglePassage.PositiveAt (Ln n i).weight (p n) := by
+    apply local_cluster (Tn n).weight (fun i => (Ln n i).weight) (hp n)
+      isOpen_univ (subset_univ _)
+    intro V v _
+    exact weights (Tn n) (Ln n) v Finset.univ (dis n V v) (cover n V v)
+  by_contra! no
+  choose cutoff never using no
+  obtain ⟨i,pos⟩ := each (Finset.univ.sup cutoff)
+  have hle : cutoff i ≤ Finset.univ.sup cutoff := Finset.le_sup (Finset.mem_univ i)
+  exact never i _ hle pos
 
 end SquarePeg.JointAssembly

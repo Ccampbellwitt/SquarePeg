@@ -40,6 +40,9 @@ import SquarePeg.PhysicalWinding
 import SquarePeg.PhysicalCells
 import SquarePeg.JointGrid
 import SquarePeg.JointForm
+import SquarePeg.FiberAngle
+import SquarePeg.JointAssembly
+import SquarePeg.ReturnSector
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -696,3 +699,11 @@ open SquarePeg
 #print axioms ReturnSector.outward
 #print axioms ReturnSector.incompatible
 #print axioms ReturnSector.radial_gap
+#print axioms ReturnSector.moving_dot
+#print axioms ReturnSector.transverse
+#print axioms ReturnSector.strong_transverse
+#print axioms JointAssembly.marker_ends
+#print axioms JointAssembly.physical_lift
+#print axioms JointAssembly.cofinal_cluster
+#print axioms ReturnSector.outgoing_gap
+#print axioms ReturnSector.incoming_gap
