@@ -12843,3 +12843,12 @@ results:
     python: []
     tests: []
     source: docs/record-sector.md
+
+  - id: alternating_diagonal_ends
+    title: "Alternating endpoints on the diagonal cylinder"
+    statement: "Under the distinguished exterior probe hypotheses, a common lower end with limiting gap of positive width L forces alpha at least L plus 90 degrees. Both continuing families must attain C equal to the shrinking point at arbitrarily small positive sides. For alpha below L plus 315 degrees, each must also attain B there, with an earlier incoming quarter turn on the probe. The two passages place the same observer inside one diagonal and outside the other segment on its line."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/alternating-ends.md
