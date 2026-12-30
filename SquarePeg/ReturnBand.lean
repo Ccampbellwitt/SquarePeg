@@ -1,0 +1,92 @@
+import SquarePeg.RadialReach
+import SquarePeg.ForceComponent
+
+/-! A full interval of angles on a single boundary subarc. First move
+the threshold as an arbitrary continuous function of the observer.
+Then localize all these tests to one connected set. -/
+noncomputable section
+namespace SquarePeg.ReturnBand
+open Set RadialReach ForceComponent
+open scoped unitInterval
+
+variable {B : Type*} [MetricSpace B] [CompactSpace B] [PreconnectedSpace B]
+  {f g : B × I → ℝ} {l h : ℝ}
+
+/-- f is V minus 180. The bounds on g at the witness apply only
+at f = 0. There need be no bound away from that zero set. -/
+theorem moving_level (cf : Continuous f) (cg : Continuous g)
+    (start : ∀ b, 0 < f (b,0) ∧ h < g (b,0)) (stop : ∀ b, f (b,1) < 0)
+    (apart : ∀ x, f x = 0 → g x ∉ Icc l h)
+    (a : B) (witness : ∀ t, f (a,t) = 0 → g (a,t) < l)
+    (u : I → ℝ) (cu : Continuous u) (hu : ∀ t, u t ∈ Icc l h) (b : B) :
+    ∃ t : I, g (b,t) = u t ∧ 0 < f (b,t) := by
+  obtain ⟨S,_,_,full,ok⟩ := ray_lift a cf (cg.sub (cu.comp continuous_snd))
+    (fun x => ⟨(start x).1,sub_pos.mpr ((hu 0).2.trans_lt (start x).2)⟩)
+    stop (fun x e d => apart x e (by rw [sub_eq_zero.mp d]; exact hu _))
+    (fun t e => sub_neg.mpr ((witness t e).trans_le (hu t).1))
+  obtain ⟨⟨y,t⟩,hy,eq⟩ := (show b ∈ Prod.fst '' S by rw [full]; trivial)
+  change y = b at eq
+  subst y
+  exact ⟨t,sub_eq_zero.mp (ok _ hy).1,(ok _ hy).2⟩
+
+/-- No loss of connectedness when the chosen angle interval depends
+on the current base triangle. -/
+theorem full_band (cf : Continuous f) (cg : Continuous g) (lh : l ≤ h)
+    (start : ∀ b, 0 < f (b,0) ∧ h < g (b,0)) (stop : ∀ b, f (b,1) < 0)
+    (apart : ∀ x, f x = 0 → g x ∉ Icc l h)
+    (a : B) (witness : ∀ t, f (a,t) = 0 → g (a,t) < l) (b : B) :
+    ∃ J : Set I, IsCompact J ∧ IsConnected J ∧
+      (∀ t ∈ J, 0 < f (b,t)) ∧ (fun t => g (b,t)) '' J = Icc l h := by
+  let F (t : I) := f (b,t)
+  let G (t : I) := g (b,t)
+  have cF : Continuous F := cf.comp (continuous_const.prodMk continuous_id)
+  have cG : Continuous G := cg.comp (continuous_const.prodMk continuous_id)
+  let K := {t | 0 ≤ F t} ∩ G ⁻¹' Icc l h
+  have closed : IsClosed K :=
+    (isClosed_le continuous_const cF).inter (isClosed_Icc.preimage cG)
+  let val (x : I) := l + (x:ℝ)*(h-l)
+  have cval : Continuous val := by unfold val; fun_prop
+  have rng (x : I) : val x ∈ Icc l h := by
+    unfold val
+    constructor
+    · exact le_add_of_nonneg_right (mul_nonneg x.2.1 (sub_nonneg.mpr lh))
+    linarith [mul_le_mul_of_nonneg_right x.2.2 (sub_nonneg.mpr lh)]
+  let R (t x _y : I) := G t = val x
+  have force : Forces K R := by
+    intro u v cu _
+    obtain ⟨t,eq,p⟩ := moving_level cf cg start stop apart a witness
+      (val ∘ u) (cval.comp cu) (fun t => rng (u t)) b
+    exact ⟨t,⟨p.le,show g (b,t) ∈ Icc l h by rw [eq]; exact rng _⟩,eq⟩
+  obtain ⟨J,sub,cj,kj,forceJ⟩ := ForceComponent.component closed.isCompact
+    (R := R) (fun u v cu _ => closed.inter (isClosed_eq cG (cval.comp cu))) force
+  refine ⟨J,cj,kj,fun t ht => ?_,Subset.antisymm (image_subset_iff.mpr
+    (fun t ht => (sub ht).2)) ?_⟩
+  · exact lt_of_le_of_ne (sub ht).1 (fun e => apart (b,t) e.symm (sub ht).2)
+  obtain ⟨x,hx,lo⟩ := forceJ (fun _ => 0) (fun _ => 0) continuous_const continuous_const
+  obtain ⟨y,hy,hi⟩ := forceJ (fun _ => 1) (fun _ => 0) continuous_const continuous_const
+  change G x = val 0 at lo
+  change G y = val 1 at hi
+  simp [val] at lo hi
+  have z : Icc (G x) (G y) ⊆ G '' J :=
+    kj.isPreconnected.intermediate_value hx hy cG.continuousOn
+  rw [lo,hi] at z
+  exact z
+
+/-- In coordinates with C = m > 0, every outward displacement making
+an angle of cosine at least 1/4 is controlled by the radial excess. -/
+theorem width {m N : ℝ} {W : ℂ} (outer : m < W.re) (bound : ‖W‖ ≤ N)
+    (cone : ‖W - (m : ℂ)‖ ≤ 4 * (W.re - m)) :
+    m < ‖W‖ ∧ ‖W - (m : ℂ)‖ ≤ 4 * (N - m) := by
+  have a := Complex.re_le_norm W
+  exact ⟨outer.trans_le a,cone.trans (by linarith)⟩
+
+/-- A return through an intervening point near zero forces a long
+subarc even when the side at the outer configuration collapses. -/
+theorem detour {C V W : ℂ} {m N p K : ℝ} (radius : ‖C‖ = m)
+    (small : ‖V‖ ≤ p) (width' : ‖W-C‖ ≤ 4 * (N-m))
+    (pos : 0 ≤ K) (turning : ‖C-V‖ ≤ K * ‖W-C‖) : m-p ≤ 4*K*(N-m) := by
+  have triangle := norm_add_le (C-V) V
+  rw [sub_add_cancel,radius] at triangle
+  linarith only [small,triangle,turning,mul_le_mul_of_nonneg_left width' pos]
+
+end SquarePeg.ReturnBand

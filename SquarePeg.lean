@@ -1088,3 +1088,5 @@ import SquarePeg.RadialReach
 import SquarePeg.JordanRows
 import SquarePeg.PhysicalSideIndex
 import SquarePeg.OutwardRay
+import SquarePeg.ReturnBand
+import SquarePeg.SideBridge

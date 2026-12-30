@@ -29,6 +29,8 @@ import SquarePeg.RadialReach
 import SquarePeg.JordanRows
 import SquarePeg.PhysicalSideIndex
 import SquarePeg.OutwardRay
+import SquarePeg.ReturnBand
+import SquarePeg.SideBridge
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -608,3 +610,9 @@ open SquarePeg
 #print axioms OutwardRay.marked_ray
 #print axioms OutwardRay.cap_width
 #print axioms OutwardRay.contact_gain
+#print axioms ReturnBand.moving_level
+#print axioms ReturnBand.full_band
+#print axioms ReturnBand.width
+#print axioms ReturnBand.detour
+#print axioms SideBridge.same_mass
+#print axioms SideBridge.compare_initial
