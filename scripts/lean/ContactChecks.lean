@@ -20,6 +20,7 @@ import SquarePeg.AnglePassage
 import SquarePeg.SidePassage
 import SquarePeg.OrderedObservers
 import SquarePeg.DoubleProjection
+import SquarePeg.NearestWinding
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -494,3 +495,16 @@ open SquarePeg
 #print axioms DoubleProjection.side_collision
 #print axioms DoubleProjection.strict_quadrant
 #print axioms DoubleProjection.no_first_hit_descent
+
+#print axioms NearestWinding.pairing_mix
+#print axioms NearestWinding.radius_chord
+#print axioms NearestWinding.move_center
+#print axioms NearestWinding.slit_change
+#print axioms NearestWinding.chord_must_hit
+#print axioms NearestWinding.middle_off_cut
+#print axioms NearestWinding.angle_gap
+#print axioms NearestWinding.predicted_gap
+#print axioms NearestWinding.height_exists
+#print axioms NearestWinding.Height.integer
+#print axioms NearestWinding.Height.constant
+#print axioms NearestWinding.probe_weight
