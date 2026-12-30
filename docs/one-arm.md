@@ -151,6 +151,13 @@ At the required vertical event, the equations $B=M+(b,-q)$ and $Q=Y+(b,-q)$ give
 $$
  y_Y=y_Q+q\le y_Q<0.
 $$
+There is a further order obstruction at this event. Write $Q=(0,-d)$, $Y=(u,-d-w)$, where $d,u>0$ and $w=x_B\ge0$. At $Y$ use the same lift based at $Z$ as before. The vertical segment from $Z$ down to $Q$ is in the domain. Thus
+$$
+ \arg_Y Z=180-\arctan((d+w)/u),\qquad
+ \arg_Y Q=180-\arctan(w/u)>\arg_Y Z
+$$
+in degrees. The reading at $M$ is $\arg_Y Q+270>360$. Hence $M$ is neither $Z$ nor outgoing, since the angle of any outgoing point lies in $(-90,270)$ by the upper path argument. It is strictly earlier than $Y$ on the outward incoming arm. That arm from $Z$ to $M$ turns by **more than 270° about the later mark $Y$**. In particular it passes vertically below $Y$ before reaching $M$. Moreover $Y$ is interior to the convex hull of this earlier subarc, since its directions about $Y$ cannot fit in any closed semicircle.
+
 Consequently the transfer is impossible in any one of the following situations, still assuming the separating graph.
 
 1. Incoming heights are eventually nonnegative. This includes vertical approaches from above.
@@ -160,5 +167,7 @@ $$
 $$
 At $x_Q=0$ this forces $x_M=x_Y=x_B=0$, contradicting positive side.
 3. Both arms have a common limiting direction with positive horizontal projection. To see this even for steep directions, take a hypothetical sequence of vertical events shrinking to zero. Write $m$ for the largest radius of $M,Y,B$. The components perpendicular to the limiting direction are all $o(m)$. Since the two equal perpendicular sides are quarter-turns, both components of each side are $o(m)$. The four vertices then have the same positive limiting horizontal coordinate after division by $m$, contradicting $x_Q=0$.
+
+4. Every sufficiently near incoming mark of negative height lies outside the interior of the convex hull of its earlier outward subarc. It also suffices to forbid an earlier strictly lower hit of the same abscissa at each such mark.
 
 These are local exclusions for a transfer of the original marked triangles. The proof uses no assumption about the number or separation of the folds. It still needs a graph in the exterior between the arms. Neither its existence in an arbitrary chart nor the impossibility of the downward event in general has been established.

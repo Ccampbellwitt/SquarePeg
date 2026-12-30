@@ -155,7 +155,7 @@ theorem no_first_hit_descent {h : ℝ → ℝ} {a c δ e : ℝ}
     | zero => exact ⟨a,⟨le_rfl,ac⟩,le_rfl,by simp⟩
     | succ n ih =>
       obtain ⟨x,hx,lo,used⟩ := ih
-      have left : x < c - δ := lt_of_not_ge fun z => (wall x hx z).not_ge lo
+      have left : x < c - δ := lt_of_not_ge fun z => (not_le_of_gt (wall x hx z)) lo
       obtain ⟨b,q,hb,top,hq,cost,drop⟩ := step x hx lo
       refine ⟨x+b,⟨hx.1.trans (by linarith),by linarith⟩,by linarith,?_⟩
       rw [Nat.cast_succ, add_mul, one_mul]
