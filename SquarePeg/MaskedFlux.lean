@@ -48,11 +48,11 @@ private def AwayFromSides (x : Cube) : Prop :=
 radius works for all three orientations and for the neighboring cell. -/
 private theorem uniform_mask {G : Cube → ℂ} {h : Cube → ℝ}
     (cg : Continuous G) (ch : Continuous h)
-    (nz : ∀ x, G x = 0 → AwayFromSides x) (sep : ∀ x, G x = 0 → h x ≠ 0) :
+    (nz : ∀ x, G x = 0 → h x < 0 → AwayFromSides x) (sep : ∀ x, G x = 0 → h x ≠ 0) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a b c d : Cube,
       dist b a < δ → dist c a < δ → dist d a < δ →
       faceChange (G a) (G b) (G c) (G d) ≠ 0 →
-      (∀ y, dist y a < δ → (h y < 0 ↔ h a < 0)) ∧ h a ≠ 0 ∧ AwayFromSides a := by
+      (∀ y, dist y a < δ → (h y < 0 ↔ h a < 0)) ∧ h a ≠ 0 ∧ (h a < 0 → AwayFromSides a) := by
   have op : IsOpen {x : Cube | AwayFromSides x} :=
     ((isOpen_ne.preimage (continuous_fst.comp continuous_snd)).inter
       ((isOpen_ne.preimage (continuous_fst.comp continuous_snd)).inter
@@ -61,18 +61,17 @@ private theorem uniform_mask {G : Cube → ℂ} {h : Cube → ℝ}
   let good := fun U : Set Cube =>
     (∀ a ∈ U, ∀ b ∈ U, ∀ c ∈ U, ∀ d ∈ U, faceChange (G a) (G b) (G c) (G d) = 0) ∨
     (∀ x ∈ U, AwayFromSides x ∧ h x < 0) ∨
-    (∀ x ∈ U, AwayFromSides x ∧ 0 < h x)
+    (∀ x ∈ U, 0 < h x)
   let cover := {U | IsOpen U ∧ good U}
   have full : (univ : Set Cube) ⊆ ⋃₀ cover := by
     intro x _
     by_cases hx : G x = 0
     · rcases lt_or_gt_of_ne (sep x hx) with neg | pos
       · refine mem_sUnion.mpr ⟨{y | AwayFromSides y ∧ h y < 0},
-          ⟨?_, .inr (.inl (fun _ hy => hy))⟩, nz x hx, neg⟩
+          ⟨?_, .inr (.inl (fun _ hy => hy))⟩, nz x hx neg, neg⟩
         exact op.inter (isOpen_lt ch continuous_const)
-      · refine mem_sUnion.mpr ⟨{y | AwayFromSides y ∧ 0 < h y},
-          ⟨?_, .inr (.inr (fun _ hy => hy))⟩, nz x hx, pos⟩
-        exact op.inter (isOpen_lt continuous_const ch)
+      · refine mem_sUnion.mpr ⟨{y | 0 < h y},
+          ⟨isOpen_lt continuous_const ch, .inr (.inr (fun _ hy => hy))⟩, pos⟩
     obtain ⟨r,hr,cancel⟩ := delta_curl hx
     exact mem_sUnion.mpr ⟨G ⁻¹' ball (G x) r, ⟨isOpen_ball.preimage cg, .inl
       (fun a ha b hb c hc d hd => cancel _ _ _ _ ha hb hc hd)⟩, mem_ball_self hr⟩
@@ -84,9 +83,10 @@ private theorem uniform_mask {G : Cube → ℂ} {h : Cube → ℝ}
   rcases hU.2 with curl | neg | pos
   · exact (hne (curl a ha b (sub hb) c (sub hc) d (sub hd))).elim
   · obtain ⟨mid,lt⟩ := neg a ha
-    exact ⟨fun y hy => iff_of_true (neg y (sub hy)).2 lt, lt.ne, mid⟩
-  · obtain ⟨mid,lt⟩ := pos a ha
-    exact ⟨fun y hy => iff_of_false (pos y (sub hy)).2.asymm lt.asymm, lt.ne', mid⟩
+    exact ⟨fun y hy => iff_of_true (neg y (sub hy)).2 lt, lt.ne, fun _ => mid⟩
+  · have lt := pos a ha
+    exact ⟨fun y hy => iff_of_false (pos y (sub hy)).asymm lt.asymm, lt.ne',
+      fun n => (lt.asymm n).elim⟩
 
 /-- Nonzero circulation requires a nonzero separator value at the base,
 for all orientations of fine faces, including faces on the ends. -/
@@ -97,7 +97,7 @@ theorem faceChange_nonzero_mask {G : Cube → ℂ} {h : Cube → ℝ}
     ∃ δ : ℝ, 0 < δ ∧ ∀ a b c d : Cube,
       dist b a < δ → dist c a < δ → dist d a < δ →
       faceChange (G a) (G b) (G c) (G d) ≠ 0 → h a ≠ 0 := by
-  obtain ⟨δ,hδ,gate⟩ := uniform_mask cg ch nz sep
+  obtain ⟨δ,hδ,gate⟩ := uniform_mask cg ch (fun x hx _ => nz x hx) sep
   exact ⟨δ,hδ,fun a b c d hb hc hd hn => (gate a b c d hb hc hd hn).2.1⟩
 
 end Local
@@ -137,9 +137,9 @@ private def alongThird (G : Cube → ℂ) (n : ℕ) : Array :=
 /-- Sign conservation between the ends for all fine grids. The second
 conclusion allows exact complementation even if the separator vanishes
 somewhere on each end. -/
-theorem masked_cube_flux {G : Cube → ℂ} {h : Cube → ℝ}
+theorem selected_masked_cube_flux {G : Cube → ℂ} {h : Cube → ℝ}
     (cg : Continuous G) (ch : Continuous h)
-    (nz : ∀ x, G x = 0 → x.2.1 ≠ 0 ∧ x.2.1 ≠ 1 ∧ x.2.2 ≠ 0 ∧ x.2.2 ≠ 1)
+    (nz : ∀ x, G x = 0 → h x < 0 → x.2.1 ≠ 0 ∧ x.2.1 ≠ 1 ∧ x.2.2 ≠ 0 ∧ x.2.2 ≠ 1)
     (sep : ∀ x, G x = 0 → h x ≠ 0) :
     ∀ᶠ n : ℕ in atTop, maskedFaceFlux G h n 0 = maskedFaceFlux G h n 1 ∧
       ∀ (t : I) (j k : ℕ), j < n → k < n → faceCurl G n t j k ≠ 0 →
@@ -174,7 +174,7 @@ theorem masked_cube_flux {G : Cube → ℂ} {h : Cube → ℝ}
       (max_lt (fwd hi) (max_lt (fwd hj) (same (node n k))))
   refine ⟨?_, fun t j k hj hk hc => (check₁ t j k hj hk hc).2.1⟩
   let P : Array := fun i j k => if h (point n i j k) < 0 then 1 else 0
-  have eq := masked_flux (P := P) (u := alongFirst G n)
+  have eq := masked_flux_weighted (P := P) (u := alongFirst G n)
     (v := alongSecond G n) (w := alongThird G n) (N := n)
     (fun i j k hi hj hk hc => by
       have hg := check₁ (node n (i+1)) j k hj hk hc
@@ -192,19 +192,45 @@ theorem masked_cube_flux {G : Cube → ℂ} {h : Cube → ℝ}
         (max_lt (same (node n i)) (max_lt (same (node n j)) (back hk)))
       exact if_congr he.symm rfl rfl)
     (fun i k hi hk => by
-      by_contra hc
-      exact (check₂ i 0 k hi hk hc).2.2.1 (node_zero n))
+      by_cases neg : h (point n i 0 k) < 0
+      · have e : curl₂ (alongFirst G n) (alongSecond G n) (alongThird G n) i 0 k = 0 := by
+          by_contra hc
+          exact ((check₂ i 0 k hi hk hc).2.2 neg).1 (node_zero n)
+        simp [P,e]
+      · simp [P,neg])
     (fun i k hi hk => by
-      by_contra hc
-      exact (check₂ i n k hi hk hc).2.2.2.1 (node_last hn))
+      by_cases neg : h (point n i n k) < 0
+      · have e : curl₂ (alongFirst G n) (alongSecond G n) (alongThird G n) i n k = 0 := by
+          by_contra hc
+          exact ((check₂ i n k hi hk hc).2.2 neg).2.1 (node_last hn)
+        simp [P,e]
+      · simp [P,neg])
     (fun i j hi hj => by
-      by_contra hc
-      exact (check₃ i j 0 hi hj hc).2.2.2.2.1 (node_zero n))
+      by_cases neg : h (point n i j 0) < 0
+      · have e : curl₃ (alongFirst G n) (alongSecond G n) (alongThird G n) i j 0 = 0 := by
+          by_contra hc
+          exact ((check₃ i j 0 hi hj hc).2.2 neg).2.2.1 (node_zero n)
+        simp [P,e]
+      · simp [P,neg])
     (fun i j hi hj => by
-      by_contra hc
-      exact (check₃ i j n hi hj hc).2.2.2.2.2 (node_last hn))
+      by_cases neg : h (point n i j n) < 0
+      · have e : curl₃ (alongFirst G n) (alongSecond G n) (alongThird G n) i j n = 0 := by
+          by_contra hc
+          exact ((check₃ i j n hi hj hc).2.2 neg).2.2.2 (node_last hn)
+        simp [P,e]
+      · simp [P,neg])
   change maskedFaceFlux G h n (node n 0) = maskedFaceFlux G h n (node n n) at eq
   rwa [node_zero, node_last hn] at eq
+
+/-- All-zero side clearance is a special case of selected clearance. -/
+theorem masked_cube_flux {G : Cube → ℂ} {h : Cube → ℝ}
+    (cg : Continuous G) (ch : Continuous h)
+    (nz : ∀ x, G x = 0 → x.2.1 ≠ 0 ∧ x.2.1 ≠ 1 ∧ x.2.2 ≠ 0 ∧ x.2.2 ≠ 1)
+    (sep : ∀ x, G x = 0 → h x ≠ 0) :
+    ∀ᶠ n : ℕ in atTop, maskedFaceFlux G h n 0 = maskedFaceFlux G h n 1 ∧
+      ∀ (t : I) (j k : ℕ), j < n → k < n → faceCurl G n t j k ≠ 0 →
+        h (t, node n j, node n k) ≠ 0 := by
+  exact selected_masked_cube_flux cg ch (fun x hx _ => nz x hx) sep
 
 /-- The unmasked initial sum equals the oriented circulation at the edges. -/
 theorem initial_face_sum (G : Cube → ℂ) {n : ℕ} (hn : 0 < n) :

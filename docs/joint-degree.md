@@ -376,3 +376,48 @@ formal implication is subject to CI verification. It strengthens
 the available cutoff bookkeeping; it does not establish conservation
 when the physical level itself moves through selected joint zeros,
 nor does it remove the geometric chart hypotheses in §§1–5.
+
+## 8. Moving selected layers with unselected lateral roots
+
+The original Grid.masked_flux theorem requires zero circulation
+on each lateral face. The new [weighted version](../SquarePeg/GridFlux.lean)
+instead requires zero weighted circulation there. The cellwise
+divergence proof is unchanged: P is identical across each face
+whenever the relevant curl is nonzero. Only the telescope at
+the four lateral boundaries uses the weakened condition.
+
+[Grid.selected_masked_cube_flux](../SquarePeg/MaskedFlux.lean)
+transports the negative part of a continuous separator h on
+a continuous cube residual G. Require h nonzero at every zero
+of G; only zeros with h<0 have to miss the lateral faces.
+Unselected (h>0) zeros may occur on those faces. Around any
+zero a neighborhood has constant sign of h; only negative
+neighborhoods need lateral clearance. A compact cover gives a
+uniform radius for nonzero curls. On a fine side face either
+its base has positive h (weight zero) or a nonzero curl with
+negative h would violate lateral clearance. Thus the weighted
+side flux vanishes, and localized end sums agree. The older
+all-zero-clearance lemmas are compatible wrappers.
+
+This is relevant to the new [model-free marked pairing](observer-markers.md).
+On a guarded gap-cell band, write the exact triple residual
+G=F-c in its two base coordinates with gap as the third
+coordinate. The selected sign, order and n labels are clopen
+on G=0; only selected roots avoid the lateral cell cuts,
+whereas all roots avoid the two short-arc collision faces.
+On the selected base, sum the signed fiber masses of an
+arbitrary clopen marked selection over the three segment
+types and the finitely many odd levels. On the complement
+set the mass to zero. It is continuous and integer-valued on
+the compact base zero space. One can therefore split it into
+finitely many nonzero integer layers and choose a continuous
+separator for each layer. Each selected layer avoids the
+lateral cuts. The weighted cube theorem is the formal
+conservation ingredient; it does not require extending the
+label to an entire retained half-locus, which could fail.
+To identify the transported charge with original endpoint
+degrees still requires grid assembly/excision, independence
+of fine mesh, and ordinary degree comparison (paper). To use
+physical side instead of gap also requires actual side-strip
+charts or an additional size equation. Gauss supplied the
+source proof and the gap-band application sketch. CI pending.

@@ -13061,3 +13061,14 @@ results:
     python: []
     tests: [tests/test_observer_markers.py]
     source: docs/observer-markers.md
+
+  - id: selected_grid_side_clearance
+    title: "Moving masked flux with clearance only of selected zeros"
+    statement: "The discrete weighted curl is divergence-free and opposite-face sums agree if weighted side fluxes vanish. For a continuous cube map and separator nonzero on zeros, it suffices that the negative selected zeros miss lateral sides; unselected zeros may reach them. This supplies moving-cut conservation for later integer-marker-weight transport, not yet the original Jordan joint degree. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/GridFlux.lean, symbol: masked_flux_weighted}
+      - {file: SquarePeg/MaskedFlux.lean, symbol: selected_masked_cube_flux}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
