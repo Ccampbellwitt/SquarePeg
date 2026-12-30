@@ -342,6 +342,67 @@ alone to probe visits with $q\to z$ and $q>t$. The resulting
 $a_r,b_r$ are between $q$ and $a_e$, so these visits tend to $z$
 as well. This does not assert uniqueness of all reverse limits.
 
+## 7. A later point of the chord must sweep the outgoing arm
+
+This gives an additional constraint on the surviving upper case.
+On arbitrarily small trapped probe passages there is a connected
+lift with four actual boundary marks in local order
+$$
+                 C<A<B<Y,\qquad Y\in(C,A)
+$$
+where the second relation denotes the open **straight segment**.
+Although $C$ stays at or before $Z$, the $Y$ projection covers a
+fixed outgoing interval on passages starting sufficiently low.
+The interval can depend on the chosen small top.
+
+Trap a connected upper crossing from a low point approaching $Z$
+to a fixed small side by the two exterior tangent-disk cuts at
+$B$ as in [the probe argument](exterior-probe.md#5-an-upper-probe-cannot-return-at-a-positive-gap).
+Keep all three parameters in a short chart. Move an observer $Y$
+from $B$ to a fixed later mark beyond this chart. The reading
+$\Theta_Y(A)-\Theta_Y(C)$ starts at 405° and ends below 180°
+by taking the chart and top small. At the far observer the whole
+short arc $CA$ subtends a small angle. The scalar lift at 180°
+gives a compact connected family over the crossing. Its hits
+satisfy the chord condition. By inverse continuity $Y$ stays
+local when the passage is small.
+
+Fix a radius $r$ less than half the top side, small enough for
+first hits on both arms from $Z$. Clip the lift from the low point
+to the first exit of its four marks from the parameter interval
+between these first hits. More precisely, the component through
+that point in the closed box meets its boundary by compact clopen
+separation, since the top cannot fit in the box. At the boundary
+only the first or last parameter can be at an end. The last mark
+$Y$ lies strictly inside the disk by strict convexity. Thus $C$
+is the first incoming radius hit there. On the earlier-to-later
+arc from $C$ to $Y$ all points lie in the disk. Its directions
+at $C$ have width at most 180°, so $\Theta_C(Y)=\Theta_C(A)$.
+The equality persists throughout the connected clipping by its
+fixed residue. The [three-mark identity](reverse-passage.md#2-the-reverse-component-reaches-both-axes)
+for $C,A,Y$ now gives
+$$
+ \Theta_A(C)=\Theta_A(Y),\qquad
+ \Theta_A(B)-\Theta_A(Y)=270 .
+$$
+
+At the $C$ exit, $A$ stays a fixed parameter distance from $Z$.
+Otherwise a limit would have $A=Z$ and $|B-Z|=r$, so $B$ would
+be the outgoing first hit, impossible with $Y$ later in the box.
+There is no collision in that limit between $B$ and $Y$ since
+the distance from $B$ to the segment $CA$ is the side.
+If the exit has $A$ on the outgoing arm, $Y$ reaches at least
+as far in parameter. For exits on the incoming arm choose a
+smaller fixed first incoming radius covered by the apex projection
+from the low point to each such exit. At this apex the arc from
+$A$ to $Y$ cannot remain inside the smaller disk, by the 270°
+reading between two later marks. Thus $Y$ passes the corresponding
+outgoing first hit. In either case $Y$ starts arbitrarily near
+$Z$ and reaches a fixed outgoing parameter. Connectedness gives
+the stated sweep. The new point is on a side of the triangle and
+does not itself complete the square.
+
+
 ## Verification and scope
 
 [ReturnIteration.lean](../SquarePeg/ReturnIteration.lean) gives the
@@ -360,8 +421,8 @@ finite bound and the path to the upper edge. The fixed-observer
 reviewer checked the lower comparison and the upper order reversal,
 the outgoing-cluster interference and the second supporting mark.
 The topology reviewer and fixed-observer reviewer derived the
-independent side comparisons for carrier and probe. The geometry
-reviewer explored a separate diagonal-mark obstruction. The ten
+independent side comparisons for carrier and probe. The topology reviewer also supplied the
+later chord construction in §7. The geometry reviewer explored a separate diagonal-mark obstruction. The ten
 research roles were combined in four assignments. A full independent
 reconstruction of the previous degree inputs did not run.
 

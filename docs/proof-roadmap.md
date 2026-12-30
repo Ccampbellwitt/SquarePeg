@@ -116,7 +116,7 @@ The [one-sided extension](return-sides.md#6-what-survives-without-a-gap-of-direc
 
 **Lower escape excluded under the comparison hypotheses.** [Iteration over a fixed interval](return-iteration.md) uses the opposite starting orders of the probe and reverse families on two projections. Each comparison keeps the last mark and moves the new apex past the previous middle mark. A fixed tangent-disk observer forces a uniform gap somewhere in every connected passage, contradicting finite iteration. [Lean](../SquarePeg/ReturnIteration.lean) treats the abstract iteration with geometric inputs. The [interval test](../tests/test_return_classes.py) verifies the starting ratios. The curve application is on paper.
 
-The same argument forces [a single upper probe limit](return-iteration.md#6-a-second-finite-iteration-and-the-upper-bound) before the starting tip, shared by every shrinking sequence of the original carrier without upper escape. The probe and reverse connections satisfy $c-1\le z$ everywhere.
+The same argument forces [a single upper probe limit](return-iteration.md#6-a-second-finite-iteration-and-the-upper-bound) before the starting tip, shared by every shrinking sequence of the original carrier without upper escape. The probe and reverse connections satisfy $c-1\le z$ everywhere. A [later boundary mark on the chord](return-iteration.md#7-a-later-point-of-the-chord-must-sweep-the-outgoing-arm) must sweep an outgoing interval.
 
 **Next question.** Exclude the remaining upper approach with incoming $C$ and address upper escape on the original carrier itself. The starting-model restrictions and formal identification of the original joint degree remain open. Matching two observer positions by itself still does not identify their bases.
 

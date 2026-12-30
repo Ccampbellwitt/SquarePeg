@@ -32,11 +32,16 @@ theorem advance (κ : ℝ) {γ : ℝ → ℂ} {l h ε : ℝ} (cg : Continuous γ
   let S := {p : ℝ × ℝ × ℝ | p ∈ J ×ˢ (J ×ˢ J) ∧ p.1 ≤ p.2.1 ∧
     ε ≤ p.2.2 - p.2.1 ∧
     κ * ‖γ p.2.1 - γ p.1‖^2 = ‖γ p.2.2 - γ p.2.1‖^2}
-  have k : IsCompact S :=
-    (isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)).inter_right
-      ((isClosed_le (by fun_prop) (by fun_prop)).inter
-        ((isClosed_le (by fun_prop) (by fun_prop)).inter
-          (isClosed_eq (by fun_prop) (by fun_prop))))
+  have c₁ : Continuous (fun p : ℝ × ℝ × ℝ => p.1) := continuous_fst
+  have c₂ : Continuous (fun p : ℝ × ℝ × ℝ => p.2.1) := continuous_fst.comp continuous_snd
+  have c₃ : Continuous (fun p : ℝ × ℝ × ℝ => p.2.2) := continuous_snd.comp continuous_snd
+  have cl : Continuous (fun p : ℝ × ℝ × ℝ => κ * ‖γ p.2.1 - γ p.1‖^2) := by fun_prop
+  have cr : Continuous (fun p : ℝ × ℝ × ℝ => ‖γ p.2.2 - γ p.2.1‖^2) := by fun_prop
+  have box : IsCompact (J ×ˢ (J ×ˢ J)) :=
+    isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
+  have ce : Continuous (fun _ : ℝ × ℝ × ℝ => ε) := continuous_const
+  have k : IsCompact S := box.inter_right ((isClosed_le c₁ c₂).inter
+    ((isClosed_le ce (c₃.sub c₂)).inter (isClosed_eq cl cr)))
   have make (a b c : ℝ) (la : l ≤ a) (ab : a ≤ b) (bc : b ≤ c) (ch : c ≤ h)
       (gap : ε ≤ c-b) (eq : κ * ‖γ b - γ a‖^2 = ‖γ c - γ b‖^2) : (a,b,c) ∈ S :=
     ⟨⟨⟨la,ab.trans (bc.trans ch)⟩,⟨la.trans ab,bc.trans ch⟩,(la.trans ab).trans bc,ch⟩,
@@ -65,7 +70,7 @@ variable {T : Type*} [TopologicalSpace T] {a b c : T → ℝ}
 gap bounded below somewhere, even if it never reaches B = x. -/
 theorem wide_member (k : IsConnected K) (cb : Continuous b)
     (order : ∀ t ∈ K, b t < c t) (lo : u ∈ c '' K) (hi : v ∈ c '' K)
-    (ux : u < x) (xv : x < v)
+    (ux : u < x)
     (disk : ∀ t ∈ K, b t = x → η ≤ c t - b t) :
     ∃ t ∈ K, min η (v-x) ≤ c t - b t := by
   obtain ⟨p,hp,cp⟩ := lo
@@ -82,6 +87,7 @@ with B no later than the new A. -/
 def Reset (a b c : T → ℝ) (K L : Set T) : Prop :=
   ∀ t ∈ L, ∃ s ∈ K, c s = c t ∧ b s ≤ a t
 
+omit [TopologicalSpace T] in
 theorem compose_reset {U : Type*} {R : Set U} {L : Set T}
     {ar br cr : U → ℝ}
     (diag : ∀ r ∈ R, ∃ s ∈ K, c s = cr r ∧ b s < br r)
@@ -130,7 +136,7 @@ theorem no_iteration (κ : ℝ) {γ : ℝ → ℂ} {l h : ℝ} (cg : Continuous 
   obtain ⟨L,hL,lim⟩ := finite n
   obtain ⟨conn,lo,hi⟩ := span L hL
   obtain ⟨t,ht,wide⟩ := wide_member conn cb
-    (fun s hs => (bounds L hL s hs).2.2.1) lo hi ux xv (disk L hL)
+    (fun s hs => (bounds L hL s hs).2.2.1) lo hi ux (disk L hL)
   have far := (div_lt_iff₀ pd).mp hn
   have small := lim t ht wide
   change ε ≤ c t - b t at wide
