@@ -139,4 +139,30 @@ theorem strict_quadrant {q b : ℝ} (q0 : 0 ≤ q) (b0 : 0 ≤ b)
   · exact False.elim (h (le_antisymm (horizontal k) q0))
   exact ⟨lt_of_le_of_ne q0 (Ne.symm h),lt_of_le_of_ne b0 (Ne.symm k)⟩
 
+/-- On a single compact crossing, every step spends at least e in total
+horizontal advance and height loss. A wall at the right prevents escape.
+The height h of the first outward hit need not be continuous. -/
+theorem no_first_hit_descent {h : ℝ → ℝ} {a c δ e : ℝ}
+    (ac : a ≤ c) (small : h a < δ) (pos : 0 < e)
+    (nn : ∀ x ∈ Icc a c, 0 ≤ h x)
+    (wall : ∀ x ∈ Icc a c, c - δ ≤ x → h a < h x)
+    (step : ∀ x ∈ Icc a c, h x ≤ h a →
+      ∃ b q : ℝ, 0 < b ∧ b ≤ h x ∧ 0 < q ∧ e ≤ b+q ∧ h (x+b) ≤ h x - q) :
+    False := by
+  have walk : ∀ n : ℕ, ∃ x ∈ Icc a c, h x ≤ h a ∧ (n : ℝ)*e ≤ x-a+h a-h x := by
+    intro n
+    induction n with
+    | zero => exact ⟨a,⟨le_rfl,ac⟩,le_rfl,by simp⟩
+    | succ n ih =>
+      obtain ⟨x,hx,lo,used⟩ := ih
+      have left : x < c - δ := lt_of_not_ge fun z => (wall x hx z).not_ge lo
+      obtain ⟨b,q,hb,top,hq,cost,drop⟩ := step x hx lo
+      refine ⟨x+b,⟨hx.1.trans (by linarith),by linarith⟩,by linarith,?_⟩
+      rw [Nat.cast_succ, add_mul, one_mul]
+      linarith
+  obtain ⟨n,t⟩ := exists_nat_gt ((c-a+h a)/e)
+  obtain ⟨x,hx,_,used⟩ := walk n
+  have bound := (div_lt_iff₀ pos).mp t
+  linarith [hx.2,nn x hx]
+
 end SquarePeg.DoubleProjection

@@ -12298,3 +12298,13 @@ results:
     python: []
     tests: []
     source: docs/one-arm.md
+
+  - id: folded_separator_descent
+    title: "Folded arms on opposite sides of an exterior graph"
+    statement: "For the original marked carrier, a separated crossing forces a visit by the predicted corner to the downward vertical at the tip. This excludes nonnegative incoming heights, a symmetric cone of slope less than one, and a common nonvertical secant. Lean checks the first-hit descent on a compact crossing. The argument lifts and chart are paper inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: no_first_hit_descent}
+    python: []
+    tests: []
+    source: docs/one-arm.md

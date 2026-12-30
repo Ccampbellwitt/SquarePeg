@@ -104,3 +104,61 @@ The projections of $x_X$ also cover a common initial interval by $x_X>x_Y>0$ and
 This gives the same compact extrema contradiction on the continuous function $H$. The comparison can use the entire local incoming arc for the first-hit witnesses, since all sufficiently near marks of the crossing are within that arc. First hits for abscissas tending to zero occur arbitrarily early.
 
 For the finite cover, the visible outgoing deletion still works. No incoming model center can occur on a local arm with the repeated-abscissa order. Indeed at a model center arbitrarily close on either side the directions of the secants based at that center wind without bound. On the later outward side there would be marks vertically **above** the center, contradicting the required strict decrease. Thus the incoming deletion still avoids all fixed model centers as before.
+
+## A necessary vertical crossing with both arms folded
+
+Here is a further test for the original $R$ transfer. Both arms can fold without restriction. Keep only the local hypotheses $x>0$ off $Z$, the incoming arm strictly below a continuous exterior graph $g$ starting at $Z$, and the outgoing arm strictly above it. Use $M=A$, $Y=C$, $X=Q$ interior. In particular the mark denoted by $X$ in this section is the predicted corner. Write $p(r)=(u(r),H(r))$ for the incoming arm outward from $Z$.
+
+**Claim.** Every sufficiently late trapped crossing from the low points to the fixed level $t$ must include
+$$
+ x_Q=0,\qquad y_Q<0 .
+$$
+This gives a sequence of such configurations tending to the tip if one repeats the trapping with $t$ decreasing to zero and arcs shrinking to $Z$. It is a statement about whole crossings. The signs of individual coordinate differences can change along a folded family.
+
+Suppose instead a subsequence of crossings avoids the indicated half-line. As before, $Y$ stays incoming on all sufficiently late crossings, its low parameters tend to zero and its parameters at $s=t$ are bounded away from zero. In particular any fixed sufficiently small positive incoming parameter is covered on all sufficiently late crossings.
+
+**Locating the fourth corner.** There are vertically visible points on both arms arbitrarily close to $Z$. For the incoming arm take the first boundary hit going down from $g$ to any nearby incoming mark. For the outgoing arm go up as before. At such an $M$ the 405° chart puts $Q$ to the right of $M$ and above $g$, since its angle is strictly between $-90$ and $45$. This holds also at $M=Z$. On each sufficiently late crossing some configuration has $Q$ right of $Z$ and above $g$. Otherwise pass to a subsequence of endpoints at $s=t$. If the limiting $M$ differs from $Z$, the projection from the low point to the endpoint covers a fixed visible point of that arm. If it equals $Z$, the chart at $Z$ gives the strict assertion at the limit and hence at nearby endpoints. The observer identity holds at the limit even if $Q$ reaches the boundary, and $Q$ stays distinct from $M$ there.
+
+Since $Q$ is interior it cannot hit $Z$ or the exterior graph. By connectedness and avoidance of the downward vertical it stays in
+$$
+ \{x<0\}\ \cup\ \{x=0,\ y>0\}\ \cup\ \{x>0,\ y>g(x)\}.
+$$
+All comparisons take place inside the original chart. In particular one can keep the paths in a smaller rectangle where the separating graph is defined on the entire right half.
+
+**Two angle comparisons.** At an incoming $Y$ choose the branch for $Z-Y$ in $(90,270)$. In this normalization the angle $\beta$ of $Q-Y$ lies in $(-90,270)$. Indeed a short disk path from $Z$ to $Q$ stays in the chart. If $x_Q>0$, replace its prefix through the last hit of $x=0$ by the vertical segment from $Z$ to that hit, which lies in the domain by the left half-disk property. The rest is above $g$, since its endpoint is and it stays in the right half. If $x_Q\le0$, use a straight segment in the closed left half-disk. These paths avoid the downward ray from $Y$, giving the stated branch. The same branch comparison holds for $M$ outgoing, using a short path with endpoint $M$.
+
+The angle $\phi$ of $M-Y$ therefore satisfies $\phi=\beta+270>180$. For outgoing $M$ it is less than 270, so $q=x_Y-x_M>0$ and $b=y_Y-y_M>0$. For $M$ incoming or $Z$ use the path on the earlier outward arm from $Z$ to $M$. This gives two conclusions.
+
+* No negative running minimum of $H$ can occur at a sufficiently small $r>0$. Take $Y=p(r)$ on a late crossing. At a negative minimum all earlier points are at or above $Y$ in height. Their angles along the earlier arm from $Z$ stay in $[0,180]$, contradicting $\phi>180$ when $M$ is earlier. For outgoing $M$, the inequalities just proved give an earlier incoming hit of $x_M$ with height below $g(x_M)<y_M<y_Y$, also impossible. Minimizing on each initial interval shows $H\ge0$ near zero. Consequently $g(x)>0$ at all sufficiently small positive $x$ by the intermediate value theorem on the incoming arm.
+* If $Y$ is the first outward hit of a positive abscissa $x$, every earlier point is strictly to its left. For $M$ earlier the angles stay in $(90,270)$. Thus in both cases $180<\phi<270$, giving $q,b>0$ and $-90<\beta<0$. In particular
+$$
+ x_Q=x+b,\qquad y_Q=y_Y-q,\qquad y_Q>g(x+b).
+$$
+At sufficiently small first hits $y_M\ge0$. For an earlier $M$ this follows from the preceding minimum argument, and for an outgoing $M$ from $0<x_M<x$ and the graph. Thus $b\le y_Y$.
+
+**Descent on a single compact crossing.** Let $r(x)$ be the first outward parameter with $u(r(x))=x$, and $h(x)=H(r(x))$. The function $r(x)$ increases and tends to zero at zero. It is continuous from the left since the limit from below is a hit of $x$ no later than its first hit. Hence $h$ is left continuous and tends to zero at zero. Take a sufficiently small $c>0$ in the range covered above. We have $h(c)>0$ by $0<b\le h(c)$, so choose $0<\delta<c$ with $h(x)>h(c)/2$ on $[c-\delta,c]$. Take $0<a<c-\delta$ with $h(a)<\min(\delta,h(c)/2)$.
+
+Use one compact crossing whose $Y$ projection contains $[r(a),r(c)]$ in parameter. Its minimum side $e$ is strictly positive. At each first hit with $a\le x\le c$ and $h(x)\le h(a)$, the comparison gives
+$$
+ 0<b\le h(x),\quad 0<q,\quad b+q\ge s\ge e,\quad
+ h(x+b)<g(x+b)<h(x)-q .
+$$
+Indeed $x<c-\delta$ and $b<\delta$, so the next hit remains in range. Starting at $a$, replace $x$ by $x+b$. Each step increases $x-a+h(a)-h(x)$ by at least $e$, but this quantity is bounded by $c-a+h(a)$. This contradiction proves the claim. [Lean](../SquarePeg/DoubleProjection.lean) checks this last descent without assuming continuity of $h$.
+
+### Consequences for the same marked family
+
+At the required vertical event, the equations $B=M+(b,-q)$ and $Q=Y+(b,-q)$ give $x_B=-q\ge0$ and
+$$
+ y_Y=y_Q+q\le y_Q<0.
+$$
+Consequently the transfer is impossible in any one of the following situations, still assuming the separating graph.
+
+1. Incoming heights are eventually nonnegative. This includes vertical approaches from above.
+2. Both arms satisfy $|y|\le kx$ for a fixed $0\le k<1$. Indeed
+$$
+ |x_Q-x_M|=|y_Y-y_B|\le k(x_Y+x_B)=k(x_Q+x_M).
+$$
+At $x_Q=0$ this forces $x_M=x_Y=x_B=0$, contradicting positive side.
+3. Both arms have a common limiting direction with positive horizontal projection. To see this even for steep directions, take a hypothetical sequence of vertical events shrinking to zero. Write $m$ for the largest radius of $M,Y,B$. The components perpendicular to the limiting direction are all $o(m)$. Since the two equal perpendicular sides are quarter-turns, both components of each side are $o(m)$. The four vertices then have the same positive limiting horizontal coordinate after division by $m$, contradicting $x_Q=0$.
+
+These are local exclusions for a transfer of the original marked triangles. The proof uses no assumption about the number or separation of the folds. It still needs a graph in the exterior between the arms. Neither its existence in an arbitrary chart nor the impossibility of the downward event in general has been established.

@@ -493,3 +493,4 @@ open SquarePeg
 #print axioms DoubleProjection.original_component
 #print axioms DoubleProjection.side_collision
 #print axioms DoubleProjection.strict_quadrant
+#print axioms DoubleProjection.no_first_hit_descent
