@@ -42,14 +42,8 @@ private theorem integers {f : X → ℝ} (hf : Continuous f) {S : Set X}
   change f x / (2*π) = (n x : ℝ)
   rw [hn x x.property, mul_div_cancel_right₀ _ two_pi_pos.ne']
 
-/-- It suffices to lift the phase of the specified jump. This also
-works on a cylinder where arbitrary circle maps need not lift. -/
-theorem realize_by [NormalSpace X] (hr : Continuous r)
-    {j : Zeros r → ℤ} (cj : Continuous j)
-    (lift : ∀ w : C(X,ℝ), (∀ z : Zeros r, w z = (j z : ℝ)) →
-      ∀ F : X → Circle, Continuous F →
-        (∀ x, F x = if r x ≤ 0 then 1 else Circle.exp (2*π*w x)) →
-        ∃ l : X → ℝ, Continuous l ∧ ∀ x, Circle.exp (l x) = F x) :
+theorem Liftable.realize [NormalSpace X] (h : Liftable X) (hr : Continuous r)
+    {j : Zeros r → ℤ} (cj : Continuous j) :
     ∃ P : Potential r, ∀ z, P.jump z = j z := by
   have closed : IsClosed {x | r x = 0} := isClosed_eq hr continuous_const
   obtain ⟨w,hw⟩ := ContinuousMap.exists_restrict_eq closed
@@ -60,7 +54,7 @@ theorem realize_by [NormalSpace X] (hr : Continuous r)
     rw [show w x = (j ⟨x,e⟩ : ℝ) from eq ⟨x,e⟩,Circle.exp_two_pi_mul_int]
   have c : Continuous F := continuous_if_le hr continuous_const continuousOn_const
     (Circle.exp.continuous.comp (continuous_const.mul w.continuous)).continuousOn glue
-  obtain ⟨l,cl,el⟩ := lift w eq F c (fun _ => rfl)
+  obtain ⟨l,cl,el⟩ := h F c
   obtain ⟨a,ca,ea⟩ := integers (S := {x | r x ≤ 0}) cl (fun x hx =>
     (el x).trans (if_pos hx))
   obtain ⟨b,cb,eb⟩ := integers (S := {x | 0 ≤ r x})
@@ -82,10 +76,5 @@ theorem realize_by [NormalSpace X] (hr : Continuous r)
   rw [Int.cast_sub]
   apply mul_right_cancel₀ two_pi_pos.ne'
   linarith
-
-theorem Liftable.realize [NormalSpace X] (h : Liftable X) (hr : Continuous r)
-    {j : Zeros r → ℤ} (cj : Continuous j) :
-    ∃ P : Potential r, ∀ z, P.jump z = j z := by
-  exact realize_by hr cj fun _ _ F c _ => h F c
 
 end SquarePeg.LocalDegree

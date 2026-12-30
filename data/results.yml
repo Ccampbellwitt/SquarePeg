@@ -12355,12 +12355,13 @@ results:
     statement: "Continuous integer jumps with zero top charge have a cylinder potential. Clopen marked degrees are continuous when selected zeros avoid both ends. Two given annular heights induce a conserved product jump on closed probe rows with clear phases and zero top diagonal reading."
     status: lean
     lean:
-      - {file: SquarePeg/JumpExtension.lean, symbol: realize_by}
       - {file: SquarePeg/TurningSectors.lean, symbol: cylinder}
       - {file: SquarePeg/TurningSectors.lean, symbol: degree_eq}
       - {file: SquarePeg/TurningSectors.lean, symbol: degree_constant}
       - {file: SquarePeg/TurningSectors.lean, symbol: fiber_degree}
       - {file: SquarePeg/TurningSectors.lean, symbol: marked_degree}
+      - {file: SquarePeg/TurningSectors.lean, symbol: move_cutoff}
+      - {file: SquarePeg/TurningSectors.lean, symbol: row_balance}
       - {file: SquarePeg/TurningSectors.lean, symbol: closed_row}
       - {file: SquarePeg/TurningSectors.lean, symbol: probe_conservation}
     python: []
@@ -12381,7 +12382,7 @@ results:
 
   - id: moving_sector_return
     title: "Return exclusions for actual and rotating sectors"
-    statement: "Paper argument on the fixed positively supported 216 degree family. A return cannot leave an actual empty 45 degree sector, a limiting gap wider than 45 degrees after a slow twist, or approach a common rotating direction of log-Lipschitz constant one. Arbitrary full turns remain open."
+    statement: "Paper argument on the fixed positively supported 216 degree family. A return cannot leave an actual empty 45 degree sector, a limiting gap wider than 45 degrees after a slow twist, or approach a common rotating direction of log-Lipschitz constant one. A single exterior arc straightenable with distortion ratio at most two is also excluded. Arbitrary full turns remain open."
     status: conditional
     lean: []
     python: []

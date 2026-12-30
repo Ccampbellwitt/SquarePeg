@@ -12,37 +12,82 @@ open scoped unitInterval
 
 variable {B X : Type*} [MetricSpace B] [MetricSpace X]
 
+/-- An integral number of turns on a closed side gives a continuous
+integer there. Values elsewhere are unused. -/
+private theorem on_side {g : X → ℝ} (c : Continuous g) {T : Set X}
+    (e : ∀ x ∈ T, Circle.exp (g x * (2*π)) = 1) :
+    ∃ n : X → ℤ, ContinuousOn n T ∧ ∀ x ∈ T, g x = n x := by
+  classical
+  choose a ha using fun x : T => Circle.exp_eq_one.mp (e x x.property)
+  let n := fun x => if h : x ∈ T then a ⟨x,h⟩ else 0
+  have eq (x) (hx : x ∈ T) : g x = n x := by
+    apply mul_right_cancel₀ two_pi_pos.ne'
+    simpa only [n,dif_pos hx] using ha ⟨x,hx⟩
+  refine ⟨n,continuousOn_iff_continuous_restrict.mpr ?_,eq⟩
+  apply Int.isClosedEmbedding_coe_real.toIsEmbedding.continuous_iff.mpr
+  exact (c.comp (continuous_subtype_val (p := fun x => x ∈ T))).congr
+    fun x => eq x x.property
+
 /-- The phase lifts on the top because its jump there vanishes.
 Lift the quotient by that phase vertically, then restore the top lift. -/
 theorem cylinder {f : B × I → ℝ} (cf : Continuous f)
     {j : Zeros f → ℤ} (cj : Continuous j)
     (top : ∀ z : Zeros f, z.val.2 = 0 → j z = 0) :
     ∃ P : Potential f, ∀ z, P.jump z = j z := by
-  apply realize_by cf cj
-  intro w ew F c e
+  have closed : IsClosed {x | f x = 0} := isClosed_eq cf continuous_const
+  obtain ⟨w,hw⟩ := ContinuousMap.exists_restrict_eq closed
+    (⟨fun z => (j z : ℝ), Int.isClosedEmbedding_coe_real.continuous.comp cj⟩ :
+      C({x | f x = 0},ℝ))
+  have ew (z : Zeros f) : w z = (j z : ℝ) := DFunLike.congr_fun hw z
+  let F := phase f w
+  have glue (x) (e : f x = 0) : 1 = Circle.exp (-(w x * (2*π))) := by
+    rw [show w x = (j ⟨x,e⟩ : ℝ) from ew ⟨x,e⟩,Circle.exp_neg,
+      Circle.exp_int_mul_two_pi,inv_one]
+  have c : Continuous F := continuous_if_le cf continuous_const continuousOn_const
+    (Circle.exp.continuous.comp (w.continuous.mul continuous_const).neg).continuousOn glue
   let u : B → B × I := fun b => (b,0)
   have cu : Continuous u := continuous_id.prodMk continuous_const
-  let k := fun b => if f (u b) ≤ 0 then 0 else 2*π*w (u b)
+  let k := fun b => if f (u b) ≤ 0 then 0 else -w (u b)
   have ck : Continuous k := by
     apply continuous_if_le (cf.comp cu) continuous_const continuousOn_const
-      (continuous_const.mul (w.continuous.comp cu)).continuousOn
+      (w.continuous.comp cu).neg.continuousOn
     intro b hb
     let z : Zeros f := ⟨u b,hb⟩
     have h : w (u b) = (j z : ℝ) := ew z
-    change (0:ℝ) = 2*π*w (u b)
-    rw [h,top z rfl,Int.cast_zero,mul_zero]
-  have ek (b) : Circle.exp (k b) = F (u b) := by
-    rw [e]
-    unfold k
+    change (0:ℝ) = -w (u b)
+    rw [h,top z rfl,Int.cast_zero,neg_zero]
+  have ek (b) : Circle.exp (k b * (2*π)) = F (u b) := by
+    dsimp only [k,F,phase]
     split <;> simp
   let G : B × I → Circle := fun x => F x / F (u x.1)
   have cg : Continuous G := c.div' (c.comp (cu.comp continuous_fst))
   obtain ⟨h,H⟩ := height_exists G cg (by intro b; simp [G,u])
-  refine ⟨fun x => h x * (2*π) + k x.1,
-    (H.cont.mul continuous_const).add (ck.comp continuous_fst),?_⟩
-  intro x
-  rw [Circle.exp_add,H.reads,ek]
-  simp [G]
+  let l := fun x : B × I => h x + k x.1
+  have cl : Continuous l := H.cont.add (ck.comp continuous_fst)
+  have el (x) : Circle.exp (l x * (2*π)) = phase f w x := by
+    unfold l
+    rw [add_mul,Circle.exp_add,H.reads,ek]
+    simp [G,F]
+  obtain ⟨a,ca,ea⟩ := on_side (T := {x | f x ≤ 0}) cl (fun x hx =>
+    (el x).trans (if_pos hx))
+  obtain ⟨b,cb,eb⟩ := on_side (T := {x | 0 ≤ f x}) (cl.add w.continuous) (by
+    intro x hx
+    simp only [Pi.add_apply,add_mul,Circle.exp_add,el]
+    have hneg : phase f w x = Circle.exp (-(w x * (2*π))) := by
+      unfold phase
+      split
+      · exact glue x (le_antisymm (by assumption) hx)
+      rfl
+    rw [hneg,Circle.exp_neg,inv_mul_cancel])
+  refine ⟨⟨fun x => -a x,fun x => -b x,ca.neg,cb.neg⟩,?_⟩
+  intro z
+  have he := eb z z.property.ge
+  change l z + w z = (b z : ℝ) at he
+  rw [ea z z.property.le,ew] at he
+  change -a z - -b z = j z
+  suffices ht : ((-a z - -b z : ℤ) : ℝ) = (j z : ℝ) by exact_mod_cast ht
+  rw [Int.cast_sub,Int.cast_neg,Int.cast_neg]
+  linarith
 
 /-- Interval degree in increasing path order. The clopen selection is
 encoded in the integer jump on the zero locus. -/
@@ -140,6 +185,38 @@ theorem closed_row {f : B × I → ℝ} (cf : Continuous f)
       rw [degree_eq cf cj (cp i) P e, start i h, stop i h]
       rfl
     _ = 0 := by rw [Finset.sum_range_sub',close,sub_self]
+
+/-- Moving a row, including deforming one gap cutoff to another, preserves
+its degree provided no charged hit passes through either end. -/
+theorem move_cutoff {f : X → ℝ} (cf : Continuous f)
+    {j : Zeros f → ℤ} (cj : Continuous j)
+    {g : I × I → X} (cg : Continuous g)
+    (ends : ∀ x, ∀ e : f (g x) = 0, x.2 = 0 ∨ x.2 = 1 → j ⟨g x,e⟩ = 0) :
+    degree cf cj (cg.comp (fiber_cont (0:I))) =
+      degree cf cj (cg.comp (fiber_cont (1:I))) := by
+  let a : Zeros (f ∘ g) → Zeros f := fun z => ⟨g z,z.property⟩
+  have ca : Continuous a := (cg.comp continuous_subtype_val).subtype_mk _
+  have c := fiber_degree (cf.comp cg) (cj.comp ca)
+    (fun z hz => ends z z.property hz)
+  exact isPreconnected_univ.constant c.continuousOn
+    (mem_univ (0:I)) (mem_univ (1:I))
+
+/-- One finite sum of signed terms. The multiplicity need be constant
+only at the zeros in each isolator, never on the whole annulus. -/
+theorem row_balance {f : B × I → ℝ} (cf : Continuous f)
+    {j : Zeros f → ℤ} (cj : Continuous j)
+    (top : ∀ z : Zeros f, z.val.2 = 0 → j z = 0)
+    (n : ℕ) (v : ℕ → B × I) (p : ℕ → I → B × I)
+    (cp : ∀ i, Continuous (p i)) (start : ∀ i < n, p i 0 = v i)
+    (stop : ∀ i < n, p i 1 = v (i+1)) (close : v n = v 0)
+    (m : ℕ → ℤ) (same : ∀ i < n, ∀ t, ∀ h : f (p i t) = 0, j ⟨p i t,h⟩ = m i) :
+    ∑ i ∈ Finset.range n, ((if f (v (i+1)) ≤ 0 then 0 else m i) -
+      (if f (v i) ≤ 0 then 0 else m i)) = 0 := by
+  refine Eq.trans ?_ (closed_row cf cj top n v p cp start stop close)
+  apply Finset.sum_congr rfl
+  intro i hi
+  have h := Finset.mem_range.mp hi
+  rw [degree_constant cf cj (cp i) (m i) (same i h), start i h, stop i h]
 
 /-- Build the product jump from two annular readings on the probe zero
 set. Top hits are allowed provided the diagonal reads zero. -/

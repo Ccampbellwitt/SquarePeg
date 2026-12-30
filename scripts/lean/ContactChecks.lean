@@ -521,3 +521,5 @@ open SquarePeg
 #print axioms TurningSectors.acute_penetration
 #print axioms TurningSectors.right_penetration
 #print axioms TurningSectors.radial_clearance
+#print axioms TurningSectors.move_cutoff
+#print axioms TurningSectors.row_balance
