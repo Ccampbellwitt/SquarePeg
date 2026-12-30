@@ -12905,7 +12905,7 @@ results:
 
   - id: return_sides
     title: "Alternating side projections at a fixed boundary observer"
-    statement: "Under the 216 degree starting comparison and positive-gap return hypotheses, the reverse class cannot keep its two side projections disjoint. The crossing lemma and the common positive limiting gap imply a square under the indicated geometric inputs. The tip attachments, original degree transport and tangent-disk application are paper arguments."
+    statement: "Under the 216 degree starting comparison and positive-gap return hypotheses, the reverse class cannot keep its two side projections disjoint. The crossing lemma and the common positive limiting gap imply a square under the indicated geometric inputs. Without an angular gap at most one lower probe limit survives, strictly before the starting tip. The tip attachments, original degree transport and tangent-disk application are paper arguments."
     status: conditional
     lean:
       - {file: SquarePeg/ReturnSides.lean, symbol: level_identity}

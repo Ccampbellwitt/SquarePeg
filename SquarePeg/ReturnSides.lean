@@ -108,7 +108,7 @@ theorem smaller_gap {X Y : Set (ℝ × ℝ)} {a b x d r : ℝ}
   have cr : Continuous (fun t : ℝ => (x,t)) := continuous_const.prodMk continuous_id
   have tip : (x,r) ∈ seg := ⟨r,right_mem_Icc.mpr h,rfl⟩
   have base : (x,0) ∈ X ∪ seg := Or.inr ⟨0,left_mem_Icc.mpr h,rfl⟩
-  have k := kx.union (isCompact_Icc.image cr)
+  have k : IsCompact (X ∪ seg) := kx.union (isCompact_Icc.image cr)
   have n : IsConnected (X ∪ seg) :=
     nx.union ⟨_,xr,tip⟩ ((isConnected_Icc h).image _ cr.continuousOn)
   have pos : ∀ p ∈ X ∪ seg, 0 ≤ p.2 := by
@@ -121,7 +121,8 @@ theorem smaller_gap {X Y : Set (ℝ × ℝ)} {a b x d r : ℝ}
     rw [inter_comm]
     exact alternating ky ny k n hy pos yb yd (Or.inl xa) base ba ad dx
   obtain ⟨p,hp,py⟩ := both
-  obtain ⟨t,ht,rfl⟩ := hp.resolve_left (fun e => disjoint_left.mp away e py)
+  rcases hp with e|⟨t,ht,rfl⟩
+  · exact False.elim (disjoint_left.mp away e py)
   refine ⟨t,⟨lt_of_le_of_ne ht.1 ?_,lt_of_le_of_ne ht.2 ?_⟩,py⟩
   · rintro rfl
     exact foot py
@@ -151,7 +152,7 @@ theorem common_gap {L D : Set ℝ} (start : L.Nonempty ∨ D.Nonempty)
       intro x hx
       obtain ⟨t,ht,tx⟩ := dl _ hx
       exact (csInf_le bl ht).trans tx.le
-    apply le_csInf nl
+    apply le_csInf (show L.Nonempty from ⟨r,hr⟩)
     intro x hx
     obtain ⟨t,ht,tx⟩ := ld _ hx
     exact (csInf_le bd ht).trans tx.le

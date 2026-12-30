@@ -279,3 +279,147 @@ continuity. This is a square of side $|U-V|>0$. In particular
 a shrinking sequence of entire return rows cannot serve as the
 final size argument. The fixed observer and the two **different**
 ways of closing the projections supply that argument.
+
+## 6. What survives without a gap of directions
+
+The argument also gives a one-sided restriction using just a
+common **lower** shrinking limit. Keep the other starting, degree,
+cutoff and no-upper-carrier hypotheses. In this section all letters
+are again in the original supporting cut. Under square exclusion:
+
+* There is at most one lower shrinking limit of the distinguished
+  probe. If it exists then $z<p$ and it has all limiting directions.
+* At this limit all sufficiently near **lower** configurations have
+  $z<b_i<c_i<a_i$ on the carrier and $z<a_e<b_e<c_e$ on the probe.
+  There is no assertion here that an upper sequence is absent on
+  the probe.
+
+Here are the details, including the equality cases. The starting
+row calculation uses the two seed passages at $P$ only. Choose
+arbitrarily low pairs on $I$ and $E$ approaching the same $z$,
+which exists on $I$ whenever it does on $E$ by
+[the common-end result](exterior-probe.md). Join their lifted
+coordinates by a **straight segment** in the strip. It need not
+be an axis segment or preserve any contact. The compact connections
+of §1 now have visits tending to $(z,z)$, without a prescribed
+side of approach. Each still reaches the fixed collar top.
+Include also every other compact reverse connection meeting the
+starting row and reaching that top. The uniform starting arguments
+and the two comparisons apply to this entire collection.
+
+Suppose first that $p<z$. Then **every such reverse connection
+has $c<z$ everywhere**. In fact if one has $c>z$ then the connected
+$c$ projection from the starting row reaches a tangent-disk mark
+$x>z$. Start §4 at the second step with a $D$ hit. The late
+attachments only need to converge to $(z,z)$, and §5 gives the
+contradiction. Thus $c\le z$ on the collection. Even $c=z$ is
+impossible. At that $D$ hit use a late $L$ attachment at
+$a_k<c_k\le z$ to obtain an $L$ hit with $a=z$, contradicting
+$a<c\le z$. Reversing coordinates as in §4 proves **$b>z$**
+on the collection when $z<p$.
+
+It follows that for $p<z$ there cannot be one point of each of
+$I,E$ with both lifted $c$ coordinates at least $z$. For $z<p$
+there cannot be one of each with both lifted $b$ coordinates
+at most $z$. Otherwise the straight segment between those points
+stays in this same coordinate half-plane, and §1 supplies a
+forbidden connection. It reaches the required top because a
+connected set staying below that top from the starting row would
+remain capped with small gap and coordinates in the starting
+window. For this observation choose the top small relative to
+the fixed excluded neighborhood of $P$. At small side the cap
+forces the physical marks near $P$, and continuity from the
+starting row keeps their lifts in that window.
+
+For clarity, use the [diagonal attachments](alternating-ends.md#2-the-starting-order-on-the-diagonal-cylinder)
+in order $I_P,E_P$ and the [side attachments](side-attachments.md#1-attaching-the-side-pairs-at-the-starting-tip)
+in order $E_P,I_P$. Their construction uses only the starting
+collars. To compare a fixed actual pair far from $P$ with the
+opposite family, attach a sufficiently low opposite pair near
+$z$ by closing its short parameter gap. This misses the fixed
+compact truncation and its starting segment. When the landings
+alternate, the segment closing the fixed pair must meet the
+actual opposite projection. All uses below concern local pairs
+in increasing order. On the diagonal these are lower pairs.
+On the side cylinder an $E$ hit gives $a_e<b_e$ even if its
+diagonal order is upper. The other projection has $c_i<a_i$.
+These comparisons use only disk separation as in
+[the side proof](side-attachments.md#2-connected-comparisons-near-the-return).
+Equivalently lift the two compact attached sets to ordered
+pairs using the cuts of §1 on the diagonal, and the displayed
+linear orders on the side. The low attachments have the ordinary
+local lifts, so the same half-plane intersection lemma applies.
+
+**If $p<z$.** A near lower carrier with $c_i\ge z$ has $a_i>z$.
+A low probe side attachment near $z$ forces a probe with
+$c_i<a_e<b_e=a_i$ by the order $E_P,I_P,E_{\rm low},a_i$.
+Its lifted $c_e=b_e+h_e$ exceeds $z$, which is forbidden together
+with $c_i\ge z$. Hence all sufficiently near lower carriers have
+$c_i<z$. A near lower probe with $c_e\ge z$ now forces a carrier
+with $c_i=c_e$ by closing its diagonal at the second coordinate.
+Indeed a sufficiently low carrier segment lies strictly in $c<z$,
+and the order is $I_P,E_P,I_{\rm low},c_e$. The resulting
+pair is local since its two parameters lie between the test
+endpoints. This is again impossible.
+
+Thus near lower probes have $a_e<b_e<c_e<z$. Trap connected
+crossings from arbitrarily low such points to a fixed small top
+by the [two tangent-disk cuts at the 405° observer](exterior-probe.md#2-the-two-compact-truncations)
+$B_e$. Choose the working interval and top so that all three
+marks stay in the chart and the lifted order stays lower.
+This uses connectedness and the separation of the two gap ends
+at small side. The order just proved holds throughout these
+crossings. At the top $a_e$ is bounded away from $z$, since
+the whole triangle is on the parameter arc from $a_e$ to $z$.
+Consequently the apex sweeps the first outward hit of a fixed
+small radius about $Z$ on the incoming arm. At this hit the
+arc from the apex towards $Z$ is inside the closed disk of
+that radius, so the readings at the apex of $B_e,C_e$ along
+this arc differ by at most 180°. This contradicts the probe
+reading 270°. It excludes $p<z$ without an angular gap.
+
+**If $z<p$.** A near lower probe with $b_e\le z$ has $a_e<z$.
+A low carrier side attachment forces $c_i=a_e<a_i<b_e$ by
+the order $a_e,I_{\rm low},E_P,I_P$. Then $b_i=c_i-h_i<z$,
+forbidden together with $b_e\le z$. Thus $b_e>z$. A near lower
+carrier with $b_i\le z$ would force $b_e=b_i$ by the order
+$b_i,E_{\rm low},I_P,E_P$ on the diagonal, using a low probe
+segment strictly in $b>z$. Hence $b_i>z$. Finally if $a_e\le z$
+use the same side comparison as before with a low carrier
+segment strictly beyond $z$. It gives $c_i=a_e\le z$, impossible
+for the resulting local lower carrier. This proves both stated
+orders. Two different such ends are impossible by the restriction
+on the lifted first coordinates at the larger end applied to low
+pairs near the smaller one.
+
+The first-radius proof does not reverse for free. At a last carrier
+apex the two earlier actual marks have a 90° difference. The 405°
+difference uses the interior prediction. Its joining path need
+not stay in the first-hit disk. This one-sided full-direction case
+and upper escape are open here.
+
+## Verification and scope
+
+[ReturnSides.lean](../SquarePeg/ReturnSides.lean) treats the
+half-plane intersection, the smaller-gap step with a disjoint
+barrier and alternating endpoints, the common infimum and the
+square conclusion given the two physical side tests. The
+[interval calculation](../tests/test_return_classes.py) checks
+the model labels and ratio margins. The actual clopen transport,
+choice of passages, attachments and disk barriers remain paper
+arguments. The original joint degree still needs a full formal
+geometric identification. There is no unrestricted square theorem
+here.
+
+The topology reviewer proposed the extremal-apex comparison and
+the one-sided extension. The fixed-observer reviewer independently
+checked the cut lifts, both orders and the strict descent. The
+geometry reviewer verified the four model roots and independently
+identified the need to replace the 405° deletion. The lead checked
+the bounds, used finite closing segments at the extremal apices,
+derived the two-level intersection proof and implemented the
+certificates. The alternative approach of matching one base mark
+on the two earlier-$Q$ families did not give simultaneous matching.
+The ten research roles were combined in four assignments. The
+earlier geometric degree inputs have not been independently
+reconstructed in full.
