@@ -172,24 +172,24 @@ theorem common_positive_seed {ι S : Type*} [LinearOrder ι] [Nonempty ι]
           (fun i hi => Finset.le_max' F i (Finset.mem_of_mem_erase hi)) p hp
         refine ⟨x,?_,?_⟩
         · have h := c.mapsTo_connectedComponent p hx
-          rwa [link,connectedComponent_eq fp] at h
+          rwa [link,← connectedComponent_eq fp] at h
         · intro i hi
           by_cases e : i = k
           · subst i
             intro V o sub
-            rw [connectedComponent_eq hx] at sub
+            rw [← connectedComponent_eq hx] at sub
             exact hp V o sub
           · exact ok i (Finset.mem_erase.mpr ⟨e,hi⟩)
       · obtain ⟨x,hx⟩ := seen j q hq
         exact ⟨x,hx,fun i hi => False.elim (hn ⟨i,hi⟩)⟩
-  by_contra! none
+  by_contra! hnoseed
   let U := fun i => {x : S | PositiveAt (d i) (a i x)}ᶜ
   have op : ∀ i, IsOpen (U i) := fun i =>
     ((SidePassage.active_closed (d i)).preimage (ca i)).isOpen_compl
   obtain ⟨F,cov⟩ := (isCompact_univ : IsCompact (univ : Set S)).elim_finite_subcover U op
     (by
       intro x _
-      obtain ⟨i,h⟩ := none x
+      obtain ⟨i,h⟩ := hnoseed x
       exact mem_iUnion.mpr ⟨i,h⟩)
   obtain ⟨j,bound⟩ : ∃ j, ∀ i ∈ F, i ≤ j := by
     by_cases hn : F.Nonempty
@@ -199,7 +199,7 @@ theorem common_positive_seed {ι S : Type*} [LinearOrder ι] [Nonempty ι]
   obtain ⟨x,_,ok⟩ := fit F.card F le_rfl j bound q hq
   obtain ⟨i,hi⟩ := mem_iUnion.mp (cov (mem_univ x))
   obtain ⟨h,bad⟩ := mem_iUnion.mp hi
-  exact bad (ok i h)
+  exact (show ¬ PositiveAt (d i) (a i x) from bad) (ok i h)
 
 /-- Remove only the small configurations outside the relative cap.
 U is the open interval of observer positions and V includes its ends.
