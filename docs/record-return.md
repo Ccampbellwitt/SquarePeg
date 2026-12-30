@@ -291,6 +291,62 @@ the compact Jordan family or establish the upper bound for it.
 This distance test discards the orientation of the angle. It is
 sufficient even if the angular variation is infinite.
 
+### Freeze a cut before choosing the observers
+
+Here is a way to obtain a common positive side bound **across
+different low configurations**. Use one fixed late pair of barriers
+as in §1. Write $S=D^+$, $p_+=|S|$. Along the outgoing arm after
+$S$, stop at the first mark of radius $2p_+$. Choose a nonempty
+compact subarc $I$ strictly between $S$ and this stop. The stop
+exists by continuity, using any fixed nonzero outgoing mark for
+the far endpoint. Let $L$ be the closed earlier local parameter
+interval through $S$, starting far enough back to include the
+trapped $B$ marks. Identify arcs with their images and put
+$$
+ d_0=\operatorname{dist}(I,L)>0.
+$$
+This is a distance between two disjoint compact portions of one
+Jordan curve. It is independent of the low configuration.
+
+On each sufficiently late admissible clipping with these barriers,
+the $Y$ projection covers $I$. Indeed the [clipping estimate](interior-excursion.md#3-two-barriers-at-different-radii)
+gives $m>2p_+$ for sufficiently late barriers. As usual the low
+errors must be sufficiently small for the chosen barriers. To
+spell out the uniformity, if arbitrarily late pairs admitted
+arbitrarily late lows failing this inequality, choose one such low
+per pair with all the required errors tending to zero relative to
+$p_+$. This would contradict $p_+=o(m)$ on that sequence. The same
+diagonal argument applies to the late conclusions in §§1–2.
+Now $D^+<J<Y_*$ and every point of $J$ has modulus greater than
+$m$. Thus the low $Y$ and $Y_*$ straddle $I$. The crossing lemma
+even gives a compact connected covering as in §2. The apex also
+covers $I$ when the exit apex is outgoing, since its radius exceeds
+$2p_+$ at late exits.
+
+Every visit $Y\in I$ satisfies $B<X<C\le S$ and $X\in(A,Y)$.
+Consequently
+$$
+ t=|Y-A|>|Y-X|\ge d_0,\qquad
+ s\ge d_0/\sqrt2,\qquad
+ |Q-Y|=\frac{E_Y(B,C)}{2t}\le\frac{E_Y(B,C)}{2d_0}.           \tag{6}
+$$
+In particular one only has to test earlier pairs **through $S$**,
+and one can restrict further to the actual marked visits. If their
+excess tends to zero along any sequence with these fixed arcs,
+compactness of the boundary gives a convergent subsequence of
+$(A,B,C,Y)$. The limit has $Q=Y$ and four distinct vertices by
+(6). This is contact in the positive-side closure. No compactness
+assumption on the union of different clippings is needed. If the
+visits are taken in the same closed positive truncation of the
+original component, the limit stays there.
+
+In particular on a curve without a square there would be a single
+$e_0>0$ with $E_Y(B,C)\ge e_0$ for **all** these visits, however
+late the low point is taken. Replacing the fixed barriers by smaller
+ones changes $d_0$ and can change $e_0$. Also, a large excess for an
+unrelated earlier pair need not occur for the selected triangle.
+The [oscillating arm](observer-sweeps.md) illustrates this distinction.
+
 ## 5. First support lines and visits in a common annulus
 
 For $\alpha<225$ fix a normal of angle $\phi$ with
@@ -379,12 +435,13 @@ that upper bound.
 
 The lead integrated the record argument, the additional collinear
 point and the compact distance test. The nesting assignment obtained
-the two opposite turns and their extension to outgoing observers.
+the two opposite turns, their extension to outgoing observers and
+the oscillating example.
 The independent review assignment shortened the moving fan to the
 second diagonal mark, supplied the polygon and sharpened the
 ordered variation estimate. The degree assignment independently
 checked the lift choices and supplied the connected lift of the
-collinear point. The lead checked the order cases and added the
+collinear point and the fixed-cut separation argument. The lead checked the order cases and added the
 finite tests. Four assignments combined the ten research roles.
 The full separate rotation, independent reconstruction of the
 upstream clipping hypotheses and formalization of the geometric

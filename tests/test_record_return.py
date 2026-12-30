@@ -100,3 +100,31 @@ def test_merged_angle_lists():
     # With six distinct positions all 15 interleavings must occur.
     assert sum(n == 6 for n, _, _ in patterns) == 15
     assert {n for n, _, _ in patterns} == {4, 5, 6}
+
+
+def test_strip_margins():
+    from cmath import exp
+    from math import cos, expm1, radians, sin
+
+    def direction(a):
+        return exp(1j*radians(a))
+
+    h = 1e-6
+    assert (-expm1(-h/2))**2 > 12*exp(-64).real
+    for a in (10, 75):
+        d = abs(1-.95*direction(a))
+        assert abs(1-.95*direction(a-1)) < d-.013
+        assert abs(1-.95*direction(a+1)) > d+.013
+        gap = degrees(atan(.949*sin(radians(a-1))/(1-.949*cos(radians(a+1)))))
+        assert gap > 49
+        assert -2*d*d*cos(radians(98)) > .008
+        r = 1/(cos(radians(a))+sin(radians(a)))
+        assert abs(1+1j*(r*direction(a)-1)-r*direction(-a)) < 1e-14
+        assert r*radians(.25)+.0001 < .004 < r*sin(radians(1))
+        signs = []
+        for sign in (-1, 1):
+            v = 1+1j*(r*direction(a+sign*.25)-1)
+            residual = abs(v)**2-r*r
+            assert abs(residual) > .005
+            signs.append(residual)
+        assert signs[0]*signs[1] < 0

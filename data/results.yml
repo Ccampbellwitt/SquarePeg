@@ -12760,3 +12760,12 @@ results:
     python: []
     tests: [tests/test_record_return.py]
     source: docs/record-return.md
+
+  - id: fixed_cut_observer
+    title: "A positive side bound at a fixed earlier cut"
+    statement: "On suitably late marked clippings with fixed barriers, a common outgoing interval of second diagonal marks is separated from the earlier arc. The side has a uniform lower bound there. Equal-radius turns and positive excess for unrelated pairs occur on one oscillating Jordan arm even with nearest cuts."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_record_return.py]
+    source: docs/observer-sweeps.md
