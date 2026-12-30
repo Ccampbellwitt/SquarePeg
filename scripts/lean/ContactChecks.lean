@@ -27,7 +27,8 @@ import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
 import SquarePeg.JordanRows
-import SquarePeg.SideIndex
+import SquarePeg.PhysicalSideIndex
+import SquarePeg.OutwardRay
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -590,10 +591,20 @@ open SquarePeg
 #print axioms JordanRows.Collar.X_diag
 #print axioms JordanRows.Collar.marker_cont
 #print axioms JordanRows.Collar.jordan_marked_compare
-#print axioms SideIndex.Label.read_on
-#print axioms SideIndex.Label.trace_cont
-#print axioms SideIndex.Label.index_eq_row
-#print axioms SideIndex.Label.index_congr
-#print axioms SideIndex.Label.index_add
-#print axioms SideIndex.Label.index_zero
-#print axioms SideIndex.Label.marked_congr
+#print axioms PhysicalSideIndex.Label.read_on
+#print axioms PhysicalSideIndex.Label.trace_cont
+#print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_congr
+#print axioms PhysicalSideIndex.Label.index_add
+#print axioms PhysicalSideIndex.Label.index_zero
+#print axioms PhysicalSideIndex.Label.marked_congr
+#print axioms OutwardRay.left_of_support
+#print axioms OutwardRay.angle_exp
+#print axioms OutwardRay.angle_continuous
+#print axioms OutwardRay.angle_signs
+#print axioms OutwardRay.semicircle_bounds
+#print axioms OutwardRay.ray_at_angle
+#print axioms OutwardRay.outward_ray
+#print axioms OutwardRay.marked_ray
+#print axioms OutwardRay.cap_width
+#print axioms OutwardRay.contact_gain

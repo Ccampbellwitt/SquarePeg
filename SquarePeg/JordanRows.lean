@@ -83,7 +83,7 @@ theorem reading (D : ChartData γ) {p : I → ℝ} (cp : Continuous p)
   · have a := windingRho_neg_of_winding_eq_zero D.cont D.periodic D.inj hd off zero
     rw [zero,zero_mul,if_pos a.le]
   have a := windingRho_pos_of_winding_eq_one D.cont D.periodic D.inj hd off one
-  rw [one,one_mul,if_neg a.not_ge]
+  rw [one,one_mul,if_neg (not_le.mpr a)]
 
 def mapped (c : ℂ) (L : Mirror.Loop) : Mirror.Loop where
   U t := predict c (L.U t)
