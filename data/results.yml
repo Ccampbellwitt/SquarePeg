@@ -13138,3 +13138,50 @@ results:
     python: []
     tests: [tests/test_finite_spiral.py, tests/test_probe_polygon.py, tests/test_probe_end.py, tests/test_return_classes.py]
     source: docs/finite-spiral-chart.md
+
+  - id: inflated_radii
+    title: "A common increase of four squared radii and a connected sector of triangle tests"
+    statement: "The minimal common increase yields a square at balanced levels and is zero in the closed annulus ratio 1+sqrt(2). On a compact family of four actual ray contacts, square exclusion and an essential residual phase force one continuum of protected configurations with all four types of triangle and a balanced member. The paper degree with the radial isotopy restriction and its annulus application are separate. The triangles need not use one diagonal."
+    status: conditional
+    lean:
+      - {file: SquarePeg/InflatedRadii.lean, symbol: cost_nonneg}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: cost_cont}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: cost_cycle}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: disc_cycle}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: expansion}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: sufficient}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: no_change}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: admissible}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: critical}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: closed_annulus}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: realize}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: proxy}
+      - {file: SquarePeg/InflatedRadii.lean, symbol: unscaled}
+      - {file: SquarePeg/CenterRays.lean, symbol: k_pos}
+      - {file: SquarePeg/CenterRays.lean, symbol: kk}
+      - {file: SquarePeg/CenterRays.lean, symbol: one_lt}
+      - {file: SquarePeg/CenterRays.lean, symbol: radial_identity}
+      - {file: SquarePeg/CenterRays.lean, symbol: radial_change}
+      - {file: SquarePeg/CenterRays.lean, symbol: farther}
+      - {file: SquarePeg/CenterRays.lean, symbol: ray_iff}
+      - {file: SquarePeg/CenterRays.lean, symbol: predictions}
+      - {file: SquarePeg/CenterRays.lean, symbol: norm_rays}
+      - {file: SquarePeg/CenterRays.lean, symbol: equal_diagonals}
+      - {file: SquarePeg/CenterRays.lean, symbol: zero}
+      - {file: SquarePeg/CenterRays.lean, symbol: quadrant}
+      - {file: SquarePeg/CenterRays.lean, symbol: other_predictions}
+      - {file: SquarePeg/CenterPhase.lean, symbol: spanning}
+      - {file: SquarePeg/CenterPhase.lean, symbol: continuous_x}
+      - {file: SquarePeg/CenterPhase.lean, symbol: continuous_y}
+      - {file: SquarePeg/CenterPhase.lean, symbol: continuous_residual}
+      - {file: SquarePeg/CenterPhase.lean, symbol: nonzero}
+      - {file: SquarePeg/CenterPhase.lean, symbol: continuous_request}
+      - {file: SquarePeg/CenterPhase.lean, symbol: request_ne}
+      - {file: SquarePeg/CenterPhase.lean, symbol: sector_bound}
+      - {file: SquarePeg/CenterPhase.lean, symbol: sector}
+      - {file: SquarePeg/CenterPhase.lean, symbol: continuous_det}
+      - {file: SquarePeg/CenterPhase.lean, symbol: det_zero}
+      - {file: SquarePeg/CenterPhase.lean, symbol: sections}
+    python: []
+    tests: [tests/test_center_rays.py]
+    source: docs/inflated-radii.md

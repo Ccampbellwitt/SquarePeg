@@ -1119,3 +1119,6 @@ import SquarePeg.ProbeSeed
 import SquarePeg.FiniteArm
 import SquarePeg.ProbeCut
 import SquarePeg.FiniteDeletion
+import SquarePeg.InflatedRadii
+import SquarePeg.CenterRays
+import SquarePeg.CenterPhase
