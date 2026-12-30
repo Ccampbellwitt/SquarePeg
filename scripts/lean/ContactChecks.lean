@@ -629,6 +629,7 @@ open SquarePeg
 #print axioms SideBridge.same_mass
 #print axioms SideBridge.compare_initial
 #print axioms ReturnBand.across_observers
+#print axioms ReturnBand.observer_rectangle
 #print axioms JordanSide.prior_rim
 #print axioms JordanSide.rim_pos
 #print axioms JordanSide.rim_floor
@@ -709,3 +710,5 @@ open SquarePeg
 #print axioms ReturnSector.incoming_gap
 #print axioms ReturnSector.chord_excess
 #print axioms ReturnSector.observer_contact
+#print axioms ReturnSector.observer_residual
+#print axioms ReturnSector.quarter_contact

@@ -128,4 +128,52 @@ theorem observer_contact {K : Type*} [TopologicalSpace K] [CompactSpace K] [None
     ring
   exact ⟨k,eq,eq.symm ▸ bd k,side k⟩
 
+/-- The right-angle error and the equal-distance error combine to
+give the product of distances to the two possible square corners. -/
+theorem observer_residual {A B C Q R : ℂ}
+    (hc : C = A + Complex.I * (B - A)) (hq : Q = B + C - A) :
+    (‖B-R‖^2 + ‖C-R‖^2 - 2*‖B-A‖^2)^2 + (‖B-R‖^2 - ‖C-R‖^2)^2 =
+      4*‖A-R‖^2*‖Q-R‖^2 := by
+  have aux (v w : ℂ) :
+      (‖w+v‖^2 + ‖w+Complex.I*v‖^2 - 2*‖v‖^2)^2 +
+        (‖w+v‖^2 - ‖w+Complex.I*v‖^2)^2 =
+      4*‖w‖^2*‖w+v+Complex.I*v‖^2 := by
+    simp only [Complex.sq_norm,Complex.normSq_apply,Complex.mul_re,Complex.mul_im,
+      Complex.add_re,Complex.add_im,Complex.I_re,Complex.I_im]
+    ring
+  rw [show B-R = A-R+(B-A) by ring,
+    show C-R = A-R+Complex.I*(B-A) by rw [hc]; ring,
+    show Q-R = A-R+(B-A)+Complex.I*(B-A) by rw [hq,hc]; ring]
+  exact aux (B-A) (A-R)
+
+/-- The connectedness assumption is on the right-angle set itself.
+Avoiding the apex excludes the other zero of the product. -/
+theorem quarter_contact {K : Type*} [TopologicalSpace K] [PreconnectedSpace K]
+    {A B C Q R : K → ℂ} {Γ : Set ℂ}
+    (cb : Continuous B) (cc : Continuous C) (cr : Continuous R)
+    (hc : ∀ k, C k = A k + Complex.I * (B k - A k))
+    (hq : ∀ k, Q k = B k + C k - A k)
+    (bd : ∀ k, R k ∈ Γ) (side : ∀ k, 0 < ‖B k - A k‖)
+    (apart : ∀ k, A k ≠ R k)
+    (circle : ∀ k, ‖B k-R k‖^2 + ‖C k-R k‖^2 = 2*‖B k-A k‖^2)
+    (i j : K) (low : ‖B i-R i‖^2 ≤ ‖C i-R i‖^2)
+    (high : ‖C j-R j‖^2 ≤ ‖B j-R j‖^2) :
+    ∃ k, Q k = R k ∧ Q k ∈ Γ ∧ 0 < ‖B k-A k‖ := by
+  let f (k : K) := ‖B k-R k‖^2 - ‖C k-R k‖^2
+  have cf : Continuous f := ((cb.sub cr).norm.pow 2).sub ((cc.sub cr).norm.pow 2)
+  obtain ⟨k,_,eq⟩ := isPreconnected_univ.intermediate_value (Set.mem_univ i)
+    (Set.mem_univ j) cf.continuousOn
+    (show (0:ℝ) ∈ Set.Icc (f i) (f j) from ⟨sub_nonpos.mpr low,sub_nonneg.mpr high⟩)
+  have e := observer_residual (R := R k) (hc k) (hq k)
+  change ‖B k-R k‖^2 - ‖C k-R k‖^2 = 0 at eq
+  rw [circle k,sub_self,eq] at e
+  have hit : Q k = R k := by
+    by_contra ne
+    have ha := norm_pos_iff.mpr (sub_ne_zero.mpr (apart k))
+    have hq' := norm_pos_iff.mpr (sub_ne_zero.mpr ne)
+    have pos := mul_pos (mul_pos (by norm_num : (0:ℝ) < 4) (sq_pos_of_pos ha))
+      (sq_pos_of_pos hq')
+    linarith only [e,pos]
+  exact ⟨k,hit,hit.symm ▸ bd k,side k⟩
+
 end SquarePeg.ReturnSector

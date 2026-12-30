@@ -12769,3 +12769,33 @@ results:
     python: []
     tests: [tests/test_record_return.py]
     source: docs/observer-sweeps.md
+
+  - id: selected_right_angle_visits
+    title: "Right angles and simultaneous observer readings"
+    statement: "The marked 45 degree clipping forces both quarter-circle visits on the fixed interval at side at least d0, and separately one connected sweep of observer position and diagonal angle. Connectedness on the exact right-angle set between opposite imbalances would imply fourth contact. This last connectedness is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnBand.lean, symbol: observer_rectangle}
+      - {file: SquarePeg/ReturnSector.lean, symbol: observer_residual}
+      - {file: SquarePeg/ReturnSector.lean, symbol: quarter_contact}
+    python: []
+    tests: [tests/test_selected_visits.py]
+    source: docs/selected-visits.md
+
+  - id: selected_positive_interval
+    title: "Positive local degree with separated right-angle visits"
+    statement: "A polygon admits a continuous marked interval of triangles with positive local degree on the displayed side slices, both quarter visits and a full rectangle of readings. The diagonal excess stays above 15 in the given coordinates. The interval lacks the full continuation and clipping hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_selected_visits.py]
+    source: docs/selected-example.md
+
+  - id: apex_cut_incidence
+    title: "The shrinking point on the first part of the diagonal"
+    statement: "For incoming limiting directions ending below 135 degrees and a suitable choice of outgoing barrier, the marked return reaches Z on the segment from A to X excluding A, with W_Z equal to 180 degrees. This also covers outgoing limiting directions starting at 45 degrees."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/apex-cut.md
