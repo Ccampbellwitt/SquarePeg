@@ -638,3 +638,7 @@ open SquarePeg
 #print axioms JordanCarrier.Data.physical_hit
 #print axioms JordanCarrier.Data.vanish
 #print axioms JordanCarrier.Data.same_component
+#print axioms JordanCarrier.point_eq
+#print axioms JordanCarrier.point_cont
+#print axioms JordanCarrier.rawInner_cont
+#print axioms JordanCarrier.rawOuter_cont

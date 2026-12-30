@@ -12600,3 +12600,24 @@ results:
     python: []
     tests: []
     source: docs/interior-excursion.md
+
+  - id: jordan_same_component
+    title: "The same supported Jordan component meets all three sections"
+    statement: "For a common carrier and cleared clopen predicate the scalar side index gives a weight on clopen parts. Every point positively supported for that weight has a component meeting the selected physical cutoff and both low gap sections."
+    status: lean
+    lean:
+      - {file: SquarePeg/JordanCarrier.lean, symbol: cleared}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: compare}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: value}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: physical_closed}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: section_closed}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: physical_hit}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: vanish}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: same_component}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: point_eq}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: point_cont}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: rawInner_cont}
+      - {file: SquarePeg/JordanCarrier.lean, symbol: rawOuter_cont}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md

@@ -101,7 +101,7 @@ def physical : Set Y :=
   T.iTag '' (inside D w hd T.E ∩
     {x | (inner D w hd).g x.val.1.val.val = 0})
 
-def section (B : Set (w.Keys γ)) : Set Y :=
+def rowImage (B : Set (w.Keys γ)) : Set Y :=
   T.oTag '' (outside D w T.E ∩ {x | x.val.1 ∈ B})
 
 def dk (z : Zeros (w.diag γ ∘ low)) := w.kd γ ⟨low z.val,z.property⟩
@@ -121,7 +121,7 @@ theorem physical_closed : IsClosed T.physical := by
       (continuous_fst.comp continuous_subtype_val)))
   exact ((T.ci.isClosed.inter (isClosed_eq cg continuous_const)).isCompact.image T.ti).isClosed
 
-theorem section_closed {B : Set (w.Keys γ)} (c : IsClosed B) : IsClosed (T.section B) := by
+theorem section_closed {B : Set (w.Keys γ)} (c : IsClosed B) : IsClosed (T.rowImage B) := by
   haveI : CompactSpace (Zeros (w.diag γ)) :=
     isCompact_iff_compactSpace.mp (isClosed_eq (w.cdiag D) continuous_const).isCompact
   haveI : CompactSpace (Zeros (w.side γ)) :=
@@ -152,7 +152,7 @@ theorem physical_hit {p : Y} (hp : PositiveAt T.weight p) :
   rw [mass,e]
   exact Weight.empty _
 
-theorem vanish {B : Set (w.Keys γ)} (v : IsClopen V) (dis : Disjoint V (T.section B))
+theorem vanish {B : Set (w.Keys γ)} (v : IsClopen V) (dis : Disjoint V (T.rowImage B))
     (x : w.Keys γ) (hx : x ∈ B) : (T.rows v).m x = 0 := by
   by_contra nz
   obtain ⟨z,hz,rfl⟩ := (T.rows v).support _ nz
@@ -161,8 +161,8 @@ theorem vanish {B : Set (w.Keys γ)} (v : IsClopen V) (dis : Disjoint V (T.secti
 /-- The point p is fixed before either row is tested. -/
 theorem same_component {p : Y} (hp : PositiveAt T.weight p) :
     (connectedComponent p ∩ T.physical).Nonempty ∧
-    (connectedComponent p ∩ T.section (range (dk (w := w) (γ := γ)))).Nonempty ∧
-    (connectedComponent p ∩ T.section (range (sk (w := w) (γ := γ)))).Nonempty := by
+    (connectedComponent p ∩ T.rowImage (range (dk (w := w) (γ := γ)))).Nonempty ∧
+    (connectedComponent p ∩ T.rowImage (range (sk (w := w) (γ := γ)))).Nonempty := by
   refine ⟨T.physical_hit hp,?_,?_⟩
   · haveI : CompactSpace (Zeros (w.diag γ ∘ low)) :=
       isCompact_iff_compactSpace.mp (isClosed_eq ((w.cdiag D).comp low_cont)
@@ -172,7 +172,7 @@ theorem same_component {p : Y} (hp : PositiveAt T.weight p) :
     apply AnglePassage.meets hp (T.section_closed (isCompact_range c).isClosed)
     intro V v dis
     rw [T.value v,(T.compare v).1,SectionData.row]
-    rw [degree_constant _ _ _ 0 (fun t e =>
+    rw [degree_constant ((T.rows v).diagonal D).cf ((T.rows v).diagonal D).cj low_cont 0 (fun t e =>
       T.vanish v dis _ ⟨⟨t,e⟩,rfl⟩)]
     simp
   haveI : CompactSpace (Zeros (w.side γ ∘ low)) :=
@@ -183,9 +183,80 @@ theorem same_component {p : Y} (hp : PositiveAt T.weight p) :
   apply AnglePassage.meets hp (T.section_closed (isCompact_range c).isClosed)
   intro V v dis
   rw [T.value v,(T.compare v).2,SectionData.row]
-  rw [degree_constant _ _ _ 0 (fun t e =>
+  rw [degree_constant ((T.rows v).lateral D).cf ((T.rows v).lateral D).cj low_cont 0 (fun t e =>
     T.vanish v dis _ ⟨⟨t,e⟩,rfl⟩)]
   simp
 
 end Data
+
+/-- Use the actual (B,c,t) configuration space, with its subspace
+topology. The default value is used only outside the selected roots. -/
+abbrev Coordinates := (ℂ × ℝ) × I
+
+variable (E : ℂ → ℝ → I → Prop) {S : Set Coordinates} (p : ↥S)
+
+def point (b : ℂ) (c : ℝ) (t : I) : ↥S :=
+  if h : E b c t ∧ ((b,c),t) ∈ S then ⟨_,h.2⟩ else p
+
+theorem point_eq (z : Coordinates) (e : E z.1.1 z.1.2 z.2) (hz : z ∈ S) :
+    (point E p z.1.1 z.1.2 z.2).val = z := by
+  rw [point,dif_pos (And.intro e hz)]
+
+theorem point_cont {X : Type*} [MetricSpace X] (u : X → Coordinates)
+    (cu : Continuous u) (cl : IsClopen {x | E (u x).1.1 (u x).1.2 (u x).2})
+    (sub : ∀ x, E (u x).1.1 (u x).1.2 (u x).2 → u x ∈ S) :
+    Continuous (fun x => point E p (u x).1.1 (u x).1.2 (u x).2) := by
+  let U := {x | E (u x).1.1 (u x).1.2 (u x).2}
+  have c : Continuous (U.piecewise u (fun _ => p.val)) :=
+    Continuous.piecewise (by simp [U,cl.frontier_eq]) cu continuous_const
+  apply (continuous_induced_rng (f := fun v : ↥S => v.val)).2
+  apply c.congr
+  intro x
+  change U.piecewise u (fun _ => p.val) x = (point E p (u x).1.1 (u x).1.2 (u x).2).val
+  by_cases h : x ∈ U
+  · rw [piecewise_eq_of_mem _ _ _ h]
+    exact (point_eq E p (u x) h (sub x h)).symm
+  rw [piecewise_eq_of_notMem _ _ _ h,point,dif_neg (fun a => h a.1)]
+
+def rawInner (x : Zeros (H D w hd)) : Coordinates :=
+  ((γ (prior w x.val.1.val.val),w.c x.val.1.val.val),x.val.2)
+
+def rawOuter (x : Zeros (w.marker D)) : Coordinates :=
+  (x.val.1.val,x.val.2)
+
+theorem rawInner_cont : Continuous (rawInner (D := D) (w := w) (hd := hd)) := by
+  have a := D.cont
+  have b := w.cc
+  have c := prior_cont w
+  unfold rawInner
+  fun_prop
+
+theorem rawOuter_cont : Continuous (rawOuter (D := D) (w := w)) := by
+  unfold rawOuter
+  fun_prop
+
+/-- S can be the union of the selected root images or a larger
+prescribed carrier containing them. No quotienting of triangles. -/
+def canonical (D : ChartData γ) (w : JordanRows.Collar) {d : ℝ} (hd : 0 < d)
+    (small : ∀ t, d < lengthAt w γ (low t))
+    (ci : IsClopen (inside D w hd E))
+    (ei : ∀ x ∈ inside D w hd E, x.val.2 ≠ 0 ∧ x.val.2 ≠ 1)
+    (walls : ∀ x ∈ inside D w hd E, x.val.1.val.val.1 ≠ 0 ∧ x.val.1.val.val.1 ≠ 1)
+    (co : IsClopen (outside D w E))
+    (eo : ∀ x ∈ outside D w E, x.val.2 ≠ 0 ∧ x.val.2 ≠ 1)
+    (clear : w.ClearFor γ (w.chosen D (outside D w E)))
+    (si : ∀ x ∈ inside D w hd E, rawInner x ∈ S)
+    (so : ∀ x ∈ outside D w E, rawOuter x ∈ S) : Data D w hd ↥S where
+  E := E
+  tag := point E p
+  small := small
+  ci := ci
+  ei := ei
+  walls := walls
+  co := co
+  eo := eo
+  clear := clear
+  ti := point_cont E p rawInner rawInner_cont ci si
+  toTag := point_cont E p rawOuter rawOuter_cont co so
+
 end SquarePeg.JordanCarrier
