@@ -18,6 +18,7 @@ import SquarePeg.LiftedRise
 import SquarePeg.PivotPassage
 import SquarePeg.AnglePassage
 import SquarePeg.SidePassage
+import SquarePeg.OrderedObservers
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -464,3 +465,18 @@ open SquarePeg
 #print axioms SidePassage.no_double_predecessors
 #print axioms SidePassage.shear_slopes
 #print axioms SidePassage.barrier_dot
+
+#print axioms OrderedObservers.involution
+#print axioms OrderedObservers.run_append
+#print axioms OrderedObservers.cancel_pair
+#print axioms OrderedObservers.odd_action
+#print axioms OrderedObservers.model_lengths
+#print axioms OrderedObservers.block_action
+#print axioms OrderedObservers.word_action
+#print axioms OrderedObservers.no_fixed_point
+#print axioms OrderedObservers.rotate_fixed
+#print axioms OrderedObservers.ordered_transport
+#print axioms OrderedObservers.remove_small
+#print axioms OrderedObservers.second_heights
+#print axioms OrderedObservers.second_turn
+#print axioms OrderedObservers.phase_separation

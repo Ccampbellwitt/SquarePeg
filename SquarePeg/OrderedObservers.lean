@@ -1,0 +1,146 @@
+import SquarePeg.SidePassage
+import SquarePeg.SpiralCancellation
+
+/-! # Ordered pairs of observer crossings
+
+The planar winding labels and the cylinder map are paper inputs.
+Inverting a crossing has no effect on its reflection.
+-/
+namespace SquarePeg.OrderedObservers
+open Set
+
+inductive Color | R | T deriving DecidableEq
+open Color
+
+def step : Color → ℤ → ℤ
+  | R, x => -x
+  | T, x => 2-x
+
+def run : List Color → ℤ → ℤ
+  | [], x => x
+  | c :: cs, x => run cs (step c x)
+
+theorem involution (c : Color) (x : ℤ) : step c (step c x) = x := by
+  cases c <;> simp [step]
+
+theorem run_append (u v : List Color) (x : ℤ) :
+    run (u ++ v) x = run v (run u x) := by
+  induction u generalizing x with
+  | nil => rfl
+  | cons c cs ih => exact ih (step c x)
+
+theorem cancel_pair (u v : List Color) (c : Color) (x : ℤ) :
+    run (u ++ c :: c :: v) x = run (u ++ v) x := by
+  rw [run_append, run_append, run, run, involution]
+
+def oddRun : ℕ → Color → List Color
+  | 0, c => [c]
+  | n+1, c => c :: c :: oddRun n c
+
+theorem odd_action (n : ℕ) (c : Color) (x : ℤ) :
+    run (oddRun n c) x = step c x := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [oddRun, run, run, involution, ih]
+
+/-- Each entry stores the numbers of pairs in the two odd runs. -/
+def block (p : ℕ × ℕ) := oddRun p.1 R ++ oddRun p.2 T
+
+theorem model_lengths :
+    (block (4,10)).length = 30 ∧ (block (5,9)).length = 30 ∧
+    (block (5,7)).length = 26 := by decide
+
+theorem block_action (p : ℕ × ℕ) (x : ℤ) : run (block p) x = x+2 := by
+  rw [block, run_append, odd_action, odd_action, step, step]
+  omega
+
+def word : List (ℕ × ℕ) → List Color
+  | [] => []
+  | p :: ps => block p ++ word ps
+
+theorem word_action (l : List (ℕ × ℕ)) (x : ℤ) :
+    run (word l) x = x + 2*(l.length : ℤ) := by
+  induction l generalizing x with
+  | nil => simp [word, run]
+  | cons p ps ih =>
+    rw [word, run_append, block_action, ih, List.length_cons]
+    push_cast
+    ring
+
+theorem no_fixed_point (p : ℕ × ℕ) (ps : List (ℕ × ℕ)) (x : ℤ) :
+    run (word (p :: ps)) x ≠ x := by
+  rw [word_action, List.length_cons]
+  push_cast
+  omega
+
+theorem rotate_fixed (u v : List Color) {x : ℤ} (h : run (v ++ u) x = x) :
+    run (u ++ v) (run v x) = run v x := by
+  rw [run_append] at h
+  rw [run_append, h]
+
+/-- The macro end must connect to contact or to an unaccounted end.
+The row homotopy in an isolating clopen piece is a paper hypothesis. -/
+theorem ordered_transport {K : Type*} [MetricSpace K] [CompactSpace K]
+    {I J : Set K} (ci : IsClosed I) (cj : IsClosed J)
+    (p : ℕ × ℕ) (ps : List (ℕ × ℕ))
+    (isolate : ∀ U, IsClopen U → I ⊆ U → Disjoint U J →
+      ∃ x, run (word (p :: ps)) x = x) :
+    ∃ S : Set K, IsCompact S ∧ IsConnected S ∧ (I ∩ S).Nonempty ∧ (J ∩ S).Nonempty := by
+  by_contra no
+  obtain ⟨U,o,h,d⟩ := (OuterArc.clopen_separation_iff ci cj).mpr (by
+    intro x hx
+    apply disjoint_left.mpr
+    intro y hy hj
+    exact no ⟨connectedComponent x, isClosed_connectedComponent.isCompact,
+      isConnected_connectedComponent, ⟨x,hx,mem_connectedComponent⟩, y,hj,hy⟩)
+  obtain ⟨x,hx⟩ := isolate U o h d
+  exact no_fixed_point p ps x hx
+
+/-- Remove only the small configurations outside the relative cap.
+U is the open interval of observer positions and V includes its ends.
+The strict inequalities describe the same set as the weak ones. -/
+theorem remove_small {K : Type*} [TopologicalSpace K] {U V : Set K}
+    (o : IsOpen U) (c : IsClosed V) (sub : U ⊆ V) {s r : K → ℝ} {b : ℝ}
+    (cs : Continuous s) (cr : Continuous r)
+    (small : ∀ x ∈ V, r x < 200*b)
+    (wall : ∀ x, s x ≤ b → r x ≠ 200*s x)
+    (ends : ∀ x ∈ V, 200*s x < r x → x ∈ U) :
+    IsClopen (U ∩ {x | 200*s x < r x}) := by
+  have eq : U ∩ {x | 200*s x < r x} = V ∩ {x | 200*s x ≤ r x} := by
+    ext x
+    constructor
+    · rintro ⟨u,h⟩
+      exact ⟨sub u, le_of_lt h⟩
+    · rintro ⟨v,h⟩
+      change 200*s x ≤ r x at h
+      have sb : s x ≤ b := by linarith [small x v]
+      have t := lt_of_le_of_ne h (Ne.symm (wall x sb))
+      exact ⟨ends x v t,t⟩
+  have cm : Continuous (fun x => 200*s x) := continuous_const.mul cs
+  refine ⟨?_,o.inter (isOpen_lt cm cr)⟩
+  rw [eq]
+  exact c.inter (isClosed_le cm cr)
+
+/-- In the second observer family the two opposite turns determine
+horizontal order in the graph chart. The square then fixes the heights. -/
+theorem second_heights {A B C : ℂ} (tri : C-A = Complex.I*(B-A))
+    (ba : B.re < A.re) (ac : A.re < C.re) :
+    B.im < A.im ∧ C.im < A.im := by
+  have r := congrArg Complex.re tri
+  have i := congrArg Complex.im tri
+  simp only [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
+    Complex.I_re, Complex.I_im, zero_mul, one_mul] at r i
+  constructor <;> linarith
+
+theorem second_turn {a b : ℝ} (h : a = 90+360*(-1)) (k : b = 45+360*1) :
+    a = -270 ∧ b = 405 := by
+  constructor <;> linarith
+
+/-- The three model openings and their complementary phases miss all
+quarter-turn and lost-mark residues. -/
+theorem phase_separation {d : ℤ} (hd : d = 216 ∨ d = 243 ∨ d = 252)
+    {p q : ℤ} (hp : p = 0 ∨ p = d) (hq : q = 0 ∨ q = d) (j : ℤ) :
+    p-q ≠ 90+360*j ∧ p-q ≠ 135+360*j ∧ p-q ≠ 225+360*j := by
+  omega
+
+end SquarePeg.OrderedObservers
