@@ -1106,3 +1106,4 @@ import SquarePeg.RadiusTransfer
 import SquarePeg.ReversePassage
 import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
+import SquarePeg.ReturnChord

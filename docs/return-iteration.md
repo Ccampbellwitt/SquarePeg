@@ -431,3 +431,5 @@ approach with $C$ on the incoming arm. If the original carrier
 itself has upper escape, the comparison giving the distinguished
 probe also needs a replacement. The unrestricted conjecture and
 full formal identification of the geometric degree remain open.
+
+For the next connected chord lifts, protected observer and local common-end obstruction, see [the continuation](return-chord.md).

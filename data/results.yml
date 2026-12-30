@@ -12930,3 +12930,24 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/return-iteration.md
+
+  - id: return_chord
+    title: "Connected later chord extensions and a protected observer"
+    statement: "Under the return iteration hypotheses, the upper probe admits connected extra ray contacts and two perpendicular chords at its apex. The algebraic implications take the geometric inputs as hypotheses. Both additional radial equalities and the original geometric degree remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnChord.lean, symbol: beyond_apex}
+      - {file: SquarePeg/ReturnChord.lean, symbol: chord_observer_width}
+      - {file: SquarePeg/ReturnChord.lean, symbol: marked_angles}
+    python: []
+    tests: [tests/test_return_chord.py]
+    source: docs/return-chord.md
+
+  - id: common_end_spiral_obstruction
+    title: "Local double-spiral common-end obstruction"
+    statement: "Outward interval checks realize the local I/E/R angular labels and later chord marks on a common double logarithmic germ. A compact subdivision with analytic tails excludes squares on the infinite arms, not the closing cap. This does not realize the original global degree-bearing connections or refute the conjecture."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_return_chord.py]
+    source: docs/return-chord.md
