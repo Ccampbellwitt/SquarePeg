@@ -49,6 +49,9 @@ import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
 import SquarePeg.ReturnOrder
+import SquarePeg.StripEnds
+import SquarePeg.UpperCarrier
+import SquarePeg.ReverseLimit
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -756,3 +759,29 @@ open SquarePeg
 #print axioms ReturnOrder.transfer_after
 #print axioms ReturnOrder.strict_upper
 #print axioms ReturnOrder.reverse_apex
+#print axioms StripEnds.approaches_of_mem
+#print axioms StripEnds.Approaches.subset_closure
+#print axioms StripEnds.link_near
+#print axioms StripEnds.close_in_order
+#print axioms StripEnds.bend_injective
+#print axioms StripEnds.bend_zero
+#print axioms StripEnds.bend_one
+#print axioms StripEnds.no_alternation
+#print axioms UpperCarrier.Attached.low
+#print axioms UpperCarrier.Attached.high
+#print axioms UpperCarrier.Attached.off
+#print axioms UpperCarrier.right_of_start
+#print axioms UpperCarrier.lower_left_forbidden
+#print axioms UpperCarrier.lower_right_clear
+#print axioms UpperCarrier.upper_right_forbidden
+#print axioms UpperCarrier.first_apex
+#print axioms UpperCarrier.match_last
+#print axioms UpperCarrier.strict_barrier
+#print axioms UpperCarrier.to_right_side
+#print axioms UpperCarrier.to_left_side
+#print axioms UpperCarrier.reverse_bound
+#print axioms UpperCarrier.disk_turn
+#print axioms UpperCarrier.incoming_impossible
+#print axioms UpperCarrier.lower_impossible
+#print axioms UpperCarrier.no_upper
+#print axioms UpperCarrier.upper_clearance

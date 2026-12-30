@@ -142,6 +142,7 @@ def test_return_sides():
         assert 0 < x.a and x.b < z.a and 100*z.b < 117*x.a
         if y.b < 0:
             assert 100*z.b < 115*x.a
+            assert 5*x.a > 4*(-y).b
         else:
             assert y.a > 0 and 100*x.a > 121*y.b
         signs.append((y.b < 0, sign))
@@ -155,6 +156,14 @@ def test_return_iteration():
     for start, j, middle, exterior, sign, b, a, c, hit in roots(4, 1, "diagonal"):
         n = (reading(a, b, c, -90), reading(b, c, a, -45), reading(c, a, b, -45))
         y, x, z = -start-ONE.scale(j), -hit, -start-ONE.scale(1-j)
+        if n == (-90, -45, -45) and not exterior:
+            ang, r2 = prediction(b, c)
+            q = (r2, ang)
+            h = (reading(a, b, q, -45), reading(b, a, q, 90), reading(c, a, q, -90))
+            if h == (315, 90, 270):
+                assert j and not middle and y.b < 0
+                assert 100*max(abs(x.a), abs(x.b)) < 54*(-y).a
+                starts.append("carrier")
         if n == (270, -405, -45) and exterior:
             assert j and not middle and x.b < y.a and y.b < z.a and z.a > 0
             if y.b < 0:
@@ -176,4 +185,6 @@ def test_return_iteration():
             assert j and middle and x.a > 0 and x.b < z.a
             assert 100*z.b < 185*(-y).a
             starts.append("incoming R")
-    assert Counter(starts) == {"incoming E": 1, "outgoing B": 4, "incoming R": 1}
+    assert Counter(starts) == {
+        "carrier": 9, "incoming E": 1, "outgoing B": 4, "incoming R": 1,
+    }

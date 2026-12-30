@@ -12965,3 +12965,34 @@ results:
     python: []
     tests: []
     source: docs/return-order.md
+
+  - id: upper_carrier
+    title: "Upper clearance for a fixed supported carrier"
+    statement: "For the positive 216 degree starting model under the marked-degree and collar hypotheses with square exclusion, the supported carrier cannot escape at gap one. Lean excludes upper escape for explicit attached projections, comparison data, gap protection and lifted turns. The extraction of those inputs on the curve, including the side reading and signed transport, is on paper. Upper escape of the exterior probe remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/StripEnds.lean, symbol: approaches_of_mem}
+      - {file: SquarePeg/StripEnds.lean, symbol: link_near}
+      - {file: SquarePeg/StripEnds.lean, symbol: close_in_order}
+      - {file: SquarePeg/StripEnds.lean, symbol: bend_injective}
+      - {file: SquarePeg/StripEnds.lean, symbol: bend_zero}
+      - {file: SquarePeg/StripEnds.lean, symbol: bend_one}
+      - {file: SquarePeg/StripEnds.lean, symbol: no_alternation}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: right_of_start}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: lower_left_forbidden}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: lower_right_clear}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: upper_right_forbidden}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: first_apex}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: match_last}
+      - {file: SquarePeg/UpperCarrier.lean, symbol: strict_barrier}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: to_right_side}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: to_left_side}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: reverse_bound}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: disk_turn}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: incoming_impossible}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: lower_impossible}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: no_upper}
+      - {file: SquarePeg/ReverseLimit.lean, symbol: upper_clearance}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/upper-carrier.md

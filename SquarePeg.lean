@@ -1108,3 +1108,6 @@ import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
 import SquarePeg.ReturnOrder
+import SquarePeg.StripEnds
+import SquarePeg.UpperCarrier
+import SquarePeg.ReverseLimit
