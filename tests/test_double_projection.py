@@ -2,9 +2,9 @@
 
 The probe uses only the opposite windings and order. Both signs at Q count.
 """
-from spiral_intervals import ONE, S, add, cis, mul
-from test_angle_lifts import around_q, prediction, theta
-from test_quarter_rise import DEG
+from spiral_intervals import LOG2, ONE, S, add, cis, log, mul, norm, phase
+from test_angle_lifts import around_q, prediction, theta, vertex
+from test_quarter_rise import DEG, angle
 from test_spiral_closure import triangle_data
 from test_spiral_degrees import roots
 
@@ -41,8 +41,40 @@ def separated(intervals):
     assert all(x.b < y.a for x, y in zip(ordered, ordered[1:]))
 
 
+def exterior_turns(a, b, c):
+    """216 degree model. The two small-radius references agree outside."""
+    half = ONE.scale(1, 2)
+    q = add(mul((half, half), vertex(b)), mul((half, -half), vertex(c)))
+    q2 = norm(q)
+    t = angle(mul(phase(q, 1), cis(DEG.scale(-288)))) + ONE.scale(288)
+    assert 216*S < t.a <= t.b < 360*S
+    q_angle = t - (log(q2)*LOG2.inv()).scale(180)
+
+    def ref(p):
+        if p[0].a > q2.b:
+            return theta(p)
+        assert p[0].b < q2.a
+        return q_angle - ONE.scale(180)
+
+    for p, r, turn in [(b, c, -90), (c, a, 45), (a, b, 45)]:
+        # The corrections at the two endpoints are each strictly acute.
+        diff = ref(r)-ref(p)-ONE.scale(turn)
+        assert -180*S < diff.a <= diff.b < 180*S
+
+
+def exterior_order(anchors, exterior):
+    ordered = sorted(exterior, key=lambda p: p[0].a)
+    assert [sign for _, sign in ordered] == [1, 1, -1, 1, -1]
+    for (side, _), lower in zip(ordered, [-4589, -591, -490, 2036, 7865]):
+        assert lower*S < side.a*1000 <= side.b*1000 < (lower+1)*S
+    for _, side, _ in anchors:
+        assert -2132*S < 1000*side.a <= 1000*side.b < -664*S
+        assert ordered[0][0].b < side.a and side.b < ordered[1][0].a
+
+
 def check_model(num, opening, expected):
     anchors, lower, upper = [], [], []
+    exterior = []
     count = 0
     for start, j, inside, other, sign, b, a, c, hit in roots(num, 1, "diagonal"):
         count += 1
@@ -62,6 +94,10 @@ def check_model(num, opening, expected):
             assert x.b < y.a
             side = x * (y-x).inv()
             side_crossing = side_sign(a, b, c, opening, True)
+            if opening == 216 and other:
+                assert j
+                exterior_turns(a, b, c)
+                exterior.append((side, sign))
             if j:
                 assert x.b < y.a and y.b < z.a and z.a > 0
                 assert side_crossing == sign
@@ -96,6 +132,8 @@ def check_model(num, opening, expected):
     for diagonal, side, _ in anchors:
         assert all(diagonal.b < d.a for d, _, _ in lower)
         assert sum(k for _, s, k in lower if s.b < side.a) == 1
+    if opening == 216:
+        exterior_order(anchors, exterior)
     print(opening, expected, "diagonal prefix 0, side prefix 1")
 
 
@@ -107,3 +145,38 @@ def test_double_projection():
 
 if __name__ == "__main__":
     test_double_projection()
+
+
+def test_coupled_geometry():
+    from cmath import phase, rect
+    from math import atan, degrees, isclose, radians, sqrt
+
+    for b in (225, 244, 279, 307, 355, 360):
+        B = rect(2, radians(b))
+        for t in (.001, .25, 1, 1.5, 20, 1000):
+            C = -t*B
+            A = ((1-1j)*B+(1+1j)*C)/2
+            a = degrees(phase(A)) % 360
+            assert b-135 < a < b-45
+            assert isclose(2*abs(A)**2, abs(B)**2+abs(C)**2)
+            assert abs(A) >= max(abs(B), abs(C))/sqrt(2)-1e-9
+    for P in (0, .01+.01j, .001-.0001j, 1j):
+        for v in (1, 10+.1j, 1-2j, -1+1j):
+            K, C = P+v, P+1j*v
+            Q = K+1j*v
+            for H in (K, P+2j, P-1, P+1j*v):
+                pred = P+1j*(H-P)
+                assert abs((pred-C)-1j*(H-K)) < 1e-12
+            for u in (.001, .2, .5, .95, .9999):
+                R = K+u*(Q-K)
+                assert isclose(abs(Q-R)/abs(v), 1-u, abs_tol=1e-12)
+                angle_r = degrees(phase((R-P)/(K-P)))
+                assert isclose(angle_r, degrees(atan(u)), abs_tol=1e-10)
+                cost = max(0, R.real-R.imag)+(1+u)*max(0, K.imag)
+                assert P.real+u*P.imag+(1-u)*v.real <= cost+1e-10
+    for k in range(-6, 7):
+        U, V, W = -45+360*k, -270+360*k, -450+360*k
+        assert (U < 360 and W > -360) == (k == 1)
+        for theta in (1, 22, 44.9):
+            h = theta+360*k
+            assert (h > -360 and 450+h < 360) == (k == -1)

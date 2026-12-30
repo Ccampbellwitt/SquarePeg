@@ -712,3 +712,11 @@ open SquarePeg
 #print axioms ReturnSector.observer_contact
 #print axioms ReturnSector.observer_residual
 #print axioms ReturnSector.quarter_contact
+#print axioms DoubleProjection.exterior_difference
+#print axioms DoubleProjection.exterior_readings
+#print axioms DoubleProjection.exterior_earlier
+#print axioms DoubleProjection.exterior_clearance
+#print axioms DoubleProjection.exterior_depth
+#print axioms DoubleProjection.probe_opposite
+#print axioms DoubleProjection.common_base_error
+#print axioms DoubleProjection.common_base_contact

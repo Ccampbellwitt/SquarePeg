@@ -165,4 +165,105 @@ theorem no_first_hit_descent {h : ℝ → ℝ} {a c δ e : ℝ}
   have bound := (div_lt_iff₀ pos).mp t
   linarith [hx.2,nn x hx]
 
+/-- The first exterior probe sees the full local change in diagonal
+order and none in side order. The background height cancels. -/
+theorem exterior_difference {h t d s : ℤ}
+    (diag : d = h+t) (side : s = h) : d-s = t := by omega
+
+/-- The exterior turns in degrees. Nearest A and nearest C can be
+different configurations on one lift. -/
+theorem exterior_readings {u v t : ℝ} {k : ℤ}
+    (ab : u-v = 225) (bc : v-t = 180)
+    (residue : u = -45 + 360*(k:ℝ)) (top : u < 360) (bottom : -360 < t) :
+    u = 315 ∧ v = 90 ∧ t = -90 := by
+  have one : k = 1 := by
+    by_contra h
+    rcases lt_or_gt_of_ne h with l | r
+    · have p : (k:ℝ) ≤ 0 := by exact_mod_cast (show k ≤ 0 by omega)
+      linarith
+    · have p : (2:ℝ) ≤ k := by exact_mod_cast (show 2 ≤ k by omega)
+      linarith
+  rw [one, Int.cast_one] at residue
+  refine ⟨?_,?_,?_⟩ <;> linarith
+
+/-- R is the earlier point on BQ. The angle about A must lose a
+whole turn. The gap bound then squeezes the angle arctan u. -/
+theorem exterior_earlier {h w b r θ l e : ℝ} {k : ℤ}
+    (angle : 0 < θ ∧ θ < 45) (residue : h = θ + 360*(k:ℝ))
+    (triple : w = 450+h) (wmax : w < 360) (hmin : -360 < h)
+    (atA : r-b = h) (upper : b ≤ 360+e) (lower : l-e ≤ r) :
+    h = θ-360 ∧ w = 90+θ ∧ l-2*e ≤ θ ∧ 360+l-45-e ≤ b := by
+  have one : k = -1 := by
+    by_contra hk
+    rcases lt_or_gt_of_ne hk with a | c
+    · have p : (k:ℝ) ≤ -2 := by exact_mod_cast (show k ≤ -2 by omega)
+      linarith [angle.2]
+    · have p : (0:ℝ) ≤ k := by exact_mod_cast (show 0 ≤ k by omega)
+      linarith [angle.1]
+  rw [one, Int.cast_neg, Int.cast_one] at residue
+  refine ⟨?_,?_,?_,?_⟩ <;> linarith [angle.2]
+
+theorem exterior_clearance {A B C Q R : ℂ} {u : ℝ}
+    (tri : C-A = Complex.I*(B-A)) (partner : Q = B+C-A)
+    (mark : R = B + (u:ℂ)*(Q-B)) (le : u ≤ 1) :
+    ‖Q-R‖ = (1-u)*‖B-A‖ := by
+  have v : Q-B = Complex.I*(B-A) := by rw [partner, ← tri]; ring
+  have eq : Q-R = ((1-u:ℝ):ℂ)*(Q-B) := by
+    rw [mark,Complex.ofReal_sub,Complex.ofReal_one]
+    ring
+  rw [eq,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr le),
+    v,norm_mul,Complex.norm_I,one_mul]
+
+/-- In the gap frame A=(p,v), B-A=(x,y), R=B+u*i*(B-A).
+The two actual penetrations bound both the offset and the shortfall. -/
+theorem exterior_depth {p v x y u dB dR : ℝ}
+    (pos : 0 ≤ u) (below : v+y ≤ dB)
+    (above : p+x-u*y-(v+y+u*x) ≤ dR) :
+    p+u*v+(1-u)*x ≤ dR+(1+u)*dB := by
+  linarith only [above,mul_le_mul_of_nonneg_left below (show 0 ≤ 1+u by linarith)]
+
+/-- When the two non-apex points are on opposite rays, the apex
+has at least half of each squared radius. -/
+theorem probe_opposite {A B C : ℂ} {t : ℝ}
+    (apex : 2*A = (1-Complex.I)*B+(1+Complex.I)*C)
+    (line : C = -(t:ℂ)*B) :
+    2*‖A‖^2 = ‖B‖^2+‖C‖^2 := by
+  have a : ‖A+A‖^2 = 4*‖A‖^2 := by
+    simp only [Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im]
+    ring
+  have b : ‖A+A‖^2 = 2*(‖B‖^2+‖C‖^2) := by
+    rw [← two_mul,apex,line]
+    simp only [Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im,
+      Complex.mul_re,Complex.mul_im,Complex.sub_re,Complex.sub_im,Complex.one_re,
+      Complex.one_im,Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,
+      Complex.I_re,Complex.I_im]
+    ring
+  linarith only [a,b]
+
+/-- Matching the first endpoint makes the error in the second
+endpoint exactly the distance to a genuine third boundary mark. -/
+theorem common_base_error {P H K Q C : ℂ}
+    (interior : Q = P + Complex.I*(H-P)) (probe : C = P + Complex.I*(K-P)) :
+    ‖Q-C‖ = ‖H-K‖ := by
+  have e : Q-C = Complex.I*(H-K) := by rw [interior,probe]; ring
+  rw [e,norm_mul,Complex.norm_I,one_mul]
+
+/-- The parameters h and k stay in one cut. A reversal on this
+same connected set of pairs forces the original fourth contact. -/
+theorem common_base_contact {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
+    {h k : X → ℝ} {P Q C : X → ℂ} {γ : ℝ → ℂ} {Γ : Set ℂ}
+    (ch : Continuous h) (ck : Continuous k)
+    (interior : ∀ x, Q x = P x + Complex.I*(γ (h x)-P x))
+    (probe : ∀ x, C x = P x + Complex.I*(γ (k x)-P x))
+    (marked : ∀ x, C x ∈ Γ) (side : ∀ x, 0 < ‖γ (h x)-P x‖)
+    (a b : X) (low : h a ≤ k a) (high : k b ≤ h b) :
+    ∃ x, h x = k x ∧ Q x ∈ Γ ∧ 0 < ‖γ (h x)-P x‖ := by
+  obtain ⟨x,_,e⟩ := isPreconnected_univ.intermediate_value (mem_univ a)
+    (mem_univ b) (ch.sub ck).continuousOn
+    (show (0:ℝ) ∈ Icc (h a-k a) (h b-k b) from
+      ⟨sub_nonpos.mpr low,sub_nonneg.mpr high⟩)
+  have eq : h x = k x := sub_eq_zero.mp e
+  have hit : Q x = C x := by rw [interior x,probe x,eq]
+  exact ⟨x,eq,hit.symm ▸ marked x,side x⟩
+
 end SquarePeg.DoubleProjection

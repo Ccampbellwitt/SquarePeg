@@ -12799,3 +12799,47 @@ results:
     python: []
     tests: []
     source: docs/apex-cut.md
+
+  - id: exterior_probe_end
+    title: "A distinguished exterior probe shares the lower ends of the carrier"
+    statement: "Under square exclusion and the initial collar hypotheses, a common marked carrier with no upper shrinking sequence forces one exterior probe from a specified positive cluster. Every lower shrinking limit of that probe is in the low limit set of every such carrier. Upper shrinking limits require full directions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_difference}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/exterior-probe.md
+
+  - id: exterior_earlier_clearance
+    title: "An earlier mark approaching the exterior prediction"
+    statement: "At a common lower end with a limiting 45 degree gap an earlier boundary mark on the exterior probe approaches its predicted corner relative to the side at nearest apex witnesses. The sides can shrink."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_readings}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_earlier}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_clearance}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_depth}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/exterior-clearance.md
+
+  - id: matched_outgoing_base
+    title: "A common first endpoint on an outgoing arc"
+    statement: "Under the exterior probe hypotheses at a common 45 degree end with alpha below beta plus 45, a compact connected family matches the first endpoint of the two side pairs over one fixed outgoing arc. Both sides have a uniform positive lower bound. Reversing the order of the other endpoints on this set would give fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: probe_opposite}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: common_base_error}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: common_base_contact}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/common-base.md
+
+  - id: record_prediction_sector
+    title: "Actual predictions around a first support record"
+    statement: "Under the marked 45 degree return hypotheses, at each indicated first height record the interior predictions cover a connected angular interval. A boundary departure must leave the angular window before passing the prediction radii. This still allows escape in another direction."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/record-sector.md
