@@ -27,3 +27,5 @@ Choose first-hit radii r incoming and 1.517r outgoing. The incoming-C X passage 
 ## Scope
 
 Aggregate X index -1 does not yet imply a remote connection from the unique incoming-C negative root, since global components may meet several starting clusters. All lower X escapes and upper escape after P for outgoing-C starting clusters still require work. The tempting low-gap comparison across P may meet starting-cap X hits carrying the very charge to be transported; it cannot be declared clear. The original E upper end, original carrier upper escape, arbitrary starting model and original joint geometric degree remain open. Lead and Euclid checked alternating projections; Gauss checked strict C and positive-side separation; Erdos independently replayed the integer margins and cap argument. Ten roles combined in four assignments. Geometric and selection inputs remain paper steps.
+
+**Subsequent conditional result.** [Exterior/reverse side crossing](return-upper.md) excludes the upper E return under the existing no-upper-carrier and model hypotheses. The original carrier upper escape and the unrestricted conjecture remain open.
