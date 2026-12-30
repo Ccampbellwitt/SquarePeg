@@ -306,4 +306,46 @@ theorem common_section (d0 : D.p 0 = (0,0)) (d1 : D.p 1 = (0,1))
     rw [min_eq_right (Nat.le_succ _),e.stop,s1]
 
 end SectionData
+
+namespace SectionData
+variable (D E : SectionData)
+
+/-- The marked application. On actual residual zeros read the same
+clopen X-fiber using B as key. Complementary hits have zero charge.
+The winding formula is required only on the complement of the other loop. -/
+theorem geometric_compare (d0 : D.p 0 = (0,0)) (d1 : D.p 1 = (0,1))
+    (s0 : E.p 0 = (0,1)) (s1 : E.p 1 = (0,0))
+    (h : D.ReadsInside E) (k : E.ReadsInside D)
+    (c : ℂ) (b : I → ℂ) (image : ∀ t, D.L.U t = predict c (b t))
+    {K : Type*} [MetricSpace K] {f : K × I → ℝ} (cf : Continuous f)
+    {U : Set (Zeros f)} (cl : IsClopen U) (base : ℂ → K)
+    (diag : ∀ t, ∀ z : D.f (D.p t) = 0,
+      D.j ⟨D.p t,z⟩ = DiagonalFibers.mass cf (base (b t)) U)
+    (side : ∀ u, ∀ z : E.f (E.p u) = 0,
+      E.j ⟨E.p u,z⟩ = degree cf (cl.continuous_indicator (DiagonalFibers.one_cont f))
+        (fiber_cont (base (recover c (E.L.U u)))))
+    (awayD : ∀ t, ∀ z : D.f (D.p t) = 0, D.L.U t ∈ range E.L.V → D.j ⟨D.p t,z⟩ = 0)
+    (awayS : ∀ u, ∀ z : E.f (E.p u) = 0, E.L.U u ∈ range D.L.V → E.j ⟨E.p u,z⟩ = 0) :
+    D.row = E.row := by
+  have zd (t) (m : D.L.U t ∈ E.L.trace) : D.f (D.p t) = 0 := by
+    by_contra ne
+    exact (h t ne).1 m
+  have zs (u) (m : E.L.U u ∈ D.L.trace) : E.f (E.p u) = 0 := by
+    by_contra ne
+    exact (k u ne).1 m
+  apply common_section D E d0 d1 s0 s1 h k
+  refine ⟨?_,?_,?_⟩
+  · intro t u eq
+    have a := zd t (eq.symm ▸ E.L.u u)
+    have r := zs u (eq ▸ D.L.u t)
+    have same := (same_triangle c (E.L.U u) (b t)).mp (eq.symm.trans (image t))
+    exact ⟨a,r,by rw [diag t a,side u r,same,DiagonalFibers.mass_eq cf _ cl]⟩
+  · intro t u eq
+    have a := zd t (eq.symm ▸ E.L.v u)
+    exact ⟨a,awayD t a ⟨u,eq.symm⟩⟩
+  intro t u eq
+  have r := zs u (eq ▸ D.L.v t)
+  exact ⟨r,awayS u r ⟨t,eq⟩⟩
+
+end SectionData
 end SquarePeg.FoldTransport

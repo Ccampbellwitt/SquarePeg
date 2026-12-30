@@ -567,3 +567,5 @@ open SquarePeg
 #print axioms RadialReach.strict_reach
 #print axioms RadialReach.norm_sq_reach
 #print axioms RadialReach.no_outer_P
+#print axioms RadialReach.ray_lift
+#print axioms FoldTransport.SectionData.geometric_compare

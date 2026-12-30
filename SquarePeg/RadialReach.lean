@@ -3,6 +3,7 @@ import SquarePeg.DiagonalFibers
 /-! A strict support comparison for a connected family with two extra marks.
 The observer reading is needed only off the entire C projection. -/
 noncomputable section
+
 namespace SquarePeg.RadialReach
 open Set
 
@@ -28,6 +29,7 @@ theorem norm_sq_strict : StrictSupport (fun z => ‖z‖ ^ 2) := by
   have left := mul_le_mul_of_nonneg_left (le_max_left (‖x‖ ^ 2) (‖y‖ ^ 2))
     (sub_nonneg.mpr hu.le)
   have right := mul_le_mul_of_nonneg_left (le_max_right (‖x‖ ^ 2) (‖y‖ ^ 2)) ht.le
+  change ‖x + (t : ℂ) * (y - x)‖ ^ 2 < max (‖x‖ ^ 2) (‖y‖ ^ 2)
   rw [iden]
   linarith only [left, right, mul_pos (mul_pos ht (sub_pos.mpr hu)) pos]
 
@@ -121,5 +123,53 @@ theorem no_outer_P (d : Passage K) {F : ℂ → ℝ} (cf : Continuous F)
   have c := hi (d.C k) (Or.inr (Or.inl (mem_range_self k)))
   have p := hi (d.P k) (Or.inr (Or.inr (Or.inr (mem_range_self k))))
   exact (not_lt_of_ge (max_le c.le p.le)) (strict _ _ _ (outer k))
+
+end SquarePeg.RadialReach
+
+
+namespace SquarePeg.RadialReach
+open Set LocalDegree
+open scoped unitInterval
+
+/-- On the observer arc after A take f = V - 180 and g equal to the
+reading at C minus the desired angle. One section distinguishes the
+two branches of the minimum over the entire connected lift. -/
+theorem ray_lift {B : Type*} [MetricSpace B] [CompactSpace B] [PreconnectedSpace B]
+    (a : B) {f g : B × I → ℝ} (cf : Continuous f) (cg : Continuous g)
+    (start : ∀ b, 0 < f (b,0) ∧ 0 < g (b,0)) (stop : ∀ b, f (b,1) < 0)
+    (separate : ∀ x, f x = 0 → g x ≠ 0)
+    (witness : ∀ t, f (a,t) = 0 → g (a,t) < 0) :
+    ∃ S : Set (B × I), IsCompact S ∧ IsConnected S ∧ Prod.fst '' S = univ ∧
+      ∀ x ∈ S, g x = 0 ∧ 0 < f x := by
+  let r (x : B × I) := min (f x) (g x)
+  have cr : Continuous r := cf.min cg
+  obtain ⟨T,ct,kt,all⟩ := DiagonalFibers.connected_lift a cr
+    (fun b => lt_min (start b).1 (start b).2)
+    (fun b => lt_of_le_of_lt (min_le_left _ _) (stop b))
+  let S : Set (B × I) := Subtype.val '' T
+  have full : Prod.fst '' S = univ := by unfold S; rw [image_image]; exact all
+  have kS : IsConnected S := kt.image _ continuous_subtype_val.continuousOn
+  have zero (x) (hx : x ∈ S) : min (f x) (g x) = 0 := by
+    obtain ⟨z,_,rfl⟩ := hx
+    exact z.property
+  obtain ⟨⟨b,t⟩,hbt,he⟩ := (show a ∈ Prod.fst '' S by rw [full]; trivial)
+  change b = a at he
+  subst b
+  have atA : g (a,t) ≤ f (a,t) := by
+    by_contra! h
+    have m := zero _ hbt
+    rw [min_eq_left h.le] at m
+    exact (not_lt_of_ge (m.ge.trans h.le)) (witness t m)
+  refine ⟨S,ct.image continuous_subtype_val,kS,full,fun x hx => ?_⟩
+  have h : g x < f x := by
+    by_contra! bad
+    obtain ⟨y,hy,eq⟩ := kS.isPreconnected.intermediate_value₂ hbt hx
+      cg.continuousOn cf.continuousOn atA bad
+    have m := zero y hy
+    rw [eq,min_self] at m
+    exact separate y m (eq.trans m)
+  have m := zero x hx
+  rw [min_eq_right h.le] at m
+  exact ⟨m,m.ge.trans_lt h⟩
 
 end SquarePeg.RadialReach
