@@ -259,4 +259,27 @@ def canonical (D : ChartData γ) (w : JordanRows.Collar) {d : ℝ} (hd : 0 < d)
   ti := point_cont E p rawInner rawInner_cont ci si
   toTag := point_cont E p rawOuter rawOuter_cont co so
 
+
+/-- It suffices to identify the sum of finitely many collar weights
+on clopen subsets of a neighborhood of the prescribed component.
+Individual summands can be negative. -/
+theorem local_cluster {ι : Type*} [Fintype ι] (original : Weight Y ℤ)
+    (W : ι → Weight Y ℤ) {p : Y} (hp : PositiveAt original p)
+    {N : Set Y} (op : IsOpen N) (cover : connectedComponent p ⊆ N)
+    (localSum : ∀ V, IsClopen V → V ⊆ N → original.val V = ∑ i, (W i).val V) :
+    ∃ i, PositiveAt (W i) p := by
+  by_contra! no
+  have bad (i : ι) : ∃ A : Set Y, IsOpen A ∧ connectedComponent p ⊆ A ∧
+      ∀ V, IsClopen V → V ⊆ A → (W i).val V ≤ 0 := by
+    have h := no i
+    unfold PositiveAt at h
+    push_neg at h
+    exact h
+  choose A a s nonpos using bad
+  have all : connectedComponent p ⊆ ⋂ i, A i := subset_iInter s
+  obtain ⟨V,v,b,pos⟩ := hp _ (op.inter (isOpen_iInter_of_finite a)) (subset_inter cover all)
+  rw [localSum V v (b.trans inter_subset_left)] at pos
+  exact (not_le_of_gt pos) (Finset.sum_nonpos fun i _ => nonpos i V v
+    ((b.trans inter_subset_right).trans (iInter_subset A i)))
+
 end SquarePeg.JordanCarrier

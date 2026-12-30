@@ -642,3 +642,4 @@ open SquarePeg
 #print axioms JordanCarrier.point_cont
 #print axioms JordanCarrier.rawInner_cont
 #print axioms JordanCarrier.rawOuter_cont
+#print axioms JordanCarrier.local_cluster
