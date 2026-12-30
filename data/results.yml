@@ -12965,3 +12965,14 @@ results:
     python: []
     tests: []
     source: docs/return-order.md
+
+  - id: auxiliary_x_return
+    title: "Strict auxiliary X observer and conditional upper escape exclusion"
+    statement: "Under the return-order hypotheses, a fixed-top X connection through the initial comparison has c_x>z; a positive-side sequence cannot approach equality. Upper X escape at or before P is excluded, and escape after P is excluded through the incoming-C cluster under the side-attachment hypotheses. Selection of the total signed charge, lower X escape and the original E upper return remain open. Lean checks abstract order and gap implications only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnOrder.lean, symbol: auxiliary_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: auxiliary_gap}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-x.md
