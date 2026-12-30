@@ -85,4 +85,21 @@ theorem reverse_apex (B C : ℂ) :
       B+C-((1-Complex.I)*B+(1+Complex.I)*C)/2 := by
   ring
 
+
+/-- A reversed-diagonal comparison forces the protected auxiliary
+observer strictly after the common return. Geometry is an input. -/
+theorem auxiliary_after {X E : Type*} (c : X → ℝ) (a b : E → ℝ) (z : ℝ)
+    (after : ∀ e, z < a e)
+    (cross : ∀ x, c x ≤ z → ∃ e, a e < b e ∧ b e < c x) :
+    ∀ x, z < c x := by
+  intro x
+  by_contra! h
+  obtain ⟨e, hab, hbc⟩ := cross x h
+  linarith [after e]
+
+/-- Upper diagonal escape also makes the remaining forward side gap small. -/
+theorem auxiliary_gap {b c d : ℝ} (bc : b < c) (cd : c < d)
+    (db : d < b+1) : 0 < d-c ∧ d-c < 1-(c-b) := by
+  constructor <;> linarith
+
 end SquarePeg.ReturnOrder

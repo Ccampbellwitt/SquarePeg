@@ -759,6 +759,8 @@ open SquarePeg
 #print axioms ReturnOrder.transfer_after
 #print axioms ReturnOrder.strict_upper
 #print axioms ReturnOrder.reverse_apex
+#print axioms ReturnOrder.auxiliary_after
+#print axioms ReturnOrder.auxiliary_gap
 #print axioms StripEnds.approaches_of_mem
 #print axioms StripEnds.Approaches.subset_closure
 #print axioms StripEnds.link_near

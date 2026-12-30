@@ -188,3 +188,33 @@ def test_return_iteration():
     assert Counter(starts) == {
         "carrier": 9, "incoming E": 1, "outgoing B": 4, "incoming R": 1,
     }
+
+
+def test_auxiliary_x_anchors():
+    """Exact roots and margins for auxiliary side and diagonal anchors."""
+    signs, e = [], []
+    for start, j, middle, exterior, sign, b, a, c, hit in roots(4, 1, "diagonal"):
+        n = (reading(a, b, c, -90), reading(b, c, a, -45), reading(c, a, b, -45))
+        y, x, z = -start-ONE.scale(j), -hit, -start-ONE.scale(1-j)
+        if j and exterior and n == (270, -405, -45) and y.b < 0:
+            assert x.b < 0
+            assert 152610*(-x).b < 100000*z.a
+            assert 100000*z.b < 152612*(-x).a
+            e.append(sign)
+        if exterior or n != (-90, 315, -45):
+            continue
+        arg, r2 = prediction(b, c)
+        q = (r2, arg)
+        h = (reading(a, b, q, -45), reading(b, a, q, 90), reading(c, a, q, -90))
+        if h != (-45, -270, -90):
+            continue
+        assert not j and not middle and z.b < 0 and x.a > y.b
+        if y.b < 0:
+            assert 150861*(-y).b < 100000*x.a
+            assert 100000*x.b < 150863*(-y).a
+        else:
+            assert y.a > 0 and 100*y.b < 150*(-z).a
+            assert 100*x.b < 117*y.a
+        signs.append((y.b < 0, sign))
+    assert len(e) == 1
+    assert sorted(signs) == [(False, -1), (False, 1), (True, -1)]
