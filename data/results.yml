@@ -12493,3 +12493,110 @@ results:
     python: []
     tests: []
     source: docs/fold-transport.md
+
+  - id: jordan_marked_compare
+    title: "Signed rows on the two Jordan windows"
+    statement: "For a calibrated Jordan chart and a cleared clopen part of the determinant roots, both winding residuals give the same signed row degree."
+    status: lean
+    lean:
+      - {file: SquarePeg/JordanRows.lean, symbol: shift}
+      - {file: SquarePeg/JordanRows.lean, symbol: total}
+      - {file: SquarePeg/JordanRows.lean, symbol: reading}
+      - {file: SquarePeg/JordanRows.lean, symbol: mapped_around}
+      - {file: SquarePeg/JordanRows.lean, symbol: mapped_reading}
+      - {file: SquarePeg/JordanRows.lean, symbol: miss}
+      - {file: SquarePeg/JordanRows.lean, symbol: bc}
+      - {file: SquarePeg/JordanRows.lean, symbol: ac}
+      - {file: SquarePeg/JordanRows.lean, symbol: ckd}
+      - {file: SquarePeg/JordanRows.lean, symbol: cks}
+      - {file: SquarePeg/JordanRows.lean, symbol: diagonal_inside}
+      - {file: SquarePeg/JordanRows.lean, symbol: lateral_inside}
+      - {file: SquarePeg/JordanRows.lean, symbol: agreement}
+      - {file: SquarePeg/JordanRows.lean, symbol: jordan_rows}
+      - {file: SquarePeg/JordanRows.lean, symbol: key_pair}
+      - {file: SquarePeg/JordanRows.lean, symbol: gap_cont}
+      - {file: SquarePeg/JordanRows.lean, symbol: X_diag}
+      - {file: SquarePeg/JordanRows.lean, symbol: marker_cont}
+      - {file: SquarePeg/JordanRows.lean, symbol: jordan_marked_compare}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
+
+  - id: physical_side_index
+    title: "Locality of the scalar physical side index"
+    statement: "With the retained wall and rim conditions, agreement at joint zeros suffices for index equality. The index is additive and zero without support."
+    status: lean
+    lean:
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: read_on}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: trace_cont}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_eq_row}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_congr}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_add}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_zero}
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: marked_congr}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
+
+  - id: jordan_side_compare
+    title: "Compare the actual inner Jordan collar with both gap rows"
+    statement: "Below a positive rim threshold, for one clopen physical selection with cleared boundaries, the scalar side index equals both marked Jordan rows. Its identification with the original joint Brouwer degree is separate."
+    status: lean
+    lean:
+      - {file: SquarePeg/SideBridge.lean, symbol: same_mass}
+      - {file: SquarePeg/SideBridge.lean, symbol: compare_initial}
+      - {file: SquarePeg/JordanSide.lean, symbol: prior_rim}
+      - {file: SquarePeg/JordanSide.lean, symbol: rim_pos}
+      - {file: SquarePeg/JordanSide.lean, symbol: rim_floor}
+      - {file: SquarePeg/JordanSide.lean, symbol: H_cont}
+      - {file: SquarePeg/JordanSide.lean, symbol: inner_walls}
+      - {file: SquarePeg/JordanSide.lean, symbol: inner_rim}
+      - {file: SquarePeg/JordanSide.lean, symbol: rim_marker}
+      - {file: SquarePeg/JordanSide.lean, symbol: physical_compare}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
+
+  - id: outward_ray_contact
+    title: "A ray beyond the same farthest observer"
+    statement: "Given the marked segment and observer turns, a prediction is strictly beyond the maximizing observer along its own radial ray. The separate interior segment estimate controls side times clearance."
+    status: lean
+    lean:
+      - {file: SquarePeg/OutwardRay.lean, symbol: left_of_support}
+      - {file: SquarePeg/OutwardRay.lean, symbol: angle_exp}
+      - {file: SquarePeg/OutwardRay.lean, symbol: angle_continuous}
+      - {file: SquarePeg/OutwardRay.lean, symbol: angle_signs}
+      - {file: SquarePeg/OutwardRay.lean, symbol: semicircle_bounds}
+      - {file: SquarePeg/OutwardRay.lean, symbol: ray_at_angle}
+      - {file: SquarePeg/OutwardRay.lean, symbol: outward_ray}
+      - {file: SquarePeg/OutwardRay.lean, symbol: marked_ray}
+      - {file: SquarePeg/OutwardRay.lean, symbol: cap_width}
+      - {file: SquarePeg/OutwardRay.lean, symbol: contact_gain}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
+
+  - id: turning_return_band
+    title: "Connected families through full angular intervals"
+    statement: "Under the stated continuous tests and witness conditions a connected observer interval covers a prescribed band. A second connected lift covers all observers under uniform changes of sign. A prediction sector of 60 degrees has clearance at most twice the radial gain from its observer."
+    status: lean
+    lean:
+      - {file: SquarePeg/ReturnBand.lean, symbol: moving_level}
+      - {file: SquarePeg/ReturnBand.lean, symbol: full_band}
+      - {file: SquarePeg/ReturnBand.lean, symbol: width}
+      - {file: SquarePeg/ReturnBand.lean, symbol: detour}
+      - {file: SquarePeg/ReturnBand.lean, symbol: across_observers}
+      - {file: SquarePeg/CapSector.lean, symbol: bounds}
+      - {file: SquarePeg/CapSector.lean, symbol: sector}
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
+
+  - id: interior_excursion_geometry
+    title: "A near return after the deep fold"
+    statement: "On paper for a 45 degree gap on the chosen family, vanishing relative gain over the maximum C radius forces a 60 degree return arc after a retreat to negligible radius. With noncollapsing side there the arc covers an outward semicircle. Escape remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/interior-excursion.md
