@@ -12391,3 +12391,55 @@ results:
     python: []
     tests: []
     source: docs/turning-sectors.md
+
+  - id: diagonal_signed_fiber_lift
+    title: "Signed clopen fibers and a connected second mark"
+    statement: "Signed index of a clopen subset of joint scalar zeros agrees with restriction in each fiber, is finitely additive and is constant on a connected base with clear ends. Opposite endpoint signs give a compact connected zero set projecting onto the entire prescribed compact connected base."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: include_cont}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: mass_eq}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: mass_add}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: transport}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: connected_lift}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: second_mark}
+    python: []
+    tests: []
+    source: docs/diagonal-fibers.md
+
+  - id: diagonal_observer_inequalities
+    title: "Integer offsets at three moving observers"
+    statement: "Given the angular ranges, residue identities and transported labels, the earlier and later cuts force incompatible turns in the order C,A,B. Separate inequalities control diagonal positions."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: choose_turn}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: diagonal_readings}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: squeeze}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: midpoint_bound}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: opposite_turns}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: later_choice}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: earlier_choice}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: forbidden_order}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: no_repeated_step}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: later_diagonal}
+    python: []
+    tests: []
+    source: docs/diagonal-fibers.md
+
+  - id: diagonal_mark_margins
+    title: "Radial and phase margins for diagonal mark transport"
+    statement: "On the nine exact selected roots at the 216 degree tip, the apex radius is below 0.54 times the C radius and the change in polar angle from B to C is strictly between 48 and 125 degrees."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_angle_lifts.py]
+    source: docs/diagonal-fibers.md
+
+  - id: diagonal_return_order
+    title: "One return order and deep radial folds at a 45 degree gap"
+    statement: "On paper, a return of the original prescribed marked family with a positive limiting gap cannot persist in the local order C,A,B. At a 45 degree limiting gap the short subarc diameter divided by endpoint distance to the singularity must be unbounded."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/diagonal-fibers.md

@@ -22,6 +22,7 @@ import SquarePeg.OrderedObservers
 import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
+import SquarePeg.DiagonalFibers
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -526,3 +527,19 @@ open SquarePeg
 #print axioms TurningSectors.axis_detour
 #print axioms TurningSectors.away_ray
 #print axioms TurningSectors.axis_square
+#print axioms DiagonalFibers.include_cont
+#print axioms DiagonalFibers.mass_eq
+#print axioms DiagonalFibers.mass_add
+#print axioms DiagonalFibers.transport
+#print axioms DiagonalFibers.connected_lift
+#print axioms DiagonalFibers.second_mark
+#print axioms DiagonalFibers.choose_turn
+#print axioms DiagonalFibers.diagonal_readings
+#print axioms DiagonalFibers.squeeze
+#print axioms DiagonalFibers.midpoint_bound
+#print axioms DiagonalFibers.opposite_turns
+#print axioms DiagonalFibers.later_choice
+#print axioms DiagonalFibers.earlier_choice
+#print axioms DiagonalFibers.forbidden_order
+#print axioms DiagonalFibers.no_repeated_step
+#print axioms DiagonalFibers.later_diagonal
