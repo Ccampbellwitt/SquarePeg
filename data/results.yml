@@ -12998,3 +12998,15 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/return-upper.md
+
+  - id: carrier_upper_clearance_removed
+    title: "Remove the no-upper-carrier assumption within the positive model"
+    statement: "The side reading alone isolates the distinguished exterior seed. If the original carrier shrinks upper, protected-cut comparisons force reverse lower visits at any exterior lower return; finite descent or the reverse self-side and first-radius contradiction exclude that return. High-strip transport then forces a reverse upper visit before P, and complementary exterior/reverse side alternation excludes the exterior upper return. Combined with return_upper_exclusion this contradicts square exclusion under the original positive 216 degree model and geometric degree inputs, without original upper clearance. The unrestricted conjecture and full Lean geometric degree remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_of_switch}
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_unordered}
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/carrier-upper.md

@@ -740,6 +740,8 @@ open SquarePeg
 #print axioms ReversePassage.calibrated_crossing
 #print axioms ReturnSides.level_identity
 #print axioms ReturnSides.alternating
+#print axioms ReturnSides.alternating_of_switch
+#print axioms ReturnSides.alternating_unordered
 #print axioms ReturnSides.stripMap_injective
 #print axioms ReturnSides.strip_alternating
 #print axioms ReturnSides.complementary_side
