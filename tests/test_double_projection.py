@@ -220,3 +220,31 @@ def test_radius_transfer():
 
         assert loop(ci+45, bi-45, ce+405, be-45) == 360
         assert loop(ci-45, bi-315, ce+315, be+45) == 0
+
+
+def test_reverse_passage():
+    # Lift residues subject to the actual bounds at the three faces.
+    from itertools import product
+
+    reverse, later = set(), set()
+    for k, m, n in product(range(-6, 7), repeat=3):
+        d, u, v = 270+360*k, -45+360*m, -45+360*n
+        if d+u+v == 180 and d > 0 and u > -360 and v > -360:
+            reverse.add((d, u, v))
+        if d+u+v == 180 and v == 315 and -360 < u < 360:
+            later.add((d, u, v))
+    assert reverse == {(270, -45, -45)}
+    assert later == {(-90, -45, 315), (-450, 315, 315)}
+
+    for inside in range(-6, 7):
+        for shift in (0, 1):
+            outside = inside + shift
+            assert (int(outside >= 1) - int(inside >= 1)
+                    == int(shift == 1 and inside == 0))
+
+    # The moving cut from the observer to C isolates the middle order.
+    for r, t, c in product(range(-4, 5), range(-4, 5), range(5)):
+        p = -1j * (r+1j*t) * (r+1j*(t-c)).conjugate()
+        assert p == complex(c*r, t*(c-t)-r*r)
+        assert (p.real == 0 and p.imag > 0) == (r == 0 and 0 < t < c)
+        assert (p == 0) == (r == 0 and t in (0, c))

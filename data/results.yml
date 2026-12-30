@@ -12874,3 +12874,20 @@ results:
     python: []
     tests: [tests/test_double_projection.py]
     source: docs/radius-transfer.md
+
+  - id: reverse_passage
+    title: "Two classified positive-size crossings at a shared return"
+    statement: "Under the positive-gap comparison hypotheses a single reverse-order continuum has all three observer visits with turns 270, -45, -45. A second continuum has B < C < Q, third turn 315 and the apex separated from the observer. The index and support lemmas assume the chart and endpoint data. The crossings may be disjoint."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReversePassage.lean, symbol: middle_index}
+      - {file: SquarePeg/ReversePassage.lean, symbol: selected_crossing}
+      - {file: SquarePeg/ReversePassage.lean, symbol: outside_crossing}
+      - {file: SquarePeg/ReversePassage.lean, symbol: third_visit}
+      - {file: SquarePeg/ReversePassage.lean, symbol: reverse_turns}
+      - {file: SquarePeg/ReversePassage.lean, symbol: later_turns}
+      - {file: SquarePeg/ReversePassage.lean, symbol: threshold_jump}
+      - {file: SquarePeg/ReversePassage.lean, symbol: calibrated_crossing}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/reverse-passage.md

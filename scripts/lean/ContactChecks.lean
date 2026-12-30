@@ -44,6 +44,7 @@ import SquarePeg.FiberAngle
 import SquarePeg.JointAssembly
 import SquarePeg.ReturnSector
 import SquarePeg.RadiusTransfer
+import SquarePeg.ReversePassage
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -725,3 +726,11 @@ open SquarePeg
 #print axioms RadiusTransfer.localize
 #print axioms RadiusTransfer.transfer
 #print axioms RadiusTransfer.corner
+#print axioms ReversePassage.middle_index
+#print axioms ReversePassage.selected_crossing
+#print axioms ReversePassage.outside_crossing
+#print axioms ReversePassage.third_visit
+#print axioms ReversePassage.reverse_turns
+#print axioms ReversePassage.later_turns
+#print axioms ReversePassage.threshold_jump
+#print axioms ReversePassage.calibrated_crossing
