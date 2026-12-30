@@ -12370,11 +12370,14 @@ results:
 
   - id: moving_sector_estimates
     title: "Penetration and chord radius inequalities"
-    statement: "Finite endpoint penetration bounds at the two possible middle angles and the strict predicted radius comparison in limiting right-angle coordinates."
+    statement: "Finite endpoint penetration bounds at the two possible middle angles and the strict predicted radius comparison in limiting right-angle coordinates. The radial length constraints exclude a winding detour and four square vertices given the distance inequalities and radial order."
     status: lean
     lean:
       - {file: SquarePeg/TurningSectors.lean, symbol: acute_penetration}
       - {file: SquarePeg/TurningSectors.lean, symbol: right_penetration}
+      - {file: SquarePeg/TurningSectors.lean, symbol: axis_detour}
+      - {file: SquarePeg/TurningSectors.lean, symbol: away_ray}
+      - {file: SquarePeg/TurningSectors.lean, symbol: axis_square}
       - {file: SquarePeg/TurningSectors.lean, symbol: radial_clearance}
     python: []
     tests: []
@@ -12382,7 +12385,7 @@ results:
 
   - id: moving_sector_return
     title: "Return exclusions for actual and rotating sectors"
-    statement: "Paper argument on the fixed positively supported 216 degree family. A return cannot leave an actual empty 45 degree sector, a limiting gap wider than 45 degrees after a slow twist, or approach a common rotating direction of log-Lipschitz constant one. A single exterior arc straightenable with distortion ratio at most two is also excluded. Arbitrary full turns remain open."
+    statement: "Paper argument on the fixed positively supported 216 degree family. A return cannot leave an actual empty 45 degree sector, a limiting gap wider than 45 degrees after a slow twist, or approach a common rotating direction of log-Lipschitz constant at most sqrt(2 + 2 sqrt(2)). A single exterior arc straightenable with distortion ratio at most two is also excluded. Arbitrary full turns remain open."
     status: conditional
     lean: []
     python: []

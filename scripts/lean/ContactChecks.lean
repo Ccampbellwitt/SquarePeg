@@ -523,3 +523,6 @@ open SquarePeg
 #print axioms TurningSectors.radial_clearance
 #print axioms TurningSectors.move_cutoff
 #print axioms TurningSectors.row_balance
+#print axioms TurningSectors.axis_detour
+#print axioms TurningSectors.away_ray
+#print axioms TurningSectors.axis_square

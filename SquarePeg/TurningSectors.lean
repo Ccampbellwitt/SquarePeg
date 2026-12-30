@@ -267,4 +267,39 @@ theorem radial_clearance {p a b : ℝ} (v : 0 ≤ p) (x : 0 ≤ a)
     p^2 < (p+a+b)^2+(b-a)^2 := by
   refine ⟨?_,?_,?_⟩ <;> nlinarith [mul_nonneg v x,mul_nonneg v y]
 
+/-- In radial order r < t < u the detour forced by winding is too long.
+The two observations are the acute base vertex and the fourth corner. -/
+theorem axis_detour {r t u s a b : ℝ}
+    (span : u-r ≤ s)
+    (left : a < (1 + Real.sqrt 2)*(t-r))
+    (right : b < (1 + Real.sqrt 2)*(u-t))
+    (detour : (1 + Real.sqrt 2)*s ≤ a+b) : False := by
+  have pos : 0 < 1 + Real.sqrt 2 := by positivity
+  linarith only [left,right,detour,mul_le_mul_of_nonneg_left span pos.le]
+
+/-- If an observer is on the open ray opposite the angle bisector,
+both endpoint distances increase. Use vectors based at the vertex. -/
+theorem away_ray {u v : ℂ} (back : u.re*v.re + u.im*v.im < 0) :
+    ‖u‖^2 < ‖u-v‖^2 := by
+  simp only [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.sub_im]
+  nlinarith [sq_nonneg v.re,sq_nonneg v.im]
+
+/-- The four radii of a square cannot have successive gaps that
+strictly dominate the corresponding lengths divided by 1 + √2. -/
+theorem axis_square {r t u v s a b c : ℝ} (side : 0 < s)
+    (ab : a < (1 + Real.sqrt 2)*(t-r))
+    (bc : b < (1 + Real.sqrt 2)*(u-t))
+    (cd : c < (1 + Real.sqrt 2)*(v-u))
+    (order : (v-r ≤ Real.sqrt 2*s ∧ (2+Real.sqrt 2)*s ≤ a+b+c) ∨
+      (v-r ≤ s ∧ 3*s ≤ a+b+c)) : False := by
+  have pos : 0 < 1 + Real.sqrt 2 := by positivity
+  have h := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
+  rcases order with ⟨gap,length⟩ | ⟨gap,length⟩
+  · have h2 : Real.sqrt 2 ^ 2 * s = 2*s := by rw [h]
+    linarith only [ab,bc,cd,length,mul_le_mul_of_nonneg_left gap pos.le,
+      h2]
+  · have lt : Real.sqrt 2 < 2 := by nlinarith
+    linarith only [ab,bc,cd,length,mul_le_mul_of_nonneg_left gap pos.le,
+      mul_lt_mul_of_pos_right lt side]
+
 end SquarePeg.TurningSectors
