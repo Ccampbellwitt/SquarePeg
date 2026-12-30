@@ -82,4 +82,73 @@ theorem adjusted_near (t : I) :
   filter_upwards [sub,stable,(back.tendsto (a,t)).eventually stable] with y gy fy hy
   simp only [adjusted,gy,fy,hy,sub_self,zero_mul,add_zero]
 
+
+variable [CompactSpace X]
+
+include cf cb separate jump in
+theorem edge_radius :
+    ∃ δ > (0:ℝ), ∀ (r : X) (s t : I), dist r a < δ → dist t s < δ →
+      adjusted f b a P r s - adjusted f b a P r t =
+      (bit (f (r,t)) - bit (f (r,s))) * bit (b (r,s)) := by
+  let R := fun x : X × I × I =>
+    adjusted f b a P x.1 x.2.1 - adjusted f b a P x.1 x.2.2 =
+    (bit (f (x.1,x.2.2)) - bit (f (x.1,x.2.1))) * bit (b (x.1,x.2.1))
+  let e := fun x : X × I × I => max (dist x.1 a) (dist x.2.2 x.2.1)
+  have ce : Continuous e := by unfold e; fun_prop
+  suffices ∃ δ > (0:ℝ), ∀ x, e x < δ → R x by
+    obtain ⟨δ,p,h⟩ := this
+    exact ⟨δ,p,fun r s t l u => h (r,s,t) (max_lt l u)⟩
+  apply fine e ce
+  rintro ⟨r,s,t⟩ h
+  have er : r = a := dist_le_zero.mp (le_trans (le_max_left _ _) h)
+  have et : t = s := dist_le_zero.mp (le_trans (le_max_right _ _) h)
+  subst a t
+  have ca : Continuous (fun x : X × I × I => (x.1,x.2.1)) :=
+    continuous_fst.prodMk (continuous_fst.comp continuous_snd)
+  have cd : Continuous (fun x : X × I × I => (x.1,x.2.2)) :=
+    continuous_fst.prodMk (continuous_snd.comp continuous_snd)
+  have near := adjusted_near cf cb r P separate jump s
+  have l := ca.tendsto (r,s,s)
+  have u := cd.tendsto (r,s,s)
+  by_cases z : f (r,s) = 0
+  · have j : P.neg s - P.pos s = bit (b (r,s)) := jump s z
+    filter_upwards [l.eventually near,u.eventually near,
+      l.eventually (sign_near cb (separate s z))] with x left right eq
+    dsimp only at left right eq
+    unfold R
+    rw [left,right,j,eq]
+    ring
+  filter_upwards [l.eventually near,u.eventually near,l.eventually (sign_near cf z),
+    u.eventually (sign_near cf z)] with x left right p q
+  dsimp only at left right p q
+  simp [R,left,right,p,q]
+
+
+include cf cb separate jump in
+theorem column_near (ends : ∀ t : I, t = 0 ∨ t = 1 → f (a,t) = 0 → b (a,t) < 0) :
+    ∃ δ > (0:ℝ), ∀ r : X, dist r a < δ → ∀ n : ℕ, 0 < n → 1 / (n:ℝ) < δ →
+      column f b r n = P.index 0 1 := by
+  have same (t : I) (end' : t = 0 ∨ t = 1) :
+      ∀ᶠ r in 𝓝 a, adjusted f b a P r t = P.value t := by
+    have c : Continuous (fun r : X => (r,t)) := continuous_id.prodMk continuous_const
+    by_cases z : f (a,t) = 0
+    · have eq : bit (b (a,t)) = 0 := if_pos (ends t end' z).le
+      filter_upwards [(c.tendsto a).eventually (sign_near cb (separate t z))] with r h
+      simp [adjusted,h,eq]
+    filter_upwards [(c.tendsto a).eventually (sign_near cf z)] with r h
+    simp [adjusted,h]
+  obtain ⟨d,p,h⟩ := edge_radius cf cb a P separate jump
+  obtain ⟨e,q,sub⟩ := Metric.mem_nhds_iff.mp ((same 0 (.inl rfl)).and (same 1 (.inr rfl)))
+  refine ⟨min d e,lt_min p q,fun r hr n hn hs => ?_⟩
+  have pair : adjusted f b a P r 0 = P.value 0 ∧ adjusted f b a P r 1 = P.value 1 :=
+    sub (Metric.mem_ball.mpr (lt_min_iff.mp hr).2)
+  trans ∑ j ∈ Finset.range n,
+    (adjusted f b a P r (node n j) - adjusted f b a P r (node n (j+1)))
+  · refine Finset.sum_congr rfl fun j hj => (h r _ _ (lt_min_iff.mp hr).1 ?_).symm
+    rw [node_step hn (Finset.mem_range.mp hj)]
+    exact (lt_min_iff.mp hs).1
+  rw [Finset.sum_range_sub' (fun j => adjusted f b a P r (node n j)),node_zero,
+    node_last hn,pair.1,pair.2]
+  rfl
+
 end SquarePeg.JointSlice
