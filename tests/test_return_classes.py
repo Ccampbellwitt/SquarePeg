@@ -147,3 +147,33 @@ def test_return_sides():
         signs.append((y.b < 0, sign))
     assert count == 164
     assert sorted(signs) == [(False, -1), (False, 1), (False, 1), (True, -1)]
+
+
+def test_return_iteration():
+    """Check both first-hit rectangles before varying the remote endpoints."""
+    starts = []
+    for start, j, middle, exterior, sign, b, a, c, hit in roots(4, 1, "diagonal"):
+        n = (reading(a, b, c, -90), reading(b, c, a, -45), reading(c, a, b, -45))
+        y, x, z = -start-ONE.scale(j), -hit, -start-ONE.scale(1-j)
+        if n == (270, -405, -45) and exterior:
+            assert j and not middle and x.b < y.a and y.b < z.a and z.a > 0
+            if y.b < 0:
+                assert x.b < 0 and 100*z.a > 195*(-y).b
+                starts.append("incoming E")
+            else:
+                assert y.a > 0
+                if x.a > 0:
+                    assert z.a > 2*x.b
+                else:
+                    assert x.b < 0
+                starts.append("outgoing B")
+        if n != (270, -45, -45) or exterior:
+            continue
+        ang, r2 = prediction(b, c)
+        q = (r2, ang)
+        h = (reading(a, b, q, -45), reading(b, a, q, 90), reading(c, a, q, -90))
+        if h == (-45, -270, -90) and y.b < 0:
+            assert j and middle and x.a > 0 and x.b < z.a
+            assert 100*z.b < 185*(-y).a
+            starts.append("incoming R")
+    assert Counter(starts) == {"incoming E": 1, "outgoing B": 4, "incoming R": 1}

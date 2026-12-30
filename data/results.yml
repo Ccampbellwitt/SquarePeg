@@ -12916,3 +12916,17 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/return-sides.md
+
+  - id: return_iteration
+    title: "Finite iteration over a fixed interval of last marks"
+    statement: "Under the positive 216 degree starting, degree and no-upper-carrier hypotheses with square exclusion, the distinguished probe cannot shrink at a lower gap. The formal finite comparison theorem assumes the connected replacements and fixed observer estimate. Their curve application is on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnIteration.lean, symbol: separator}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: advance}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: wide_member}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: compose_reset}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: no_iteration}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-iteration.md

@@ -46,6 +46,7 @@ import SquarePeg.ReturnSector
 import SquarePeg.RadiusTransfer
 import SquarePeg.ReversePassage
 import SquarePeg.ReturnSides
+import SquarePeg.ReturnIteration
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -740,3 +741,8 @@ open SquarePeg
 #print axioms ReturnSides.smaller_gap
 #print axioms ReturnSides.common_gap
 #print axioms ReturnSides.contact
+#print axioms ReturnIteration.separator
+#print axioms ReturnIteration.advance
+#print axioms ReturnIteration.wide_member
+#print axioms ReturnIteration.compose_reset
+#print axioms ReturnIteration.no_iteration
