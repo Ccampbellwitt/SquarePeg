@@ -1,6 +1,7 @@
 import SquarePeg.RootProjection
 import SquarePeg.PairedSigns
 import Mathlib.Topology.Order.Monotone
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Order.DenselyOrdered
 
 /-! Crossing in the half-plane of ordered sides and the common limiting
@@ -93,6 +94,78 @@ theorem alternating {X Y : Set (ℝ × ℝ)} {a b c d : ℝ}
   rw [m] at eb
   have same : q.val = p.val := Prod.ext m (add_left_cancel eb)
   exact miss ⟨_,p.property,same ▸ q.property⟩
+
+/-- Injectively flatten the strip into the half-plane. The bottom
+maps to the positive axis and the top to the negative axis. -/
+def stripMap (p : ℝ × ℝ) : ℝ × ℝ :=
+  (Real.exp p.1 * (1-2*p.2), Real.exp p.1 * (1 - |1-2*p.2|))
+
+theorem stripMap_continuous : Continuous stripMap := by
+  unfold stripMap
+  fun_prop
+
+theorem stripMap_nonneg {p : ℝ × ℝ} (hp : p.2 ∈ Icc (0:ℝ) 1) :
+    0 ≤ (stripMap p).2 := by
+  apply mul_nonneg (Real.exp_pos _).le
+  apply sub_nonneg.mpr
+  exact abs_le.mpr ⟨by linarith [hp.2],by linarith [hp.1]⟩
+
+theorem stripMap_scale (p : ℝ × ℝ) :
+    |(stripMap p).1| + (stripMap p).2 = Real.exp p.1 := by
+  simp only [stripMap,abs_mul,abs_of_pos (Real.exp_pos p.1)]
+  ring
+
+theorem stripMap_injective : Function.Injective stripMap := by
+  intro p q h
+  have e : Real.exp p.1 = Real.exp q.1 := by
+    rw [← stripMap_scale p, ← stripMap_scale q, h]
+  have ex : p.1 = q.1 := Real.exp_injective e
+  have eq := congrArg Prod.fst h
+  change Real.exp p.1 * (1-2*p.2) = Real.exp q.1 * (1-2*q.2) at eq
+  rw [← e] at eq
+  have r := mul_left_cancel₀ (Real.exp_pos p.1).ne' eq
+  exact Prod.ext ex (by linarith)
+
+theorem stripMap_lower (x : ℝ) :
+    stripMap (x,0) = (Real.exp x,0) := by
+  norm_num [stripMap]
+
+theorem stripMap_upper (x : ℝ) :
+    stripMap (x,1) = (-Real.exp x,0) := by
+  norm_num [stripMap]
+
+/-- Three bottom contacts and one top contact in alternating order
+force an intersection of the compact connected sets. -/
+theorem strip_alternating {X Y : Set (ℝ × ℝ)} {a b c t : ℝ}
+    (kx : IsCompact X) (nx : IsConnected X) (ky : IsCompact Y) (ny : IsConnected Y)
+    (hx : ∀ p ∈ X, p.2 ∈ Icc (0:ℝ) 1)
+    (hy : ∀ p ∈ Y, p.2 ∈ Icc (0:ℝ) 1)
+    (xa : (a,0) ∈ X) (xc : (c,0) ∈ X) (yb : (b,0) ∈ Y) (yt : (t,1) ∈ Y)
+    (ab : a < b) (bc : b < c) : (X ∩ Y).Nonempty := by
+  let U := stripMap '' X
+  let V := stripMap '' Y
+  have ku : IsCompact U := kx.image stripMap_continuous
+  have kv : IsCompact V := ky.image stripMap_continuous
+  have nu : IsConnected U := nx.image _ stripMap_continuous.continuousOn
+  have nv : IsConnected V := ny.image _ stripMap_continuous.continuousOn
+  have hu : ∀ p ∈ U, 0 ≤ p.2 := by
+    rintro p ⟨q,hq,rfl⟩
+    exact stripMap_nonneg (hx q hq)
+  have hv : ∀ p ∈ V, 0 ≤ p.2 := by
+    rintro p ⟨q,hq,rfl⟩
+    exact stripMap_nonneg (hy q hq)
+  have ea : (Real.exp a,0) ∈ U := ⟨_,xa,stripMap_lower a⟩
+  have ec : (Real.exp c,0) ∈ U := ⟨_,xc,stripMap_lower c⟩
+  have eb : (Real.exp b,0) ∈ V := ⟨_,yb,stripMap_lower b⟩
+  have et : (-Real.exp t,0) ∈ V := ⟨_,yt,stripMap_upper t⟩
+  have left : -Real.exp t < Real.exp a :=
+    (neg_lt_zero.mpr (Real.exp_pos t)).trans (Real.exp_pos a)
+  obtain ⟨w,hwv,hwu⟩ := alternating kv nv ku nu hv hu et eb ea ec left
+    (Real.exp_lt_exp.mpr ab) (Real.exp_lt_exp.mpr bc)
+  rcases hwv with ⟨v,hv',rfl⟩
+  rcases hwu with ⟨u,hu',eq⟩
+  have same : u = v := stripMap_injective eq
+  exact ⟨v,same ▸ hu',hv'⟩
 
 /-- A barrier whose endpoints alternate with the starting attachment
 and the foot of the probe forces a smaller gap on the same vertical. -/
@@ -188,6 +261,18 @@ theorem contact {L D : Set ℝ} {Γ : Set ℂ} (closed : IsClosed Γ)
   refine ⟨V t,U t - V t,sub_ne_zero.mpr ne,hv,?_,?_,a⟩
   · simpa using hu
   simpa using b
+
+/-- Complementary third corners on a common ordered side give a
+positive square, without taking a limit. -/
+theorem complementary_side {Γ : Set ℂ} {U V : ℂ}
+    (hu : U ∈ Γ) (hv : V ∈ Γ) (ne : U ≠ V)
+    (he : U + Complex.I*(U-V) ∈ Γ)
+    (hr : V + Complex.I*(U-V) ∈ Γ) :
+    ∃ p w : ℂ, w ≠ 0 ∧ p ∈ Γ ∧ p+w ∈ Γ ∧
+      p+w+Complex.I*w ∈ Γ ∧ p+Complex.I*w ∈ Γ := by
+  refine ⟨V,U-V,sub_ne_zero.mpr ne,hv,?_,?_,hr⟩
+  · simpa using hu
+  simpa using he
 
 end SquarePeg.ReturnSides
 end

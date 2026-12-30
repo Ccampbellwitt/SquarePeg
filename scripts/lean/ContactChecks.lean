@@ -743,6 +743,9 @@ open SquarePeg
 #print axioms ReversePassage.calibrated_crossing
 #print axioms ReturnSides.level_identity
 #print axioms ReturnSides.alternating
+#print axioms ReturnSides.stripMap_injective
+#print axioms ReturnSides.strip_alternating
+#print axioms ReturnSides.complementary_side
 #print axioms ReturnSides.smaller_gap
 #print axioms ReturnSides.common_gap
 #print axioms ReturnSides.contact
