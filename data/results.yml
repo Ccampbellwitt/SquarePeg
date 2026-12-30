@@ -12852,3 +12852,25 @@ results:
     python: []
     tests: []
     source: docs/alternating-ends.md
+
+  - id: reversed_side_attachments
+    title: "All three marks visit a shared shrinking point"
+    statement: "Under the distinguished probe hypotheses at any positive limiting gap, the reversed side order at the starting tip forces entirely incoming and entirely outgoing configurations in each union. Each of A, B and C separately visits the shrinking point at arbitrarily small positive sides."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/side-attachments.md
+
+  - id: radius_transfer
+    title: "Opposite radius signs on one carrier and on an equal-radius continuum"
+    statement: "At a shared positive gap under the side attachment hypotheses both signs occur on one compact original carrier crossing. For beta below L plus 45 both occur on one part avoiding A equal to Z. A separate positive-size continuum preserves equal radii, with only the pair B,C retained throughout. The winding of the apex gives a reverse-order triangle family. The fourth contact is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: incompatible_increments}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: localize}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: transfer}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: corner}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/radius-transfer.md

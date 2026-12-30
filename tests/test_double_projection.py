@@ -67,7 +67,16 @@ def exterior_order(anchors, exterior):
     assert [sign for _, sign in ordered] == [1, 1, -1, 1, -1]
     for (side, _), lower in zip(ordered, [-4589, -591, -490, 2036, 7865]):
         assert lower*S < side.a*1000 <= side.b*1000 < (lower+1)*S
+    # A side position -k below -1 means both marks are incoming.
+    # The far/near ratio k/(k-1) is below 1.3 on the first probe
+    # and above 1.8 on every incoming carrier. Use integer bounds.
+    first = ordered[0][0]
+    assert -first.a >= -first.b > S
+    assert 3*(-first.b) > 13*S
     for _, side, _ in anchors:
+        assert side.b < -S or side.a > -S
+        if side.b < -S:
+            assert 4*(-side.a) < 9*S
         assert -2132*S < 1000*side.a <= 1000*side.b < -664*S
         assert ordered[0][0].b < side.a and side.b < ordered[1][0].a
 
@@ -180,3 +189,34 @@ def test_coupled_geometry():
         for theta in (1, 22, 44.9):
             h = theta+360*k
             assert (h > -360 and 450+h < 360) == (k == -1)
+
+
+def test_radius_transfer():
+    # Integer grid and half-integer corners. All products are exact.
+    points = [complex(x, y) for x in range(-3, 4) for y in range(-3, 4)]
+    seen = set()
+    for B in points:
+        for C in points:
+            if B == C:
+                continue
+            A = ((1-1j)*B + (1+1j)*C)/2
+            Q = B+C-A
+            assert C-A == 1j*(B-A)
+            b2, c2 = (B*B.conjugate()).real, (C*C.conjugate()).real
+            s2 = ((B-C)*(B-C).conjugate()).real/2
+            g, f = (b2+c2)/2-s2, (c2-b2)/2
+            assert A*Q.conjugate() == complex(g, f)
+            if f == 0 and g == 0:
+                assert (A == 0) != (Q == 0)
+                seen.add('apex' if A == 0 else 'prediction')
+            if B == 0 or C == 0:
+                assert g == 0 and f != 0
+    assert seen == {'apex', 'prediction'}
+
+    # Follow the actual lifted representatives through both axis joins.
+    for bi, ci, be, ce in ((45, -45, 90, -270), (155, -130, 255, -245)):
+        def loop(i_start, i_end, e_start, e_end):
+            return i_end-i_start + be-bi + e_start-e_end + ci-ce
+
+        assert loop(ci+45, bi-45, ce+405, be-45) == 360
+        assert loop(ci-45, bi-315, ce+315, be+45) == 0

@@ -121,7 +121,7 @@ theorem transfer {F T : Set X} {g f : X → ℝ}
   have cz : Continuous z := by
     have e : z = fun x => (h x : ℂ) + (f x : ℂ) * Complex.I := by
       funext x
-      ext <;> simp [z]
+      apply Complex.ext <;> simp [z]
     rw [e]
     exact (Complex.continuous_ofReal.comp ch).add
       ((Complex.continuous_ofReal.comp cf).mul continuous_const)
