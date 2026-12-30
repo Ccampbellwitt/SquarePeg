@@ -435,3 +435,5 @@ full formal identification of the geometric degree remain open.
 For the next connected chord lifts, protected observer and local common-end obstruction, see [the continuation](return-chord.md).
 
 The [next strict-order argument](return-order.md) rules out equality in the upper bound, proves the carrier's C is strictly outgoing, and fixes the probe and reverse apex strictly after Z.
+
+**Subsequent conditional result.** [Exterior/reverse side crossing](return-upper.md) excludes the upper E return under the existing no-upper-carrier and model hypotheses. The original carrier upper escape and the unrestricted conjecture remain open.
