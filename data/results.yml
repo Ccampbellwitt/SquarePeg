@@ -12740,3 +12740,12 @@ results:
     python: []
     tests: [tests/test_nested_quadrant.py]
     source: docs/nested-quadrant.md
+
+  - id: clipped_chord_sweep
+    title: "Return chords through the shrinking end"
+    statement: "The marked clipping at a limiting 45 degree gap has a connected family of chord incidences over a sector including the shrinking point. Under the indicated arm restrictions the shrinking point is also forced onto the selected diagonal at positive side. The support argument bounds the limiting maximal angle from below by 225 degrees plus the arctangent of the positive root of a cubic."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_chord_sweep.py]
+    source: docs/chord-sweep.md

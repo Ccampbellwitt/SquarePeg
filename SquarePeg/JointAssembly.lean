@@ -80,7 +80,13 @@ theorem weights (v : IsClopen V) (s : Finset ι)
         includeRoot (H A w hd) z ⁻¹' (⋃ i ∈ s, U i) := by
       ext t
       simp only [mem_preimage,mem_iUnion]
-      exact cover (includeRoot (H A w hd) z t) hz
+      have cut := cover (includeRoot (H A w hd) z t) hz
+      constructor
+      · intro hx
+        obtain ⟨i,hi,hit⟩ := cut.mp hx
+        exact ⟨i,hi,hit⟩
+      rintro ⟨i,hi,hit⟩
+      exact cut.mpr ⟨i,hi,hit⟩
     unfold mass
     rw [eq]
   rw [combined_index]
