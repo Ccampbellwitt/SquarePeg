@@ -1093,3 +1093,5 @@ import SquarePeg.SideBridge
 import SquarePeg.JordanSide
 import SquarePeg.CapSector
 import SquarePeg.JordanCarrier
+import SquarePeg.JointSlice
+import SquarePeg.PhysicalWinding
