@@ -43,7 +43,7 @@ theorem middle_index (cf : Continuous f) (cl : IsClopen M)
     have nq : ∀ t, q (0,t) ≠ 0 := by rw [same]; exact nz
     have rule := edge_change (fun t => q (0,t))
       (cq.comp (continuous_const.prodMk continuous_id)) nq P jump
-    rw [same] at rule
+    rw [← same]
     exact rule
   unfold circulation
   rw [safe_edge (fun t => p (1,t)) (cp.comp (continuous_const.prodMk continuous_id)) right,
