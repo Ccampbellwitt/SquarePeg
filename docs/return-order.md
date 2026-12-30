@@ -208,3 +208,5 @@ Ten roles were combined into four assignments, without a
 complete re-audit of the original signed degree. The unrestricted
 theorem, original carrier upper escape, removal of the 216°
 starting model and full formal degree transport remain open.
+
+**Subsequent conditional result.** [Exterior/reverse side crossing](return-upper.md) excludes the upper E return under the existing no-upper-carrier and model hypotheses. The original carrier upper escape and the unrestricted conjecture remain open.

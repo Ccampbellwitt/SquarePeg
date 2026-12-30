@@ -12976,3 +12976,25 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/return-x.md
+
+  - id: auxiliary_x_charge
+    title: "Isolation of the incoming auxiliary charge"
+    statement: "Under return-x hypotheses, the distinguished exterior side separates the incoming and outgoing X starting clusters on every compact connection. Compact clopen transport then isolates the initial -1 charge and a comparison through the protected cut forces lower visits at z. The proof is conditional on the original geometric degree and does not independently exclude lower X escape."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: separator}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-x-charge.md
+
+  - id: return_upper_exclusion
+    title: "Conditional exclusion of the upper exterior probe"
+    statement: "Under the positive 216 degree starting model, original geometric degree, square exclusion and no-upper-carrier hypotheses, the exterior/reverse complementary sides and their reversed starting attachments force an intersection. This contradicts square exclusion at a positive side or on paths proved disjoint. The abstract strip crossing and complementary square implication are Lean results; the attachments and original global degree are paper inputs. Original carrier upper escape and the unrestricted theorem remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+      - {file: SquarePeg/ReturnSides.lean, symbol: complementary_side}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-upper.md

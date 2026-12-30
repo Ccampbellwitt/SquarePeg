@@ -175,6 +175,8 @@ def test_return_iteration():
         if h == (-45, -270, -90) and y.b < 0:
             assert j and middle and x.a > 0 and x.b < z.a
             assert 100*z.b < 185*(-y).a
+            # R_L ratio exceeds the distinguished E_F ratio (< 1.527).
+            assert 100*x.a > 155*(-y).b
             starts.append("incoming R")
     assert Counter(starts) == {"incoming E": 1, "outgoing B": 4, "incoming R": 1}
 
