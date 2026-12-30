@@ -97,6 +97,37 @@ theorem index_eq_row (E : SectionData)
   rw [preimage_univ] at h
   exact h.symm
 
+/-- Tightening the physical cutoff does not alter the scalar index when
+the discarded portion of the common row has zero selected charge. This
+compares two cutoffs, not a homotopy of the physical slice. -/
+theorem index_recut {E : Collar} (M' : Label E)
+    (same : ∀ z, E.f z = D.f z)
+    (tight : ∀ z, E.g z ≤ D.g z)
+    (kept_agree : ∀ z : Kept E, M'.m z =
+      L.m ⟨⟨z.val.val,(same z.val.val).symm.trans z.val.property⟩,
+        z.property.trans (tight z.val.val)⟩)
+    (clear : ∀ (t : I) (e : D.f (low t) = 0) (h : 0 ≤ D.g (low t)),
+      E.g (low t) < 0 → L.m ⟨⟨low t,e⟩,h⟩ = 0) :
+    L.index = M'.index := by
+  let p : Zeros (D.f ∘ low) → Zeros (E.f ∘ low) :=
+    fun z => ⟨z.val,(same (low z.val)).trans z.property⟩
+  have cp : Continuous p := continuous_subtype_val.subtype_mk _
+  have labels (z : Zeros (D.f ∘ low)) : M'.rowTest.j (p z) = L.rowTest.j z := by
+    change M'.read ⟨low z.val,(p z).property⟩ = L.read ⟨low z.val,z.property⟩
+    unfold read
+    by_cases h : 0 ≤ E.g (low z.val)
+    · have h' : 0 ≤ D.g (low z.val) := h.trans (tight _)
+      rw [dif_pos h,dif_pos h']
+      exact kept_agree ⟨⟨low z.val,(p z).property⟩,h⟩
+    · rw [dif_neg h]
+      by_cases h' : 0 ≤ D.g (low z.val)
+      · rw [dif_pos h',clear _ _ h' (lt_of_not_ge h)]
+      · rw [dif_neg h']
+  have eq := L.rowTest.compatible M'.rowTest id continuous_id
+    (fun t => same (low t)) rfl rfl p cp (fun _ => rfl) labels univ isClopen_univ
+  rw [preimage_univ] at eq
+  exact eq.symm
+
 private theorem boundary_zero (P : Potential D.f)
     (bot : ∀ z : Zeros D.f, z.val.2 = 0 → P.jump z = 0)
     (walls : ∀ z : Zeros D.f, z.val.1 = 0 ∨ z.val.1 = 1 → P.jump z = 0) :

@@ -617,6 +617,7 @@ open SquarePeg
 #print axioms PhysicalSideIndex.Label.read_on
 #print axioms PhysicalSideIndex.Label.trace_cont
 #print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_recut
 #print axioms PhysicalSideIndex.Label.index_congr
 #print axioms PhysicalSideIndex.Label.index_add
 #print axioms PhysicalSideIndex.Label.index_zero
@@ -743,6 +744,8 @@ open SquarePeg
 #print axioms ReversePassage.calibrated_crossing
 #print axioms ReturnSides.level_identity
 #print axioms ReturnSides.alternating
+#print axioms ReturnSides.alternating_of_switch
+#print axioms ReturnSides.alternating_unordered
 #print axioms ReturnSides.stripMap_injective
 #print axioms ReturnSides.strip_alternating
 #print axioms ReturnSides.complementary_side

@@ -12999,6 +12999,46 @@ results:
     tests: [tests/test_return_classes.py]
     source: docs/return-upper.md
 
+  - id: carrier_upper_clearance_removed
+    title: "Remove the no-upper-carrier assumption within the positive model"
+    statement: "The side reading alone isolates the distinguished exterior seed. If the original carrier shrinks upper, protected-cut comparisons force reverse lower visits at any exterior lower return; finite descent or the reverse self-side and first-radius contradiction exclude that return. High-strip transport then forces a reverse upper visit before P, and complementary exterior/reverse side alternation excludes the exterior upper return. Combined with return_upper_exclusion this contradicts square exclusion under the original positive 216 degree model and geometric degree inputs, without original upper clearance. The unrestricted conjecture and full Lean geometric degree remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_of_switch}
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_unordered}
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/carrier-upper.md
+
+  - id: model_free_observer_marking_target
+    title: "Refined observer marking criterion without a spiral model"
+    statement: "On the positive-order inside triple class, signed odd observer-level crossings are governed by m=1+n_A-q_A. A nonzero degree refined class with nonzero m supplies a marked equation; ordinary inside parity alone does not give that class. The local convex pentagon has interior prediction and no mark on the open diagonal, so the required refined selection and original starting orders remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/seed-profiles.md
+
+  - id: wider_seed_probe_profiles
+    title: "Exact replacement probe profiles at 243 and 252 degrees"
+    statement: "Integer interval root enumeration excludes an early exterior probe at both openings. The interior probe T instead has total and every carrier-side prefix +1; the reverse class R contributes -1 to the diagonal prefix from any I to any T. The last outgoing T includes two cancelling R roots and lacks the uniform first-hit separator. This checks starting profiles only, not global continuation or the unrestricted conjecture."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/seed-profiles.md
+
+  - id: physical_row_recut
+    title: "Scalar index invariance under a charge-free cutoff recut"
+    statement: "A narrower physical cutoff with unchanged residual, restricted labels, and zero discarded row charge has the same scalar index. This is a common-row implication under explicit hypotheses, not the moving joint Brouwer degree. Lean source added for CI verification."
+    status: lean
+    lean:
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_recut}
+    python: []
+    tests: []
+    source: docs/seed-profiles.md
+
   - id: upper_carrier
     title: "Upper clearance for a fixed supported carrier"
     statement: "For the positive 216 degree starting model under the marked-degree and collar hypotheses with square exclusion, the supported carrier cannot escape at gap one. Lean excludes upper escape for explicit attached projections, comparison data, gap protection and lifted turns. The extraction of those inputs on the curve, including the side reading and signed transport, is on paper. Upper escape of the exterior probe remains open."
