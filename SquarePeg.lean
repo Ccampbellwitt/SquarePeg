@@ -1116,3 +1116,6 @@ import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage
 import SquarePeg.ProbePolygon
 import SquarePeg.ProbeSeed
+import SquarePeg.FiniteArm
+import SquarePeg.ProbeCut
+import SquarePeg.FiniteDeletion
