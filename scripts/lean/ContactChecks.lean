@@ -21,6 +21,7 @@ import SquarePeg.SidePassage
 import SquarePeg.OrderedObservers
 import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
+import SquarePeg.TurningSectors
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -510,3 +511,13 @@ open SquarePeg
 #print axioms NearestWinding.probe_weight
 #print axioms NearestWinding.weighted_annulus
 #print axioms NearestWinding.row_increment
+#print axioms TurningSectors.cylinder
+#print axioms TurningSectors.degree_eq
+#print axioms TurningSectors.degree_constant
+#print axioms TurningSectors.fiber_degree
+#print axioms TurningSectors.marked_degree
+#print axioms TurningSectors.closed_row
+#print axioms TurningSectors.probe_conservation
+#print axioms TurningSectors.acute_penetration
+#print axioms TurningSectors.right_penetration
+#print axioms TurningSectors.radial_clearance
