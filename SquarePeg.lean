@@ -1099,3 +1099,6 @@ import SquarePeg.PhysicalWinding
 import SquarePeg.PhysicalCells
 import SquarePeg.JointGrid
 import SquarePeg.JointForm
+import SquarePeg.FiberAngle
+import SquarePeg.JointAssembly
+import SquarePeg.ReturnSector

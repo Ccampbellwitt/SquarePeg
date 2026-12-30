@@ -185,10 +185,12 @@ private theorem collect (s : Finset ℤ) (w : ℤ) (r : ℝ)
   by_cases a : w = 0
   · subst w
     rw [Int.cast_zero,zero_mul]
-    exact (Finset.sum_eq_zero (fun k _ => by
-      by_cases eq : (0:ℤ) = k
-      · subst k; simp
-      simp [eq])).symm
+    symm
+    apply Finset.sum_eq_zero
+    intro k _
+    by_cases eq : (0:ℤ) = k
+    · subst k; simp
+    simp [eq]
   rw [Finset.sum_eq_single_of_mem w (h e a)]
   · rw [if_pos rfl]
   intro k _ ne

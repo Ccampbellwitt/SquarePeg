@@ -114,13 +114,11 @@ theorem edge_radius :
   · have j : P.neg s - P.pos s = bit (b (r,s)) := jump s z
     filter_upwards [l.eventually near,u.eventually near,
       l.eventually (sign_near cb (separate s z))] with x left right eq
-    dsimp only at left right eq
     unfold R
     rw [left,right,j,eq]
     ring
   filter_upwards [l.eventually near,u.eventually near,l.eventually (sign_near cf z),
     u.eventually (sign_near cf z)] with x left right p q
-  dsimp only at left right p q
   simp [R,left,right,p,q]
 
 

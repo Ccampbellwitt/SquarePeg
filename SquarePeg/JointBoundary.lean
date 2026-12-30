@@ -78,7 +78,7 @@ theorem gate_column (ch : Continuous H) {U : Set (Zeros H)}
     rw [Potential.index,val,val]
     exact T.evaluate v Q (T.prescribed _ v)
   rw [eq]
-  apply column_near c B.cb
+  apply column_near c B.cb z.val.val P
   · intro t e
     let x : Zeros H := ⟨(z,t),(same z t).symm.trans e⟩
     by_cases hx : x ∈ U
@@ -89,8 +89,7 @@ theorem gate_column (ch : Continuous H) {U : Set (Zeros H)}
     have j : P.jump ⟨t,e⟩ = V.indicator T.j r := T.prescribed V v r
     rw [j]
     by_cases m : r ∈ V
-    · rw [indicator_of_mem m,bit,if_neg (not_le.mpr (B.pos (includeRoot H z r) hz m))]
-      rfl
+    · rw [indicator_of_mem m,bit,if_neg (not_le.mpr (B.pos (includeRoot H z r) hz m))] <;> rfl
     rw [indicator_of_notMem m,bit,if_pos (B.neg (includeRoot H z r) hz m).le]
   intro t atEnd e
   let x : Zeros H := ⟨(z,t),(same z t).symm.trans e⟩

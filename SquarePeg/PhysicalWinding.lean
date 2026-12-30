@@ -56,7 +56,7 @@ theorem edge_change (z : I → ℂ) (cz : Continuous z) (nz : ∀ t, z t ≠ 0)
       have k : P.neg t - P.pos t = if 0 < (z t).im then 1 else 0 := j t ht
       have i : (z t).im ≠ 0 := fun h => nz t (Complex.ext ht h)
       unfold a b
-      rcases i.lt_or_gt with hi|hi
+      rcases lt_or_gt_of_ne i with hi|hi
       · rw [if_neg (not_lt.mpr hi.le)] at k
         rw [Complex.arg_neg_eq_arg_add_pi_of_im_neg hi,sub_eq_zero.mp k]
         ring
@@ -71,7 +71,8 @@ theorem edge_change (z : I → ℂ) (cz : Continuous z) (nz : ∀ t, z t ≠ 0)
     split <;> rfl
   have r : Reads z l := by
     refine ⟨cl,fun t => ?_⟩
-    rw [l,Circle.exp_add,exp_branch (nz t),Circle.exp_two_pi_mul_int,mul_one]
+    unfold l
+    rw [Circle.exp_add,exp_branch (nz t),Circle.exp_two_pi_mul_int,mul_one]
   rw [r.eval,Potential.index,Int.cast_sub]
   unfold l
   ring
@@ -211,7 +212,7 @@ theorem Gate.circulation_eq (nk : k ≠ 0) :
       · have p : 0 < D.g (low t) :=
           lt_of_le_of_ne a fun h => nk (m.symm.trans (L.rim y rfl h.symm))
         simp [m,lt_min_iff,p]
-      simp [m,lt_min_iff]
+      norm_num [m,lt_min_iff]
     rw [Label.read,dif_neg a,if_neg (fun p => a ((lt_min_iff.mp p).1.le))]
   have top := edge_change (fun t => B.pair (low t)) (B.continuous.comp low_cont) nz P j
   have tot : (layer L k nk).index = P.index 0 1 := T.total P eq

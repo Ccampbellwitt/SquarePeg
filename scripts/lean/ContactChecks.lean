@@ -685,3 +685,14 @@ open SquarePeg
 #print axioms JointGrid.prescribed
 #print axioms JointForm.entry_eq
 #print axioms JointForm.total_eq
+#print axioms FiberAngle.signal_cont
+#print axioms FiberAngle.signal_ne_zero
+#print axioms FiberAngle.signal_change
+#print axioms FiberAngle.endpoint
+#print axioms FiberAngle.family
+#print axioms JointAssembly.weights
+#print axioms JointAssembly.total_weight
+#print axioms ReturnSector.corner
+#print axioms ReturnSector.outward
+#print axioms ReturnSector.incompatible
+#print axioms ReturnSector.radial_gap
