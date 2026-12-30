@@ -1111,3 +1111,6 @@ import SquarePeg.ReturnOrder
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
+import SquarePeg.SelectedJump
+import SquarePeg.ProbeEnd
+import SquarePeg.ProbePassage

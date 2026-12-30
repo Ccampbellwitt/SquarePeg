@@ -52,6 +52,9 @@ import SquarePeg.ReturnOrder
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
+import SquarePeg.SelectedJump
+import SquarePeg.ProbeEnd
+import SquarePeg.ProbePassage
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -787,3 +790,36 @@ open SquarePeg
 #print axioms UpperCarrier.lower_impossible
 #print axioms UpperCarrier.no_upper
 #print axioms UpperCarrier.upper_clearance
+#print axioms SelectedJump.increment
+#print axioms SelectedJump.transport
+#print axioms SelectedJump.detour
+#print axioms ProbeEnd.chord_zero
+#print axioms ProbeEnd.chord_pos
+#print axioms ProbeEnd.small_of_zero
+#print axioms ProbeEnd.horizontal
+#print axioms ProbeEnd.no_low_before
+#print axioms ProbeEnd.reverse_floor
+#print axioms ProbeEnd.chord_eq_size
+#print axioms ProbeEnd.route_compact
+#print axioms ProbeEnd.route_connected
+#print axioms ProbeEnd.route_clear
+#print axioms ProbeEnd.restrict_test
+#print axioms ProbeEnd.reaches_route
+#print axioms ProbeEnd.no_upper
+#print axioms ProbeEnd.back_gap
+#print axioms ProbeEnd.unique_gap
+#print axioms ProbeEnd.lift_gap
+#print axioms ProbeEnd.apex_cont
+#print axioms ProbeEnd.side_cont
+#print axioms ProbeEnd.apex_size
+#print axioms ProbeEnd.apex_ne
+#print axioms ProbeEnd.on_diagonal
+#print axioms ProbeEnd.Over.same
+#print axioms ProbeEnd.Over.small
+#print axioms ProbeEnd.images_compact
+#print axioms ProbeEnd.Auxiliary.visit
+#print axioms ProbeEnd.Auxiliary.avoid
+#print axioms ProbeEnd.short_diagonal
+#print axioms ProbeEnd.diagonal_passage
+#print axioms ProbeEnd.side_passage
+#print axioms ProbeEnd.square_of_tests
