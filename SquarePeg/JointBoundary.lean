@@ -16,8 +16,9 @@ theorem embed_cont : Continuous (embed (H := H)) := by unfold embed; fun_prop
 
 theorem embed_inj : Function.Injective (embed (H := H)) := by
   intro x y e
-  exact Subtype.ext (Prod.ext (Subtype.ext (Subtype.ext (congrArg Prod.fst e)))
-    (congrArg Prod.snd e))
+  have base := congrArg (fun p : Window × I => p.1) e
+  have mark := congrArg (fun p : Window × I => p.2) e
+  exact Subtype.ext (Prod.ext (Subtype.ext (Subtype.ext base)) mark)
 
 def level (H : Kept D × I → ℝ) : Set (Zeros H) :=
   {x | D.g x.val.1.val.val = 0}
@@ -47,9 +48,11 @@ theorem exists_gate (ch : Continuous H) {U : Set (Zeros H)}
   obtain ⟨u,z,o,_⟩ := exists_continuous_zero_one_of_isClosed a b d
   refine ⟨⟨fun x => 2 * u x - 1,(continuous_const.mul u.continuous).sub continuous_const,?_,?_⟩⟩
   · intro x _ hx
+    change 0 < 2 * u (embed x) - 1
     rw [o (mem_image_of_mem _ hx)]
     norm_num
   intro x _ hx
+  change 2 * u (embed x) - 1 < 0
   rw [z (mem_image_of_mem _ (show x ∈ Uᶜ from hx))]
   norm_num
 
@@ -89,8 +92,10 @@ theorem gate_column (ch : Continuous H) {U : Set (Zeros H)}
     have j : P.jump ⟨t,e⟩ = V.indicator T.j r := T.prescribed V v r
     rw [j]
     by_cases m : r ∈ V
-    · rw [indicator_of_mem m,bit,if_neg (not_le.mpr (B.pos (includeRoot H z r) hz m))] <;> rfl
-    rw [indicator_of_notMem m,bit,if_pos (B.neg (includeRoot H z r) hz m).le]
+    · have sign : 0 < B.b (z.val.val,t) := B.pos (includeRoot H z r) hz m
+      rw [indicator_of_mem m,bit,if_neg (not_le.mpr sign)] <;> rfl
+    have sign : B.b (z.val.val,t) < 0 := B.neg (includeRoot H z r) hz m
+    rw [indicator_of_notMem m,bit,if_pos sign.le]
   intro t atEnd e
   let x : Zeros H := ⟨(z,t),(same z t).symm.trans e⟩
   exact B.neg x hz (fun m => atEnd.elim (ends x m).1 (ends x m).2)

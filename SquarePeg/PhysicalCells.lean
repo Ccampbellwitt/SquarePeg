@@ -53,9 +53,13 @@ private theorem fine (P : ℕ → Window → Window → Window → Window → Pr
   have step : dist (node n (i+1),node n j) (node n i,node n j) = 1 / (n:ℝ) := by
     change max (dist (node n (i+1)) (node n i)) (dist (node n j) (node n j)) = _
     rw [dist_self,max_eq_left dist_nonneg,node_step hn hi]
+  have near (a b : I) (p : dist a (node n i) < ε) (q : dist b (node n j) < ε) :
+      (a,b) ∈ U := by
+    apply sub
+    change max (dist a (node n i)) (dist b (node n j)) < ε
+    exact max_lt p q
   exact u.2 _ (sub (mem_ball_self hε))
-    _ (sub (max_lt si (same _))) _ (sub (max_lt (same _) sj)) _ (sub (max_lt si sj))
-    n hn step
+    _ (near _ _ si (same _)) _ (near _ _ (same _) sj) _ (near _ _ si sj) n hn step
 
 private theorem quiet {F : Window → ℂ} (c : Continuous F) {x : Window} (e : F x ≠ 0) :
     ∃ U ∈ 𝓝 x, ∀ a ∈ U, ∀ b ∈ U, ∀ r ∈ U, ∀ d ∈ U,
