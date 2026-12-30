@@ -1,3 +1,4 @@
+import SquarePeg.ObserverMarker
 import SquarePeg.ContactTurn
 import SquarePeg.ArcBalance
 import SquarePeg.ChordSplit
@@ -764,3 +765,9 @@ open SquarePeg
 #print axioms ReturnOrder.reverse_apex
 #print axioms ReturnOrder.auxiliary_after
 #print axioms ReturnOrder.auxiliary_gap
+
+#print axioms SquarePeg.ObserverMarker.positive_balance
+#print axioms SquarePeg.ObserverMarker.reverse_balance
+#print axioms SquarePeg.ObserverMarker.nonzero_marker
+#print axioms SquarePeg.ObserverMarker.level_interior
+#print axioms SquarePeg.ObserverMarker.three_arc_level

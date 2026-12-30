@@ -13038,3 +13038,26 @@ results:
     python: []
     tests: []
     source: docs/seed-profiles.md
+
+  - id: triple_observer_balance
+    title: "Three opposite-arc count balance"
+    statement: "The positive and reverse order signed marker counts sum respectively to 1-q and q under the stated winding identities. A sum-one class with the prescribed endpoint residues and continuous lifts has a strict half-integer observer level on one of three arcs. The geometric winding identities are paper inputs; Lean source awaits CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObserverMarker.lean, symbol: positive_balance}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: reverse_balance}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: level_interior}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: three_arc_level}
+    python: []
+    tests: [tests/test_observer_markers.py]
+    source: docs/observer-markers.md
+
+  - id: model_free_marked_pairing
+    title: "Model-free same-point paired marked selection"
+    statement: "Under square exclusion and the published odd winding, summing the three segment types on the appropriate sign preserves the original odd degree in each nested cell. Connected pairs over compact common-side or gap bands retain one extra distinct opposite-arc boundary mark in an open segment to the prediction. The cap built using guarded gap-cell walls gives a fixed marked seed with an excursion through positive side before outer shrinking. The mark need not be a square corner and the outer point can equal the starting point. Product degree, Jordan geometry and compact extraction remain on paper; the unrestricted theorem is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ObserverMarker.lean, symbol: three_arc_level}
+    python: []
+    tests: [tests/test_observer_markers.py]
+    source: docs/observer-markers.md
