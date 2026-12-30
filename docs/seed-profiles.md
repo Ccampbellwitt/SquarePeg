@@ -179,3 +179,25 @@ into these four assignments due to concurrency. No paid resources
 were used. The next independent audit must check the marked parity
 selection, the last outgoing T case, and slice conservation beyond
 the common-row recut. No unrestricted square theorem follows yet.
+
+## 6. A model-free replacement selection and remaining wider-model gap
+
+The later [three-arc marked pairing theorem](observer-markers.md)
+provides a model-free marked seed in a different sign/type if
+necessary. It does not assert the original positive-order inside
+diagonal marker or the original phase attachments. For the two wider
+models, the upper T branch can be approached without a shared I/T
+limit or I/T side anchor: the T_F before R_L margin and R self-side
+comparisons are the relevant tools. The exact R charge on every T
+starting row survives, including the last outgoing T. An alternative
+to a physical diagonal attachment is a signed closing-index
+comparison on a low row. In the exact profile the increasing
+fixed-C closure from a T hit to near B=C crosses outgoing R with
+net +1, even the last T. Local row conservation and isolating
+the actual continuation must be checked under folds and cap
+deletion. For a right lower limit w with original I upper visits,
+the protected rail and complementary comparison can force a reverse
+lower limit at w, but a low-row index can escape at w itself:
+transport only up to v<w does not exclude a T hit with c>=w.
+The wider-model contradiction still needs this and the original
+cap persistence audit. No complete 243/252 proof is claimed.
