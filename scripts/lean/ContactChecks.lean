@@ -48,6 +48,7 @@ import SquarePeg.ReversePassage
 import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
+import SquarePeg.ReturnOrder
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -750,3 +751,8 @@ open SquarePeg
 #print axioms ReturnChord.beyond_apex
 #print axioms ReturnChord.chord_observer_width
 #print axioms ReturnChord.marked_angles
+#print axioms ReturnOrder.bounded_descent
+#print axioms ReturnOrder.carrier_after
+#print axioms ReturnOrder.transfer_after
+#print axioms ReturnOrder.strict_upper
+#print axioms ReturnOrder.reverse_apex

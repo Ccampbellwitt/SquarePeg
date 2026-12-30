@@ -1107,3 +1107,4 @@ import SquarePeg.ReversePassage
 import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
+import SquarePeg.ReturnOrder

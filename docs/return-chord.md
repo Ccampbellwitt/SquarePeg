@@ -211,3 +211,5 @@ equalities on the same connected family. Local labels, local square
 exclusion and a shared return are insufficient. Original carrier
 upper escape, unrestricted starting conditions, and Lean
 identification of the joint geometric degree remain open.
+
+The [following global comparison](return-order.md) proves that the original carrier has C strictly outgoing at this return; the named incoming-C spiral carrier cannot realize that continuation.

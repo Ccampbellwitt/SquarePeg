@@ -12951,3 +12951,17 @@ results:
     python: []
     tests: [tests/test_return_chord.py]
     source: docs/return-chord.md
+
+  - id: return_order
+    title: "Strict shared-return order by reversed diagonal and finite descent"
+    statement: "Under the original finite return iteration hypotheses, alternating diagonal and side comparisons force c_i>z, a_e>z, a_r>z, and c_e-1,c_r-1<z on the specified original unions. The abstract descent and strict-order implications take the geometric attachments and gap floor as inputs. The upper return itself, original carrier upper escape and geometric degree transport remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnOrder.lean, symbol: bounded_descent}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: carrier_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: transfer_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: strict_upper}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: reverse_apex}
+    python: []
+    tests: []
+    source: docs/return-order.md
