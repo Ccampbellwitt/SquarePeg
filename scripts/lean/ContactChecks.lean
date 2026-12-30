@@ -508,3 +508,5 @@ open SquarePeg
 #print axioms NearestWinding.Height.integer
 #print axioms NearestWinding.Height.constant
 #print axioms NearestWinding.probe_weight
+#print axioms NearestWinding.weighted_annulus
+#print axioms NearestWinding.row_increment

@@ -85,7 +85,8 @@ theorem slit_change (u : I → ℂ) (c : Continuous u) (z : ℂ)
     around u z = Complex.arg (z - u 1) - Complex.arg (z - u 0) := by
   have a : Continuous (fun s => Complex.arg (z - u s)) :=
     continuous_iff_continuousAt.mpr fun s =>
-      (Complex.continuousAt_arg (cut s)).comp (continuous_const.sub c).continuousAt
+      ContinuousAt.comp' (f := fun t : I => z - u t) (x := s)
+        (Complex.continuousAt_arg (cut s)) ((continuous_const (y := z)).sub c).continuousAt
   have k : Clear (fun s => z - u s) :=
     ⟨continuous_const.sub c, fun s => (Complex.mem_slitPlane_iff_arg.mp (cut s)).2⟩
   have r : Reads (fun s => z - u s) (fun s => Complex.arg (z - u s)) :=
@@ -189,7 +190,13 @@ vertical paths. There is no contractibility assumption on the base. -/
 theorem height_exists (F : X × I → Circle) (c : Continuous F)
     (clear : ∀ x, F (x,0) = 1) : ∃ h, Height F h := by
   let g := fun p : (X × I) × I => F (p.1.1,p.1.2 * p.2)
-  have cg : Continuous g := by unfold g; fun_prop
+  have cg : Continuous g := by
+    have cc : Continuous (fun p : (X × I) × I => (p.1.1,p.1.2 * p.2)) := by
+      refine (continuous_fst.comp continuous_fst).prodMk ?_
+      apply Continuous.subtype_mk
+      exact (continuous_subtype_val.comp (continuous_snd.comp continuous_fst)).mul
+        (continuous_subtype_val.comp continuous_snd)
+    exact c.comp cc
   obtain ⟨l,cl,read,base,last⟩ :=
     Exchange.path_family_lift g cg (by intro p; simp [g,clear])
   refine ⟨fun p => l p 1 / (2*π),last.div_const _,?_,?_⟩
@@ -234,6 +241,74 @@ theorem probe_weight {G : X × I → Circle} {k : X × I → ℝ}
   refine ⟨d,s,ed,es,fun y hy => ?_⟩
   rw [H.constant conn cp dp hy ha,K.constant conn cq sq hy hb,ed,es]
   simp only [Int.cast_mul,Int.cast_sub]
+
+/-- The signed residual is f, and the continuous real extension w is
+integral at its zeros. This convention counts upward crossings positively. -/
+def phase {A : Type*} (f w : A → ℝ) (x : A) : Circle :=
+  if f x ≤ 0 then 1 else Circle.exp (-(w x * (2*π)))
+
+/-- Construct the actual annular phase and its normalized height from
+integer multiplicities on a closed set containing the zeros and top.
+One may include the probes and the vertical cut in the same closed set. -/
+theorem weighted_annulus {B : Type*} [MetricSpace B]
+    (f : B × I → ℝ) (cf : Continuous f)
+    (S : Set (B × I)) (closed : IsClosed S)
+    (zeros : ∀ p, f p = 0 → p ∈ S) (top : ∀ b, (b,0) ∈ S)
+    (j : S → ℤ) (cj : Continuous j) :
+    ∃ w h : B × I → ℝ, Continuous w ∧ (∀ p : S, w p = (j p : ℝ)) ∧
+      Continuous (phase f w) ∧ (∀ p ∈ S, phase f w p = 1) ∧
+      Height (phase f w) h := by
+  obtain ⟨w,hw⟩ := ContinuousMap.exists_restrict_eq closed
+    (⟨fun p => (j p : ℝ), Int.isClosedEmbedding_coe_real.continuous.comp cj⟩ : C(S,ℝ))
+  have ew (p : S) : w p = (j p : ℝ) := DFunLike.congr_fun hw p
+  have e (p : B × I) (hp : p ∈ S) : Circle.exp (-(w p * (2*π))) = 1 := by
+    rw [show w p = (j ⟨p,hp⟩ : ℝ) from ew ⟨p,hp⟩,Circle.exp_neg,
+      Circle.exp_int_mul_two_pi,inv_one]
+  have c : Continuous (phase f w) := by
+    unfold phase
+    apply continuous_if_le cf continuous_const continuousOn_const
+      (Circle.exp.continuous.comp (w.continuous.mul continuous_const).neg).continuousOn
+    exact fun p hp => (e p (zeros p hp)).symm
+  have off (p) (hp : p ∈ S) : phase f w p = 1 := by
+    unfold phase
+    split
+    · rfl
+    · exact e p hp
+  obtain ⟨h,ch⟩ := height_exists _ c (fun b => off _ (top b))
+  exact ⟨w,h,w.continuous,ew,c,off,ch⟩
+
+/-- Opposite signs across an isolated row interval give the prescribed
+multiplicity, including when the interval contains a continuum of zeros. -/
+theorem row_increment {f w : X × I → ℝ} (cf : Continuous f) (cw : Continuous w)
+    (H : Height (phase f w) h) (r : I → X × I) (cr : Continuous r)
+    (m : ℤ) (same : ∀ t, f (r t) = 0 → w (r t) = m)
+    (left : w (r 0) = 0) (right : w (r 1) = 0) :
+    h (r 1) - h (r 0) =
+      (if f (r 1) ≤ 0 then 0 else (m : ℝ)) -
+      (if f (r 0) ≤ 0 then 0 else (m : ℝ)) := by
+  let l := fun t => if f (r t) ≤ 0 then (0:ℝ) else (m:ℝ) - w (r t)
+  have cl : Continuous l := by
+    apply continuous_if_le (cf.comp cr) continuous_const continuousOn_const
+      (continuous_const.sub (cw.comp cr)).continuousOn
+    intro t ht
+    change (0:ℝ) = (m:ℝ) - w (r t)
+    rw [same t ht,sub_self]
+  have exp (t : I) : Circle.exp (l t * (2*π)) = phase f w (r t) := by
+    dsimp only [l,phase]
+    split
+    · simp
+    · rw [sub_mul,Circle.exp_sub,Circle.exp_int_mul_two_pi,Circle.exp_neg,one_div]
+  let d := fun t => h (r t)*(2*π) - l t*(2*π)
+  have cd : Continuous d :=
+    ((H.cont.comp cr).mul continuous_const).sub (cl.mul continuous_const)
+  have one (t : I) : Circle.exp (d t) = 1 := by
+    unfold d
+    rw [Circle.exp_sub,H.reads,exp,div_self']
+  have eq : d 1 = d 0 := Support.constant_exp isPreconnected_univ cd.continuousOn
+    (v := 1) (fun t _ => one t) (mem_univ _) (mem_univ _)
+  simp only [d,l,left,right,sub_zero] at eq
+  apply mul_right_cancel₀ two_pi_pos.ne'
+  linarith only [eq]
 
 end Heights
 end SquarePeg.NearestWinding

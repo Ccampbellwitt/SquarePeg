@@ -12328,13 +12328,15 @@ results:
 
   - id: projected_annulus_heights
     title: "Integer readings on connected probes"
-    statement: "Lean constructs a continuous normalized height for any continuous annular phase clear on the top. It proves integer readings off the bands and the product formula on connected probe subsets, given the two continuous phases and projections."
+    statement: "Lean constructs the annular phase and height from continuous integer multiplicities on a closed set containing the zeros and the top. It proves the signed change across a row with constant multiplicity on its zeros and the integer product on connected probes."
     status: lean
     lean:
       - {file: SquarePeg/NearestWinding.lean, symbol: height_exists}
       - {file: SquarePeg/NearestWinding.lean, symbol: Height.integer}
       - {file: SquarePeg/NearestWinding.lean, symbol: Height.constant}
       - {file: SquarePeg/NearestWinding.lean, symbol: probe_weight}
+      - {file: SquarePeg/NearestWinding.lean, symbol: weighted_annulus}
+      - {file: SquarePeg/NearestWinding.lean, symbol: row_increment}
     python: []
     tests: []
     source: docs/nearest-winding.md
