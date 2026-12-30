@@ -43,6 +43,7 @@ import SquarePeg.JointForm
 import SquarePeg.FiberAngle
 import SquarePeg.JointAssembly
 import SquarePeg.ReturnSector
+import SquarePeg.RadiusTransfer
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -720,3 +721,7 @@ open SquarePeg
 #print axioms DoubleProjection.probe_opposite
 #print axioms DoubleProjection.common_base_error
 #print axioms DoubleProjection.common_base_contact
+#print axioms RadiusTransfer.incompatible_increments
+#print axioms RadiusTransfer.localize
+#print axioms RadiusTransfer.transfer
+#print axioms RadiusTransfer.corner
