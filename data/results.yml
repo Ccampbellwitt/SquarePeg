@@ -12894,7 +12894,7 @@ results:
 
   - id: return_classes
     title: "Opposite radius signs paired over a common boundary arc"
-    statement: "Under the positive-gap return hypotheses with sufficiently small initial cutoffs, refined signed comparisons from the 216 degree model give two actual Q < B < T < C families. They have equal radii and opposite strict excesses on a compact connected set of pairs covering a common observer arc. The base pairs may differ and fourth contact remains open."
+    statement: "Under the positive-gap return hypotheses with sufficiently small initial cutoffs, refined signed comparisons from the 216 degree model give two actual Q < B < T < C families. They have equal radii and opposite strict excesses on a compact connected set of pairs covering a common observer arc. This comparison alone allows different base pairs."
     status: conditional
     lean:
       - {file: SquarePeg/ReversePassage.lean, symbol: selected_crossing}
@@ -12902,3 +12902,17 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/return-classes.md
+
+  - id: return_sides
+    title: "Alternating side projections at a fixed boundary observer"
+    statement: "Under the 216 degree starting comparison and positive-gap return hypotheses, the reverse class cannot keep its two side projections disjoint. The crossing lemma and the common positive limiting gap imply a square under the indicated geometric inputs. The tip attachments, original degree transport and tangent-disk application are paper arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: level_identity}
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating}
+      - {file: SquarePeg/ReturnSides.lean, symbol: smaller_gap}
+      - {file: SquarePeg/ReturnSides.lean, symbol: common_gap}
+      - {file: SquarePeg/ReturnSides.lean, symbol: contact}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-sides.md

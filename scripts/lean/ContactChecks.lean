@@ -45,6 +45,7 @@ import SquarePeg.JointAssembly
 import SquarePeg.ReturnSector
 import SquarePeg.RadiusTransfer
 import SquarePeg.ReversePassage
+import SquarePeg.ReturnSides
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -734,3 +735,8 @@ open SquarePeg
 #print axioms ReversePassage.later_turns
 #print axioms ReversePassage.threshold_jump
 #print axioms ReversePassage.calibrated_crossing
+#print axioms ReturnSides.level_identity
+#print axioms ReturnSides.alternating
+#print axioms ReturnSides.smaller_gap
+#print axioms ReturnSides.common_gap
+#print axioms ReturnSides.contact

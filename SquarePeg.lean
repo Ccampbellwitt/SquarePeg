@@ -1104,3 +1104,4 @@ import SquarePeg.JointAssembly
 import SquarePeg.ReturnSector
 import SquarePeg.RadiusTransfer
 import SquarePeg.ReversePassage
+import SquarePeg.ReturnSides

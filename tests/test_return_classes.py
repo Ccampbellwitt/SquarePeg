@@ -119,3 +119,31 @@ def test_return_classes():
         ("outside", -90, -45, 315, "exterior"): -1,
         ("reverse", 270, -45, -45, -45, -270, -90): -1,
     }
+
+
+def test_return_sides():
+    """All possible persistent reverse triples, including the other gap order."""
+    count = 0
+    signs = []
+    for start, j, middle, exterior, sign, b, a, c, hit in roots(4, 1, "diagonal"):
+        count += 1
+        if exterior:
+            continue
+        n = (reading(a, b, c, -90), reading(b, c, a, -45), reading(c, a, b, -45))
+        if n != (270, -45, -45):
+            continue
+        arg, r2 = prediction(b, c)
+        q = (r2, arg)
+        h = (reading(a, b, q, -45), reading(b, a, q, 90), reading(c, a, q, -90))
+        if h != (-45, -270, -90):
+            continue
+        assert j and middle
+        y, x, z = -start-ONE, -hit, -start
+        assert 0 < x.a and x.b < z.a and 100*z.b < 117*x.a
+        if y.b < 0:
+            assert 100*z.b < 115*x.a
+        else:
+            assert y.a > 0 and 100*x.a > 121*y.b
+        signs.append((y.b < 0, sign))
+    assert count == 164
+    assert sorted(signs) == [(False, -1), (False, 1), (False, 1), (True, -1)]
