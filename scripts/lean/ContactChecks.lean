@@ -482,3 +482,4 @@ open SquarePeg
 #print axioms OrderedObservers.phase_separation
 #print axioms OrderedObservers.positive_piece
 #print axioms OrderedObservers.positive_transport
+#print axioms OrderedObservers.common_positive_seed

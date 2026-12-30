@@ -134,6 +134,73 @@ theorem positive_transport {K : Type*} [MetricSpace K] [CompactSpace K]
   exact ⟨x,a,meets a ci (fun V v e => (away V v e).le),
     meets a cj (fun V v e => (conserve V v e).le)⟩
 
+/-- Index levels by increasing domain size, for example by negated gap.
+The fixed compact seed embeds into every level. No countability is needed. -/
+theorem common_positive_seed {ι S : Type*} [LinearOrder ι] [Nonempty ι]
+    [TopologicalSpace S] [CompactSpace S]
+    {L : ι → Type*} [∀ i, MetricSpace (L i)] [∀ i, CompactSpace (L i)]
+    (a : ∀ i, S → L i) (ca : ∀ i, Continuous (a i))
+    (d : ∀ i, Weight (L i) ℤ)
+    (active : ∀ i, ∃ q, PositiveAt (d i) q)
+    (seen : ∀ i q, PositiveAt (d i) q → ∃ x, a i x ∈ connectedComponent q)
+    (compat : ∀ i j, i ≤ j → ∃ f : L i → L j, Continuous f ∧
+      (∀ x, f (a i x) = a j x) ∧
+      ∀ U, IsClopen U → (d j).val U = (d i).val (f ⁻¹' U)) :
+    ∃ x, ∀ i, PositiveAt (d i) (a i x) := by
+  classical
+  have fit : ∀ n : ℕ, ∀ F : Finset ι, F.card ≤ n → ∀ j, (∀ i ∈ F, i ≤ j) →
+      ∀ q, PositiveAt (d j) q → ∃ x, a j x ∈ connectedComponent q ∧
+        ∀ i ∈ F, PositiveAt (d i) (a i x) := by
+    intro n
+    induction n with
+    | zero =>
+      intro F size j _ q hq
+      obtain ⟨x,hx⟩ := seen j q hq
+      have emp := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero size)
+      exact ⟨x,hx,by simp [emp]⟩
+    | succ n ih =>
+      intro F size j bound q hq
+      by_cases hn : F.Nonempty
+      · let k := F.max' hn
+        have hk : k ∈ F := Finset.max'_mem F hn
+        obtain ⟨f,c,link,agree⟩ := compat k j (bound k hk)
+        obtain ⟨p,hp,fp⟩ := SidePassage.lift_positive (d k) (d j) c agree hq
+        have small : (F.erase k).card ≤ n := by
+          rw [Finset.card_erase_of_mem hk]
+          omega
+        obtain ⟨x,hx,ok⟩ := ih (F.erase k) small k
+          (fun i hi => Finset.le_max' F i (Finset.mem_of_mem_erase hi)) p hp
+        refine ⟨x,?_,?_⟩
+        · have h := c.mapsTo_connectedComponent p hx
+          rwa [link,connectedComponent_eq fp] at h
+        · intro i hi
+          by_cases e : i = k
+          · subst i
+            intro V o sub
+            rw [connectedComponent_eq hx] at sub
+            exact hp V o sub
+          · exact ok i (Finset.mem_erase.mpr ⟨e,hi⟩)
+      · obtain ⟨x,hx⟩ := seen j q hq
+        exact ⟨x,hx,fun i hi => False.elim (hn ⟨i,hi⟩)⟩
+  by_contra! none
+  let U := fun i => {x : S | PositiveAt (d i) (a i x)}ᶜ
+  have op : ∀ i, IsOpen (U i) := fun i =>
+    ((SidePassage.active_closed (d i)).preimage (ca i)).isOpen_compl
+  obtain ⟨F,cov⟩ := (isCompact_univ : IsCompact (univ : Set S)).elim_finite_subcover U op
+    (by
+      intro x _
+      obtain ⟨i,h⟩ := none x
+      exact mem_iUnion.mpr ⟨i,h⟩)
+  obtain ⟨j,bound⟩ : ∃ j, ∀ i ∈ F, i ≤ j := by
+    by_cases hn : F.Nonempty
+    · exact ⟨F.max' hn,fun i hi => Finset.le_max' F i hi⟩
+    · exact ⟨Classical.arbitrary ι,fun i hi => False.elim (hn ⟨i,hi⟩)⟩
+  obtain ⟨q,hq⟩ := active j
+  obtain ⟨x,_,ok⟩ := fit F.card F le_rfl j bound q hq
+  obtain ⟨i,hi⟩ := mem_iUnion.mp (cov (mem_univ x))
+  obtain ⟨h,bad⟩ := mem_iUnion.mp hi
+  exact bad (ok i h)
+
 /-- Remove only the small configurations outside the relative cap.
 U is the open interval of observer positions and V includes its ends.
 The strict inequalities describe the same set as the weak ones. -/
