@@ -26,8 +26,9 @@ the **same** diagonal. It uses
 [connected persistence](double-projection.md#4-what-a-persistent-small-end-looks-like)
 and [the cap deletions and scalar jump](probe-end.md#1-what-a-signed-window-can-transport).
 We use only their local conclusions at this tip. The end comparisons
-below give a shorter route from this local information to
-[the final side test](probe-end.md#3-a-third-window-on-a-side).
+use the [complementary side identity](return-upper.md#1-a-new-ordered-side-comparison)
+with a wider separation of the starting ratios. The only
+additional family needed after extraction is the reverse triangle.
 The restrictions on the tip remain substantial. There is no reduction
 of an arbitrary Jordan curve to such a tip.
 
@@ -282,7 +283,7 @@ $$
 $$
 where subscripts distinguish $E,R$ triangles. In strip coordinates
 send $(u,v)$ to $(v,v-u)$. A common $S,D$ determines the same
-triangle with incompatible orders. A common $X,D$ would give the
+triangle with incompatible orders. A common $X,D$ or $X,S$ would give the
 two other corners $V+i(U-V)$ and $U+i(U-V)$ on the same ordered
 side $V,U$, where $U=\gamma(u), V=\gamma(v)$. This is a genuine
 square even if the two contacts came from different connections.
@@ -292,19 +293,28 @@ Use the disjoint starting attachments in
 and [the reversed orders](return-iteration.md#1-two-orders-at-the-starting-tip),
 only in these projections. Here are the required choices.
 
-* Close $X$ at the working row by decreasing $a_r$ to the fixed
-  $b_0=\ell$. No interfering $D$ has incoming $A$ there.
+* For comparison with $D$, close $X$ at the working row by decreasing $a_r$
+  to the fixed $b_0=\ell$. No interfering $D$ has incoming $A$ there.
 * In $D$ take the first outward outgoing cuts for $A,C$ at
   $\rho,1.19\rho$. The capped starting passage leaves at the
   $A$ cut $d>p$ since $|C|/|A|<1.17$. There decrease $c_r$ to
   $d$. An $X$ interference with outgoing $B$ would require
   $|A|/|B|>1.21$. An $S$ interference with outgoing $A$
   would require $|C|/|A|>2$.
-* For $S$ take the incoming $A$ cut $e$ of
-  [the last comparison](probe-end.md#4-only-one-end-needs-clearance)
-  with an outgoing cut at $1.59$ times its radius. The initial
+* For $S$ take a first incoming $A$ cut $e$ with a first outgoing
+  cut at $1.57$ times its radius. The initial
   passage leaves at $A$, since $|C|/|A|<1.557$. Decrease $c_e$
-  to $e$. This misses all $D$ by incoming $A$.
+  to $e$. This misses all $D$ by incoming $A$ and all $X$
+  by the ratio bound below.
+* For comparison with $S$, use a **second** attachment of $X$.
+  Take the very same cuts as for $S$, applied to $B_r,A_r$.
+  With $B_r$ incoming we have $|A_r|/|B_r|>1.58$. Its starting
+  passage therefore leaves at the outgoing cut, strictly inside
+  the incoming one in parameter. Holding $a_r$ fixed, move $b_r$
+  to $p$, then decrease $a_r$ to $p$ there. An interfering $S$
+  on the first leg would require $|C_e|/|A_e|\ge1.57$ with
+  incoming $A_e$. On the second leg it would have $A_e=P$,
+  impossible for a small persistent hit.
 
 Here $\ell,e<p<d$. The attached paths of each compared pair
 are mutually disjoint by the first coordinates in the pair plane.
@@ -312,10 +322,19 @@ The strict bounds apply at all interferences because both marks
 are local, the triangle equation forces small side, and the
 connections reach their tops. Take the cuts defining $d,e$ well
 inside the deletion neighborhood and below the small-hit thresholds,
-then the $Y$ to side comparison radius $r_1$, then $r_0$, then
-$r$, then the decreasing floors. Each smaller row starts strictly
-inside the rectangles required for it. All starting paths are near
-$p$ and can be fixed before the remote comparisons.
+then $r_0$, then $r$, then the decreasing floors. Each smaller row starts strictly
+inside the rectangles required for it. The cuts and
+landings are fixed before the remote comparisons. The segments
+can depend on the particular connection, and the ratio tests
+exclude interference with the **entire** opposite collection.
+
+The choice of $1.57$ matters. The
+[earlier comparison](return-upper.md#2-reverse-the-attachment-order)
+used $1.55$ after ruling out other $E$ clusters by a marked
+height reading. Here $1.557<1.57<1.58$ handles **all** incoming-$A$
+probe types. The bounds are checked in
+[the probe table](../tests/test_probe_end.py) and
+[the direct table](../tests/test_probe_polygon.py).
 
 On $S,D$ limiting strip points of height 0 or 1 are exactly the
 lower and upper approaches of the corresponding diagonal, since
@@ -381,35 +400,32 @@ landings away from the starts, the second closure is clear of
 the frozen set. Along the boundary of the strip the upper edge
 is ordered by **decreasing** second parameter.
 
-Assume first there is no upper $E$ on the left but there is an
-upper limit $w>p$. From $(b_0,c_0)$ use the fixed-$c_0$ leg to
-gap $\lambda$, move left to $b=0$ at this gap, change to the
-gap of a late upper visit there, then move right to that visit.
-Take $\lambda\downarrow0$ along the sequence. The forced $R$
-connections reach their tops. The first and low legs have incoming
-$c\le c_0$ or are remote from the confined cluster, the vertical
-is remote and the high leg has the wrong lift for that cluster.
-The first leg remains excluded by persistence and the vertical
-by support. Pass to a limiting $b_r=v$ on one of the horizontal
-legs.
+Suppose there is any upper $E$ limit $w$. From $(b_0,c_0)$
+use the fixed-$c_0$ leg to gap $\lambda$, move left to $b=0$
+at this gap, change there to the gap of a late upper visit,
+then move right to that visit. Take $\lambda\downarrow0$ along
+the sequence. The forced $R$ connections reach their tops.
+The first and low legs have incoming $C$ or are remote from
+the confined cluster, the vertical is remote and the high leg
+has the wrong lift for that cluster. The first leg remains
+excluded by persistence and the vertical by support. Pass to
+a limiting $b_r=v$ on one of the horizontal legs.
 
-* On the low leg $v\le c_0$, so $v<e$ by deletion. Close $D$
-  there first, clear of $S$ by §5. Then close a late $S$ above.
-  The bottom order $v,e,d$ and $S$ above alternate.
-* On the high leg $v$ is outside the starting neighborhood.
-  If $v>p$, it exceeds $d$. Close $D$ above first against $X$,
-  whose height is bounded away from one. A later $X$ closes
-  below near $v$. The bottom order $\ell,d,v$ followed by $D$
-  above alternates.
-* Thus a high limit would be on the left. Close $D$ at the top
-  near $1+v$ first, clear of $S$ by the present assumption.
-  Then close $S$ near $1+w$. The bottom order $e,d$ and the
-  reversed top order $1+w,1+v$ alternate.
+* On the low leg $v\le c_0$, so $v<e$ by deletion. On the high
+  leg $v$ is outside the starting neighborhood. If $v>p$, it
+  exceeds $d$. Close $D$ above first against $X$, whose height
+  is bounded away from one. A later $X$ closes below near $v$.
+  The bottom order $\ell,d,v$ followed by $D$ above alternates.
+* In all remaining cases $v<e$. In $X$ this gives a lower
+  landing at $v$ regardless of the diagonal gap end. Use $X$
+  with its second attachment, at $p$, against $S$.
+  Close $X$ below first, clear of $S$ by §5. A late $S$ can
+  now close above since $b_e-a_e\to0$. The bottom order $v,e,p$
+  followed by $S$ above alternates.
 
-All three cases are impossible. In the second one the two side
-projections can be taken at different late indices of the same
-sequence. Equal limiting abscissas at opposite gap ends do not
-give two simultaneous unobstructed closures.
+This excludes all upper $E$ limits without identifying any two
+remote points or requiring a single reverse connection to work
+at all scales.
 
 Suppose now there is no upper $E$ at all. Let $t$ be the greatest
 lower limit, which exists by compactness and satisfies $d<t\le m<1$.
@@ -458,15 +474,11 @@ in the disk about $\gamma(t)$ through that apex. Its directions
 there lie in a semicircle, incompatible with $N_A=270°$ on
 this same triangle.
 
-Only the possibility of an **upper limit on the left** remains.
-Section 5 supplied exactly the left lower clearance required by
-[the upper probe argument](probe-end.md). Use its singleton
-$(b_0,c_0)$ and the same working $E$ endpoint and compact
-connections as in §4. Its two $Y$ windows and last side test
-give a contradiction. In particular the outgoing-$B$ tests used
-for extraction in §3 do not have to continue to either incoming-$B$
-window. Nor is a limit of two different third vertices identified
-by a shared observer. This proves the stated paper implication.
+This exhausts the possible ends. The outgoing-$B$ windows
+used to isolate the seed in §3 have no further transport
+requirement. The independent [two-window argument](probe-end.md)
+for the upper left end remains available without the $X,S$
+comparison.
 
 ## 7. Verification and review
 
@@ -491,7 +503,9 @@ all three unfiltered boxes, the order bits, the signs, clipping
 and the six upper possibilities. Euclid reran those checks and
 accepted the qualification to the lower edge. Connector and
 Ramanujan supplied the fixed-end detours and the single-level
-iteration. The lead separated the two top choices in §4.
+iteration. The lead separated the two top choices in §4 and changed the complementary
+side cut to $1.57$. Scale and Gauss checked this step independently,
+including the order of the attachments.
 This continues the team's batched review of
 [upper clearance](upper-carrier.md#5-verification-and-review)
 and [the side test](probe-end.md#5-verification-and-scope).
