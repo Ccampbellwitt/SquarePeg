@@ -12891,3 +12891,14 @@ results:
     python: []
     tests: [tests/test_double_projection.py]
     source: docs/reverse-passage.md
+
+  - id: return_classes
+    title: "Opposite radius signs paired over a common boundary arc"
+    statement: "Under the positive-gap return hypotheses with sufficiently small initial cutoffs, refined signed comparisons from the 216 degree model give two actual Q < B < T < C families. They have equal radii and opposite strict excesses on a compact connected set of pairs covering a common observer arc. The base pairs may differ and fourth contact remains open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReversePassage.lean, symbol: selected_crossing}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: connected_lift}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-classes.md
