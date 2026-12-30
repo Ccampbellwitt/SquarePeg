@@ -37,10 +37,14 @@ theorem middle_index (cf : Continuous f) (cl : IsClopen M)
   have edge :
       Mirror.change (fun t => p (0,t)) = branch (p (0,1)) - branch (p (0,0)) -
         2 * π * (P.index 0 1 : ℝ) := by
-    have rule := edge_change (fun t => p (0,t))
-      (cp.comp (continuous_const.prodMk continuous_id)) nz
-    simp only [re] at rule
-    exact rule P jump
+    let q (x : I × I) : ℂ := ⟨f x,(p x).im⟩
+    have same : q = p := funext fun x => Complex.ext (re x).symm rfl
+    have cq : Continuous q := same.symm ▸ cp
+    have nq : ∀ t, q (0,t) ≠ 0 := by rw [same]; exact nz
+    have rule := edge_change (fun t => q (0,t))
+      (cq.comp (continuous_const.prodMk continuous_id)) nq P jump
+    rw [same] at rule
+    exact rule
   unfold circulation
   rw [safe_edge (fun t => p (1,t)) (cp.comp (continuous_const.prodMk continuous_id)) right,
     safe_edge (fun t => p (t,0)) (cp.comp (continuous_id.prodMk continuous_const)) bot,
