@@ -33,6 +33,7 @@ import SquarePeg.ReturnBand
 import SquarePeg.SideBridge
 import SquarePeg.JordanSide
 import SquarePeg.CapSector
+import SquarePeg.JordanCarrier
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -629,3 +630,11 @@ open SquarePeg
 #print axioms JordanSide.physical_compare
 #print axioms CapSector.bounds
 #print axioms CapSector.sector
+#print axioms JordanCarrier.Data.cleared
+#print axioms JordanCarrier.Data.compare
+#print axioms JordanCarrier.Data.value
+#print axioms JordanCarrier.Data.physical_closed
+#print axioms JordanCarrier.Data.section_closed
+#print axioms JordanCarrier.Data.physical_hit
+#print axioms JordanCarrier.Data.vanish
+#print axioms JordanCarrier.Data.same_component
