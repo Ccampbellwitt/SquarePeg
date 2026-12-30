@@ -12443,3 +12443,53 @@ results:
     python: []
     tests: []
     source: docs/diagonal-fibers.md
+
+  - id: common_section_reciprocity
+    title: "Signed comparison at a common C section"
+    statement: "For two loops with the stated inside winding tests, common signed mark and clearance, the two gap row indices are equal. The subdivisions are constructed without a finite intersection assumption."
+    status: lean
+    lean:
+      - {file: SquarePeg/FoldTransport.lean, symbol: same_triangle}
+      - {file: SquarePeg/FoldTransport.lean, symbol: box_swap}
+      - {file: SquarePeg/FoldTransport.lean, symbol: box_zero}
+      - {file: SquarePeg/FoldTransport.lean, symbol: telescope}
+      - {file: SquarePeg/FoldTransport.lean, symbol: expand}
+      - {file: SquarePeg/FoldTransport.lean, symbol: reciprocity}
+      - {file: SquarePeg/FoldTransport.lean, symbol: segment}
+      - {file: SquarePeg/FoldTransport.lean, symbol: section_sum}
+      - {file: SquarePeg/FoldTransport.lean, symbol: rotate_row}
+      - {file: SquarePeg/FoldTransport.lean, symbol: compare_rows}
+      - {file: SquarePeg/FoldTransport.lean, symbol: marked_compare}
+      - {file: SquarePeg/CommonSection.lean, symbol: grid}
+      - {file: SquarePeg/CommonSection.lean, symbol: partition_exists}
+      - {file: SquarePeg/CommonSection.lean, symbol: total}
+      - {file: SquarePeg/CommonSection.lean, symbol: matched}
+      - {file: SquarePeg/CommonSection.lean, symbol: common_section}
+      - {file: SquarePeg/CommonSection.lean, symbol: geometric_compare}
+    python: []
+    tests: []
+    source: docs/fold-transport.md
+
+  - id: radial_reach_comparison
+    title: "A strict bound on the reach of the prediction"
+    statement: "Given the opposite-ray segment and fixed observer data over a compact connected base, a prediction strictly exceeds the maximum of the four mark projections. A separate minimum test lifts the opposite ray."
+    status: lean
+    lean:
+      - {file: SquarePeg/RadialReach.lean, symbol: ray_lift}
+      - {file: SquarePeg/RadialReach.lean, symbol: norm_sq_strict}
+      - {file: SquarePeg/RadialReach.lean, symbol: avoids_C}
+      - {file: SquarePeg/RadialReach.lean, symbol: strict_reach}
+      - {file: SquarePeg/RadialReach.lean, symbol: norm_sq_reach}
+      - {file: SquarePeg/RadialReach.lean, symbol: no_outer_P}
+    python: []
+    tests: []
+    source: docs/fold-transport.md
+
+  - id: radial_reach_geometry
+    title: "A crossing requires an interior excursion beyond the fold"
+    statement: "On paper, for a positive gap in the surviving order the extension beyond Q cannot carry a connected lift through the crossing. At 45 degrees C itself must trace a deep fold with Q reaching farther. The negative extension is unresolved."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fold-transport.md
