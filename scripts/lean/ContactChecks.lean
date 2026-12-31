@@ -74,6 +74,13 @@ import SquarePeg.AngularReadout
 import SquarePeg.AngularRecut
 import SquarePeg.AngularFactor
 
+import SquarePeg.RayLadder
+import SquarePeg.MarkedProduct
+import SquarePeg.ObliqueCut
+import SquarePeg.MatchedChart
+import SquarePeg.MovingMarkedCut
+import SquarePeg.MatchedWeighted
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -899,3 +906,47 @@ open SquarePeg
 #print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_zero
 #print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_one
 #print axioms SquarePeg.AngularIndex.index_nonzero_factor
+
+#print axioms SquarePeg.RayLadder.short_threshold
+#print axioms SquarePeg.RayLadder.long_short_threshold
+#print axioms SquarePeg.RayLadder.long_threshold
+#print axioms SquarePeg.RayLadder.short_long_threshold
+#print axioms SquarePeg.RayLadder.prefix_endpoint
+#print axioms SquarePeg.RayLadder.exterior_endpoints
+#print axioms SquarePeg.RayLadder.interior_companion_endpoint
+#print axioms SquarePeg.RayLadder.bridge_modes
+#print axioms SquarePeg.RayLadder.prefix_telescope
+#print axioms SquarePeg.RayLadder.ordered_product
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.fiberMass_cont
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.fiberMass_clear
+#print axioms SquarePeg.MarkedProduct.actualJointHomeomorph
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.ofActual
+#print axioms SquarePeg.MarkedProduct.exists_gate
+#print axioms SquarePeg.MarkedProduct.gate_column
+#print axioms SquarePeg.MarkedProduct.weightedSlice_sample_congr
+#print axioms SquarePeg.MarkedProduct.marked_product
+#print axioms SquarePeg.MarkedProduct.marked_gate_independent
+#print axioms SquarePeg.ObliqueCut.product_rule
+#print axioms SquarePeg.ObliqueCut.cutFlux_eq_top
+#print axioms SquarePeg.ObliqueCut.masked_current_div
+#print axioms SquarePeg.ObliqueCut.scalarCutFlux_from_ends
+#print axioms SquarePeg.ObliqueCut.integerScalarCutFlux_from_ends
+#print axioms SquarePeg.ObliqueCut.integer_cut_index
+#print axioms SquarePeg.MatchedChart.ratio_ne_one
+#print axioms SquarePeg.MatchedChart.normalFactor_ne_zero
+#print axioms SquarePeg.MatchedChart.probe_factor
+#print axioms SquarePeg.MatchedChart.factor_at_target
+#print axioms SquarePeg.MatchedChart.chart_distinct
+#print axioms SquarePeg.MatchedChart.shear_left_inv
+#print axioms SquarePeg.MatchedChart.shear_right_inv
+#print axioms SquarePeg.MatchedChart.shear_orientation
+#print axioms SquarePeg.MatchedChart.shear_order
+#print axioms SquarePeg.MatchedChart.chart_marks
+#print axioms SquarePeg.MatchedChart.matched_probe_index
+#print axioms SquarePeg.AngularIndex.Multiplicity.factor_index
+#print axioms SquarePeg.MatchedChart.matched_probe_weighted
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.fiberMass_cont
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.fiberMass_clear
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_mass
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_multiplicity
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.marked_cut_index

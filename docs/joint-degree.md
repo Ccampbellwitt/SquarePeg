@@ -546,3 +546,48 @@ marked-fiber equality is valid for the full prescribed fibers
 not for an arbitrary partial V without mass computation.
 Next formalize the genuine BaseZero scalar-fiber product
 identification directly and instantiate actual Jordan data.
+
+
+## 14. Actual marked-product and physical-side cut interfaces
+
+The new source [MarkedProduct](../SquarePeg/MarkedProduct.lean) defines
+the selected clopen roots over the **actual** BaseZero of the prescribed
+continuous complex residual. The joint-zero homeomorphism identifies
+the three real equations with these base and scalar roots. The signed
+scalar fiber mass is continuous, has clearance where nonzero, and
+defines an intrinsic integer multiplicity. A continuous gate exists
+for the actual selected root set. The column stabilization theorem
+identifies the resulting marked-product grid sample eventually with
+the weighted intrinsic index; the sample is independent of the
+admissible gate. No separate half-locus labels are assumed.
+
+[MatchedChart](../SquarePeg/MatchedChart.lean) supplies the geometric
+normalization identity for the actual marks X,Y,Z, with X distinct
+from Y and Z. Writing F=(Y−Z)/(X−Z), the probe residual
+(Z−Y+i(X−Y))/(X−Y) equals ((−1−i)/(1−F))(F−(1+i)/2).
+The complex factor is nonzero. For both cyclic orientations the
+fixed-gap shear and its inverse preserve the oriented triangle
+determinant; the strict order and actual marks on the lifted
+periodic chart are explicit. [MatchedWeighted](../SquarePeg/MatchedWeighted.lean)
+transports integer multiplicity through the continuous nonzero factor,
+not just an unweighted isolated root count.
+
+[ObliqueCut](../SquarePeg/ObliqueCut.lean) uses the discrete
+product rule on three directions, including the forward-current term
+at each change of the scalar-cut mask. Under the two end signs on
+nonzero selected mass, the signed scalar cut equals the stabilized
+top index. The cut scalar need not be monotone (e.g.
+side minus fixed positive side), and multiple crossings carry their
+signs. [MovingMarkedCut](../SquarePeg/MovingMarkedCut.lean) applies
+this to actual marked roots over the moving base, with the same
+signed fiber mass on each fixed-gap slice and eventual oblique
+cut identity. All these Lean files are submitted source awaiting
+CI/audit, not verified theorems yet.
+
+Remaining geometric dependencies: instantiate the actual original
+selected r-window, fixed-gap guard and sign convention; verify clopen
+isolation, nonvanishing denominators and physical-side end signs
+on the chosen cap. The source does not prove the arbitrary-shear
+naturality of the ordinary Brouwer index or identify the initial
+odd cylinder winding with the actual original joint degree.
+These identities and full Jordan-curve instantiation remain open.

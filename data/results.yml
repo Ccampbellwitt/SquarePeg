@@ -13390,3 +13390,118 @@ results:
     python: []
     tests: []
     source: docs/joint-degree.md
+
+  - id: ray_ladder_wide_marker
+    title: "Model-free reverse exterior wide marker"
+    statement: "Conditional on the original reverse exterior q_A=-1 class and square exclusion, threshold of the two closed-arc windings yields signed short wide marker mass -1; true turn exceeds 270 degrees and tiny Jordan path forces collapse with base. No assumption of finite spiral. Paper geometry; Lean integer threshold source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayLadder.lean, symbol: short_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: long_short_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: long_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: short_long_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: prefix_endpoint}
+      - {file: SquarePeg/RayLadder.lean, symbol: exterior_endpoints}
+      - {file: SquarePeg/RayLadder.lean, symbol: interior_companion_endpoint}
+    python: []
+    tests: [tests/test_ray_ladder.py]
+    source: docs/ray-ladder.md
+
+  - id: ray_ladder_ordered_bridge
+    title: "Ordered outward-ray double marker and interior bridge"
+    statement: "The narrow complementary long marker has mass +1; prior wide short marker prefix has mass -1, so ordered product -1. A closed-interior bridge exists pointwise but is not a degree-selected continuous/clopen family. Five genuine distinct boundary marks at positive side, not Q contact. Integer source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayLadder.lean, symbol: bridge_modes}
+      - {file: SquarePeg/RayLadder.lean, symbol: prefix_telescope}
+      - {file: SquarePeg/RayLadder.lean, symbol: ordered_product}
+    python: []
+    tests: [tests/test_ray_ladder.py]
+    source: docs/ray-ladder.md
+
+  - id: exact_180_wide_profile
+    title: "Exact wide beyond-Q profile in both 180-degree pitches"
+    statement: "Outward interval certificate and exact physical Jacobian for both finite pitches bound every exterior beyond-Q hit and prove true wide observer; conditional tiny-path collapse and size order compare on different coincidence sets, not IVT. Exact regression passed."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_exterior_marker_wide_180.py]
+    source: docs/exterior-marker-wide-180.md
+
+  - id: late_seed_shared_remote
+    title: "Late-seed isolation and shared remote shrinking limit"
+    statement: "In finite negative-pitch 180-degree chart, under square exclusion and original cap continuation, all active remote E shrinking limits are limits of shrinking I triangles connected at positive size to original seeds in their own truncations. No fixed I seed, common base, positive-side meeting, or model-free extension. Independent paper review and local order regression passed."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_late_seed_isolation.py]
+    source: docs/late-seed-isolation.md
+
+  - id: common_marker_acute_obstruction
+    title: "Common marker and acute vertex alone do not force a square"
+    statement: "Rational polygon has shared marker and B, opposite strict prediction signs and wide observers at different coefficients and side sizes. Exact local obstruction to fiber-IVT without connectivity; not a globally square-free Jordan curve or original cap example. Positive common-pair distance band gives uniform size ratio under square exclusion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_common_marker_acute_pair.py]
+    source: docs/common-marker-acute-pair.md
+
+  - id: actual_marked_product_index
+    title: "Actual BaseZero signed marked-product index"
+    statement: "Submitted source identifies actual joint roots with marked roots over base residual, continuous integer signed fiber mass, continuous gate and eventual product-grid equality with intrinsic index and gate independence; full ordinary geometric degree and actual Jordan cap not yet instantiated; Lean CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_cont}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_clear}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: actualJointHomeomorph}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: ofActual}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: exists_gate}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: gate_column}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: weightedSlice_sample_congr}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: marked_product}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: marked_gate_independent}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: oblique_moving_marked_cut
+    title: "Actual moving marked roots and signed oblique scalar cut"
+    statement: "Submitted source gives 3D discrete product rule, signed scalar fold cut with end signs on nonzero mass, actual moving fiber mass and fixed-gap slice identity, eventual intrinsic index readout. Original physical-side geometric hypotheses remain unverified; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObliqueCut.lean, symbol: product_rule}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: cutFlux_eq_top}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: masked_current_div}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: scalarCutFlux_from_ends}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: integerScalarCutFlux_from_ends}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: integer_cut_index}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: fiberMass_cont}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: fiberMass_clear}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: slice_mass}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: slice_multiplicity}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: marked_cut_index}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: matched_chart_normalization
+    title: "True marked-chart shear and weighted nonzero-factor normalization"
+    statement: "Submitted source proves exact probe normalization for distinct marks, strict gap/lift and oriented shear identities, intrinsic local index and actual integer multiplicity transport by nonzero factor. Generic ordinary degree/shear naturality and original cap instantiation not proved; Lean CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/MatchedChart.lean, symbol: ratio_ne_one}
+      - {file: SquarePeg/MatchedChart.lean, symbol: normalFactor_ne_zero}
+      - {file: SquarePeg/MatchedChart.lean, symbol: probe_factor}
+      - {file: SquarePeg/MatchedChart.lean, symbol: factor_at_target}
+      - {file: SquarePeg/MatchedChart.lean, symbol: chart_distinct}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_left_inv}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_right_inv}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_orientation}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_order}
+      - {file: SquarePeg/MatchedChart.lean, symbol: chart_marks}
+      - {file: SquarePeg/MatchedChart.lean, symbol: matched_probe_index}
+      - {file: SquarePeg/MatchedWeighted.lean, symbol: factor_index}
+      - {file: SquarePeg/MatchedWeighted.lean, symbol: matched_probe_weighted}
+    python: []
+    tests: []
+    source: docs/joint-degree.md

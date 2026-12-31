@@ -1136,3 +1136,10 @@ import SquarePeg.RayMarker
 import SquarePeg.AngularReadout
 import SquarePeg.AngularRecut
 import SquarePeg.AngularFactor
+
+import SquarePeg.RayLadder
+import SquarePeg.MarkedProduct
+import SquarePeg.ObliqueCut
+import SquarePeg.MatchedChart
+import SquarePeg.MovingMarkedCut
+import SquarePeg.MatchedWeighted
