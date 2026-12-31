@@ -1401,3 +1401,11 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.graph_determinant_negative
 #print axioms SquarePeg.RectangleDiagonal.retarget_graph
 #print axioms SquarePeg.RectangleDiagonal.retarget_one_collapse
+
+#print axioms SquarePeg.RectangleDiagonal.rhombus_diagonal_dot
+#print axioms SquarePeg.RectangleDiagonal.beyond_zero_angle_separation
+#print axioms SquarePeg.RectangleDiagonal.no_antipodal_exposing
+#print axioms SquarePeg.RectangleDiagonal.equal_fraction_of_positive_leg
+
+#print axioms SquarePeg.RectangleDiagonal.rhombus_diagonal_difference
+#print axioms SquarePeg.RectangleDiagonal.rhombus_diagonal_floor

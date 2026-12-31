@@ -42,4 +42,41 @@ theorem retarget_one_collapse {r t L : ℝ}
     (hr : 0 < r) (hL : 0 < L) (ht : t = L*r) :
     0 < t := by rw [ht]; exact mul_pos hL hr
 
+/-- Equal adjacent legs give perpendicular diagonals. -/
+theorem rhombus_diagonal_dot {x₁ x₂ z₁ z₂ : ℝ}
+    (h : x₁^2+x₂^2=z₁^2+z₂^2) :
+    (x₁+z₁)*(x₁-z₁)+(x₂+z₂)*(x₂-z₂)=0 := by
+  nlinarith
+
+/-- At the zero-angle limit, a beyond marker does not coalesce with the legs. -/
+theorem beyond_zero_angle_separation {s l : ℝ} (hs : 0 < s) (hl : 1 ≤ l) :
+    s < 2*l*s := by
+  have h := mul_nonneg (sub_nonneg.mpr hl) hs.le
+  nlinarith
+
+/-- Two strictly inward exposing readings cannot be antipodal about P. -/
+theorem no_antipodal_exposing {p x z : ℝ} (hx : x < p) (hz : z < p) :
+    x+z ≠ 2*p := by
+  intro h
+  linarith
+
+/-- Cross marks on equal legs have the same radius exactly at equal fractions. -/
+theorem equal_fraction_of_positive_leg {s u v : ℝ} (hs : 0 < s) :
+    s*u=s*v ↔ u=v := by
+  constructor
+  · intro h
+    have h0 : s*(u-v)=0 := by nlinarith
+    rcases mul_eq_zero.mp h0 with hz | hz
+    · exact False.elim ((ne_of_gt hs) hz)
+    · exact sub_eq_zero.mp hz
+  · intro h
+    rw [h]
+
+theorem rhombus_diagonal_difference (vx vy ux uy : ℝ) :
+    (vx+ux)^2+(vy+uy)^2-((vx-ux)^2+(vy-uy)^2)=4*(vx*ux+vy*uy) := by ring
+
+theorem rhombus_diagonal_floor {vx vy ux uy : ℝ}
+    (heq : ux^2+uy^2=vx^2+vy^2) (hdot : 0≤vx*ux+vy*uy) :
+    2*(vx^2+vy^2)≤(vx+ux)^2+(vy+uy)^2 := by nlinarith
+
 end SquarePeg.RectangleDiagonal
