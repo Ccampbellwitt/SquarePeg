@@ -45,7 +45,8 @@ theorem local_path_delta {z : ℂ} (hz : z ≠ 0) :
       unfold edge
       linarith [add 0 (node n i) (node n (i+1))]
     simp_rw [eq]
-    rw [Finset.sum_range_sub (fun i => delta (f 0) (f (node n i))),node_last hn,node_zero,self,sub_zero]
+    simpa only [node_last hn,node_zero,self,sub_zero] using
+      Finset.sum_range_sub (fun i => delta (f 0) (f (node n i))) n
   obtain ⟨n,e,hn⟩ := ((endpoint_edge_limit cf nz).and (eventually_gt_atTop (0:ℕ))).exists
   exact e.symm.trans (sums n hn)
 
