@@ -88,6 +88,8 @@ import SquarePeg.ProtectedObserverOrder
 import SquarePeg.DiagonalAlternation
 import SquarePeg.SymmetricGap
 import SquarePeg.MovingArcThreshold
+import SquarePeg.ThreeSupport
+import SquarePeg.SupportShear
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
