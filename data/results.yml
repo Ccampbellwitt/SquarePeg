@@ -13505,3 +13505,30 @@ results:
     python: []
     tests: []
     source: docs/joint-degree.md
+
+  - id: ray_full_color_continuation
+    title: "Full ray colors and actual connected interior level continuation"
+    statement: "In reverse exterior class q_A=-1, closed full colors give open-interior N-to-P bridges and continuous scalar separator with degree +1; every compact connected positive-size base continuum times a closed interior-level interval admits a zero component projecting onto every fiber. Limit connects wide and narrow boundary modes. No fixed-pair interpolation, clopen transition bridge or arbitrary Jordan initial selection. Independently audited paper geometry."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/ray-bridge-continuation.md
+
+  - id: ray_two_direction_barrier
+    title: "Outward half-circle products and two-direction angular barrier"
+    statement: "Every outward half-circle ray has the wide/narrow signed ladder; any finite distinct list yields an actual product selection. Two distinct radial segments in closed Jordan domain at one boundary point preclude full 360-degree direction coverage by either individual arm. At a full-direction foot genuine remote bridges approach at most one limiting direction. One ray alone insufficient; no remote bridge or positive-size contact forced. Paper proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/ray-bridge-continuation.md
+
+  - id: ray_bridge_switch_obstruction
+    title: "Fixed polygon transition bridge switching"
+    statement: "Exact rational two-tangency polygon has translated unit triangles with stable refined exterior labels, but disconnected closed bridge endpoint relation and disconnected opposite-color-gap interior witnesses over whole base band. Exact integer JS checks and analytic edge classification; Python regression submitted pending execution, no square-free claim."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_bridge_switch.py]
+    source: docs/ray-bridge-switch.md

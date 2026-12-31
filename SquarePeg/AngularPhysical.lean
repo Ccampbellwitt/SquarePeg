@@ -35,9 +35,9 @@ def physicalLayer (k : ℤ) (nk : k ≠ 0) : Selection (raw D) where
       fun e => (D.bottom y.val e).ne g,
       fun e => nk (eq.symm.trans (L.rim y e g))⟩
 
-variable {L} {k : ℤ} (B : Gate L k) (nk : k ≠ 0)
+variable {L} {k : ℤ}
 
-theorem physicalLayer_selected (x : Window) :
+theorem physicalLayer_selected (B : Gate L k) (nk : k ≠ 0) (x : Window) :
     (physicalLayer L k nk).selected x ↔ B.pair x = 0 := by
   constructor
   · rintro ⟨e,m⟩
@@ -48,11 +48,11 @@ theorem physicalLayer_selected (x : Window) :
     obtain ⟨f,g,m⟩ := (B.joint_zero x).mp e
     exact ⟨Complex.ext f g,m⟩
 
-theorem physicalGate_clear (z : BaseZero B.pair) : Inside z.val := by
+theorem physicalGate_clear (B : Gate L k) (nk : k ≠ 0) (z : BaseZero B.pair) : Inside z.val := by
   obtain ⟨f,g,m⟩ := (B.joint_zero z.val).mp z.property
   exact (physicalLayer L k nk).inside ⟨z.val,Complex.ext f g⟩ m
 
-theorem physicalLayer_index :
+theorem physicalLayer_index (B : Gate L k) (nk : k ≠ 0) :
     index (continuous_raw D) (physicalLayer L k nk) = (layer L k nk).index := by
   let S := physicalLayer L k nk
   let T := Selection.all (physicalGate_clear B nk)

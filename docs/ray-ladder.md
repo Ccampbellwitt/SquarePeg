@@ -210,3 +210,5 @@ class. This does not guarantee that class on every Jordan
 curve, rule out separated narrow companions, derive a common
 base, or force positive-size square contact. C4 and ROOT remain
 open.
+
+**Further paper refinement.** [Full ray colors and connected interior level continuation](ray-bridge-continuation.md) improve the pointwise bridge to an open-interior segment, carry an actual nonzero interior level fiber across compact positive base continua, and extend the ladder to an outward half-circle. Two distinct escaping genuine bridge directions at a full-direction arm would contradict the angular cut lemma. The [fixed-polygon switch](ray-bridge-switch.md) excludes connected selection of transition bridges in general; the ordered double-marker degree is still not a bridge-endpoint degree.
