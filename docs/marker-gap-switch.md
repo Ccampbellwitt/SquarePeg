@@ -70,3 +70,17 @@ states these implications, subject to CI. Finding the required
 common pair and complementary fraction on actual positive-size
 connected families remains open. A planar projected crossing alone
 does not impose the third coordinate lambda+mu=1.
+
+
+## 3. Stronger marker protection
+
+The [sharp empty-disk bound](diagonal-marker-disk.md) protects
+an A-type diagonal mark at small sides even with fractions
+arbitrarily close to the ends. It gives further conditional
+same-point gap-switch exclusions for reverse interior configurations
+with two protected true endpoints, or a protected A and BQ marker.
+The exact same-label 180° local pair evades these conditions,
+and a side marker has no uniform small-side disk protection.
+The previous interval regression passed Python CI and the
+complementary-fraction theorem compiled in Lean; the full
+axiom audit and new disk declarations remain pending.

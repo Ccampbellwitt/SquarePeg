@@ -444,3 +444,27 @@ initial nonzero geometric weighted degree with this grid flux and
 prove the endpoint comparison and mesh independence. No original
 Jordan joint Brouwer degree identity follows solely from the
 abstract conservation theorem. The sources are Gauss's contribution.
+
+
+## 10. Fixed-slice geometric identification (paper proof)
+
+The [exact endpoint comparison](endpoint-degree.md) proves eventual
+equality of every layer's masked angular flux with 2π times its
+isolated planar Brouwer degree, including nonisolated roots and
+unselected boundary roots. A fine union of selected cells isolates
+exactly the selected zeros; oriented-chain edge cancellation and
+zero-free boundary argument changes identify its degree. Thus
+summed integer masses give the **original joint marked degree in
+the fixed-gap chart**, via the scalar fiber product/excision
+identity. The equality also proves eventual independence of mesh
+on that slice. This is the previously missing endpoint
+identification on paper. The full geometric Lean comparison and
+physical-side or other charts remain open. Gauss derived the proof
+and Erdős independently audited it.
+
+Lean source for finite boundary coefficient cancellation and
+uniform local path comparison has been added. In the preceding
+CI run MarkerComplement compiled and IntegerFlux failed on an
+ambiguous Set/Finset disjointness name; qualify Set.disjoint_left
+in the new source. The repair and additional declarations await
+Lean CI. Python and site checks passed for the preceding commit.

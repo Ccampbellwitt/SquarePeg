@@ -260,3 +260,25 @@ These new comparisons were proposed and tested by Erdős; Euclid's
 separate [gap-switch obstruction](marker-gap-switch.md) cautions
 against substituting local labels for actual attachments. The
 unrestricted conjecture remains open.
+
+
+## 8. Folded closing-row and connected-lift repair (conditional)
+
+The [signed closing-row reduction](wider-left-return.md) supplies
+a paper proof of the uniform capped R local tiny-gap sum zero by
+compact sector straightening, and the +1 actual fixed-C closing
+index by a reference-row wrong-label comparison. It incorporates
+the complete capped local row in the retained source, saturates
+over actual components, and uses decreasing clopen neighborhoods
+and a Hausdorff limit at fixed positive gap. This produces actual
+connected R targets over a fixed compact incoming T test family.
+The auxiliary-top argument shows these components reach the
+original cap top, even when starting in an outgoing-B cluster.
+Enlarged first-hit ratio rectangles give the required side
+attachment orders for all such admitted clusters. Euclid reviewed
+these details independently and corrected several admission and
+selection issues. The argument is conditional on the widened
+model's full cap, persistence and micro-deletion hypotheses, and
+the final second-pass inequality still needs to be integrated.
+The extended exact profile test and prior local gap-switch test
+passed Python CI. No wider-model or unrestricted theorem is claimed.
