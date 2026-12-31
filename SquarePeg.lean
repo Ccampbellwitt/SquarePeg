@@ -1077,3 +1077,4 @@ import SquarePeg.LiftedRise
 import SquarePeg.PivotPassage
 import SquarePeg.AnglePassage
 import SquarePeg.SidePassage
+import SquarePeg.OrderedObservers

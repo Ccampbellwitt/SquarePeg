@@ -7,30 +7,31 @@ from test_spiral_degrees import roots
 from test_spiral_closure import triangle_data
 
 
-def theta(p):
+def theta(p, opening=216):
     # After parameter reversal and rotation the old + arm is incoming.
-    return ONE.scale(216 if p[1] > 0 else 0) - (log(p[0])*LOG2.inv()).scale(180)
+    return ONE.scale(opening if p[1] > 0 else 0) - (log(p[0])*LOG2.inv()).scale(180)
 
 
-def vertex(p):
+def vertex(p, opening=216):
     m = p[0]
     radius = R(isqrt(S*m.a), isqrt(S*m.b)+1)
-    return mul((radius, R(0)), cis(DEG*theta(p)))
+    return mul((radius, R(0)), cis(DEG*theta(p, opening)))
 
 
-def prediction(b, c):
+def prediction(b, c, opening=216):
     plus = ONE.scale(1, 2)
-    q = add(mul((plus, plus), vertex(b)), mul((plus, -plus), vertex(c)))
+    q = add(mul((plus, plus), vertex(b, opening)), mul((plus, -plus), vertex(c, opening)))
     size = norm(q)
-    t = angle(mul(phase(q, 1, 1), cis(DEG.scale(-108)))) + ONE.scale(108)
-    assert 0 < t.a <= t.b < 216*S
+    shift = 108 if opening == 216 else 162
+    t = angle(mul(phase(q, 1, 1), cis(DEG.scale(-shift)))) + ONE.scale(shift)
+    assert 0 < t.a <= t.b < opening*S
     return t - (log(size)*LOG2.inv()).scale(180), size
 
 
-def around_q(p, r, turn, y, q2):
+def around_q(p, r, turn, y, q2, opening=216):
     def ref(x):
         if x[0].a > q2.b:
-            return theta(x)
+            return theta(x, opening)
         assert x[0].b < q2.a
         return y + ONE.scale(180*x[1])
     if p[1] != r[1]:

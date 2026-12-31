@@ -12209,3 +12209,47 @@ results:
     python: []
     tests: []
     source: docs/side-access.md
+
+  - id: ordered_observer_transport
+    title: "Two ordered reflections and a connected transfer"
+    statement: "An arbitrary nonempty finite sequence of paired odd runs translates the integers without a fixed point. Given the row extension and conservation implications, a positive-degree component reaches the target even with zero total weight. For a compatible linearly ordered family of compact spaces with a common compact seed meeting all active components, one seed point is active at every level. Lean also checks the relative cap deletion, the lost-mark residues and the second graph height comparison."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OrderedObservers.lean, symbol: involution}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: run_append}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: cancel_pair}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: odd_action}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: model_lengths}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: block_action}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: word_action}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: no_fixed_point}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: rotate_fixed}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: ordered_transport}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: positive_piece}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: positive_transport}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: common_positive_seed}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: remove_small}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: second_heights}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: second_turn}
+      - {file: SquarePeg/OrderedObservers.lean, symbol: phase_separation}
+    python: []
+    tests: []
+    source: docs/ordered-observers.md
+
+  - id: ordered_observer_rows
+    title: "Ordered observer rows at three spiral openings"
+    statement: "Integer enclosures for 164, 154 and 148 normalized roots give two successive odd runs at positive pitch and no retained reflected labels. The other gap face has no retained letters in either pitch."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_ordered_observers.py]
+    source: docs/ordered-observers.md
+
+  - id: ordered_observer_tip_cover
+    title: "Opposite signs cannot exhaust the transfers at the three model tips"
+    statement: "Paper argument for a supported arc containing a prescribed model tip. Square exclusion forces transfer on a positively supported component outside any given finite list of the three kinds of tips. The signed weight uses all retained model ends. For a fixed list one seed works across all sufficiently small gap cutoffs. A cover by these models, exterior access and graph charts suffices for a square, without identifying a prescribed signed component. Arbitrary joins remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/ordered-observers.md
