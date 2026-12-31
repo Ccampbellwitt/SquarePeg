@@ -53,13 +53,13 @@ theorem nearer_collapse {a b d : ℝ} (h : a ≤ b)
     (hs : a ≤ d ∨ b ≤ d) : a ≤ d := by
   rcases hs with ha | hb <;> linarith
 
-def first (u r : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def first (u r : ℝ × ℝ) : ℝ × ℝ :=
   ((u.1-u.2+r.1+r.2)/2, (u.1+u.2-r.1+r.2)/2)
 
-def second (u r : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def second (u r : ℝ × ℝ) : ℝ × ℝ :=
   ((u.1+u.2+r.1-r.2)/2, (-u.1+u.2+r.1+r.2)/2)
 
-def det (u v : ℝ × ℝ) : ℝ := u.1*v.2-u.2*v.1
+noncomputable def det (u v : ℝ × ℝ) : ℝ := u.1*v.2-u.2*v.1
 
 /-- The right-angle affine completion is unitary for each oriented
 polygon edge. Summation gives exact signed polygon area balance. -/
