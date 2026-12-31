@@ -13,7 +13,7 @@ theorem fiber_reindex {σ N q ell a b : ℤ}
       (if a+b≤0 then 1 else 0) := by
   have hf : (1-q≤ell) ↔ (a+b≤q-N-σ) := by omega
   have hi : (1-N-σ≤ell) ↔ (a+b≤0) := by omega
-  rw [hf,hi]
+  split_ifs <;> omega
 
 theorem narrow_exterior_fiber (s : ℤ) :
     (if s≤ -1 then (1:ℤ) else 0) -
@@ -33,10 +33,10 @@ theorem nonzero_old_y {N ell : ℤ} (h : N+ell=0) (hn : N≠0) :
     ell≠0 := by omega
 
 theorem marker_support_prediction {x y z w m lam : ℝ}
-    (hl : 0<lam) (hu : lam<1)
-    (hs : x+z=y+w) (hm : m=y+lam*(w-y))
-    (hx : x≤m) (hy : y≤m) (hz : z≤m)
-    (hn : ¬(x=m ∧ y=m ∧ z=m)) : m<w := by
+    (hl : 0 < lam) (hu : lam < 1)
+    (hs : x + z = y + w) (hm : m = y + lam * (w - y))
+    (hx : x ≤ m) (hy : y ≤ m) (hz : z ≤ m)
+    (hn : ¬ (x = m ∧ y = m ∧ z = m)) : m < w := by
   by_contra! hw
   have e : (1-lam)*(m-y)+lam*(m-w)=0 := by nlinarith [hm]
   have ha := mul_nonneg (sub_nonneg.mpr hu.le) (sub_nonneg.mpr hy)

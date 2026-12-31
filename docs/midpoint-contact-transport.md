@@ -1,6 +1,6 @@
 # The midpoint-contact threshold stratum and its two smaller triangles
 
-**Conditional paper degree and exact geometry.** Continue the narrow exterior, positive-order actual root class with original true and prediction windings all zero. This treats the excluded midpoint-contact stratum in [the conditional midpoint ladder](midpoint-ladder.md). It yields a true positive-size contact charge if the midpoint threshold degree changes, but does not establish such a change, force a square, or identify a globally odd unweighted class of either smaller triangle.
+**Conditional paper degree and exact geometry.** Continue the narrow exterior, positive-order actual root class with original true and prediction windings all zero. This treats the excluded midpoint-contact stratum in [the conditional midpoint ladder](conditional-midpoint-ladder.md). It yields a true positive-size contact charge if the midpoint threshold degree changes, but does not establish such a change, force a square, or identify a globally odd unweighted class of either smaller triangle.
 
 ## 1. Where the midpoint reading changes
 
