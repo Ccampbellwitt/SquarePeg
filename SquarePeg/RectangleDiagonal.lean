@@ -317,4 +317,40 @@ theorem marked_toward_zero_l1 {B : ℤ} (hB : 1≤B) :
   have h0 : 0≤B := by omega
   simp [abs_of_nonpos hn, abs_of_nonneg hp, abs_of_nonneg h0] <;> omega
 
+
+/-- Removing the clockwise pocket loop changes the lifted sweep by a full turn. -/
+theorem compensated_contact_sweep {actual compensated pi : ℝ}
+    (h : actual=compensated-2*pi) :
+    actual = -pi ↔ compensated=pi := by
+  constructor <;> intro h' <;> linarith
+
+/-- Distance to the pocket boundary is never larger than either old marker gap. -/
+theorem fixed_contact_min_eq_distance {δ left right : ℝ}
+    (hl : δ≤left) (hr : δ≤right) :
+    min δ (min left right)=δ := min_eq_left (le_min hl hr)
+
+/-- The competing scalar rows stay in the selected positive quadrant. -/
+theorem contact_row_rotation {u v f c : ℝ}
+    (hu : 0≤u) (hv : 0≤v) (hs : 0<u+v)
+    (hpos : 0<f+c) (he : u*f=v*c) : 0≤f ∧ 0≤c := by
+  have hf : (u+v)*f=v*(f+c) := by nlinarith only [he]
+  have hc : (u+v)*c=u*(f+c) := by nlinarith only [he]
+  have hf' : 0≤(u+v)*f := by
+    rw [hf]
+    exact mul_nonneg hv hpos.le
+  have hc' : 0≤(u+v)*c := by
+    rw [hc]
+    exact mul_nonneg hu hpos.le
+  constructor
+  · by_contra! h
+    have hm := mul_neg_of_pos_of_neg hs h
+    linarith only [hf',hm]
+  · by_contra! h
+    have hm := mul_neg_of_pos_of_neg hs h
+    linarith only [hc',hm]
+
+/-- Two opposite signed support endpoint charges can cancel even when odd. -/
+theorem contact_endpoint_cancellation {q : ℤ} (hq : q%2=1) :
+    q+(-q)=0 ∧ (-q)%2=1 := by omega
+
 end SquarePeg.RectangleDiagonal
