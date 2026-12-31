@@ -188,7 +188,10 @@ theorem uniform_refined_edges {F : Box → ℂ} {h : Box → ℝ}
     let a : Box := (node n j,node n k)
     let b : Box := (node n J,node n k)
     let p (l : ℕ) : Box := (node (n*m) (J*m),node (n*m) (k*m+l))
-    have ab : dist b a < δ := max_lt (near.trans_lt hs) (by simp [hd])
+    have ab : dist b a < δ := by
+      change max (dist (node n J) (node n j)) (dist (node n k) (node n k)) < δ
+      rw [dist_self]
+      exact max_lt (near.trans_lt hs) hd
     have sg : ¬ (h a < 0 ↔ h b < 0) ∨ (h a < 0 ∧ ¬ Inside b) := by
       rcases survive with diff | ⟨sel,wall⟩
       · exact Or.inl diff
@@ -220,7 +223,10 @@ theorem uniform_refined_edges {F : Box → ℂ} {h : Box → ℝ}
     let a : Box := (node n j,node n k)
     let b : Box := (node n j,node n K)
     let p (l : ℕ) : Box := (node (n*m) (j*m+l),node (n*m) (K*m))
-    have ab : dist b a < δ := max_lt (by simp [hd]) (near.trans_lt hs)
+    have ab : dist b a < δ := by
+      change max (dist (node n j) (node n j)) (dist (node n K) (node n k)) < δ
+      rw [dist_self]
+      exact max_lt hd (near.trans_lt hs)
     have sg : ¬ (h a < 0 ↔ h b < 0) ∨ (h a < 0 ∧ ¬ Inside b) := by
       rcases survive with diff | ⟨sel,wall⟩
       · exact Or.inl diff
