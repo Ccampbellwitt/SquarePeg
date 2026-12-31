@@ -13169,6 +13169,62 @@ results:
     tests: [tests/test_seed_profiles.py]
     source: docs/wider-left-return.md
 
+
+  - id: all_gap_degree_defect
+    title: "Protected all-gap physical-side charge and remote continuation"
+    statement: "At fixed true-observer tangent cuts with turn magnitude at least 270 degrees, both cyclic gap ends are guarded for small sides. The physical-side degree in a cell is the difference of its two limiting gap charges. A nonzero difference yields a fixed-seed cap with no gap wall and a shrinking limit outside the cell. Paper theorem under the explicit degree and selection hypotheses; existence of a defect for arbitrary curves remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/all-gap-charge.md
+
+  - id: exact_180_all_gap_marked
+    title: "Odd all-gap AQ charge in the exact negative-pitch 180-degree germ"
+    statement: "Complete exact interval enumeration has 11 middle-B and 2 middle-A AQ roots in the fixed q=(0,1,0) class, giving odd total local degree; with protected all-gap cuts this forces a distinct remote shrinking point under square exclusion. The result assumes an exact germ and established paper degree continuation, not a general folded limit or fourth contact."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_all_gap_markers.py, tests/test_spiral_closure.py]
+    source: docs/all-gap-charge.md
+
+  - id: split_mark_gap
+    title: "Two protected long-arc marks exclude alternate gap limit"
+    statement: "Ordered lifts a<c<x<y<a+1 imply 0<c-a<1-(y-x). If x tends to p and y to p+1, the gap tends to zero, not one. Geometric split marker degree remains conditional and the exact middle-B 180-degree roots have zero split counts. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/AllGapMarks.lean, symbol: gap_bound}
+      - {file: SquarePeg/AllGapMarks.lean, symbol: gap_tendsto_zero}
+      - {file: SquarePeg/AllGapMarks.lean, symbol: no_alternate_gap}
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/all-gap-charge.md
+
+  - id: wider_conditional_branch_audit
+    title: "Conditional widened-model branch comparisons and finite descent"
+    statement: "Under complete widened marked I degree, cap, persistence and micro-deletion hypotheses, same-reference T height selection, signed two-leg first-hit transport, enlarged complementary attachments and finite backward descent give left, right and upper-only contradiction routes. The widened input construction still requires integration; exact profile margins do not establish it."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-branch-audit.md
+
+  - id: endpoint_grid_refinement
+    title: "Exact angular grid refinement and eventual endpoint mesh stability"
+    statement: "Lean source for uniform endpoint neighborhoods and equality of masked angular flux under mesh refinement, eventual independence using common product mesh, and true continuous path increments on surviving edges. New source awaiting CI; ordinary planar degree comparison and physical-side geometry remain on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_endpoint_neighborhood}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_surviving_path}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_subface_mask}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_grid_surviving_paths}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_refinement}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_stable}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_boundary}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
+
   - id: upper_carrier
     title: "Upper clearance for a fixed supported carrier"
     statement: "For the positive 216 degree starting model under the marked-degree and collar hypotheses with square exclusion, the supported carrier cannot escape at gap one. Lean excludes upper escape for explicit attached projections, comparison data, gap protection and lifted turns. The extraction of those inputs on the curve, including the side reading and signed transport, is on paper. Upper escape of the exterior probe remains open."

@@ -84,3 +84,20 @@ and a side marker has no uniform small-side disk protection.
 The previous interval regression passed Python CI and the
 complementary-fraction theorem compiled in Lean; the full
 axiom audit and new disk declarations remain pending.
+
+
+## 4. All-gap degree rather than pointwise labels
+
+[All-gap charge](all-gap-charge.md) proves a model-free sufficient
+criterion: a nonzero difference between the two small-gap-end
+degrees in a protected cell forces a distinct shrinking point,
+by a cap with no cyclic gap wall. For an EXACT negative-pitch
+180° germ the full interval enumeration gives odd AQ degree in
+the fixed q=(0,1,0) class over both gap roles (11 middle B and
+2 middle A). Thus the local pair of §1 cannot absorb the whole
+charge at the same point. A merely limiting/folded model need
+not have this exact charge. The split BQ long-arc criterion is
+another sufficient condition, but its two split counts are zero
+on all 13 selected middle-B roots in this exact model. New exact
+regression passed locally; the scalar Lean consequence awaits CI.
+Distinct-point escape is not fourth contact.

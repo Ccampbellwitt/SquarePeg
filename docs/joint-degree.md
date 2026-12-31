@@ -468,3 +468,21 @@ CI run MarkerComplement compiled and IntegerFlux failed on an
 ambiguous Set/Finset disjointness name; qualify Set.disjoint_left
 in the new source. The repair and additional declarations await
 Lean CI. Python and site checks passed for the preceding commit.
+
+
+## 11. Exact mesh refinement source
+
+The repaired GridBoundary, EndpointPaths and IntegerFlux sources
+compiled at f9d0bdc; Python and site CI passed, with the full
+Lean axiom/review audit still pending at the time of writing.
+Gauss's new [EndpointNeighborhood](../SquarePeg/EndpointNeighborhood.lean)
+and [GridRefinement](../SquarePeg/GridRefinement.lean) develop
+uniform zero-free or constant-mask neighborhoods, actual
+continuous edge increments, exact aggregation under refinement,
+and stabilization via a common product mesh. Submitted source
+asserts equality with true increments on every surviving edge,
+not with a guessed geometric residual. The new declarations
+await CI. The ordinary planar Brouwer-degree formula remains
+a paper theorem, as do the full Jordan and physical-side
+application. Next formalize an intrinsic stabilized angular
+index and its localization/product properties.
