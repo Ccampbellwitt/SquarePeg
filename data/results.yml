@@ -15118,3 +15118,63 @@ results:
     python: []
     tests: []
     source: docs/terminal-record-radial-bounds.md
+
+  - id: exterior_pocket_chord_radial_fold
+    title: "Odd exterior pocket chord sweep and fold alternatives"
+    statement: "Full outside phi=-pi row, extra L half-level, protected third-cell full classes even; both-cell monotonicity excludes favorable class. Conditional paper checked."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/exterior-pocket-radial-fold-obstruction.md
+
+  - id: one_arm_radial_fold_zero_winding
+    title: "Odd zero-winding outside row forces early-cell radial fold"
+    statement: "Nonzero h third-cell selection even after proper release; full h=0 odd. Polar cut impossible, strict overshoot or disconnected radius level; early-cell weak radial monotonicity alone excludes class. Audited conditional."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/exterior-pocket-one-arm-obstruction.md
+
+  - id: outside_strip_positive_three_face_component
+    title: "One positive compact connected outside-strip family through both S' sides"
+    statement: "Full Q,V and g fibers, embedded lower semicircle detour, localized half-strip face balance gives one compact component with S'=S and both endpoint-side inequalities. No square sign or arbitrary global recut. Audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: outside_strip_parity}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: tangent_marker_disk_strict}
+    python: []
+    tests: []
+    source: docs/outside-strip-angle-continuation.md
+
+  - id: complete_bare_shape_zero_compensation
+    title: "Complete signed bare zero at all upper-half-plane shape targets"
+    statement: "Uniform leg floor from wide short-loop winding, homotopy to huge shape. Odd n=q forces q mismatch or opposite pocket; third pockets even. Nonmatching narrow-right class gives nonzero signed wide marker except right-hot interior. Audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: bare_odd_compensation}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: exterior_wide_marker_nonzero}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: interior_wide_marker_nonzero}
+    python: []
+    tests: []
+    source: docs/bare-shape-cancellation.md
+
+  - id: opposite_pocket_diagonal_full_state
+    title: "Opposite-pocket complete diagonal projection and bilateral rectangles"
+    statement: "Calibrated virtual states w_M=q_Z+1,w_Z=−q_M; full endpoint parity including b=-1. Both exact order sectors, bilateral positive rectangle exits and proper release. Audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_pocket_index}
+    python: []
+    tests: []
+    source: docs/opposite-pocket-diagonal-state.md
+
+  - id: local_terminal_record_shallow_angle_counterexample
+    title: "Exact local terminal record shallow-angle polygon family"
+    statement: "69 vertices, fixed positive side and record ratios, full paired and U winding labels, theta tends zero across varying curves. Four exact samples and independent all-parameter sign audit; not same-curve degree counterexample."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_terminal_record_shallow_angle.py]
+    source: docs/local-terminal-record-shallow-angle.md
