@@ -121,6 +121,8 @@ import SquarePeg.CommonTangent
 import SquarePeg.TwoPoles
 import SquarePeg.RadialPair
 
+import SquarePeg.BisectorFiber
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1356,3 +1358,7 @@ open SquarePeg
 #print axioms RadialPair.mixed
 #print axioms RadialPair.nonnegative
 #print axioms RadialPair.terminal
+
+#print axioms SquarePeg.BisectorFiber.residual_dot
+#print axioms SquarePeg.BisectorFiber.chord_parameter_zero
+#print axioms SquarePeg.BisectorFiber.exact_split
