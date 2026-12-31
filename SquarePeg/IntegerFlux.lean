@@ -43,7 +43,7 @@ theorem exists_layer_mask {G : Cube → ℂ} (cg : Continuous G)
   let A := {x : MovingZero G | m x = k}
   have cl : IsClopen A := (isClopen_discrete ({k} : Set ℤ)).preimage cm
   have s : Disjoint (p '' A) (p '' Aᶜ) := by
-    apply disjoint_left.mpr
+    apply Set.disjoint_left.mpr
     rintro _ ⟨x,hx,rfl⟩ ⟨y,hy,e⟩
     exact hy ((inj e).symm ▸ hx)
   obtain ⟨u,zero,one,_⟩ := exists_continuous_zero_one_of_isClosed

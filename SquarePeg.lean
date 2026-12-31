@@ -1113,3 +1113,7 @@ import SquarePeg.ObserverMarker
 
 import SquarePeg.IntegerFlux
 import SquarePeg.MarkerComplement
+
+import SquarePeg.GridBoundary
+import SquarePeg.EndpointPaths
+import SquarePeg.DiagonalMarkerDisk

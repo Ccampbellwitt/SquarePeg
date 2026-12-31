@@ -1,3 +1,6 @@
+import SquarePeg.GridBoundary
+import SquarePeg.EndpointPaths
+import SquarePeg.DiagonalMarkerDisk
 import SquarePeg.IntegerFlux
 import SquarePeg.MarkerComplement
 import SquarePeg.ObserverMarker
@@ -785,3 +788,11 @@ open SquarePeg
 #print axioms SquarePeg.Grid.integer_flux_zero_end
 #print axioms SquarePeg.MarkerComplement.offset_contact
 #print axioms SquarePeg.MarkerComplement.complementary_square
+
+#print axioms SquarePeg.Grid.range_summation_by_parts
+#print axioms SquarePeg.Grid.weighted_face_boundary
+#print axioms SquarePeg.BoxWinding.local_path_delta
+#print axioms SquarePeg.BoxWinding.compact_path_delta
+#print axioms SquarePeg.DiagonalMarkerDisk.polygon_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.squared_radius_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.uniform_squared_radius

@@ -13115,3 +13115,56 @@ results:
     python: []
     tests: []
     source: docs/joint-degree.md
+
+  - id: masked_endpoint_geometric_degree
+    title: "Eventual masked grid flux equals original fixed-gap localized degree"
+    statement: "For a continuous planar box residual and continuous separator nonzero at roots, selected roots interior, sufficiently fine negative-mask cells isolate exactly those roots. Oriented boundary cancellation and genuine path increments identify masked flux with 2π times the chosen localized Brouwer degree, including holes, nonisolated roots and rejected boundary roots. Finite integer layers and scalar fiber product give the original marked joint degree in this fixed-gap chart. This is a paper theorem under the explicit chart hypotheses; full Lean comparison and physical-side transfer remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GridBoundary.lean, symbol: weighted_face_boundary}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: compact_path_delta}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
+
+  - id: grid_boundary_path_comparison
+    title: "Weighted face boundary cancellation and local path increments"
+    statement: "Lean source proves the finite weighted face sum boundary formula, local exact principal delta agreement with continuous path change, and its compact uniform version. Full polyomino isolator/excision comparison remains on paper; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/GridBoundary.lean, symbol: range_summation_by_parts}
+      - {file: SquarePeg/GridBoundary.lean, symbol: weighted_face_boundary}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: local_path_delta}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: compact_path_delta}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
+
+  - id: diagonal_marker_empty_disk
+    title: "Sharp tangent disk bound for a diagonal marker"
+    statement: "A disk tangent to R=A+lambda(Q-A) avoiding all four square vertices has squared radius at most s squared times (lambda squared + (1-lambda) squared)/2, strictly below s squared/2 for interior lambda. Applies to exterior disks when Q is interior and interior disks when Q is exterior. Gives local parameter cuts independent of spiral model but no unconditional same-point switch exclusion. Lean scalar source and exact polygon regression await CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalMarkerDisk.lean, symbol: squared_radius_bound}
+      - {file: SquarePeg/DiagonalMarkerDisk.lean, symbol: uniform_squared_radius}
+    python: []
+    tests: [tests/test_diagonal_marker_disk.py]
+    source: docs/diagonal-marker-disk.md
+
+  - id: side_marker_disk_obstruction
+    title: "Local side marker admits arbitrarily large tangent disks"
+    statement: "The explicit reverse-order polygon family with interior Q and side marker R has an exterior tangent disk of any radius D>=1 at unit side; direct rational checks for four radii and a sharp diagonal polygon accompany the paper inequality. Not a square-free Jordan counterexample; Python CI pending."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_diagonal_marker_disk.py]
+    source: docs/diagonal-marker-disk.md
+
+  - id: wider_folded_closing_lift
+    title: "Conditional folded closing-row signed transport at wider openings"
+    statement: "Under the widened model's complete cap and persistence/micro-deletion hypotheses, full capped local R row charge 0 and fixed-C closing charge +1 survive folds. Saturation of every capped closure and local-row root followed by clopen approximation and connected lift yields actual R targets over the T test family at fixed positive gap; auxiliary-top and enlarged first-hit attachments cover outgoing starting clusters. The final second-pass inequality and whole wider-model integration are not yet verified."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-left-return.md
