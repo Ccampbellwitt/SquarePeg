@@ -4,9 +4,10 @@ Not a verification of continuation on an arbitrary Jordan curve.
 All inequalities below use fixed-point outward intervals.
 """
 from spiral_intervals import ONE, S, norm
-from test_angle_lifts import prediction, theta, vertex
+from test_angle_lifts import around_q, prediction, theta, vertex
 from test_double_projection import side_sign
 from test_spiral_degrees import roots
+from test_spiral_closure import triangle_data
 
 
 def reading(observer, first, second, residue, opening):
@@ -39,6 +40,18 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
             q = (q2,ang)
             h = tuple(reading(*v, opening) for v in
                       [(a,b,q,-45), (b,a,q,90), (c,a,q,-90)])
+        # Compare the actual original marked I class, not merely a new
+        # observer-reading class. For the reversed positive pitch chart
+        # original n is middle-indicator minus enumerated winding.
+        triple, mid = triangle_data(start, j, middle, b, a, c, hit)
+        n_orig = tuple(int(i == mid)-v for i,v in enumerate(triple))
+        old_i = False
+        if not ext and bool(j) != middle and n_orig == (0,0,0):
+            q_orig = (around_q(b,c,-90,ang,q2,opening),
+                      around_q(c,a,45,ang,q2,opening),
+                      around_q(a,b,45,ang,q2,opening))
+            old_i = q_orig == (0,0,1)
+        assert old_i == (n == (-90,-45,-45) and h == (315,90,270))
         x,y,z = -hit,-start-ONE.scale(j),-start-ONE.scale(1-j)
         # Exact two-leg corner B=-r,C=r has normalized B/(C-B)=-1/2.
         assert y.scale(2).b < -S or y.scale(2).a > -S
@@ -47,6 +60,10 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
             assert z.b < 0
             assert 100*(-z).a > 75*(-y).b
             assert 100*(-z).b < 94*(-y).a
+            assert side_sign(a,b,c,opening,False) == sign
+            # Independent normalized physical-side orientation.
+            da = vb[0]*vc[0]+vb[1]*vc[1]
+            assert da.sign() and a[1]*da.sign() == sign
             carrier.append((z*(x-z).inv(),y,sign))
         elif n == (270,-405,-45) and not middle == bool(j):
             assert x.b < y.a

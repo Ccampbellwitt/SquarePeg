@@ -155,13 +155,17 @@ incoming X hits possible in intended deck. This yields
 admitted X lower t≥w>p, contradictory to T_D upper
 by X_D before T_D. No R_D/T_D anchor assumed.
 
-Once R upper, R self c_R<t<1 excludes coexisting right
-R lower. R_L upper clearance uses second-support argument
+If R upper at t>p and there is a coexisting right lower
+z>p, the R self bound c_R<z≤1 rules out the upper
+limit c_R→1+t>1. For upper t<p the complementary
+comparison below works independently of a right lower.
+Do not infer global upper-clearance from a support endpoint. R_L upper clearance uses second-support argument
 on every admitted R connection. For R upper t>p, R_L
 lower there alternates with R_F upper by R_L before R_F:
 close R_F upper missing all R_L, then late R_L low
-missing fixed F. At p or cuts use assumed persistence
-and micro-deletion. For R upper t<p, R_L lower and
+missing fixed F. At p use persistence and micro-deletion. The R/X support
+cuts exclude positive-size visits only; shrinking feet t=0,1
+are allowed in the left/right strip comparisons. For R upper t<p, R_L lower and
 T_F upper alternate by T_F before R_L and T_F lower
 clearance. This is a complementary-square intersection.
 
@@ -174,3 +178,15 @@ I physical-side charge, full widened cap and all its
 hypotheses, and Lean geometry remain to be integrated.
 Exact tests certify ratios, not global continuation.
 The unrestricted conjecture is open.
+
+
+## 7. Widened starting transfer
+
+See [wider-start-transfer](wider-start-transfer.md) for the subsequent
+actual I degree/cap and T-height construction under the inherited
+positive-model hypotheses, audited by Gauss. In the right final
+comparison use the global c_T<w and first radius about w directly;
+no uniform disk threshold at arbitrary remote w is needed. The R/X
+support-cut correction above does not claim shrinking exclusion at
+those cuts. Full geometric Lean formalization and end-to-end proof
+review remain open.

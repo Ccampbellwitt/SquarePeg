@@ -486,3 +486,113 @@ await CI. The ordinary planar Brouwer-degree formula remains
 a paper theorem, as do the full Jordan and physical-side
 application. Next formalize an intrinsic stabilized angular
 index and its localization/product properties.
+
+
+## 12. Intrinsic stabilized integer index source
+
+Gauss's AngularMask develops fine-grid locality, zero, disjoint
+additivity and germ excision for actual selected zero loci.
+AngularIndex defines the index of a clopen selection whose
+selected roots are interior, using eventual stable flux. It
+states independence of mask, additivity, empty selection,
+residual germ excision and normalization by boundary circulation.
+AngularPhysical compares that intrinsic selection with the
+earlier physical gated layer wherever the existing half-locus
+label is available; local germ excision is enough, with no
+global gate extension for arbitrary selections.
+AngularWeighted defines finite integer layers on the exact
+zero subtype, proves support independence and states conservation
+on arbitrary moving cubes with only nonzero selected roots
+side-clear. These are new Lean SOURCES, not verified until CI.
+The original ordinary planar degree comparison remains on paper,
+and the full marked Jordan collar construction still requires
+formal instantiation.
+
+## 13. Boundary readout and geometric chart transformations
+
+Gauss's [AngularReadout](../SquarePeg/AngularReadout.lean) gives
+the intrinsic selected index as normalized actual surviving-edge
+boundary circulation, and linearity for a finite collection of
+possibly overlapping clopen marker selections with signed integer
+masses. Whenever those masses sum pointwise to the base indicator,
+their weighted sum is the base index; the same formula applies to
+fixed ray multiplicities. Its diagonalMeans_index reads the
+already established boundary turn −1 as intrinsic index −1
+for that particular midpoint-mismatch chart.
+
+[AngularRecut](../SquarePeg/AngularRecut.lean) proves invariance
+under a continuous sweep of chart pullbacks with lateral clearance
+of the SELECTED zeros. It instantiates affine positive-axis
+rectangle recuts containing the original selected roots strictly
+inside their final sides; unselected zeros are allowed on swept
+walls. [AngularFactor](../SquarePeg/AngularFactor.lean) proves
+invariance under multiplication by a continuous nowhere-zero
+complex factor k on a box, using the explicit homotopy
+K(t,x)=exp(t log k(0)) k(t x)/k(0). All moving zeros are precisely
+the original zeros, with identical masks and clearance.
+
+These are source-level additions awaiting Lean CI. They address
+two chart-transformation ingredients of the original
+matched-ends degree: the parameter shear/recut and the continuous
+normalization factor (-1-i)/(1-F) wherever F≠1 is established
+from distinct genuine endpoints. They do NOT assert that the
+diagonal-means chart is already the odd inside-root chart.
+The actual shear/orientation, nonvanishing factor hypothesis,
+and selected wall clearance must still be verified in that chart.
+Nonmonotone physical side cannot be treated as an invertible
+gap coordinate; the three-row size homotopy is needed. The
+marked-fiber equality is valid for the full prescribed fibers
+(or separately identified genuine clopen integer multiplicities),
+not for an arbitrary partial V without mass computation.
+Next formalize the genuine BaseZero scalar-fiber product
+identification directly and instantiate actual Jordan data.
+
+
+## 14. Actual marked-product and physical-side cut interfaces
+
+The new source [MarkedProduct](../SquarePeg/MarkedProduct.lean) defines
+the selected clopen roots over the **actual** BaseZero of the prescribed
+continuous complex residual. The joint-zero homeomorphism identifies
+the three real equations with these base and scalar roots. The signed
+scalar fiber mass is continuous, has clearance where nonzero, and
+defines an intrinsic integer multiplicity. A continuous gate exists
+for the actual selected root set. The column stabilization theorem
+identifies the resulting marked-product grid sample eventually with
+the weighted intrinsic index; the sample is independent of the
+admissible gate. No separate half-locus labels are assumed.
+
+[MatchedChart](../SquarePeg/MatchedChart.lean) supplies the geometric
+normalization identity for the actual marks X,Y,Z, with X distinct
+from Y and Z. Writing F=(Y−Z)/(X−Z), the probe residual
+(Z−Y+i(X−Y))/(X−Y) equals ((−1−i)/(1−F))(F−(1+i)/2).
+The complex factor is nonzero. For both cyclic orientations the
+fixed-gap shear and its inverse preserve the oriented triangle
+determinant; the strict order and actual marks on the lifted
+periodic chart are explicit. [MatchedWeighted](../SquarePeg/MatchedWeighted.lean)
+transports integer multiplicity through the continuous nonzero factor,
+not just an unweighted isolated root count.
+
+[ObliqueCut](../SquarePeg/ObliqueCut.lean) uses the discrete
+product rule on three directions, including the forward-current term
+at each change of the scalar-cut mask. Under the two end signs on
+nonzero selected mass, the signed scalar cut equals the stabilized
+top index. The cut scalar need not be monotone (e.g.
+side minus fixed positive side), and multiple crossings carry their
+signs. [MovingMarkedCut](../SquarePeg/MovingMarkedCut.lean) applies
+this to actual marked roots over the moving base, with the same
+signed fiber mass on each fixed-gap slice and eventual oblique
+cut identity. All these Lean files are submitted source awaiting
+CI/audit, not verified theorems yet.
+
+Remaining geometric dependencies: instantiate the actual original
+selected r-window, fixed-gap guard and sign convention; verify clopen
+isolation, nonvanishing denominators and physical-side end signs
+on the chosen cap. The source does not prove the arbitrary-shear
+naturality of the ordinary Brouwer index or identify the initial
+odd cylinder winding with the actual original joint degree.
+These identities and full Jordan-curve instantiation remain open.
+
+
+## 15. Actual gap chart and signed-distance insertion
+
+[ActualGapChart](../SquarePeg/ActualGapChart.lean) gives a denominator-free residual on the full normalized offset interval of a compact positive gap band, actual anchored observer coordinates, continuous full side vanishing uniformly at both gap ends, compact positive floor, noncollision at the two offset faces, exact ratio/root and original right-triangle residual identities, and actual marked cut interfaces using the correct size-row signs. Cut protection and clopen root isolation are supplied by the geometry, not proved by this source. The [paper comparison](actual-gap-chart.md) identifies the original signed-distance residual with the expanded true-parameter geometric degree on the same clopen physical slice by a local orientation-preserving Schoenflies straightening and scalar parameter insertion of degree −1 (specified row/domain orders). Upper-collar identification additionally needs the same selected roots to extend clopen throughout that guarded collar. Arbitrary V from the original cap need not do so. The actual ordinary Brouwer-to-intrinsic grid comparison and original initial odd cylinder attribution remain paper/dependency tasks. No global degree or square theorem is claimed. See the [arbitrary-order protected cut and local cancellation](arbitrary-all-gap.md) and the new conditional source pending CI.

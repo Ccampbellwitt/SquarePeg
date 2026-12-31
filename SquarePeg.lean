@@ -1125,6 +1125,39 @@ import SquarePeg.GridRefinement
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
+
+import SquarePeg.CappedPair
+import SquarePeg.AngularMask
+import SquarePeg.AngularIndex
+import SquarePeg.AngularPhysical
+import SquarePeg.AngularWeighted
+
+import SquarePeg.RayMarker
+import SquarePeg.AngularReadout
+import SquarePeg.AngularRecut
+import SquarePeg.AngularFactor
+
+import SquarePeg.RayLadder
+import SquarePeg.MarkedProduct
+import SquarePeg.ObliqueCut
+import SquarePeg.MatchedChart
+import SquarePeg.MovingMarkedCut
+import SquarePeg.MatchedWeighted
+
+import SquarePeg.LocalMiddleCharge
+import SquarePeg.OutwardMarker
+import SquarePeg.ActualGapChart
+import SquarePeg.ProtectedObserverOrder
+import SquarePeg.DiagonalAlternation
+import SquarePeg.SymmetricGap
+import SquarePeg.MovingArcThreshold
+import SquarePeg.ThreeSupport
+import SquarePeg.SupportShear
+import SquarePeg.BrokenChord
+import SquarePeg.AspectTransfer
+
+import SquarePeg.PolarRecut
+
 import SquarePeg.SelectedJump
 import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage

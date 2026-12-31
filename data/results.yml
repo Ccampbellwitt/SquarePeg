@@ -13587,3 +13587,914 @@ results:
     python: []
     tests: [tests/test_acute_excursion.py]
     source: docs/two-poles.md
+
+
+  - id: synchronized_caps
+    title: "Fixed-seed capped-size synchronized continuation"
+    statement: "Two compact guarded cap continua from fixed seeds at d to chosen remote visits at e<d<b admit one compact connected product family joining the paired endpoints with min(s1,b)=min(s2,b). Exact equal sides below b, both high otherwise; comparable sizes throughout. Paper continuum proof via low-set separation and finite equality graphs, with scalar Lean implications submitted. This does not identify either pair of physical marks."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CappedPair.lean, symbol: low_equal}
+      - {file: SquarePeg/CappedPair.lean, symbol: equal_or_above}
+      - {file: SquarePeg/CappedPair.lean, symbol: comparable}
+    python: []
+    tests: []
+    source: docs/synchronized-caps.md
+
+  - id: finite_180_all_gap_two_signs
+    title: "Two odd all-gap charges survive an isolated finite 180-degree chart"
+    statement: "For sufficiently close isolated parametrized negative-pitch 180-degree approximation with arbitrary smaller core, uniform fixed exterior tangent cuts and positive-side residual box isolation transfer 13 AQ-marked interior and 9 exterior roots of fixed q labels to odd degree in the same protected cell. The two no-gap-wall caps synchronize at low sizes and shrink outside the cell. Paper theorem under square exclusion; no common base or general arbitrary-germ selection."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/finite-all-gap.md
+
+  - id: same_observer_band_obstruction
+    title: "Same observer and positive side do not complete a square on a connected band"
+    statement: "Explicit rational simple polygon with exact same-B opposite-sign triangles of equal side and the reverse 180-degree marked labels at every side in [0.999,1.001]. Genuine open AQ marker stays interior to its segment. Neither prediction meets the polygon on the band. Does not realize the original cap continuations or a globally square-free curve."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_same_observer_180.py]
+    source: docs/same-observer-180.md
+
+  - id: complementary_endpoint_orders_180
+    title: "Three complementary strip endpoint comparisons for reverse 180-degree returns"
+    statement: "Under the specified finite-chart starting attachments and endpoint clearance, alternating complementary projections force actual square contact or cross-matched remote edge-end limits. The finite strict-order/deck table leaves majority B-middle starts returning B,B without alternation; degree need not retain minority or last exterior seed. Conditional comparison not general fourth contact."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_endpoint_orders_180.py]
+    source: docs/endpoint-orders-180.md
+
+  - id: wider_marked_start_transfer
+    title: "Widened original marked side degree and cap construction"
+    statement: "For prescribed positive limiting 243/252-degree model under inherited sector straightening, persistence and ordinary degree machinery, original cyclic marked I labels coincide with the wider observer class, signed physical-side degree is -1 times marker +1, cap K=10 and explicit exterior disk margins apply; common collar holds per original clopen V and cofinal T height group has one seed. Conditional widened branch proof route, geometric Lean instantiation and full end-to-end review remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-start-transfer.md
+
+  - id: angular_index_locality
+    title: "Intrinsic stabilized angular index and locality"
+    statement: "New Lean source asserts weighted fine-grid locality, mask representation independence, empty/disjoint additivity, and local residual germ comparison for clopen selections of actual planar zeros with interior clearance. Stabilized index normalized by circulation. CI pending; ordinary planar Brouwer identity remains a paper theorem."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularMask.lean, symbol: weightedSlice_congr}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_congr}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_zero}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_add}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_germ_congr}
+      - {file: SquarePeg/AngularIndex.lean, symbol: exists_mask}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_holds_for}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_empty}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_union}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_germ_congr}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_all_circulation}
+    python: []
+    tests: []
+    source: docs/endpoint-degree.md
+
+  - id: intrinsic_physical_weighted_index
+    title: "Intrinsic physical layer bridge and moving integer index"
+    statement: "Pending Lean source identifies earlier gated physical-side layer index using local residual germ comparison, proves independence of finite integer support on actual zero subtype and states moving-cube intrinsic index conservation with only nonzero-layer roots side clear. Full geometric Jordan physical-side joint degree instantiation and ordinary planar degree theorem are not formalized."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularPhysical.lean, symbol: physicalLayer_index}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: exists_support}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: finiteIndex_congr}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: index_read}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: index_transport}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: common_ray_marker_both_signs
+    title: "Model-free common fixed ray marking of both selected signs"
+    statement: "For opposite arc about T in fixed boundary order epsilon and true n, signed physical ray degrees are n_T+epsilon*[T=A] and -n_T. Choose an odd positive ray for positive order or odd negative ray for reverse order, independent of Q sign and q labels. Both original pair selections receive distinct genuine ray marks under inherited odd degree; positive reverse rays are available when their coefficient is nonzero. Does not force shared ray/base, opposite coefficient regimes, or extension-marker collapse. Paper theorem and supporting Lean source awaiting CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayMarker.lean, symbol: positive_ray}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_ray}
+      - {file: SquarePeg/RayMarker.lean, symbol: positive_odd}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_negative_odd}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_positive_zero}
+    python: []
+    tests: [tests/test_ray_markers.py]
+    source: docs/ray-markers.md
+
+  - id: signed_180_physical_compensation
+    title: "Both 180-degree pitches have identical refined signed physical charges"
+    statement: "Complete exact interval 152-root profiles at each pitch give physical-side signed I=-1 and E=+1 in increasing true parameters for fixed n and q. Exterior beyond-Q marker and interior segment marker both have scalar H degree -1 in actual boundary orientation; marked four-row signs are +1 and -1. Global selected physical degree zero under square exclusion forces opposite compensation outside certified common-side cells. Does not establish arbitrary-germ selection, common base, or a fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayMarker.lean, symbol: kite_charge}
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/signed-180-charges.md
+
+  - id: angular_readout_recut_factor
+    title: "Intrinsic angular boundary readout, chart recut and nonzero-factor invariance"
+    statement: "Submitted Lean source reads actual selected boundary circulation and signed finite fiber-layer balances, establishes pullback invariance under selected-clear continuous sweep, explicit rectangular recut, and multiplication by nowhere-zero continuous complex factor. Numerical diagonal-means readout belongs to that chart only. Actual Jordan chart and original ordinary joint degree identity still require instantiation; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_boundary}
+      - {file: SquarePeg/AngularReadout.lean, symbol: weightedSlice_sum_scale}
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_signed_balance}
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_all_of_turn}
+      - {file: SquarePeg/AngularReadout.lean, symbol: diagonalMeans_index}
+      - {file: SquarePeg/AngularRecut.lean, symbol: exists_pullback_selection}
+      - {file: SquarePeg/AngularRecut.lean, symbol: index_reparameterize}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleMap_cont}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleSweep_cont}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleSweep_clear}
+      - {file: SquarePeg/AngularRecut.lean, symbol: index_rectangle_recut}
+      - {file: SquarePeg/AngularFactor.lean, symbol: exists_factor_selection}
+      - {file: SquarePeg/AngularFactor.lean, symbol: index_factor_sweep}
+      - {file: SquarePeg/AngularFactor.lean, symbol: boxContract_cont}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_cont}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_ne_zero}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_zero}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_one}
+      - {file: SquarePeg/AngularFactor.lean, symbol: index_nonzero_factor}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: ray_ladder_wide_marker
+    title: "Model-free reverse exterior wide marker"
+    statement: "Conditional on the original reverse exterior q_A=-1 class and square exclusion, threshold of the two closed-arc windings yields signed short wide marker mass -1; true turn exceeds 270 degrees and tiny Jordan path forces collapse with base. No assumption of finite spiral. Paper geometry; Lean integer threshold source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayLadder.lean, symbol: short_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: long_short_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: long_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: short_long_threshold}
+      - {file: SquarePeg/RayLadder.lean, symbol: prefix_endpoint}
+      - {file: SquarePeg/RayLadder.lean, symbol: exterior_endpoints}
+      - {file: SquarePeg/RayLadder.lean, symbol: interior_companion_endpoint}
+    python: []
+    tests: [tests/test_ray_ladder.py]
+    source: docs/ray-ladder.md
+
+  - id: ray_ladder_ordered_bridge
+    title: "Ordered outward-ray double marker and interior bridge"
+    statement: "The narrow complementary long marker has mass +1; prior wide short marker prefix has mass -1, so ordered product -1. A closed-interior bridge exists pointwise but is not a degree-selected continuous/clopen family. Five genuine distinct boundary marks at positive side, not Q contact. Integer source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayLadder.lean, symbol: bridge_modes}
+      - {file: SquarePeg/RayLadder.lean, symbol: prefix_telescope}
+      - {file: SquarePeg/RayLadder.lean, symbol: ordered_product}
+    python: []
+    tests: [tests/test_ray_ladder.py]
+    source: docs/ray-ladder.md
+
+  - id: exact_180_wide_profile
+    title: "Exact wide beyond-Q profile in both 180-degree pitches"
+    statement: "Outward interval certificate and exact physical Jacobian for both finite pitches bound every exterior beyond-Q hit and prove true wide observer; conditional tiny-path collapse and size order compare on different coincidence sets, not IVT. Exact regression passed."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_exterior_marker_wide_180.py]
+    source: docs/exterior-marker-wide-180.md
+
+  - id: late_seed_shared_remote
+    title: "Late-seed isolation and shared remote shrinking limit"
+    statement: "In finite negative-pitch 180-degree chart, under square exclusion and original cap continuation, all active remote E shrinking limits are limits of shrinking I triangles connected at positive size to original seeds in their own truncations. No fixed I seed, common base, positive-side meeting, or model-free extension. Independent paper review and local order regression passed."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_late_seed_isolation.py]
+    source: docs/late-seed-isolation.md
+
+  - id: common_marker_acute_obstruction
+    title: "Common marker and acute vertex alone do not force a square"
+    statement: "Rational polygon has shared marker and B, opposite strict prediction signs and wide observers at different coefficients and side sizes. Exact local obstruction to fiber-IVT without connectivity; not a globally square-free Jordan curve or original cap example. Positive common-pair distance band gives uniform size ratio under square exclusion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_common_marker_acute_pair.py]
+    source: docs/common-marker-acute-pair.md
+
+  - id: actual_marked_product_index
+    title: "Actual BaseZero signed marked-product index"
+    statement: "Submitted source identifies actual joint roots with marked roots over base residual, continuous integer signed fiber mass, continuous gate and eventual product-grid equality with intrinsic index and gate independence; full ordinary geometric degree and actual Jordan cap not yet instantiated; Lean CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_cont}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_clear}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: actualJointHomeomorph}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: MarkedSelection.ofActual}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: exists_gate}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: gate_column}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: weightedSlice_sample_congr}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: marked_product}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: marked_gate_independent}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: oblique_moving_marked_cut
+    title: "Actual moving marked roots and signed oblique scalar cut"
+    statement: "Submitted source gives 3D discrete product rule, signed scalar fold cut with end signs on nonzero mass, actual moving fiber mass and fixed-gap slice identity, eventual intrinsic index readout. Original physical-side geometric hypotheses remain unverified; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObliqueCut.lean, symbol: product_rule}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: cutFlux_eq_top}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: masked_current_div}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: scalarCutFlux_from_ends}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: integerScalarCutFlux_from_ends}
+      - {file: SquarePeg/ObliqueCut.lean, symbol: integer_cut_index}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: fiberMass_cont}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: fiberMass_clear}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: slice_mass}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: slice_multiplicity}
+      - {file: SquarePeg/MovingMarkedCut.lean, symbol: marked_cut_index}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: matched_chart_normalization
+    title: "True marked-chart shear and weighted nonzero-factor normalization"
+    statement: "Submitted source proves exact probe normalization for distinct marks, strict gap/lift and oriented shear identities, intrinsic local index and actual integer multiplicity transport by nonzero factor. Generic ordinary degree/shear naturality and original cap instantiation not proved; Lean CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/MatchedChart.lean, symbol: ratio_ne_one}
+      - {file: SquarePeg/MatchedChart.lean, symbol: normalFactor_ne_zero}
+      - {file: SquarePeg/MatchedChart.lean, symbol: probe_factor}
+      - {file: SquarePeg/MatchedChart.lean, symbol: factor_at_target}
+      - {file: SquarePeg/MatchedChart.lean, symbol: chart_distinct}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_left_inv}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_right_inv}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_orientation}
+      - {file: SquarePeg/MatchedChart.lean, symbol: shear_order}
+      - {file: SquarePeg/MatchedChart.lean, symbol: chart_marks}
+      - {file: SquarePeg/MatchedChart.lean, symbol: matched_probe_index}
+      - {file: SquarePeg/MatchedWeighted.lean, symbol: factor_index}
+      - {file: SquarePeg/MatchedWeighted.lean, symbol: matched_probe_weighted}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: ray_full_color_continuation
+    title: "Full ray colors and actual connected interior level continuation"
+    statement: "In reverse exterior class q_A=-1, closed full colors give open-interior N-to-P bridges and continuous scalar separator with degree +1; every compact connected positive-size base continuum times a closed interior-level interval admits a zero component projecting onto every fiber. Limit connects wide and narrow boundary modes. No fixed-pair interpolation, clopen transition bridge or arbitrary Jordan initial selection. Independently audited paper geometry."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/ray-bridge-continuation.md
+
+  - id: ray_two_direction_barrier
+    title: "Outward half-circle products and two-direction angular barrier"
+    statement: "Every outward half-circle ray has the wide/narrow signed ladder; any finite distinct list yields an actual product selection. Two distinct radial segments in closed Jordan domain at one boundary point preclude full 360-degree direction coverage by either individual arm. At a full-direction foot genuine remote bridges approach at most one limiting direction. One ray alone insufficient; no remote bridge or positive-size contact forced. Paper proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/ray-bridge-continuation.md
+
+  - id: ray_bridge_switch_obstruction
+    title: "Fixed polygon transition bridge switching"
+    statement: "Exact rational two-tangency polygon has translated unit triangles with stable refined exterior labels, but disconnected closed bridge endpoint relation and disconnected opposite-color-gap interior witnesses over whole base band. Exact integer JS checks and analytic edge classification; Python regression submitted pending execution, no square-free claim."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_bridge_switch.py]
+    source: docs/ray-bridge-switch.md
+
+  - id: refined_escaping_bridge_germ
+    title: "Actual refined E escape with only one radial access direction"
+    statement: "Explicit fixed oscillating Jordan germ, genuine refined E triangles with wide Y and remote narrow companion via strict interior bridge, both arms full limiting directions, unique accessible ray. Independently audited paper construction; not global square-free or original connected cap."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/escaping-bridge-germ.md
+
+  - id: refined_same_side_germ_bands
+    title: "Actual same-side I/E bands at one full-direction foot"
+    statement: "Two isolated thickened patches per scale yield real refined I/E simultaneous equal positive side, connected local similarity bands, common physical collapse, and one escaping E bridge direction. Explicit paper geometry audited; not a connected original cap across scales, no degree claim or square-free example."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/refined-same-side-oscillating-germ.md
+
+  - id: remote_visibility_semicircle
+    title: "Remote strict bridge starts occupy a semicircle"
+    statement: "Unique radial access at full-direction arm and true angle lift force uniformly long strict bridge starts into at most one limiting semicircle; actual uniform-remote tail sweep impossible. Missing sweep/length condition, no ordered-pair bridge interpretation. Independent paper review."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/remote-bridge-visibility.md
+
+  - id: inaccessible_ray_prefix_charge
+    title: "Signed actual ray charge localizes before an exterior cut"
+    statement: "At inaccessible limiting direction choose arbitrarily small clear exterior ray cutoff; one short cyclic loop collapses, both windings vanish there. Full prefix wide -1, narrow +1, ordered product -1; suffix mass zero. Finite local cuts cover compact inaccessible directions but abstract scalar example refutes automatic globally connected low selection. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/remote-bridge-visibility.md
+
+  - id: outward_common_acute_midpoint
+    title: "Half-plane equal-side common acute marker midpoint obstruction"
+    statement: "Conditional actual equal-side common acute vertex/marker at I midpoint forces square or identical contradictory predictions for all acute tag choices. Size and orientation inequalities and positive-band clearance. Same-B side alone does not make I mark enter E outward half-plane. Scalar Lean source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_diff_sq}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_bounds}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_midpoint}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_B_zero}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_C_zero}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_size_sq}
+    python: []
+    tests: []
+    source: docs/outward-marker-incidence.md
+
+  - id: nested_outward_component_obstruction
+    title: "Nonzero universal outward ordered component is not a bridge"
+    statement: "Exact rational nested half-plane polygon has a nonzero ordered double-marker component spanning full outward half-circle but exterior gap intervenes in every pair. BigInt checks in nine directions plus exact continuous ray formulas; submitted Python not run after disconnect. Not square-free."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_nested_outward_components.py]
+    source: docs/nested-outward-components.md
+
+  - id: one_sided_exact_scalar_sync
+    title: "Exact one-sided scalar synchronization of continua"
+    statement: "If continuous range on compact connected X contained in range on Y, exact matching has connected component/subcontinuum projecting onto all X with prescribed common extrema retained. Finite chain approximation, scalar degree and Hausdorff limit, not paths or arbitrary seed pair. Paper topology; no geometric common base."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/one-sided-exact-sync.md
+
+  - id: actual_gap_chart_interfaces
+    title: "Actual denominator-free physical-side gap cut interfaces"
+    statement: "Submitted source supplies actual observer anchor, offset noncollision, positive compact side floor and uniform endpoint shrink, true residual identity and signed physical-cut interface; protected observer/selection supplied; ordinary degree and cylinder attribution remain paper. CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ordered_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ordered_periodic}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_zero}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_one}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: uniform_end_small}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_small_zero}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_small_one}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_pos}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_floor}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: two_collar_bounds}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: anchor_actual}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: residual_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_eq_full}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_pos}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_floor}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: not_zero_collision}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: genuine}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ratio_root}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: residual_eq_geometry}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: geometry_root}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: other_leg_size}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: actualSelection}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: sizeCut_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: physical_cut_index}
+    python: []
+    tests: []
+    source: docs/actual-gap-chart.md
+
+  - id: signed_distance_insertion_degree
+    title: "Paper true-parameter insertion comparison for original signed-distance joint degree"
+    statement: "Orientation-preserving plane straightening and increasing true boundary lift insert the original residual with a decreasing scalar fiber, signed expanded degree equals minus original J_d in stated row/domain orders on the very same physical slice. High-collar equality needs actual guarded clopen extension; ordinary degree paper only."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/actual-gap-chart.md
+
+  - id: adaptive_arbitrary_label_all_gap
+    title: "Model-free adaptive local middle guarded all-gap cells"
+    statement: "Nonzero n fixed wide external cuts; all-zero positive label uses unique largest gap, local middle, and interior disk winding. Both gap ends protected, open cap wall absent at small side. D_J=d0−d1 under original degree hypotheses; mismatch conditional. Scalar Lean bookkeeping pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: low_middle}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: high_middle}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: opposite_gap_difference}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: balanced_odd_split}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: opposite_odd}
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md
+
+  - id: unmarked_two_end_local_cancellation
+    title: "Rolewise unmarked signed local cancellation at both gap ends"
+    statement: "Rotate protected observer lifted rational target coordinate away from cut bound avoiding poles; moving roots small near either gap end, roles clopen, bounded lifts empty after turns. Unmarked totals vanish at both ends and high roles, so opposite-signed physical cap differences. No marker refinement cancellation or forced mismatch."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md
+
+  - id: balanced_gap_two_role_quadruples
+    title: "Compensated nested odd cells give matched-size two-role quadruples"
+    statement: "If nested odd low cells all balance signed charge, high charge odd, choose same other local-middle role cofinally. Both signs at both gap modes have odd positive-size product degree and actual compact connected quadruple continuation over size bands at common foot. No fixed-seed or common pair, no square proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md
+
+  - id: strict_interior_odd_cells
+    title: "Strict-interior nested odd protected cells"
+    statement: "Stable additive mod-two low-gap charges with odd periodic monodromy admit a nested odd cell chain whose foot is strictly interior to every cell; no bounded variation assumption. Paper topology."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/protected-observer-order.md
+
+  - id: wide_observer_order_sector
+    title: "Global protected-order all-gap charge sectors"
+    statement: "Two globally wide original gap endpoints split the actual positive root selection by clopen lift order, excluding both high roles from the odd low sector; opposite signed remote caps follow under original geometric degree hypotheses. Other wide pairs block one high role. Zero/one-wide cases and contact open. Lean scalar source awaiting CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: short_gap_order}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: long_gap_order}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: low_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: high_x_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: high_y_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: protected_low_nonzero}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: remaining_role_charge}
+    python: []
+    tests: []
+    source: docs/protected-observer-order.md
+
+  - id: common_diagonal_gap_alternating_pair
+    title: "Actual common diagonal-gap odd quadruple continuation"
+    statement: "Transfer original I/E odd pair degree to common positive beta; diagonal winding zero and sign-resolved scalar cancellation on complementary first-parameter arcs give odd same-sign two-fiber mass. Actual compact alternating distinct acute-pair quadruples preserve positive size and clearance on bands, not common physical side, fixed new label or remote point. Paper geometry and scalar Lean source."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: same_sign_weight}
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: same_sign_odd}
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: some_sign_odd}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: negative_fiber_odd}
+    python: []
+    tests: []
+    source: docs/common-diagonal-gap.md
+
+  - id: transverse_positive_role_bubble_bands
+    title: "Local nonzero transverse degrees with compensated roles at all small sizes"
+    statement: "Exact convex polygon prototypes embedded in one oscillating Jordan germ give both signs and two roles at every sufficiently small size. Exact designated opposite-degree partner roots cancel; cut-neck fold crosses actual square. Exact rational tests passed locally; not global square-free, not whole-cell charge."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_transverse_bubbles.py]
+    source: docs/positive-role-bubble-bands.md
+
+  - id: abstract_three_gap_phase_obstruction
+    title: "Abstract three-gap recut and shared-side phase obstruction"
+    statement: "Exact abstract residual and parameter triple paths satisfy role compensation, both-leg odd and diagonal-even constraints and four disjoint side-ray graphs with common phase. Not a Jordan realization and missing complete actual diagonal/side root incidence."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-gap-charge-obstruction.md
+
+  - id: moving_arc_winding_thresholds
+    title: "Actual opposite-arc moving winding threshold degree"
+    statement: "On common actual remaining-pair gap with fixed odd original q classes, threshold jumps give nonzero selected arc/complementary-index fibers on both foot arcs. No-wide changed thresholds exactly binary interior q/all-zero exterior q. Same vs opposite new prediction sign parity depends on global sign-specific mass. New true observer role/order/winding fixed conditionally, no square. Lean arithmetic pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: noWide_iff}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: exceptional}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: transported_N}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: transported_L}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: sign_dichotomy}
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: reciprocal_two_ladder_threshold
+    title: "Global periodic-product and two-ladder charge transfer"
+    statement: "Actual scalar P/R hit sets disjoint; periodic product of corrected moving loop winding thresholds transfers odd sign/q-selected charge to fixed new true-observer winding and prediction threshold. Selected q charge can cancel when unmarked; abstract narrow plaquette permits no wide observer. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: symmetric_actual_pair_gap
+    title: "Actual directed leg or diagonal gap chart"
+    statement: "Three cyclic complex targets, nondegenerate residual factors and rational true-angle readouts; symmetric protected cuts and two collars for arbitrary directed pair. Odd actual full-vector or retained global selected charge required. Both protected endpoints forbid high roles in low-order sector. Lean algebra pending CI; geometric degree paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SymmetricGap.lean, symbol: first_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: last_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: middle_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: distinct_third}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: ratio_equiv}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: turn_product}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: leg_norms}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: diagonal_norm_factor}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: positive_diagonal_factor}
+    python: []
+    tests: []
+    source: docs/symmetric-directed-gap.md
+
+  - id: local_projected_prefix_degree
+    title: "Actual local prefix projection retains odd new scalar selection"
+    statement: "Mod-two degree of admitted old I/E bracketing pairs is a clopen prefix bit on alternate true roots; finite product/excision projects the odd joint threshold degree. Fixed new label persists to shrinking endpoint in fixed original cell/q selection. Local only, not unweighted nor global across recuts."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SymmetricGap.lean, symbol: bracket_parity}
+    python: []
+    tests: []
+    source: docs/projected-local-prefix.md
+
+  - id: global_projected_pair_bit
+    title: "Global projected old-pair degree label on actual new triangles"
+    statement: "On original global common leg-gap cylinder select globally odd I/E q classes; projected degree of I-to-E arcs containing new threshold root is clopen for all positive gaps and gives odd new degree with w=1. No moving-target extension, same local p, or unweighted full-vector oddness."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: dual_projected_alternating_carrier
+    title: "One actual global alternating ordered-pair quartet carrier"
+    statement: "Global threshold total zero yields w=0 odd too. Reverse incidence over independent odd new classes gives odd alternating old I/E insertion; compact band clipping and nested Hausdorff limits yield connected quartet across all positive gaps, all four ordered feet distinct. No equal physical side, distinct remote limit, or square yet. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-dual-projected-carrier.md
+
+  - id: three_support_pair_zero
+    title: "Three supporting cuts eliminate two-protected pair degree"
+    statement: "A globally clopen actual positive selection avoiding three supporting cuts at both directed endpoints splits into lift-order and cell sectors omitting one extreme gap row. Its degree vanishes. Wide observers avoid supports; geometry and degree paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ThreeSupport.lean, symbol: no_two_rows}
+      - {file: SquarePeg/ThreeSupport.lean, symbol: sector_omits}
+      - {file: SquarePeg/ThreeSupport.lean, symbol: positive_zero_middle}
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: global_role_recut_parity
+    title: "Actual global role recut parity"
+    statement: "The identical globally clopen selection has even sum of three middle-role degrees; exactly two odd charts if one odd. Global projected weights retained; local prefixes not automatically. Paper recut; Lean parity implication pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ThreeSupport.lean, symbol: other_role}
+    python: []
+    tests: []
+    source: docs/global-role-recut.md
+
+  - id: diagonal_threshold_half_turn
+    title: "Signed diagonal threshold reciprocity"
+    statement: "Diagonal half-gap reversal and periodic products yield signed threshold reciprocity and exact D(j,1-j)=0. Partial labels only; does not remove narrow q alternatives. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-role-recut.md
+
+  - id: inherited_support_cell_transport
+    title: "Inherited support cell for reciprocal actual global bit"
+    statement: "One complementary global projected bit inherits the old wide shared endpoint's fixed support cell. Its other endpoint must be narrow in odd new classes. Both bits can be odd at the same new full true vector; not unweighted-wide oddness. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: global_marker_break_colors
+    title: "Actual marked pair gaps and cyclic break colors"
+    statement: "Under properness and clopen complete marker fiber hypotheses, directed-pair degree equals cyclic break color difference. All protected marks have equal color; in the odd two-wide and inside-marker case both odd breaks adjacent to the unique nonwide vertex. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: localized_two_ladder_wide_transport
+    title: "Wide support-cell localized threshold transport"
+    statement: "Nonbinary threshold at original wide endpoint yields new retained odd exactly-two-wide class; if right role wide, odd weighted diagonal charge. Missing compatible unmarked sign partner. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-localized-transport.md
+
+  - id: alternating_quartet_same_point_model
+    title: "Same-point parameter-only alternating quartet obstruction"
+    statement: "Exact rational parameter quartet with disjoint side and diagonal projections and common endpoint at both rims. Not metric Jordan realization or counterexample to the conjecture. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/alternating-quartet-countermodel.md
+
+  - id: fixed_other_vertex_odd_cut
+    title: "Odd fixed-other-vertex degree outside a protected cell closure"
+    statement: "Same actual globally clopen odd class recut to V=s by appending h-h_s(U) and shearing to fixed gap with strict end signs. Positive side lower bound from distance to closed protected arc; no forced point inside cell. Degree paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: high_excluded}
+      - {file: SquarePeg/SupportShear.lean, symbol: low_excluded}
+      - {file: SquarePeg/SupportShear.lean, symbol: end_signs}
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: adjacent_wide_cells_affine_image
+    title: "Distinct wide support-free cells and actual affine completion coverage"
+    statement: "Refine same odd actual selection by maximal support-free cells. Their closures meet, distinct cells oriented-adjacent; fixed narrow vertex swept outside common endpoint. Connected crossings and continuous argument lift on actual arc-product rectangle force affine completion image to contain Jordan closed domain. No weighted extension into interior or square claim. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: right_completion}
+      - {file: SquarePeg/SupportShear.lean, symbol: opposite_completion}
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: support_cone_narrow_hits
+    title: "Strict hull cone and joint support restrictions at fixed narrow support hits"
+    statement: "Two-wide inside prediction cannot hit any hull support cone opening ≤90 degrees. Every such sharp support must lie in both wide cell closures; same cell has ≤2, distinct ≤1. Joint support-function inequalities not sufficient, convex relaxed counterexample. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: complete_pocket_marker_cell
+    title: "Complete inside-ray marker parity forces pocket incidence"
+    statement: "Support-free pocket closes by hull chord exterior to Jordan interior. For ray TQ with Q inside, complete marker fiber in a pocket containing neither opposite-arc endpoint cancels at fixed narrow cut, with stated protected-cell and odd-degree hypotheses. Wide-associated marker must share other wide cell; narrow-associated marker one of the two wide cells. Do not truncate levels. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-pocket-marker-fibers.md
+
+  - id: two_pocket_twist_local_obstruction
+    title: "Exact local two-pocket twist retains both wide inside markers"
+    statement: "Explicit local annular twist with distinct adjacent exterior pockets, inside prediction and both odd complete wide marker fibers. Alternating triangle-ray endpoints do not imply crossing. Not a global degree class or square-free Jordan counterexample. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-pocket-marker-fibers.md
+
+  - id: open_diagonal_marker_metric_recut
+    title: "Actual open diagonal marker pair chart and threshold-resolved degree"
+    statement: "For Y→M directed marker gap, t=1/(2λ)>1/2 yields X=Y+t(1+i)(M-Y), Z=Y+t(1-i)(M-Y). Complete scalar degree zero, exact threshold pair parity equals lower square-diagonal threshold parity by face winding. Algebra Lean pending CI; geometry, elimination and degree paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: kite_affine}
+      - {file: SquarePeg/SupportShear.lean, symbol: open_marker_parameter}
+    python: []
+    tests: []
+    source: docs/marked-diagonal-recut.md
+
+  - id: narrow_marked_four_breaks
+    title: "All four odd marked break sectors in conditional right-hot pattern"
+    statement: "Under strong q-refined unweighted no-wide and sole narrow right-hot assumptions, complete positive opposite-arc diagonal-marker pair degree even; true-pair degrees imply alternating four gap colors. Other even true-pair marked classes may cancel marker-only charge; no selected E-only parity or square. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/marked-diagonal-recut.md
+
+  - id: conditional_midpoint_half_ladder
+    title: "Midpoint-off half-ray marker ladder"
+    statement: "Original narrow exterior base with midpoint clearance: one-sided midpoint winding K fixes an odd complete marker half and complementary label, with k-j relation. Extreme K does not force global class or exclude midpoint contact. Exact twist realizes arbitrary local K. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/conditional-midpoint-ladder.md
+
+  - id: midpoint_contact_threshold_transport
+    title: "Genuine midpoint-contact threshold charge"
+    statement: "Selected actual midpoint L-arc contact stratum carries difference of adjacent fixed-gap degree weighted by K threshold; smaller true triangles and signed charge retained. Neither smaller fixed-gap degree nor fourth corner contact follows. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: midpoint_children}
+    python: []
+    tests: []
+    source: docs/midpoint-contact-transport.md
+
+  - id: broken_chord_complete_marker_ladder
+    title: "Midpoint-free complete diagonal marker fiber"
+    statement: "Close opposite arc via two true legs, not diagonal chord. For fixed cyclic sign σ, original n_Y=N,q_Y=q and actual subtriangle sum s=a+b, exact signed ray fiber mass 1[s≤q−N−σ]−1[s≤0]. Narrow exterior has sole odd s=0 fiber even at midpoint. Ordinary degree/winding paper; integer formula Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: fiber_reindex}
+      - {file: SquarePeg/BrokenChord.lean, symbol: narrow_exterior_fiber}
+      - {file: SquarePeg/BrokenChord.lean, symbol: split_sum}
+    python: []
+    tests: []
+    source: docs/broken-chord-marker-ladder.md
+
+  - id: open_marker_support_implies_outer_prediction
+    title: "Open diagonal support marker forces predicted corner outside hull"
+    statement: "Supporting functional at M forces strict e(Y)<e(M)<e(W) by affine relation and noncollinearity. All q=0 at support; q≠0 globally protects M. Scalar Lean pending CI, geometry paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: marker_support_prediction}
+    python: []
+    tests: []
+    source: docs/broken-chord-marker-ladder.md
+
+  - id: zero_sum_split_marker_charge_balance
+    title: "Complete zero-sum nonzero-a marker charge dichotomy"
+    statement: "For positive order s=0 and nonzero a, X,Z protected. Odd Y-M charge either Y narrow and X,Z,M protected with true-pair charge, or M narrow and X,Y,Z protected with marker-only charge and exterior q=0,N=0. Even complete threshold degree balances modes, not individual refinements. All four break sectors odd under sole narrow right-hot hypotheses already on s=0. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: split_protection}
+      - {file: SquarePeg/BrokenChord.lean, symbol: nonzero_old_y}
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-charges.md
+
+  - id: zero_sum_marker_extra_protection
+    title: "Extra segment fibers and marker-only twist obstruction"
+    statement: "Positive extra segment fibers from nonzero M-opposite winding protect further actual marks. Negative-ray fibers in marker-only mode can have unbounded ratio; new gap properness not automatic. Exact local twist at support realizes marker-only split labels, not global oddness. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-extra-fibers.md
+
+  - id: midpoint_binary_subdivision_bound
+    title: "Finite complete midpoint binary subdivision at positive size"
+    statement: "For fixed Jordan curve and positive lower initial side, full binary midpoint subdivision of both children cannot persist unboundedly by empty interior, mesh diameter contraction and compactness. Does not transport degree to a child, and first missing midpoint need not retain label. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-charges.md
+
+  - id: marker_only_support_rhombus_aspects
+    title: "Actual odd rhombus degree on both aspect intervals"
+    statement: "Odd fixed geometric marker-only class, protected Y cell and remote support M. Shape box deforms κ upward/downward, t=1 clear, small κ escape excluded by nonzero Y subarc windings. Both κ>1 and κ<1 rhombus face charges odd and global recuts proper. No square or arbitrary bit transport. Paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: support_t_lt_one}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: both_aspect_parity}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: shape_rows}
+    python: []
+    tests: []
+    source: docs/reverse-aspect-exposed-pairing.md
+
+  - id: reciprocal_marked_wide_exit
+    title: "Half-turn rhombus recut yields two-wide true marked class"
+    statement: "Relabel rhombus Y'=M support,M'=Y protected,X'=Z,Z'=X. For old n=0, actual primed true n=(-a,0,a); general n'_Z=a-n_X. Enlarged shape box transfers odd high-aspect rhombus to open-diagonal actual marked class at κ=1. True-pair oddness marked/weighted only. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: halfturn_rhombus}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: reciprocal_labels}
+    python: []
+    tests: []
+    source: docs/reciprocal-support-deformation.md
+
+  - id: exposed_support_full_ray_pairing
+    title: "Odd open and beyond-prediction marker pairing with genuine labels"
+    statement: "At uniquely exposed Y'=P, compact all-t κ>=1 box: t→0 or κ∞ forces acute cluster at P and contradicts nonzero remote leg-loop windings. Odd open κ=1 implies odd beyond κ=1, proper even for unbounded λ by one short leg loop. Signs not transported. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: exposed_average}
+    python: []
+    tests: []
+    source: docs/reverse-aspect-exposed-pairing.md
+
+  - id: connected_kite_shape_crossings
+    title: "One actual selected kite carrier joins aspect intervals"
+    statement: "Compact boundary face separation joins high/low rhombi through old open-marker kites; half-turn maps into primed beyond region. Primed L-shaped union joins open marker row and low rhombus at positive size while avoiding square corner. Not a connected rhombus-only path. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: halfturn_kite}
+    python: []
+    tests: []
+    source: docs/connected-shape-crossings.md
+
+  - id: proper_nearer_negative_marker
+    title: "Proper projected nearer opposite-ray marker"
+    statement: "On odd a rhombus selection, two complete negative-ray fibers give odd product; nearer hit collapsed uniformly since at most one successive arc is long. Project actual farther-fiber bit, preserve properness and protection, giving odd QM gap. Partial three-mark cluster unresolved. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: nearer_collapse}
+    python: []
+    tests: []
+    source: docs/connected-shape-crossings.md
+
+  - id: affine_degree_and_area_defect
+    title: "Actual affine degree sheet and finite signed-area defect"
+    statement: "For distinct-wide-cell inside class, connected compact fixed-V crossing yields parameter loop with F winding one on compact interior targets; G misses fixed interior patch. Right-role unitary signed-area identity on polygon approximants and square-free boundary measure zero imply A+B+C deficit inequality. Uniform integrability/multiplicity bound unproved. Paper, finite scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: unitary_area_step}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: area_deficit}
+    python: []
+    tests: []
+    source: docs/affine-degree-area-defect.md
+
+  - id: actual_adjacent_arc_product_coverage
+    title: "Actual adjacent exterior pocket coverage countermodel"
+    statement: "Exact adjacent support-free arcs whose affine arc product covers H for both completion coefficients; right case genuine inside-prediction triangle at every hull support. No retained odd class, actual winding labels, or full selected continuation asserted. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/actual-arc-product-coverage.md
+
+  - id: local_negative_affine_multiplicity
+    title: "Actual inside negative degree counters local multiplicity bound"
+    statement: "Actual adjacent cells with genuine two-wide triangles and degree G=-2 on simple parameter subdomain; no global selected traversal. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-affine-negative-degree.md
+
+  - id: unbounded_negative_affine_degree
+    title: "Arbitrary local negative multiplicity on actual pocket rectangle"
+    statement: "Exact simple parameter rectangle, G wholly in Jordan interior and winding -m. Also good endpoint crosscut subsequences for closing area; no simultaneous selection. Not global F traversal. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/negative-affine-degree-multiplicity.md
+
+  - id: pointwise_rhombus_protected_labels
+    title: "Actual local rhombus at support with three protected observers"
+    statement: "Exact Jordan detour and endpoint-based annular twists realize three protected true marks and narrow support M at ratio>1 with proper cone aperture. Not odd global rhombus selection or square-free. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-rhombus-protected-labels.md
+
+  - id: fixed_gap_polar_true_label_cancellation
+    title: "Complete fixed-gap radial winding level cancellation"
+    statement: "At exposed P and paired support-free cells remote from P, actual polar open sweep B lifts radial level pi/2+2pi*m. Hull-cap endpoint bounds imply zero complete fixed m nonzero radial degree. Paper; scalar exclusion Lean pending. No refined kite carrier recut established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PolarRecut.lean, symbol: level_exclusion}
+    python: []
+    tests: []
+    source: docs/fixed-gap-polar-charge.md
+
+  - id: distinct_cell_partial_cluster_odd_index
+    title: "Actual distinct-cell partial cluster with odd local index"
+    statement: "Exact fixed Jordan curve, common supporting limit, remote exposed P, retained nonzero labels and local odd transverse scalar charge at each selected row. Near marker may shrink to cluster; no global oddness or square exclusion. Paper; determinant identity Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PolarRecut.lean, symbol: cluster_jacobian}
+      - {file: SquarePeg/PolarRecut.lean, symbol: cluster_jacobian_nonzero}
+    python: []
+    tests: []
+    source: docs/distinct-cell-partial-cluster.md
+
+  - id: primed_partial_both_ray_fibers
+    title: "Actual partial cluster with both complete odd ray fibers"
+    statement: "Twisted-circle example retains exact labels and actual odd complete negative-ray fibers with remote radii at partial cluster. Does not carry original global selection or rule out squares elsewhere. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/primed-partial-ray-countermodel.md
+
+  - id: local_kite_partial_and_loop_obstructions
+    title: "Actual local kite partial and linking countermodels"
+    statement: "Pointwise fixed labels, actual local nonzero partial-row degree and compact kite linking around square coefficient coexist with no square on the local component. No global charge or square-free claim. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-kite-obstructions.md
+
+  - id: actual_shape_loop_distinct_triangle_signs
+    title: "Actual shape loop and distinct opposite-sign triangle contacts"
+    statement: "Isolated kite circle winds once about square coefficient with odd transverse intersections on four half-rays; unilateral coefficient roots have opposite signs but different actual M. No global oddness or square exclusion. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-shape-linking-countermodel.md
+
+  - id: no_square_at_fixed_support_linking
+    title: "Actual coefficient loop despite all fixed-support squares excluded"
+    statement: "Polar line perturbation retains compact kite loop and labels while excluding all squares with P as vertex. Squares elsewhere possible; not a global square-free curve. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-support-linking-countermodel.md

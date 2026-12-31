@@ -1,3 +1,8 @@
+import SquarePeg.CappedPair
+import SquarePeg.AngularMask
+import SquarePeg.AngularIndex
+import SquarePeg.AngularPhysical
+import SquarePeg.AngularWeighted
 import SquarePeg.AllGapMarks
 import SquarePeg.EndpointNeighborhood
 import SquarePeg.GridRefinement
@@ -64,10 +69,35 @@ import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
 
+import SquarePeg.RayMarker
+import SquarePeg.AngularReadout
+import SquarePeg.AngularRecut
+import SquarePeg.AngularFactor
+
+import SquarePeg.RayLadder
+import SquarePeg.MarkedProduct
+import SquarePeg.ObliqueCut
+import SquarePeg.MatchedChart
+import SquarePeg.MovingMarkedCut
+import SquarePeg.MatchedWeighted
+
+import SquarePeg.LocalMiddleCharge
+import SquarePeg.OutwardMarker
+import SquarePeg.ActualGapChart
+import SquarePeg.ProtectedObserverOrder
+import SquarePeg.DiagonalAlternation
+import SquarePeg.SymmetricGap
+import SquarePeg.MovingArcThreshold
+import SquarePeg.ThreeSupport
+import SquarePeg.SupportShear
+import SquarePeg.BrokenChord
+import SquarePeg.AspectTransfer
+
+import SquarePeg.PolarRecut
+
 import SquarePeg.SelectedJump
 import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage
-
 import SquarePeg.ProbePolygon
 import SquarePeg.ProbeSeed
 import SquarePeg.FiniteArm
@@ -869,6 +899,194 @@ open SquarePeg
 #print axioms UpperCarrier.lower_impossible
 #print axioms UpperCarrier.no_upper
 #print axioms UpperCarrier.upper_clearance
+
+#print axioms SquarePeg.CappedPair.low_equal
+#print axioms SquarePeg.CappedPair.equal_or_above
+#print axioms SquarePeg.CappedPair.comparable
+#print axioms SquarePeg.AngularIndex.weightedSlice_congr
+#print axioms SquarePeg.AngularIndex.localFlux_congr
+#print axioms SquarePeg.AngularIndex.localFlux_zero
+#print axioms SquarePeg.AngularIndex.localFlux_add
+#print axioms SquarePeg.AngularIndex.localFlux_germ_congr
+#print axioms SquarePeg.AngularIndex.exists_mask
+#print axioms SquarePeg.AngularIndex.mask_stable
+#print axioms SquarePeg.AngularIndex.index_holds_for
+#print axioms SquarePeg.AngularIndex.index_empty
+#print axioms SquarePeg.AngularIndex.index_union
+#print axioms SquarePeg.AngularIndex.index_germ_congr
+#print axioms SquarePeg.AngularIndex.index_all_circulation
+#print axioms SquarePeg.AngularIndex.physicalLayer_index
+#print axioms SquarePeg.AngularIndex.Multiplicity.exists_support
+#print axioms SquarePeg.AngularIndex.Multiplicity.finiteIndex_congr
+#print axioms SquarePeg.AngularIndex.Multiplicity.index_read
+#print axioms SquarePeg.AngularIndex.MovingMultiplicity.index_transport
+
+#print axioms SquarePeg.RayMarker.positive_ray
+#print axioms SquarePeg.RayMarker.reverse_ray
+#print axioms SquarePeg.RayMarker.positive_odd
+#print axioms SquarePeg.RayMarker.reverse_negative_odd
+#print axioms SquarePeg.RayMarker.reverse_positive_zero
+#print axioms SquarePeg.RayMarker.kite_charge
+#print axioms SquarePeg.AngularIndex.index_boundary
+#print axioms SquarePeg.AngularIndex.weightedSlice_sum_scale
+#print axioms SquarePeg.AngularIndex.index_signed_balance
+#print axioms SquarePeg.AngularIndex.index_all_of_turn
+#print axioms SquarePeg.AngularIndex.diagonalMeans_index
+#print axioms SquarePeg.AngularIndex.exists_pullback_selection
+#print axioms SquarePeg.AngularIndex.index_reparameterize
+#print axioms SquarePeg.AngularIndex.rectangleMap_cont
+#print axioms SquarePeg.AngularIndex.rectangleSweep_cont
+#print axioms SquarePeg.AngularIndex.rectangleSweep_clear
+#print axioms SquarePeg.AngularIndex.index_rectangle_recut
+#print axioms SquarePeg.AngularIndex.exists_factor_selection
+#print axioms SquarePeg.AngularIndex.index_factor_sweep
+#print axioms SquarePeg.AngularIndex.boxContract_cont
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_cont
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_ne_zero
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_zero
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_one
+#print axioms SquarePeg.AngularIndex.index_nonzero_factor
+
+#print axioms SquarePeg.RayLadder.short_threshold
+#print axioms SquarePeg.RayLadder.long_short_threshold
+#print axioms SquarePeg.RayLadder.long_threshold
+#print axioms SquarePeg.RayLadder.short_long_threshold
+#print axioms SquarePeg.RayLadder.prefix_endpoint
+#print axioms SquarePeg.RayLadder.exterior_endpoints
+#print axioms SquarePeg.RayLadder.interior_companion_endpoint
+#print axioms SquarePeg.RayLadder.bridge_modes
+#print axioms SquarePeg.RayLadder.prefix_telescope
+#print axioms SquarePeg.RayLadder.ordered_product
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.fiberMass_cont
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.fiberMass_clear
+#print axioms SquarePeg.MarkedProduct.actualJointHomeomorph
+#print axioms SquarePeg.MarkedProduct.MarkedSelection.ofActual
+#print axioms SquarePeg.MarkedProduct.exists_gate
+#print axioms SquarePeg.MarkedProduct.gate_column
+#print axioms SquarePeg.MarkedProduct.weightedSlice_sample_congr
+#print axioms SquarePeg.MarkedProduct.marked_product
+#print axioms SquarePeg.MarkedProduct.marked_gate_independent
+#print axioms SquarePeg.ObliqueCut.product_rule
+#print axioms SquarePeg.ObliqueCut.cutFlux_eq_top
+#print axioms SquarePeg.ObliqueCut.masked_current_div
+#print axioms SquarePeg.ObliqueCut.scalarCutFlux_from_ends
+#print axioms SquarePeg.ObliqueCut.integerScalarCutFlux_from_ends
+#print axioms SquarePeg.ObliqueCut.integer_cut_index
+#print axioms SquarePeg.MatchedChart.ratio_ne_one
+#print axioms SquarePeg.MatchedChart.normalFactor_ne_zero
+#print axioms SquarePeg.MatchedChart.probe_factor
+#print axioms SquarePeg.MatchedChart.factor_at_target
+#print axioms SquarePeg.MatchedChart.chart_distinct
+#print axioms SquarePeg.MatchedChart.shear_left_inv
+#print axioms SquarePeg.MatchedChart.shear_right_inv
+#print axioms SquarePeg.MatchedChart.shear_orientation
+#print axioms SquarePeg.MatchedChart.shear_order
+#print axioms SquarePeg.MatchedChart.chart_marks
+#print axioms SquarePeg.MatchedChart.matched_probe_index
+#print axioms SquarePeg.AngularIndex.Multiplicity.factor_index
+#print axioms SquarePeg.MatchedChart.matched_probe_weighted
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.fiberMass_cont
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.fiberMass_clear
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_mass
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_multiplicity
+#print axioms SquarePeg.MovingMarkedCut.MarkedSelection.marked_cut_index
+
+#print axioms SquarePeg.LocalMiddleCharge.low_middle
+#print axioms SquarePeg.LocalMiddleCharge.high_middle
+#print axioms SquarePeg.LocalMiddleCharge.opposite_gap_difference
+#print axioms SquarePeg.LocalMiddleCharge.balanced_odd_split
+#print axioms SquarePeg.LocalMiddleCharge.opposite_odd
+#print axioms SquarePeg.outward_marker_diff_sq
+#print axioms SquarePeg.outward_marker_dot_bounds
+#print axioms SquarePeg.outward_marker_midpoint
+#print axioms SquarePeg.outward_marker_dot_B_zero
+#print axioms SquarePeg.outward_marker_dot_C_zero
+#print axioms SquarePeg.outward_marker_size_sq
+#print axioms SquarePeg.ActualGapChart.ordered_cont
+#print axioms SquarePeg.ActualGapChart.ordered_periodic
+#print axioms SquarePeg.ActualGapChart.fullSide_cont
+#print axioms SquarePeg.ActualGapChart.fullSide_zero
+#print axioms SquarePeg.ActualGapChart.fullSide_one
+#print axioms SquarePeg.ActualGapChart.uniform_end_small
+#print axioms SquarePeg.ActualGapChart.fullSide_small_zero
+#print axioms SquarePeg.ActualGapChart.fullSide_small_one
+#print axioms SquarePeg.ActualGapChart.fullSide_pos
+#print axioms SquarePeg.ActualGapChart.fullSide_floor
+#print axioms SquarePeg.ActualGapChart.two_collar_bounds
+#print axioms SquarePeg.ActualGapChart.Window.anchor_actual
+#print axioms SquarePeg.ActualGapChart.Window.residual_cont
+#print axioms SquarePeg.ActualGapChart.Window.side_cont
+#print axioms SquarePeg.ActualGapChart.Window.side_eq_full
+#print axioms SquarePeg.ActualGapChart.Window.side_pos
+#print axioms SquarePeg.ActualGapChart.Window.side_floor
+#print axioms SquarePeg.ActualGapChart.Window.not_zero_collision
+#print axioms SquarePeg.ActualGapChart.Window.genuine
+#print axioms SquarePeg.ActualGapChart.Window.ratio_root
+#print axioms SquarePeg.ActualGapChart.Window.residual_eq_geometry
+#print axioms SquarePeg.ActualGapChart.Window.geometry_root
+#print axioms SquarePeg.ActualGapChart.Window.other_leg_size
+#print axioms SquarePeg.ActualGapChart.Window.actualSelection
+#print axioms SquarePeg.ActualGapChart.Window.sizeCut_cont
+#print axioms SquarePeg.ActualGapChart.Window.physical_cut_index
+#print axioms SquarePeg.ProtectedObserverOrder.short_gap_order
+#print axioms SquarePeg.ProtectedObserverOrder.long_gap_order
+#print axioms SquarePeg.ProtectedObserverOrder.low_sector
+#print axioms SquarePeg.ProtectedObserverOrder.high_x_sector
+#print axioms SquarePeg.ProtectedObserverOrder.high_y_sector
+#print axioms SquarePeg.ProtectedObserverOrder.protected_low_nonzero
+#print axioms SquarePeg.ProtectedObserverOrder.remaining_role_charge
+#print axioms SquarePeg.ProtectedObserverOrder.negative_fiber_odd
+#print axioms SquarePeg.DiagonalAlternation.same_sign_weight
+#print axioms SquarePeg.DiagonalAlternation.same_sign_odd
+#print axioms SquarePeg.DiagonalAlternation.some_sign_odd
+#print axioms SquarePeg.SymmetricGap.first_residual
+#print axioms SquarePeg.SymmetricGap.last_residual
+#print axioms SquarePeg.SymmetricGap.middle_residual
+#print axioms SquarePeg.SymmetricGap.distinct_third
+#print axioms SquarePeg.SymmetricGap.ratio_equiv
+#print axioms SquarePeg.SymmetricGap.turn_product
+#print axioms SquarePeg.SymmetricGap.leg_norms
+#print axioms SquarePeg.SymmetricGap.diagonal_norm_factor
+#print axioms SquarePeg.SymmetricGap.positive_diagonal_factor
+#print axioms SquarePeg.SymmetricGap.bracket_parity
+#print axioms SquarePeg.MovingArcThreshold.noWide_iff
+#print axioms SquarePeg.MovingArcThreshold.exceptional
+#print axioms SquarePeg.MovingArcThreshold.transported_N
+#print axioms SquarePeg.MovingArcThreshold.transported_L
+#print axioms SquarePeg.MovingArcThreshold.sign_dichotomy
+#print axioms SquarePeg.ThreeSupport.no_two_rows
+#print axioms SquarePeg.ThreeSupport.sector_omits
+#print axioms SquarePeg.ThreeSupport.other_role
+#print axioms SquarePeg.ThreeSupport.positive_zero_middle
+#print axioms SquarePeg.SupportShear.high_excluded
+#print axioms SquarePeg.SupportShear.low_excluded
+#print axioms SquarePeg.SupportShear.end_signs
+#print axioms SquarePeg.SupportShear.right_completion
+#print axioms SquarePeg.SupportShear.opposite_completion
+#print axioms SquarePeg.SupportShear.kite_affine
+#print axioms SquarePeg.SupportShear.open_marker_parameter
+#print axioms SquarePeg.BrokenChord.fiber_reindex
+#print axioms SquarePeg.BrokenChord.narrow_exterior_fiber
+#print axioms SquarePeg.BrokenChord.split_sum
+#print axioms SquarePeg.BrokenChord.split_protection
+#print axioms SquarePeg.BrokenChord.nonzero_old_y
+#print axioms SquarePeg.BrokenChord.marker_support_prediction
+#print axioms SquarePeg.BrokenChord.midpoint_children
+#print axioms SquarePeg.AspectTransfer.support_t_lt_one
+#print axioms SquarePeg.AspectTransfer.exposed_average
+#print axioms SquarePeg.AspectTransfer.halfturn_rhombus
+#print axioms SquarePeg.AspectTransfer.halfturn_kite
+#print axioms SquarePeg.AspectTransfer.shape_rows
+#print axioms SquarePeg.AspectTransfer.reciprocal_labels
+#print axioms SquarePeg.AspectTransfer.both_aspect_parity
+#print axioms SquarePeg.AspectTransfer.nearer_collapse
+#print axioms SquarePeg.AspectTransfer.unitary_area_step
+#print axioms SquarePeg.AspectTransfer.area_deficit
+
+#print axioms SquarePeg.PolarRecut.level_exclusion
+#print axioms SquarePeg.PolarRecut.cluster_jacobian
+#print axioms SquarePeg.PolarRecut.cluster_jacobian_nonzero
+
 #print axioms SelectedJump.increment
 #print axioms SelectedJump.transport
 #print axioms SelectedJump.detour
