@@ -1,3 +1,13 @@
+import SquarePeg.AllGapMarks
+import SquarePeg.EndpointNeighborhood
+import SquarePeg.GridRefinement
+import SquarePeg.GridBoundary
+import SquarePeg.EndpointPaths
+import SquarePeg.DiagonalMarkerDisk
+import SquarePeg.IntegerFlux
+import SquarePeg.MarkerComplement
+import SquarePeg.ObserverMarker
+import SquarePeg.MaskedFlux
 import SquarePeg.ContactTurn
 import SquarePeg.ArcBalance
 import SquarePeg.ChordSplit
@@ -49,12 +59,15 @@ import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
 import SquarePeg.ReturnOrder
+
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
+
 import SquarePeg.SelectedJump
 import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage
+
 import SquarePeg.ProbePolygon
 import SquarePeg.ProbeSeed
 import SquarePeg.FiniteArm
@@ -637,6 +650,7 @@ open SquarePeg
 #print axioms PhysicalSideIndex.Label.read_on
 #print axioms PhysicalSideIndex.Label.trace_cont
 #print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_recut
 #print axioms PhysicalSideIndex.Label.index_congr
 #print axioms PhysicalSideIndex.Label.index_add
 #print axioms PhysicalSideIndex.Label.index_zero
@@ -763,6 +777,8 @@ open SquarePeg
 #print axioms ReversePassage.calibrated_crossing
 #print axioms ReturnSides.level_identity
 #print axioms ReturnSides.alternating
+#print axioms ReturnSides.alternating_of_switch
+#print axioms ReturnSides.alternating_unordered
 #print axioms ReturnSides.stripMap_injective
 #print axioms ReturnSides.strip_alternating
 #print axioms ReturnSides.complementary_side
@@ -784,6 +800,44 @@ open SquarePeg
 #print axioms ReturnOrder.reverse_apex
 #print axioms ReturnOrder.auxiliary_after
 #print axioms ReturnOrder.auxiliary_gap
+
+#print axioms SquarePeg.ObserverMarker.positive_balance
+#print axioms SquarePeg.ObserverMarker.reverse_balance
+#print axioms SquarePeg.ObserverMarker.nonzero_marker
+#print axioms SquarePeg.ObserverMarker.level_interior
+#print axioms SquarePeg.ObserverMarker.three_arc_level
+
+#print axioms SquarePeg.Grid.masked_flux_weighted
+#print axioms SquarePeg.Grid.selected_masked_cube_flux
+
+#print axioms SquarePeg.Grid.exists_layer_mask
+#print axioms SquarePeg.Grid.exists_finite_masks
+#print axioms SquarePeg.Grid.integer_flux_transport
+#print axioms SquarePeg.Grid.masked_end_zero
+#print axioms SquarePeg.Grid.integer_flux_zero_end
+#print axioms SquarePeg.MarkerComplement.offset_contact
+#print axioms SquarePeg.MarkerComplement.complementary_square
+
+#print axioms SquarePeg.Grid.range_summation_by_parts
+#print axioms SquarePeg.Grid.weighted_face_boundary
+#print axioms SquarePeg.BoxWinding.local_path_delta
+#print axioms SquarePeg.BoxWinding.compact_path_delta
+#print axioms SquarePeg.DiagonalMarkerDisk.polygon_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.squared_radius_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.uniform_squared_radius
+
+#print axioms SquarePeg.AllGapMarks.gap_bound
+#print axioms SquarePeg.AllGapMarks.gap_tendsto_zero
+#print axioms SquarePeg.AllGapMarks.no_alternate_gap
+#print axioms SquarePeg.BoxWinding.uniform_endpoint_neighborhood
+#print axioms SquarePeg.BoxWinding.uniform_surviving_path
+#print axioms SquarePeg.BoxWinding.uniform_subface_mask
+#print axioms SquarePeg.BoxWinding.uniform_grid_surviving_paths
+#print axioms SquarePeg.Grid.sliceFlux_refinement
+#print axioms SquarePeg.Grid.sliceFlux_stable
+#print axioms SquarePeg.Grid.sliceFlux_boundary
+
+
 #print axioms StripEnds.approaches_of_mem
 #print axioms StripEnds.Approaches.subset_closure
 #print axioms StripEnds.link_near
