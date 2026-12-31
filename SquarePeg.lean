@@ -1134,3 +1134,5 @@ import SquarePeg.PinExcision
 import SquarePeg.PinSphere
 import SquarePeg.PinLimit
 import SquarePeg.CommonTangent
+import SquarePeg.TwoPoles
+import SquarePeg.RadialPair

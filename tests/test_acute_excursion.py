@@ -191,3 +191,55 @@ def test_moving_centers_and_fixed_tangencies():
         assert winding(a, loop) == 1
     for e in edges(loop):
         assert not intersect((15, 2), (15, F(11, 5)), *e)
+
+def test_only_one_selected_radial_correction_at_the_second_pin():
+    """The true triangle need not have a shorter correction on its missing ray."""
+    origin = (0, 0)
+    polygon = [sub(v, PINS[1]) for v in POLYGON]
+    path = [sub(v, PINS[1]) for v in PATH]
+    copies = [polygon, list(map(half, polygon)), list(map(turn, polygon))]
+    loop = list(map(half, path)) + path[::-1]
+
+    def active(p, j):
+        return any(on(p, u, v) for u, v in edges(copies[j]))
+
+    def selected(p):
+        if p == origin:
+            return False
+        for j, poly in enumerate(copies):
+            if not active(p, j) and bool(winding(p, poly)) != (j == 2):
+                return False
+        return winding(p, loop) % 2 == 1
+
+    doubles = [set() for _ in copies]
+    for j in range(3):
+        for a, b in edges(copies[(j + 1) % 3]):
+            for c, d in edges(copies[(j + 2) % 3]):
+                hits = intersect(a, b, c, d)
+                assert len(hits) <= 1  # an entire overlap would need a different test
+                for p in hits:
+                    if selected(p):
+                        assert not active(p, j)
+                        doubles[j].add(p)
+    assert list(map(len, doubles)) == [1, 1, 3]
+    pairs = set()
+    bound = max(dot(v, v) for poly in copies for v in poly)
+    for j, points in enumerate(doubles):
+        for p in points:
+            end = advance(origin, p, 10**8)
+            assert dot(end, end) > bound
+            for a, b in edges(copies[j]):
+                hits = intersect(origin, end, a, b)
+                assert len(hits) <= 1
+                for q in hits:
+                    if selected(q):
+                        pairs.add((j, p, q))
+    (j, p, q), = pairs
+    assert j == 1  # D is the missing slot
+    assert q == advance(origin, p, F(82163543, 74406891))
+    for poly in copies:
+        for a, b in edges(poly):
+            assert intersect(p, q, a, b) <= {p, q}
+    for a, b in edges(loop):
+        assert not intersect(p, q, a, b)
+    assert selected(advance(p, sub(q, p), F(1, 2)))

@@ -75,6 +75,8 @@ import SquarePeg.PinExcision
 import SquarePeg.PinSphere
 import SquarePeg.PinLimit
 import SquarePeg.CommonTangent
+import SquarePeg.TwoPoles
+import SquarePeg.RadialPair
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1067,3 +1069,18 @@ open SquarePeg
 #print axioms CommonTangent.lower
 #print axioms CommonTangent.simultaneous
 #print axioms CommonTangent.forced
+#print axioms TwoPoles.half_mem
+#print axioms TwoPoles.compose
+#print axioms TwoPoles.cleared_translate
+#print axioms TwoPoles.pin_square
+#print axioms TwoPoles.inward
+#print axioms TwoPoles.comparison
+#print axioms TwoPoles.escape
+#print axioms RadialPair.off
+#print axioms RadialPair.distinct
+#print axioms RadialPair.same
+#print axioms RadialPair.choose_marks
+#print axioms RadialPair.active
+#print axioms RadialPair.mixed
+#print axioms RadialPair.nonnegative
+#print axioms RadialPair.terminal

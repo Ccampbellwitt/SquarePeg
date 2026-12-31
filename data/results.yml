@@ -13337,3 +13337,27 @@ results:
     python: []
     tests: [tests/test_acute_excursion.py]
     source: docs/pin-sphere.md
+
+  - id: two_pole_radial_pair
+    title: "Opposite contractions and four genuine marks on three rays at one pin"
+    statement: "For a bounded nonempty open set, two opposite 45-degree containments and separation of the other copy force a square on its frontier in Lean. On paper the original and reflected all-orders branches thus give a compact interior-color selection for at least one orientation under square exclusion. A degree comparison produces a radial pair on one nearest pin. Lean checks the contraction obstruction, terminal signs and the four distinct marks from the minimum equations. The degree comparison and branch inputs remain on paper. The two radii can differ."
+    status: conditional
+    lean:
+      - {file: SquarePeg/TwoPoles.lean, symbol: half_mem}
+      - {file: SquarePeg/TwoPoles.lean, symbol: compose}
+      - {file: SquarePeg/TwoPoles.lean, symbol: cleared_translate}
+      - {file: SquarePeg/TwoPoles.lean, symbol: pin_square}
+      - {file: SquarePeg/TwoPoles.lean, symbol: inward}
+      - {file: SquarePeg/TwoPoles.lean, symbol: comparison}
+      - {file: SquarePeg/TwoPoles.lean, symbol: escape}
+      - {file: SquarePeg/RadialPair.lean, symbol: "off"}
+      - {file: SquarePeg/RadialPair.lean, symbol: distinct}
+      - {file: SquarePeg/RadialPair.lean, symbol: same}
+      - {file: SquarePeg/RadialPair.lean, symbol: choose_marks}
+      - {file: SquarePeg/RadialPair.lean, symbol: active}
+      - {file: SquarePeg/RadialPair.lean, symbol: mixed}
+      - {file: SquarePeg/RadialPair.lean, symbol: nonnegative}
+      - {file: SquarePeg/RadialPair.lean, symbol: terminal}
+    python: []
+    tests: [tests/test_acute_excursion.py]
+    source: docs/two-poles.md
