@@ -91,6 +91,7 @@ import SquarePeg.MovingArcThreshold
 import SquarePeg.ThreeSupport
 import SquarePeg.SupportShear
 import SquarePeg.BrokenChord
+import SquarePeg.AspectTransfer
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1043,3 +1044,13 @@ open SquarePeg
 #print axioms SquarePeg.BrokenChord.nonzero_old_y
 #print axioms SquarePeg.BrokenChord.marker_support_prediction
 #print axioms SquarePeg.BrokenChord.midpoint_children
+#print axioms SquarePeg.AspectTransfer.support_t_lt_one
+#print axioms SquarePeg.AspectTransfer.exposed_average
+#print axioms SquarePeg.AspectTransfer.halfturn_rhombus
+#print axioms SquarePeg.AspectTransfer.halfturn_kite
+#print axioms SquarePeg.AspectTransfer.shape_rows
+#print axioms SquarePeg.AspectTransfer.reciprocal_labels
+#print axioms SquarePeg.AspectTransfer.both_aspect_parity
+#print axioms SquarePeg.AspectTransfer.nearer_collapse
+#print axioms SquarePeg.AspectTransfer.unitary_area_step
+#print axioms SquarePeg.AspectTransfer.area_deficit

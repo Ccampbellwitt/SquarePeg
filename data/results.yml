@@ -14009,3 +14009,103 @@ results:
     python: []
     tests: []
     source: docs/zero-sum-marker-charges.md
+
+  - id: marker_only_support_rhombus_aspects
+    title: "Actual odd rhombus degree on both aspect intervals"
+    statement: "Odd fixed geometric marker-only class, protected Y cell and remote support M. Shape box deforms κ upward/downward, t=1 clear, small κ escape excluded by nonzero Y subarc windings. Both κ>1 and κ<1 rhombus face charges odd and global recuts proper. No square or arbitrary bit transport. Paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: support_t_lt_one}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: both_aspect_parity}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: shape_rows}
+    python: []
+    tests: []
+    source: docs/reverse-aspect-exposed-pairing.md
+
+  - id: reciprocal_marked_wide_exit
+    title: "Half-turn rhombus recut yields two-wide true marked class"
+    statement: "Relabel rhombus Y'=M support,M'=Y protected,X'=Z,Z'=X. For old n=0, actual primed true n=(-a,0,a); general n'_Z=a-n_X. Enlarged shape box transfers odd high-aspect rhombus to open-diagonal actual marked class at κ=1. True-pair oddness marked/weighted only. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: halfturn_rhombus}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: reciprocal_labels}
+    python: []
+    tests: []
+    source: docs/reciprocal-support-deformation.md
+
+  - id: exposed_support_full_ray_pairing
+    title: "Odd open and beyond-prediction marker pairing with genuine labels"
+    statement: "At uniquely exposed Y'=P, compact all-t κ>=1 box: t→0 or κ∞ forces acute cluster at P and contradicts nonzero remote leg-loop windings. Odd open κ=1 implies odd beyond κ=1, proper even for unbounded λ by one short leg loop. Signs not transported. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: exposed_average}
+    python: []
+    tests: []
+    source: docs/reverse-aspect-exposed-pairing.md
+
+  - id: connected_kite_shape_crossings
+    title: "One actual selected kite carrier joins aspect intervals"
+    statement: "Compact boundary face separation joins high/low rhombi through old open-marker kites; half-turn maps into primed beyond region. Primed L-shaped union joins open marker row and low rhombus at positive size while avoiding square corner. Not a connected rhombus-only path. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: halfturn_kite}
+    python: []
+    tests: []
+    source: docs/connected-shape-crossings.md
+
+  - id: proper_nearer_negative_marker
+    title: "Proper projected nearer opposite-ray marker"
+    statement: "On odd a rhombus selection, two complete negative-ray fibers give odd product; nearer hit collapsed uniformly since at most one successive arc is long. Project actual farther-fiber bit, preserve properness and protection, giving odd QM gap. Partial three-mark cluster unresolved. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: nearer_collapse}
+    python: []
+    tests: []
+    source: docs/connected-shape-crossings.md
+
+  - id: affine_degree_and_area_defect
+    title: "Actual affine degree sheet and finite signed-area defect"
+    statement: "For distinct-wide-cell inside class, connected compact fixed-V crossing yields parameter loop with F winding one on compact interior targets; G misses fixed interior patch. Right-role unitary signed-area identity on polygon approximants and square-free boundary measure zero imply A+B+C deficit inequality. Uniform integrability/multiplicity bound unproved. Paper, finite scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AspectTransfer.lean, symbol: unitary_area_step}
+      - {file: SquarePeg/AspectTransfer.lean, symbol: area_deficit}
+    python: []
+    tests: []
+    source: docs/affine-degree-area-defect.md
+
+  - id: actual_adjacent_arc_product_coverage
+    title: "Actual adjacent exterior pocket coverage countermodel"
+    statement: "Exact adjacent support-free arcs whose affine arc product covers H for both completion coefficients; right case genuine inside-prediction triangle at every hull support. No retained odd class, actual winding labels, or full selected continuation asserted. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/actual-arc-product-coverage.md
+
+  - id: local_negative_affine_multiplicity
+    title: "Actual inside negative degree counters local multiplicity bound"
+    statement: "Actual adjacent cells with genuine two-wide triangles and degree G=-2 on simple parameter subdomain; no global selected traversal. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-affine-negative-degree.md
+
+  - id: unbounded_negative_affine_degree
+    title: "Arbitrary local negative multiplicity on actual pocket rectangle"
+    statement: "Exact simple parameter rectangle, G wholly in Jordan interior and winding -m. Also good endpoint crosscut subsequences for closing area; no simultaneous selection. Not global F traversal. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/negative-affine-degree-multiplicity.md
+
+  - id: pointwise_rhombus_protected_labels
+    title: "Actual local rhombus at support with three protected observers"
+    statement: "Exact Jordan detour and endpoint-based annular twists realize three protected true marks and narrow support M at ratio>1 with proper cone aperture. Not odd global rhombus selection or square-free. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-rhombus-protected-labels.md

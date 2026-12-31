@@ -1154,3 +1154,4 @@ import SquarePeg.MovingArcThreshold
 import SquarePeg.ThreeSupport
 import SquarePeg.SupportShear
 import SquarePeg.BrokenChord
+import SquarePeg.AspectTransfer
