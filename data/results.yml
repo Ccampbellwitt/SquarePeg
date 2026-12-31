@@ -14109,3 +14109,60 @@ results:
     python: []
     tests: []
     source: docs/local-rhombus-protected-labels.md
+
+  - id: fixed_gap_polar_true_label_cancellation
+    title: "Complete fixed-gap radial winding level cancellation"
+    statement: "At exposed P and paired support-free cells remote from P, actual polar open sweep B lifts radial level pi/2+2pi*m. Hull-cap endpoint bounds imply zero complete fixed m nonzero radial degree. Paper; scalar exclusion Lean pending. No refined kite carrier recut established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PolarRecut.lean, symbol: level_exclusion}
+    python: []
+    tests: []
+    source: docs/fixed-gap-polar-charge.md
+
+  - id: distinct_cell_partial_cluster_odd_index
+    title: "Actual distinct-cell partial cluster with odd local index"
+    statement: "Exact fixed Jordan curve, common supporting limit, remote exposed P, retained nonzero labels and local odd transverse scalar charge at each selected row. Near marker may shrink to cluster; no global oddness or square exclusion. Paper; determinant identity Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PolarRecut.lean, symbol: cluster_jacobian}
+      - {file: SquarePeg/PolarRecut.lean, symbol: cluster_jacobian_nonzero}
+    python: []
+    tests: []
+    source: docs/distinct-cell-partial-cluster.md
+
+  - id: primed_partial_both_ray_fibers
+    title: "Actual partial cluster with both complete odd ray fibers"
+    statement: "Twisted-circle example retains exact labels and actual odd complete negative-ray fibers with remote radii at partial cluster. Does not carry original global selection or rule out squares elsewhere. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/primed-partial-ray-countermodel.md
+
+  - id: local_kite_partial_and_loop_obstructions
+    title: "Actual local kite partial and linking countermodels"
+    statement: "Pointwise fixed labels, actual local nonzero partial-row degree and compact kite linking around square coefficient coexist with no square on the local component. No global charge or square-free claim. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-kite-obstructions.md
+
+  - id: actual_shape_loop_distinct_triangle_signs
+    title: "Actual shape loop and distinct opposite-sign triangle contacts"
+    statement: "Isolated kite circle winds once about square coefficient with odd transverse intersections on four half-rays; unilateral coefficient roots have opposite signs but different actual M. No global oddness or square exclusion. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-shape-linking-countermodel.md
+
+  - id: no_square_at_fixed_support_linking
+    title: "Actual coefficient loop despite all fixed-support squares excluded"
+    statement: "Polar line perturbation retains compact kite loop and labels while excluding all squares with P as vertex. Squares elsewhere possible; not a global square-free curve. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-support-linking-countermodel.md

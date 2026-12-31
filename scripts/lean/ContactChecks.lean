@@ -93,6 +93,8 @@ import SquarePeg.SupportShear
 import SquarePeg.BrokenChord
 import SquarePeg.AspectTransfer
 
+import SquarePeg.PolarRecut
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1054,3 +1056,7 @@ open SquarePeg
 #print axioms SquarePeg.AspectTransfer.nearer_collapse
 #print axioms SquarePeg.AspectTransfer.unitary_area_step
 #print axioms SquarePeg.AspectTransfer.area_deficit
+
+#print axioms SquarePeg.PolarRecut.level_exclusion
+#print axioms SquarePeg.PolarRecut.cluster_jacobian
+#print axioms SquarePeg.PolarRecut.cluster_jacobian_nonzero
