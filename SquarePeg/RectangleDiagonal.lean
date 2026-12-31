@@ -379,4 +379,25 @@ theorem common_B_contact_recut {a b g : ℤ} (h : (a+b)%2=1)
 theorem nonunit_contact_marker {k : ℤ} (h0 : k≠0) (h1 : k≠1) :
     k≠0 ∧ 1-k≠0 := by omega
 
+/-- At an opposite-ray limit, nonnegative support heights must both vanish. -/
+theorem opposite_support_heights {a b t : ℝ}
+    (ha : 0≤a) (hb : 0≤b) (ht : 0<t) (h : b+t*a=0) :
+    a=0 ∧ b=0 := by
+  have hna : a≤0 := by
+    by_contra! hp
+    have hmul := mul_pos ht hp
+    linarith
+  have ha0 : a=0 := le_antisymm hna ha
+  have hb0 : b=0 := by simpa [ha0] using h
+  exact ⟨ha0,hb0⟩
+
+/-- Scalar consequence of two separately compact shape half-face balances. -/
+theorem three_shape_face_parity {lo hi rh : ℤ}
+    (hl : (lo+rh)%2=0) (hh : (hi+rh)%2=0) (ho : lo%2=1) :
+    hi%2=1 ∧ rh%2=1 := by omega
+
+/-- Removing a full unit parity fiber preserves the base charge. -/
+theorem unit_fiber_contact_parity {base total error : ℤ}
+    (h : total=base+2*error) (ht : total%2=1) : base%2=1 := by omega
+
 end SquarePeg.RectangleDiagonal

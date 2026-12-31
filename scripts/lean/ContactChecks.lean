@@ -1460,3 +1460,7 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.reversed_contact_B_charge
 #print axioms SquarePeg.RectangleDiagonal.common_B_contact_recut
 #print axioms SquarePeg.RectangleDiagonal.nonunit_contact_marker
+
+#print axioms SquarePeg.RectangleDiagonal.opposite_support_heights
+#print axioms SquarePeg.RectangleDiagonal.three_shape_face_parity
+#print axioms SquarePeg.RectangleDiagonal.unit_fiber_contact_parity
