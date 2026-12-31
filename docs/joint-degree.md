@@ -364,3 +364,125 @@ with opposite local signs. The marked equation includes a zero interval,
 a negative crossing and a tangency. Meshes both through and off the base
 zeros test the orientation and the distinction between cancellation and
 positive local support. This test does not establish the geometric inputs.
+
+## 7. Tightening the common-row physical cutoff
+
+[PhysicalSideIndex.Label.index_recut](../SquarePeg/PhysicalSideIndex.lean)
+compares two collars with identical residual, a pointwise tighter
+physical cutoff and consistent restricted labels. If on the common
+row all discarded labels vanish, their zero-extended row readings
+agree and the explicit scalar indices coincide. This source-level
+formal implication is subject to CI verification. It strengthens
+the available cutoff bookkeeping; it does not establish conservation
+when the physical level itself moves through selected joint zeros,
+nor does it remove the geometric chart hypotheses in §§1–5.
+
+## 8. Moving selected layers with unselected lateral roots
+
+The original Grid.masked_flux theorem requires zero circulation
+on each lateral face. The new [weighted version](../SquarePeg/GridFlux.lean)
+instead requires zero weighted circulation there. The cellwise
+divergence proof is unchanged: P is identical across each face
+whenever the relevant curl is nonzero. Only the telescope at
+the four lateral boundaries uses the weakened condition.
+
+[Grid.selected_masked_cube_flux](../SquarePeg/MaskedFlux.lean)
+transports the negative part of a continuous separator h on
+a continuous cube residual G. Require h nonzero at every zero
+of G; only zeros with h<0 have to miss the lateral faces.
+Unselected (h>0) zeros may occur on those faces. Around any
+zero a neighborhood has constant sign of h; only negative
+neighborhoods need lateral clearance. A compact cover gives a
+uniform radius for nonzero curls. On a fine side face either
+its base has positive h (weight zero) or a nonzero curl with
+negative h would violate lateral clearance. Thus the weighted
+side flux vanishes, and localized end sums agree. The older
+all-zero-clearance lemmas are compatible wrappers.
+
+This is relevant to the new [model-free marked pairing](observer-markers.md).
+On a guarded gap-cell band, write the exact triple residual
+G=F-c in its two base coordinates with gap as the third
+coordinate. The selected sign, order and n labels are clopen
+on G=0; only selected roots avoid the lateral cell cuts,
+whereas all roots avoid the two short-arc collision faces.
+On the selected base, sum the signed fiber masses of an
+arbitrary clopen marked selection over the three segment
+types and the finitely many odd levels. On the complement
+set the mass to zero. It is continuous and integer-valued on
+the compact base zero space. One can therefore split it into
+finitely many nonzero integer layers and choose a continuous
+separator for each layer. Each selected layer avoids the
+lateral cuts. The weighted cube theorem is the formal
+conservation ingredient; it does not require extending the
+label to an entire retained half-locus, which could fail.
+To identify the transported charge with original endpoint
+degrees still requires grid assembly/excision, independence
+of fine mesh, and ordinary degree comparison (paper). To use
+physical side instead of gap also requires actual side-strip
+charts or an additional size equation. Gauss supplied the
+source proof and the gap-band application sketch. CI pending.
+
+
+## 9. Integer layers on the actual moving zero space
+
+[IntegerFlux](../SquarePeg/IntegerFlux.lean) formalizes the proposed
+finite-layer construction of §8. For compact moving zero locus
+Z={G=0} of a continuous cube residual, a continuous integer mass m
+on Z has finite range. The clopen level subsets and their complements
+are compact, have disjoint images under the subtype inclusion,
+and admit continuous separating functions equal to -1 on their
+level and +1 elsewhere. The sum of masked face fluxes with integer
+coefficients conserves across the moving cube once every nonzero
+mass root misses the lateral boundary. An end without any nonzero
+mass root has eventually zero weighted flux; the proof interpolates
+the mask to one positive everywhere while holding the end residual
+fixed. This argument permits unselected lateral zeros.
+
+These Lean sources are submitted for CI, not yet verified. Even
+with them, the physical gap-cell application must identify the
+initial nonzero geometric weighted degree with this grid flux and
+prove the endpoint comparison and mesh independence. No original
+Jordan joint Brouwer degree identity follows solely from the
+abstract conservation theorem. The sources are Gauss's contribution.
+
+
+## 10. Fixed-slice geometric identification (paper proof)
+
+The [exact endpoint comparison](endpoint-degree.md) proves eventual
+equality of every layer's masked angular flux with 2π times its
+isolated planar Brouwer degree, including nonisolated roots and
+unselected boundary roots. A fine union of selected cells isolates
+exactly the selected zeros; oriented-chain edge cancellation and
+zero-free boundary argument changes identify its degree. Thus
+summed integer masses give the **original joint marked degree in
+the fixed-gap chart**, via the scalar fiber product/excision
+identity. The equality also proves eventual independence of mesh
+on that slice. This is the previously missing endpoint
+identification on paper. The full geometric Lean comparison and
+physical-side or other charts remain open. Gauss derived the proof
+and Erdős independently audited it.
+
+Lean source for finite boundary coefficient cancellation and
+uniform local path comparison has been added. In the preceding
+CI run MarkerComplement compiled and IntegerFlux failed on an
+ambiguous Set/Finset disjointness name; qualify Set.disjoint_left
+in the new source. The repair and additional declarations await
+Lean CI. Python and site checks passed for the preceding commit.
+
+
+## 11. Exact mesh refinement source
+
+The repaired GridBoundary, EndpointPaths and IntegerFlux sources
+compiled at f9d0bdc; Python and site CI passed, with the full
+Lean axiom/review audit still pending at the time of writing.
+Gauss's new [EndpointNeighborhood](../SquarePeg/EndpointNeighborhood.lean)
+and [GridRefinement](../SquarePeg/GridRefinement.lean) develop
+uniform zero-free or constant-mask neighborhoods, actual
+continuous edge increments, exact aggregation under refinement,
+and stabilization via a common product mesh. Submitted source
+asserts equality with true increments on every surviving edge,
+not with a guessed geometric residual. The new declarations
+await CI. The ordinary planar Brouwer-degree formula remains
+a paper theorem, as do the full Jordan and physical-side
+application. Next formalize an intrinsic stabilized angular
+index and its localization/product properties.
