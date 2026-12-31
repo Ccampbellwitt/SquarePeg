@@ -14861,3 +14861,45 @@ results:
     python: []
     tests: []
     source: docs/rectangle-narrow-right-retarget.md
+
+  - id: exact_refined_radial_prefix_obstruction
+    title: "Exact radial-prefix parity obstruction even with same signed prediction winding"
+    statement: "Two explicit polygons and two further exact seven-hit arcs with q_P=+1 admit opposite complete zero-split bisector-prefix parities, same exterior Q; PL collar completion and annular twist realize arbitrary identical nonzero acute labels. Lead independently checked finite arc tables. Local countermodels, not square-free or complete global degree examples. Exact computation plus paper completion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_refined_radial_prefix.py]
+    source: docs/refined-radial-prefix-countermodels.md
+
+  - id: complete_proper_rhombus_both_angles
+    title: "Complete odd proper rhombus carriers on both sides of right angle"
+    statement: "From complete narrow-right marked diagonal rows, equal legs and Y=P+lambda(X+Z-2P) give compact fixed-support angle boxes: g>=pi/2 on both lambda halves and g<=pi/2 on beyond half. Boundary parity gives actual rhombi acute and obtuse at P, globally odd XP gap, genuine n=0 and split labels, no partial collapse. Shared P sweeps, not aspect connectivity. Conditional paper; scalar Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: rhombus_diagonal_dot}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: rhombus_diagonal_difference}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: rhombus_diagonal_floor}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: beyond_zero_angle_separation}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: no_antipodal_exposing}
+    python: []
+    tests: []
+    source: docs/proper-rhombus-angle-sectors.md
+
+  - id: distinct_cell_complete_cross_side_levels
+    title: "Complete actual cross-cell levels on both legs in distinct adjacent cells"
+    statement: "Shared support S makes full observer sweeps from S to Z and X to S bracket every odd-pi level of exact nonzero a,b. All 2|a| levels yield distinct strict cross-leg boundary marks with odd full product, co-collapse and cell protection. At fixed P, local leg isotopies preserve all fibers yet order all radii either way. Conditional paper; no equal radius or square forced."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: equal_fraction_of_positive_leg}
+    python: []
+    tests: []
+    source: docs/distinct-cell-cross-side-levels.md
+
+  - id: cross_side_one_step_wide_chord
+    title: "One extra strict cross-cell chord level if abs(a)>=2"
+    statement: "Reverse triangle P,V,U has integer j_U+j_V=-k-l-1 at support; choose noncomplementary allowed levels. Nonzero j gives one further complete odd strict XV or UZ chord mark in other cell by endpoint sweep, keeping exact j and properness. Restricted to rectangle or beyond-marker class to avoid old Y collision. No indefinite descent or equal radii. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/distinct-cell-cross-side-levels.md
