@@ -23,6 +23,9 @@ import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
 import SquarePeg.DiagonalFibers
+import SquarePeg.FoldTransport
+import SquarePeg.CommonSection
+import SquarePeg.RadialReach
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -543,3 +546,26 @@ open SquarePeg
 #print axioms DiagonalFibers.forbidden_order
 #print axioms DiagonalFibers.no_repeated_step
 #print axioms DiagonalFibers.later_diagonal
+#print axioms FoldTransport.same_triangle
+#print axioms FoldTransport.box_swap
+#print axioms FoldTransport.box_zero
+#print axioms FoldTransport.Chain.telescope
+#print axioms FoldTransport.Chain.expand
+#print axioms FoldTransport.Chain.reciprocity
+#print axioms FoldTransport.Cut.segment
+#print axioms FoldTransport.Cut.section_sum
+#print axioms FoldTransport.Cut.rotate_row
+#print axioms FoldTransport.compare_rows
+#print axioms FoldTransport.marked_compare
+#print axioms FoldTransport.SectionData.grid
+#print axioms FoldTransport.SectionData.partition_exists
+#print axioms FoldTransport.SectionData.Partition.total
+#print axioms FoldTransport.SectionData.Partition.matched
+#print axioms FoldTransport.SectionData.common_section
+#print axioms RadialReach.norm_sq_strict
+#print axioms RadialReach.avoids_C
+#print axioms RadialReach.strict_reach
+#print axioms RadialReach.norm_sq_reach
+#print axioms RadialReach.no_outer_P
+#print axioms RadialReach.ray_lift
+#print axioms FoldTransport.SectionData.geometric_compare
