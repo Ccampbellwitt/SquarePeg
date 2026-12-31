@@ -15345,6 +15345,44 @@ results:
     tests: [tests/test_c_side_wrong_order_ghost.py]
     source: docs/C-side-wrong-order-ghost.md
 
+  - id: actual_complete_C_marker_elimination
+    title: "Unweighted actual rectangle degree on both aspect halves"
+    statement: "At A complete C marker fiber unit at actual R in both orders; W and T complete scalar fibers unit. Odd bare actual rectangle degrees and proper global gap recut, conditional favorable class."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: unit_fiber_contact_parity}
+    python: []
+    tests: []
+    source: docs/actual-C-marker-elimination.md
+
+  - id: actual_support_obtuse_shape_release
+    title: "Connected actual nonacute fan even at a nonextreme support"
+    statement: "At supporting A opposite-ray unequal legs force wide Y on support, equal legs force impossible cyclic collision. Full nonacute shape box and clopen localization connect both rectangle signs and obtuse rhombus at positive size, not a square."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_support_heights}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: three_shape_face_parity}
+    python: []
+    tests: []
+    source: docs/actual-support-obtuse-shape.md
+
+  - id: k1_ordered_C_pair_ghost
+    title: "Exact ordered C marker pair with narrow reversed marker"
+    statement: "65-vertex rational polygon, virtual outer levels 1 and 0, wrong prefix S1 and correct tail S0; G(S1)=0 and F(S0)=0. Positive interior approach; no global properness counterexample."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_k1_ordered_pair_unprotected.py]
+    source: docs/ordered-C-pair-ghost.md
+
+  - id: local_acute_angle_zero_escape
+    title: "Exact positive four-distinct-vertex acute collinear limit"
+    statement: "73-vertex rational polygon and actual parallelogram motion to angle zero at positive unequal lengths, all earlier genuine labels and T retained up to the degenerate limit. Local only; no global odd carrier or square exclusion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_acute_parallelogram_collinear_escape.py]
+    source: docs/acute-angle-zero-escape.md
   - id: opposite_ray_wall_trichotomy
     title: "Opposite-ray (obtuse angle wall) parallelogram trichotomy in Lean"
     statement: "Legs v=-t*u, t>0: t<1 puts fourth vertex in segment P-R, t=1 collapses it to P, t>1 puts P between fourth vertex and R; support functional nonnegative on both legs vanishes on both and the sum. Same-ray acute wall has no betweenness/collapse. Winding contradictions and degree remain paper; C4/ROOT open."
