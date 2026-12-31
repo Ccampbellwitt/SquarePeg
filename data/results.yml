@@ -13303,3 +13303,37 @@ results:
     python: []
     tests: [tests/test_acute_excursion.py]
     source: docs/local-acute-tests.md
+
+  - id: pin_sphere
+    title: "Odd degree on two nearest-pin disks and the intervening cylinder"
+    statement: "On the all-orders odd medial branch under square exclusion, the three physical distances have odd selected degree throughout the closed target diamond. Failure of local pinning for a fixed target forces a continuum with that exact ratio at the limiting pole. The exceptional targets have area zero and at most two on each zero-coordinate cut. Failure at equal distances requires a shared nearest contact at every center on such a continuum. Lean checks face bounds, ray arithmetic, the cut-to-continuum implication and the shared-contact and true-triangle conclusions. The initial degree, selection, geometric limits and directional refinements remain on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PinSphere.lean, symbol: upper}
+      - {file: SquarePeg/PinSphere.lean, symbol: lower_rim}
+      - {file: SquarePeg/PinSphere.lean, symbol: last}
+      - {file: SquarePeg/PinSphere.lean, symbol: first}
+      - {file: SquarePeg/PinSphere.lean, symbol: no_collapse}
+      - {file: SquarePeg/PinSphere.lean, symbol: times}
+      - {file: SquarePeg/PinSphere.lean, symbol: param}
+      - {file: SquarePeg/PinSphere.lean, symbol: coordinates}
+      - {file: SquarePeg/PinSphere.lean, symbol: sides}
+      - {file: SquarePeg/PinSphere.lean, symbol: sum}
+      - {file: SquarePeg/PinSphere.lean, symbol: vertical}
+      - {file: SquarePeg/PinSphere.lean, symbol: chord_bound}
+      - {file: SquarePeg/PinLimit.lean, symbol: continuum}
+      - {file: SquarePeg/PinLimit.lean, symbol: approximating_cuts}
+      - {file: SquarePeg/CommonTangent.lean, symbol: extend}
+      - {file: SquarePeg/CommonTangent.lean, symbol: closed_shared}
+      - {file: SquarePeg/CommonTangent.lean, symbol: every_center}
+      - {file: SquarePeg/CommonTangent.lean, symbol: compact_preimages}
+      - {file: SquarePeg/CommonTangent.lean, symbol: similarities}
+      - {file: SquarePeg/CommonTangent.lean, symbol: hit_eq}
+      - {file: SquarePeg/CommonTangent.lean, symbol: half_side}
+      - {file: SquarePeg/CommonTangent.lean, symbol: values}
+      - {file: SquarePeg/CommonTangent.lean, symbol: lower}
+      - {file: SquarePeg/CommonTangent.lean, symbol: simultaneous}
+      - {file: SquarePeg/CommonTangent.lean, symbol: forced}
+    python: []
+    tests: [tests/test_acute_excursion.py]
+    source: docs/pin-sphere.md

@@ -72,6 +72,9 @@ import SquarePeg.AcuteSweep
 import SquarePeg.ChordSweep
 import SquarePeg.AcuteArm
 import SquarePeg.PinExcision
+import SquarePeg.PinSphere
+import SquarePeg.PinLimit
+import SquarePeg.CommonTangent
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1039,3 +1042,28 @@ open SquarePeg
 #print axioms PinExcision.moving_cut
 #print axioms PinExcision.outside
 #print axioms PinExcision.localize
+#print axioms PinSphere.upper
+#print axioms PinSphere.lower_rim
+#print axioms PinSphere.last
+#print axioms PinSphere.first
+#print axioms PinSphere.no_collapse
+#print axioms PinSphere.times
+#print axioms PinSphere.param
+#print axioms PinSphere.coordinates
+#print axioms PinSphere.sides
+#print axioms PinSphere.sum
+#print axioms PinSphere.vertical
+#print axioms PinSphere.chord_bound
+#print axioms PinLimit.continuum
+#print axioms PinLimit.approximating_cuts
+#print axioms CommonTangent.extend
+#print axioms CommonTangent.closed_shared
+#print axioms CommonTangent.every_center
+#print axioms CommonTangent.compact_preimages
+#print axioms CommonTangent.similarities
+#print axioms CommonTangent.hit_eq
+#print axioms CommonTangent.half_side
+#print axioms CommonTangent.values
+#print axioms CommonTangent.lower
+#print axioms CommonTangent.simultaneous
+#print axioms CommonTangent.forced

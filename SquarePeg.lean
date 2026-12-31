@@ -1131,3 +1131,6 @@ import SquarePeg.AcuteSweep
 import SquarePeg.ChordSweep
 import SquarePeg.AcuteArm
 import SquarePeg.PinExcision
+import SquarePeg.PinSphere
+import SquarePeg.PinLimit
+import SquarePeg.CommonTangent
