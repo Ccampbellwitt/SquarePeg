@@ -212,9 +212,15 @@ theorem gap_cont : Continuous W.gap := by unfold gap; fun_prop
 theorem offset_cont : Continuous W.offset :=
   W.gap_cont.mul (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
 theorem middle_cont : Continuous W.middle := by
-  have a := W.offset_cont
-  have r := W.gap_cont
-  cases h : W.anchor <;> simp [middle,fullMiddle,anchorShift,h] <;> fun_prop
+  have base : Continuous (fun p : Cube => fullMiddle W.left W.right p.2) := by
+    unfold fullMiddle
+    fun_prop
+  have shift : Continuous (fun p : Cube => anchorShift W.anchor (W.gap p) (W.offset p)) := by
+    cases h : W.anchor
+    · simpa only [h,anchorShift] using W.offset_cont
+    · simpa only [h,anchorShift] using (continuous_const : Continuous (fun _ : Cube => (0:ℝ)))
+    · simpa only [h,anchorShift] using W.offset_cont.sub W.gap_cont
+  exact base.add shift
 
 def X (γ : ℝ → ℂ) (positive : Bool) (p : Cube) :=
   orderedCurve γ positive (W.middle p+W.gap p-W.offset p)
