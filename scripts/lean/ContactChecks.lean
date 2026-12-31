@@ -123,6 +123,8 @@ import SquarePeg.RadialPair
 
 import SquarePeg.BisectorFiber
 
+import SquarePeg.SupportIncidence
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1362,3 +1364,7 @@ open SquarePeg
 #print axioms SquarePeg.BisectorFiber.residual_dot
 #print axioms SquarePeg.BisectorFiber.chord_parameter_zero
 #print axioms SquarePeg.BisectorFiber.exact_split
+
+#print axioms SquarePeg.SupportIncidence.supporting_mark
+#print axioms SquarePeg.SupportIncidence.prediction_beyond_support
+#print axioms SquarePeg.SupportIncidence.triangle_dichotomy

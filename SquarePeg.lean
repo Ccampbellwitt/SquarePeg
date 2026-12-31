@@ -1185,3 +1185,5 @@ import SquarePeg.TwoPoles
 import SquarePeg.RadialPair
 
 import SquarePeg.BisectorFiber
+
+import SquarePeg.SupportIncidence

@@ -14555,3 +14555,87 @@ results:
     python: []
     tests: []
     source: docs/global-marker-support-sweep.md
+
+  - id: clopen_support_incidence_conservation
+    title: "Shared exact clopen support incidence parity"
+    statement: "Every clopen selection of original compactified root space has equal mod-two radial segment incidence degree and actual fixed-M=P degree at every eligible support, via uniform supporting-semicircle collar signs. Nested cofinal odd clopen neighborhoods of one component; not every larger clopen neighborhood. Conditional paper; scalar support identity Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportIncidence.lean, symbol: supporting_mark}
+    python: []
+    tests: []
+    source: docs/universal-support-segment-charge.md
+
+  - id: component_simultaneous_marked_segments
+    title: "One original component with shared three actual segment charges"
+    statement: "For any clopen original selection the three marked segment degrees agree at every eligible support via same fixed-M row. Nested odd isolation and compact incidence continua give one original carrier projecting each of X-M,Y-M,Z-M target incidences across closed Jordan domain. Distinct target roots possible. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/universal-support-segment-charge.md
+
+  - id: global_predicted_segment_dichotomy
+    title: "Actual global predicted-edge or beyond-marker incidence alternative"
+    statement: "Barycentric triangle boundary degree on actual marked residuals yields either all three predicted edges from W odd or beyond-M segment MW odd on cofinal nested clopen subsequence of same original component. Covers closed Jordan domain, strictly exterior W at eligible support limit. No common configurations or target square. Conditional paper, scalar parity and support inequality Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportIncidence.lean, symbol: prediction_beyond_support}
+      - {file: SquarePeg/SupportIncidence.lean, symbol: triangle_dichotomy}
+    python: []
+    tests: []
+    source: docs/universal-support-segment-charge.md
+
+  - id: enlarged_support_shape_gluing
+    title: "Global clopen degree with full eligible support rows and shape boxes"
+    statement: "Enlarge actual incidence compactification by every original support row to ensure clopen restrictions; uniform collar homotopy equates local row degree. Glue compact shape boxes at actual open support cuts; common nested odd part has odd face charges on all chosen supports, but partial-wall summands may persist. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/enlarged-support-shape-gluing.md
+
+  - id: old_open_clopen_partial_escape
+    title: "Actual old open odd branch to primed remote partial escape"
+    statement: "Fixed twisted polar Jordan detour yields a clopen actual local degree-one component over compact positive aspect bands: old open local seed, high rhombus, primed open, only partial endpoint (t,κ)=(1,0). No global odd original degree nor square-free assertion. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/clopen-old-open-partial-escape.md
+
+  - id: support_normal_separation_countergeometry
+    title: "Pure support-normal separation fails even for one maximal detour"
+    statement: "Exact truncated disk and inward long circular detour with convex hull containing origin, every eligible exposed normal straddles the detour; optional inserted exact local marked cap. No global odd charge or square-free example. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-normal-countergeometry.md
+
+  - id: global_zero_angular_sheet_charge
+    title: "Zero exterior-prediction angular sheet carries complete segment charge"
+    statement: "Exterior W gives continuous disk angular lift normalized at Y. On actual any retained segment incidence the integer sheet of M and interior target refines degree; at eligible support W strictly beyond supporting line so nonzero sheets have zero net degree throughout interior. Conditional paper, no interval connectivity asserted."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/universal-support-segment-charge.md
+
+  - id: fixed_support_predicted_square_crossing
+    title: "Actual fixed support target crossing both predicted square sides"
+    statement: "In predicted-side odd alternative exact support target row extends from interior by compact clearance. Auxiliary square-coordinate residual gives compact positive connected original family crossing XW and ZW faces at same support; diagonal equality u=v yields λ≤λ_P, not W contact. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-support-predicted-square-crossing.md
+
+  - id: all_support_exact_old_kite_sweep_countermodel
+    title: "Actual continuous old marker-only family at every eligible exposed support"
+    statement: "Nested concentric detour with annular twist realizes precise old n=q=0 nonzero split labels and positive local odd support row on a continuous family at all eligible supports outside its fixed cell. No complete global odd degree or interior-incidence or square exclusion asserted. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/all-support-kite-sweep-countermodel.md
