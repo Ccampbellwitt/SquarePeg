@@ -1195,3 +1195,5 @@ import SquarePeg.SideAspectTransfer
 import SquarePeg.UnmarkedAspect
 
 import SquarePeg.RectangleDiagonal
+
+import SquarePeg.SupportLabel
