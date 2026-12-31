@@ -1108,6 +1108,20 @@ import SquarePeg.ReturnSides
 import SquarePeg.ReturnIteration
 import SquarePeg.ReturnChord
 import SquarePeg.ReturnOrder
+
+import SquarePeg.ObserverMarker
+
+import SquarePeg.IntegerFlux
+import SquarePeg.MarkerComplement
+
+import SquarePeg.GridBoundary
+import SquarePeg.EndpointPaths
+import SquarePeg.DiagonalMarkerDisk
+
+import SquarePeg.AllGapMarks
+import SquarePeg.EndpointNeighborhood
+import SquarePeg.GridRefinement
+
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
