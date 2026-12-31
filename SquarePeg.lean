@@ -1157,3 +1157,29 @@ import SquarePeg.BrokenChord
 import SquarePeg.AspectTransfer
 
 import SquarePeg.PolarRecut
+
+import SquarePeg.SelectedJump
+import SquarePeg.ProbeEnd
+import SquarePeg.ProbePassage
+import SquarePeg.ProbePolygon
+import SquarePeg.ProbeSeed
+import SquarePeg.FiniteArm
+import SquarePeg.ProbeCut
+import SquarePeg.FiniteDeletion
+import SquarePeg.InflatedRadii
+import SquarePeg.CenterRays
+import SquarePeg.CenterPhase
+import SquarePeg.MedialContact
+import SquarePeg.MedialBranch
+import SquarePeg.MedialFan
+import SquarePeg.WeightedExcursion
+import SquarePeg.AcutePin
+import SquarePeg.AcuteSweep
+import SquarePeg.ChordSweep
+import SquarePeg.AcuteArm
+import SquarePeg.PinExcision
+import SquarePeg.PinSphere
+import SquarePeg.PinLimit
+import SquarePeg.CommonTangent
+import SquarePeg.TwoPoles
+import SquarePeg.RadialPair

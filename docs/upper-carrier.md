@@ -22,7 +22,7 @@ $$
 $$
 The clearance can depend on the curve, cutoffs and seed. This
 discharges the no-upper-carrier hypothesis in [the iteration](return-iteration.md)
-at the paper level. The upper **probe** alternative there remains open.
+at the paper level. For the upper probe alternative see [the subsequent comparison](probe-end.md).
 
 ## 1. Extract the exterior probe using only the side
 

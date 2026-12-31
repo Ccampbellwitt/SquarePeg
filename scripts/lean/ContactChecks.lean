@@ -95,6 +95,32 @@ import SquarePeg.AspectTransfer
 
 import SquarePeg.PolarRecut
 
+import SquarePeg.SelectedJump
+import SquarePeg.ProbeEnd
+import SquarePeg.ProbePassage
+import SquarePeg.ProbePolygon
+import SquarePeg.ProbeSeed
+import SquarePeg.FiniteArm
+import SquarePeg.ProbeCut
+import SquarePeg.FiniteDeletion
+import SquarePeg.InflatedRadii
+import SquarePeg.CenterRays
+import SquarePeg.CenterPhase
+import SquarePeg.MedialContact
+import SquarePeg.MedialBranch
+import SquarePeg.MedialFan
+import SquarePeg.WeightedExcursion
+import SquarePeg.AcutePin
+import SquarePeg.AcuteSweep
+import SquarePeg.ChordSweep
+import SquarePeg.AcuteArm
+import SquarePeg.PinExcision
+import SquarePeg.PinSphere
+import SquarePeg.PinLimit
+import SquarePeg.CommonTangent
+import SquarePeg.TwoPoles
+import SquarePeg.RadialPair
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1060,3 +1086,273 @@ open SquarePeg
 #print axioms SquarePeg.PolarRecut.level_exclusion
 #print axioms SquarePeg.PolarRecut.cluster_jacobian
 #print axioms SquarePeg.PolarRecut.cluster_jacobian_nonzero
+
+#print axioms SelectedJump.increment
+#print axioms SelectedJump.transport
+#print axioms SelectedJump.detour
+#print axioms ProbeEnd.chord_zero
+#print axioms ProbeEnd.chord_pos
+#print axioms ProbeEnd.small_of_zero
+#print axioms ProbeEnd.horizontal
+#print axioms ProbeEnd.no_low_before
+#print axioms ProbeEnd.reverse_floor
+#print axioms ProbeEnd.chord_eq_size
+#print axioms ProbeEnd.route_compact
+#print axioms ProbeEnd.route_connected
+#print axioms ProbeEnd.route_clear
+#print axioms ProbeEnd.restrict_test
+#print axioms ProbeEnd.reaches_route
+#print axioms ProbeEnd.no_upper
+#print axioms ProbeEnd.back_gap
+#print axioms ProbeEnd.unique_gap
+#print axioms ProbeEnd.lift_gap
+#print axioms ProbeEnd.apex_cont
+#print axioms ProbeEnd.side_cont
+#print axioms ProbeEnd.apex_size
+#print axioms ProbeEnd.apex_ne
+#print axioms ProbeEnd.on_diagonal
+#print axioms ProbeEnd.Over.same
+#print axioms ProbeEnd.Over.small
+#print axioms ProbeEnd.images_compact
+#print axioms ProbeEnd.Auxiliary.visit
+#print axioms ProbeEnd.Auxiliary.avoid
+#print axioms ProbeEnd.short_diagonal
+#print axioms ProbeEnd.diagonal_passage
+#print axioms ProbeEnd.side_passage
+#print axioms ProbeEnd.square_of_tests
+#print axioms ProbePolygon.compact
+#print axioms ProbePolygon.gap
+#print axioms ProbePolygon.span
+#print axioms ProbePolygon.liftable
+#print axioms ProbePolygon.row_sub
+#print axioms ProbePolygon.row_test
+#print axioms ProbePolygon.rim_test
+#print axioms ProbePolygon.edge_info
+#print axioms ProbePolygon.fold_window
+#print axioms ProbePolygon.no_return
+#print axioms ProbePolygon.reaches_floor
+#print axioms ProbePolygon.reaches_compact
+#print axioms ProbePolygon.clip
+#print axioms ProbePolygon.common
+#print axioms ProbePolygon.floor_iff
+#print axioms ProbePolygon.locus_compact
+#print axioms ProbePolygon.seeds_compact
+#print axioms ProbePolygon.seeded_visit
+#print axioms ProbePolygon.locus_eq
+#print axioms ProbePolygon.common_seed
+#print axioms ProbePolygon.nested
+#print axioms ExteriorTurn.boundary_change
+#print axioms FiniteArm.record_cont
+#print axioms FiniteArm.record_mono
+#print axioms FiniteArm.record_bounds
+#print axioms FiniteArm.radius_cont
+#print axioms FiniteArm.radius_strict
+#print axioms FiniteArm.radius_ends
+#print axioms FiniteArm.radius_image
+#print axioms FiniteArm.radius_error
+#print axioms FiniteArm.straighten
+#print axioms FiniteArm.arm_norm
+#print axioms FiniteArm.arm_cont
+#print axioms FiniteArm.core
+#print axioms FiniteArm.recognize
+#print axioms ProbeCut.curve
+#print axioms ProbeCut.local_turn
+#print axioms ProbeCut.safe
+#print axioms ProbeCut.high
+#print axioms ProbeCut.side_square
+#print axioms ProbeCut.meet
+#print axioms ProbeCut.separated
+#print axioms ProbeCut.bound
+#print axioms ProbeCut.tag_wide
+#print axioms ProbeCut.tag_limit
+#print axioms ProbeCut.TaggedSquare.square
+#print axioms ProbeCut.tagged_bound
+#print axioms FiniteDeletion.exclude
+#print axioms FiniteDeletion.annulus
+#print axioms FiniteDeletion.central
+#print axioms FiniteDeletion.upper
+#print axioms FiniteDeletion.at_limit
+#print axioms FiniteDeletion.ends
+#print axioms FiniteDeletion.high_end
+#print axioms InflatedRadii.cost_nonneg
+#print axioms InflatedRadii.cost_cont
+#print axioms InflatedRadii.cost_cycle
+#print axioms InflatedRadii.disc_cycle
+#print axioms InflatedRadii.expansion
+#print axioms InflatedRadii.sufficient
+#print axioms InflatedRadii.no_change
+#print axioms InflatedRadii.admissible
+#print axioms InflatedRadii.critical
+#print axioms InflatedRadii.closed_annulus
+#print axioms InflatedRadii.realize
+#print axioms InflatedRadii.proxy
+#print axioms InflatedRadii.Fits.radii
+#print axioms InflatedRadii.Fits.diameter
+#print axioms InflatedRadii.Fits.tangent
+#print axioms InflatedRadii.Fits.order
+#print axioms InflatedRadii.Fits.side
+#print axioms InflatedRadii.Fits.square
+#print axioms InflatedRadii.unscaled
+#print axioms InflatedRadii.Fits.side_floor
+#print axioms CenterRays.k_pos
+#print axioms CenterRays.kk
+#print axioms CenterRays.one_lt
+#print axioms CenterRays.radial_identity
+#print axioms CenterRays.radial_change
+#print axioms CenterRays.Exceptional.positive
+#print axioms CenterRays.Exceptional.inflated
+#print axioms CenterRays.Exceptional.other
+#print axioms CenterRays.farther
+#print axioms CenterRays.Exceptional.away
+#print axioms CenterRays.Exceptional.comparable
+#print axioms CenterRays.ray_iff
+#print axioms CenterRays.predictions
+#print axioms CenterRays.norm_rays
+#print axioms CenterRays.equal_diagonals
+#print axioms CenterRays.zero
+#print axioms CenterRays.quadrant
+#print axioms CenterRays.other_predictions
+#print axioms CenterRays.Exceptional.restore
+#print axioms CenterPhase.spanning
+#print axioms CenterPhase.continuous_x
+#print axioms CenterPhase.continuous_y
+#print axioms CenterPhase.continuous_residual
+#print axioms CenterPhase.nonzero
+#print axioms CenterPhase.continuous_request
+#print axioms CenterPhase.request_ne
+#print axioms CenterPhase.sector_bound
+#print axioms CenterPhase.sector
+#print axioms CenterPhase.continuous_det
+#print axioms CenterPhase.det_zero
+#print axioms CenterPhase.sections
+#print axioms MedialContact.dot_le
+#print axioms MedialContact.dot_coords
+#print axioms MedialContact.ordered
+#print axioms MedialContact.strip_estimate
+#print axioms MedialContact.graph
+#print axioms MedialContact.open_cell
+#print axioms MedialContact.disjoint_cells
+#print axioms MedialContact.centroid
+#print axioms MedialContact.countable_triple
+#print axioms MedialContact.finite_patches
+#print axioms MedialContact.spoke_identity
+#print axioms MedialContact.unique_spoke
+#print axioms MedialContact.no_spoke
+#print axioms MedialContact.power
+#print axioms MedialContact.tangent_bound
+#print axioms MedialContact.wide_pair
+#print axioms MedialBranch.pin
+#print axioms MedialBranch.eventually_zero
+#print axioms MedialBranch.excursion
+#print axioms MedialBranch.slope
+#print axioms MedialBranch.locked_arc
+#print axioms MedialBranch.bracket_width
+#print axioms MedialBranch.threshold
+#print axioms MedialBranch.long_chord
+#print axioms MedialBranch.fixed_contact
+#print axioms MedialFan.sin_margin
+#print axioms MedialFan.polynomial
+#print axioms MedialFan.loss
+#print axioms MedialFan.sin_loss
+#print axioms MedialFan.sector
+#print axioms MedialFan.unsorted
+#print axioms MedialFan.forward_cone
+#print axioms WeightedExcursion.off_gap
+#print axioms WeightedExcursion.gap
+#print axioms WeightedExcursion.ends
+#print axioms WeightedExcursion.linked
+#print axioms WeightedExcursion.joint
+#print axioms WeightedExcursion.local_change_at_cuts
+#print axioms WeightedExcursion.local_change
+#print axioms AcutePin.dia_eq
+#print axioms AcutePin.adj_eq
+#print axioms AcutePin.dia_midpoint
+#print axioms AcutePin.midpoint_dia
+#print axioms AcutePin.adj_midpoint
+#print axioms AcutePin.side_ratio
+#print axioms AcutePin.square
+#print axioms AcutePin.same_diagonal
+#print axioms AcutePin.strip_zero
+#print axioms AcutePin.strip_one
+#print axioms AcutePin.strip_dia
+#print axioms AcutePin.strip_affine
+#print axioms AcutePin.middle_bound
+#print axioms AcutePin.strict_strip
+#print axioms AcutePin.strict_dia
+#print axioms AcutePin.strip_frame
+#print axioms AcutePin.slot
+#print axioms AcutePin.clear
+#print axioms AcutePin.three
+#print axioms AcutePin.fromC_identity
+#print axioms AcutePin.linked_arc
+#print axioms AcuteSweep.along
+#print axioms AcuteSweep.circle
+#print axioms AcuteSweep.sizes
+#print axioms AcuteSweep.exact_length
+#print axioms AcuteSweep.above
+#print axioms AcuteSweep.lower
+#print axioms AcuteSweep.across
+#print axioms AcuteSweep.before
+#print axioms AcuteSweep.reach
+#print axioms AcuteSweep.protected_contact
+#print axioms ChordSweep.factor_ne
+#print axioms ChordSweep.old_iff
+#print axioms ChordSweep.ends
+#print axioms ChordSweep.real_bound
+#print axioms ChordSweep.norm_bound
+#print axioms ChordSweep.region
+#print axioms ChordSweep.bounds
+#print axioms ChordSweep.pin_clear
+#print axioms ChordSweep.chord
+#print axioms ChordSweep.offset
+#print axioms ChordSweep.strict_record
+#print axioms AcuteArm.displacement
+#print axioms AcuteArm.distinct_arms
+#print axioms AcuteArm.same_arm
+#print axioms PinExcision.pos_read
+#print axioms PinExcision.neg_read
+#print axioms PinExcision.glue
+#print axioms PinExcision.ignore
+#print axioms PinExcision.moving_cut
+#print axioms PinExcision.outside
+#print axioms PinExcision.localize
+#print axioms PinSphere.upper
+#print axioms PinSphere.lower_rim
+#print axioms PinSphere.last
+#print axioms PinSphere.first
+#print axioms PinSphere.no_collapse
+#print axioms PinSphere.times
+#print axioms PinSphere.param
+#print axioms PinSphere.coordinates
+#print axioms PinSphere.sides
+#print axioms PinSphere.sum
+#print axioms PinSphere.vertical
+#print axioms PinSphere.chord_bound
+#print axioms PinLimit.continuum
+#print axioms PinLimit.approximating_cuts
+#print axioms CommonTangent.extend
+#print axioms CommonTangent.closed_shared
+#print axioms CommonTangent.every_center
+#print axioms CommonTangent.compact_preimages
+#print axioms CommonTangent.similarities
+#print axioms CommonTangent.hit_eq
+#print axioms CommonTangent.half_side
+#print axioms CommonTangent.values
+#print axioms CommonTangent.lower
+#print axioms CommonTangent.simultaneous
+#print axioms CommonTangent.forced
+#print axioms TwoPoles.half_mem
+#print axioms TwoPoles.compose
+#print axioms TwoPoles.cleared_translate
+#print axioms TwoPoles.pin_square
+#print axioms TwoPoles.inward
+#print axioms TwoPoles.comparison
+#print axioms TwoPoles.escape
+#print axioms RadialPair.off
+#print axioms RadialPair.distinct
+#print axioms RadialPair.same
+#print axioms RadialPair.choose_marks
+#print axioms RadialPair.active
+#print axioms RadialPair.mixed
+#print axioms RadialPair.nonnegative
+#print axioms RadialPair.terminal
