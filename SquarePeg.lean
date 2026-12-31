@@ -1143,3 +1143,7 @@ import SquarePeg.ObliqueCut
 import SquarePeg.MatchedChart
 import SquarePeg.MovingMarkedCut
 import SquarePeg.MatchedWeighted
+
+import SquarePeg.LocalMiddleCharge
+import SquarePeg.OutwardMarker
+import SquarePeg.ActualGapChart

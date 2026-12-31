@@ -81,6 +81,10 @@ import SquarePeg.MatchedChart
 import SquarePeg.MovingMarkedCut
 import SquarePeg.MatchedWeighted
 
+import SquarePeg.LocalMiddleCharge
+import SquarePeg.OutwardMarker
+import SquarePeg.ActualGapChart
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -950,3 +954,41 @@ open SquarePeg
 #print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_mass
 #print axioms SquarePeg.MovingMarkedCut.MarkedSelection.slice_multiplicity
 #print axioms SquarePeg.MovingMarkedCut.MarkedSelection.marked_cut_index
+
+#print axioms SquarePeg.LocalMiddleCharge.low_middle
+#print axioms SquarePeg.LocalMiddleCharge.high_middle
+#print axioms SquarePeg.LocalMiddleCharge.opposite_gap_difference
+#print axioms SquarePeg.LocalMiddleCharge.balanced_odd_split
+#print axioms SquarePeg.LocalMiddleCharge.opposite_odd
+#print axioms SquarePeg.outward_marker_diff_sq
+#print axioms SquarePeg.outward_marker_dot_bounds
+#print axioms SquarePeg.outward_marker_midpoint
+#print axioms SquarePeg.outward_marker_dot_B_zero
+#print axioms SquarePeg.outward_marker_dot_C_zero
+#print axioms SquarePeg.outward_marker_size_sq
+#print axioms SquarePeg.ActualGapChart.ordered_cont
+#print axioms SquarePeg.ActualGapChart.ordered_periodic
+#print axioms SquarePeg.ActualGapChart.fullSide_cont
+#print axioms SquarePeg.ActualGapChart.fullSide_zero
+#print axioms SquarePeg.ActualGapChart.fullSide_one
+#print axioms SquarePeg.ActualGapChart.uniform_end_small
+#print axioms SquarePeg.ActualGapChart.fullSide_small_zero
+#print axioms SquarePeg.ActualGapChart.fullSide_small_one
+#print axioms SquarePeg.ActualGapChart.fullSide_pos
+#print axioms SquarePeg.ActualGapChart.fullSide_floor
+#print axioms SquarePeg.ActualGapChart.two_collar_bounds
+#print axioms SquarePeg.ActualGapChart.Window.anchor_actual
+#print axioms SquarePeg.ActualGapChart.Window.residual_cont
+#print axioms SquarePeg.ActualGapChart.Window.side_cont
+#print axioms SquarePeg.ActualGapChart.Window.side_eq_full
+#print axioms SquarePeg.ActualGapChart.Window.side_pos
+#print axioms SquarePeg.ActualGapChart.Window.side_floor
+#print axioms SquarePeg.ActualGapChart.Window.not_zero_collision
+#print axioms SquarePeg.ActualGapChart.Window.genuine
+#print axioms SquarePeg.ActualGapChart.Window.ratio_root
+#print axioms SquarePeg.ActualGapChart.Window.residual_eq_geometry
+#print axioms SquarePeg.ActualGapChart.Window.geometry_root
+#print axioms SquarePeg.ActualGapChart.Window.other_leg_size
+#print axioms SquarePeg.ActualGapChart.Window.actualSelection
+#print axioms SquarePeg.ActualGapChart.Window.sizeCut_cont
+#print axioms SquarePeg.ActualGapChart.Window.physical_cut_index

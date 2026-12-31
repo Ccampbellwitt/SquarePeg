@@ -13532,3 +13532,148 @@ results:
     python: []
     tests: [tests/test_bridge_switch.py]
     source: docs/ray-bridge-switch.md
+
+  - id: refined_escaping_bridge_germ
+    title: "Actual refined E escape with only one radial access direction"
+    statement: "Explicit fixed oscillating Jordan germ, genuine refined E triangles with wide Y and remote narrow companion via strict interior bridge, both arms full limiting directions, unique accessible ray. Independently audited paper construction; not global square-free or original connected cap."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/escaping-bridge-germ.md
+
+  - id: refined_same_side_germ_bands
+    title: "Actual same-side I/E bands at one full-direction foot"
+    statement: "Two isolated thickened patches per scale yield real refined I/E simultaneous equal positive side, connected local similarity bands, common physical collapse, and one escaping E bridge direction. Explicit paper geometry audited; not a connected original cap across scales, no degree claim or square-free example."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/refined-same-side-oscillating-germ.md
+
+  - id: remote_visibility_semicircle
+    title: "Remote strict bridge starts occupy a semicircle"
+    statement: "Unique radial access at full-direction arm and true angle lift force uniformly long strict bridge starts into at most one limiting semicircle; actual uniform-remote tail sweep impossible. Missing sweep/length condition, no ordered-pair bridge interpretation. Independent paper review."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/remote-bridge-visibility.md
+
+  - id: inaccessible_ray_prefix_charge
+    title: "Signed actual ray charge localizes before an exterior cut"
+    statement: "At inaccessible limiting direction choose arbitrarily small clear exterior ray cutoff; one short cyclic loop collapses, both windings vanish there. Full prefix wide -1, narrow +1, ordered product -1; suffix mass zero. Finite local cuts cover compact inaccessible directions but abstract scalar example refutes automatic globally connected low selection. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/remote-bridge-visibility.md
+
+  - id: outward_common_acute_midpoint
+    title: "Half-plane equal-side common acute marker midpoint obstruction"
+    statement: "Conditional actual equal-side common acute vertex/marker at I midpoint forces square or identical contradictory predictions for all acute tag choices. Size and orientation inequalities and positive-band clearance. Same-B side alone does not make I mark enter E outward half-plane. Scalar Lean source pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_diff_sq}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_bounds}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_midpoint}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_B_zero}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_dot_C_zero}
+      - {file: SquarePeg/OutwardMarker.lean, symbol: outward_marker_size_sq}
+    python: []
+    tests: []
+    source: docs/outward-marker-incidence.md
+
+  - id: nested_outward_component_obstruction
+    title: "Nonzero universal outward ordered component is not a bridge"
+    statement: "Exact rational nested half-plane polygon has a nonzero ordered double-marker component spanning full outward half-circle but exterior gap intervenes in every pair. BigInt checks in nine directions plus exact continuous ray formulas; submitted Python not run after disconnect. Not square-free."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_nested_outward_components.py]
+    source: docs/nested-outward-components.md
+
+  - id: one_sided_exact_scalar_sync
+    title: "Exact one-sided scalar synchronization of continua"
+    statement: "If continuous range on compact connected X contained in range on Y, exact matching has connected component/subcontinuum projecting onto all X with prescribed common extrema retained. Finite chain approximation, scalar degree and Hausdorff limit, not paths or arbitrary seed pair. Paper topology; no geometric common base."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/one-sided-exact-sync.md
+
+  - id: actual_gap_chart_interfaces
+    title: "Actual denominator-free physical-side gap cut interfaces"
+    statement: "Submitted source supplies actual observer anchor, offset noncollision, positive compact side floor and uniform endpoint shrink, true residual identity and signed physical-cut interface; protected observer/selection supplied; ordinary degree and cylinder attribution remain paper. CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ordered_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ordered_periodic}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_zero}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_one}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: uniform_end_small}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_small_zero}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_small_one}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_pos}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: fullSide_floor}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: two_collar_bounds}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: anchor_actual}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: residual_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_eq_full}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_pos}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: side_floor}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: not_zero_collision}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: genuine}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: ratio_root}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: residual_eq_geometry}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: geometry_root}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: other_leg_size}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: actualSelection}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: sizeCut_cont}
+      - {file: SquarePeg/ActualGapChart.lean, symbol: physical_cut_index}
+    python: []
+    tests: []
+    source: docs/actual-gap-chart.md
+
+  - id: signed_distance_insertion_degree
+    title: "Paper true-parameter insertion comparison for original signed-distance joint degree"
+    statement: "Orientation-preserving plane straightening and increasing true boundary lift insert the original residual with a decreasing scalar fiber, signed expanded degree equals minus original J_d in stated row/domain orders on the very same physical slice. High-collar equality needs actual guarded clopen extension; ordinary degree paper only."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/actual-gap-chart.md
+
+  - id: adaptive_arbitrary_label_all_gap
+    title: "Model-free adaptive local middle guarded all-gap cells"
+    statement: "Nonzero n fixed wide external cuts; all-zero positive label uses unique largest gap, local middle, and interior disk winding. Both gap ends protected, open cap wall absent at small side. D_J=d0−d1 under original degree hypotheses; mismatch conditional. Scalar Lean bookkeeping pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: low_middle}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: high_middle}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: opposite_gap_difference}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: balanced_odd_split}
+      - {file: SquarePeg/LocalMiddleCharge.lean, symbol: opposite_odd}
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md
+
+  - id: unmarked_two_end_local_cancellation
+    title: "Rolewise unmarked signed local cancellation at both gap ends"
+    statement: "Rotate protected observer lifted rational target coordinate away from cut bound avoiding poles; moving roots small near either gap end, roles clopen, bounded lifts empty after turns. Unmarked totals vanish at both ends and high roles, so opposite-signed physical cap differences. No marker refinement cancellation or forced mismatch."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md
+
+  - id: balanced_gap_two_role_quadruples
+    title: "Compensated nested odd cells give matched-size two-role quadruples"
+    statement: "If nested odd low cells all balance signed charge, high charge odd, choose same other local-middle role cofinally. Both signs at both gap modes have odd positive-size product degree and actual compact connected quadruple continuation over size bands at common foot. No fixed-seed or common pair, no square proof."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/arbitrary-all-gap.md

@@ -591,3 +591,8 @@ on the chosen cap. The source does not prove the arbitrary-shear
 naturality of the ordinary Brouwer index or identify the initial
 odd cylinder winding with the actual original joint degree.
 These identities and full Jordan-curve instantiation remain open.
+
+
+## 15. Actual gap chart and signed-distance insertion
+
+[ActualGapChart](../SquarePeg/ActualGapChart.lean) gives a denominator-free residual on the full normalized offset interval of a compact positive gap band, actual anchored observer coordinates, continuous full side vanishing uniformly at both gap ends, compact positive floor, noncollision at the two offset faces, exact ratio/root and original right-triangle residual identities, and actual marked cut interfaces using the correct size-row signs. Cut protection and clopen root isolation are supplied by the geometry, not proved by this source. The [paper comparison](actual-gap-chart.md) identifies the original signed-distance residual with the expanded true-parameter geometric degree on the same clopen physical slice by a local orientation-preserving Schoenflies straightening and scalar parameter insertion of degree −1 (specified row/domain orders). Upper-collar identification additionally needs the same selected roots to extend clopen throughout that guarded collar. Arbitrary V from the original cap need not do so. The actual ordinary Brouwer-to-intrinsic grid comparison and original initial odd cylinder attribution remain paper/dependency tasks. No global degree or square theorem is claimed. See the [arbitrary-order protected cut and local cancellation](arbitrary-all-gap.md) and the new conditional source pending CI.

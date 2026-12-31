@@ -276,3 +276,6 @@ explicitly keeps opposite clearances even at equal side and
 observer. [Remote endpoint orders](endpoint-orders-180.md)
 give further conditional constraints but leave majority B/B
 same-mode returns open. All new exact regressions passed locally.
+
+
+**Further model-free result.** [Adaptive local-middle cuts](arbitrary-all-gap.md) cover the positive-order all-zero true-observer winding vector, so guarded all-gap cells are available for every original selected label. Unmarked local total signed cancellation extends to both gap ends and high local-middle roles; the same-label opposite signs have opposite all-gap differences. If nested odd cells all balance, the two signs admit four matched-size triples in two distinct local-middle roles at the common collapse point. No nonzero difference, common pair or fourth contact is forced. [Actual gap chart](actual-gap-chart.md) supplies the denominator-free compact-band and ordinary physical-slice insertion comparisons; new Lean source awaits CI.
