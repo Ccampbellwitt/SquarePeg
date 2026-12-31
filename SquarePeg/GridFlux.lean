@@ -44,18 +44,18 @@ theorem face_sum (N i : ℕ) (u v w : Array) :
   rw [← sum_d₂ N i w, ← sum_d₃ N i v]
   simp only [curl₁, sum_sub_distrib]
 
-/-- Flux is preserved between opposite faces, even after localizing by P. -/
-theorem masked_flux {N : ℕ} {P u v w : Array}
+/-- Flux is preserved when only the weighted side fluxes vanish. -/
+theorem masked_flux_weighted {N : ℕ} {P u v w : Array}
     (h₁ : ∀ i j k, i < N → j < N → k < N → curl₁ u v w (i+1) j k ≠ 0 →
       P (i+1) j k = P i j k)
     (h₂ : ∀ i j k, i < N → j < N → k < N → curl₂ u v w i (j+1) k ≠ 0 →
       P i (j+1) k = P i j k)
     (h₃ : ∀ i j k, i < N → j < N → k < N → curl₃ u v w i j (k+1) ≠ 0 →
       P i j (k+1) = P i j k)
-    (h₂₀ : ∀ i k, i < N → k < N → curl₂ u v w i 0 k = 0)
-    (h₂N : ∀ i k, i < N → k < N → curl₂ u v w i N k = 0)
-    (h₃₀ : ∀ i j, i < N → j < N → curl₃ u v w i j 0 = 0)
-    (h₃N : ∀ i j, i < N → j < N → curl₃ u v w i j N = 0) :
+    (h₂₀ : ∀ i k, i < N → k < N → P i 0 k * curl₂ u v w i 0 k = 0)
+    (h₂N : ∀ i k, i < N → k < N → P i N k * curl₂ u v w i N k = 0)
+    (h₃₀ : ∀ i j, i < N → j < N → P i j 0 * curl₃ u v w i j 0 = 0)
+    (h₃N : ∀ i j, i < N → j < N → P i j N * curl₃ u v w i j N = 0) :
     (∑ j ∈ range N, ∑ k ∈ range N, P 0 j k * curl₁ u v w 0 j k) =
       ∑ j ∈ range N, ∑ k ∈ range N, P N j k * curl₁ u v w N j k := by
   let A : Array := fun i j k => P i j k * curl₁ u v w i j k
@@ -91,5 +91,25 @@ theorem masked_flux {N : ℕ} {P u v w : Array}
   have h := sum_range_sub flux N
   rw [sum_eq_zero (fun i hi => step i (mem_range.mp hi))] at h
   exact (sub_eq_zero.mp h.symm).symm
+
+/-- Flux is preserved between opposite faces, even after localizing by P. -/
+theorem masked_flux {N : ℕ} {P u v w : Array}
+    (h₁ : ∀ i j k, i < N → j < N → k < N → curl₁ u v w (i+1) j k ≠ 0 →
+      P (i+1) j k = P i j k)
+    (h₂ : ∀ i j k, i < N → j < N → k < N → curl₂ u v w i (j+1) k ≠ 0 →
+      P i (j+1) k = P i j k)
+    (h₃ : ∀ i j k, i < N → j < N → k < N → curl₃ u v w i j (k+1) ≠ 0 →
+      P i j (k+1) = P i j k)
+    (h₂₀ : ∀ i k, i < N → k < N → curl₂ u v w i 0 k = 0)
+    (h₂N : ∀ i k, i < N → k < N → curl₂ u v w i N k = 0)
+    (h₃₀ : ∀ i j, i < N → j < N → curl₃ u v w i j 0 = 0)
+    (h₃N : ∀ i j, i < N → j < N → curl₃ u v w i j N = 0) :
+    (∑ j ∈ range N, ∑ k ∈ range N, P 0 j k * curl₁ u v w 0 j k) =
+      ∑ j ∈ range N, ∑ k ∈ range N, P N j k * curl₁ u v w N j k := by
+  exact masked_flux_weighted h₁ h₂ h₃
+    (fun i k hi hk => by rw [h₂₀ i k hi hk,mul_zero])
+    (fun i k hi hk => by rw [h₂N i k hi hk,mul_zero])
+    (fun i j hi hj => by rw [h₃₀ i j hi hj,mul_zero])
+    (fun i j hi hj => by rw [h₃N i j hi hj,mul_zero])
 
 end SquarePeg.Grid
