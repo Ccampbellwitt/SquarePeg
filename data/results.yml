@@ -12308,3 +12308,44 @@ results:
     python: []
     tests: []
     source: docs/one-arm.md
+
+  - id: nearest_winding_ray
+    title: "Nearest contacts and complementary winding"
+    statement: "Lean proves that for an acute or right middle angle, a nearest contact with zero complementary winding forces a chord hit of the clear ray. This uses continuous paths and allows a non-simple chord loop. The sector placement and the limiting comparison remain on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/NearestWinding.lean, symbol: pairing_mix}
+      - {file: SquarePeg/NearestWinding.lean, symbol: radius_chord}
+      - {file: SquarePeg/NearestWinding.lean, symbol: move_center}
+      - {file: SquarePeg/NearestWinding.lean, symbol: slit_change}
+      - {file: SquarePeg/NearestWinding.lean, symbol: chord_must_hit}
+      - {file: SquarePeg/NearestWinding.lean, symbol: middle_off_cut}
+      - {file: SquarePeg/NearestWinding.lean, symbol: angle_gap}
+      - {file: SquarePeg/NearestWinding.lean, symbol: predicted_gap}
+    python: []
+    tests: []
+    source: docs/nearest-winding.md
+
+  - id: projected_annulus_heights
+    title: "Integer readings on connected probes"
+    statement: "Lean constructs the annular phase and height from continuous integer multiplicities on a closed set containing the zeros and the top. It proves the signed change across a row with constant multiplicity on its zeros and the integer product on connected probes."
+    status: lean
+    lean:
+      - {file: SquarePeg/NearestWinding.lean, symbol: height_exists}
+      - {file: SquarePeg/NearestWinding.lean, symbol: Height.integer}
+      - {file: SquarePeg/NearestWinding.lean, symbol: Height.constant}
+      - {file: SquarePeg/NearestWinding.lean, symbol: probe_weight}
+      - {file: SquarePeg/NearestWinding.lean, symbol: weighted_annulus}
+      - {file: SquarePeg/NearestWinding.lean, symbol: row_increment}
+    python: []
+    tests: []
+    source: docs/nearest-winding.md
+
+  - id: marked_return_gap
+    title: "No angular gap wider than 45 degrees at a marked return"
+    statement: "Paper theorem for the common positive 216 degree family. A shrinking end missed by the model tests must have every gap in the limiting secant directions at most 45 degrees. This excludes every separated-graph case including the repeated downward events. Extraction and arbitrary singularities remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/nearest-winding.md
