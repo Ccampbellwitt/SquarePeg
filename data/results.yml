@@ -14746,3 +14746,47 @@ results:
     python: []
     tests: []
     source: docs/joint-marker-half-fiber-counterexample.md
+
+  - id: unmarked_matching_support_odd_both_sides
+    title: "Exact matching-P square diagonal recut without old marker"
+    statement: "Actual fixed-P target square with genuine P split labels has odd u=v row exactly equal to original fixed M=P degree by graph elimination; both predicted-side rows odd. No old M variable or projected bit. Conditional paper; scalar determinant Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: diagonal_residual}
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: diagonal_readout}
+    python: []
+    tests: []
+    source: docs/unmarked-matching-support-square.md
+
+  - id: global_proper_beyond_leg_odd_degree
+    title: "Globally proper actual square triangle with extra beyond-leg boundary mark"
+    statement: "Unmarked compact high box gives odd fixed-P Y,X,P square triangle with actual Z beyond R. Release P omitting W/q/M; sigma=1 forbidden square and b_P nonzero excludes remote Z collapse. Odd global XP directed gap and all narrow-wide fixed-P recuts. Proper weighted four-mark degree, not unweighted base triangles. Conditional paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: high_box_bounds}
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: extended_leg}
+    python: []
+    tests: []
+    source: docs/global-proper-beyond-leg.md
+
+  - id: clean_global_rectangle_both_aspects
+    title: "Clean four-contact odd globally proper rectangle degrees on both aspect sides"
+    statement: "Unmarked side wedges give odd actual rectangle face rho=sigma below and above one, no old marker collision. Releasing P, nonzero p,r exclude one-leg-only collapse; actual three rectangle residuals give proper global odd XP gap on each aspect side. Both sweep P outside common cell closure, but no connected rectangle-only bridge. Conditional paper; algebra Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: exposing_no_extension}
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: rectangle_graph}
+    python: []
+    tests: []
+    source: docs/global-proper-rectangle-aspects.md
+
+  - id: proper_wide_ray_expansion_beyond_leg
+    title: "Actual proper wide ray companion marks with odd product degree"
+    statement: "At fixed P support selected full positive and negative ray levels have unit signed degree, reverse auxiliary triangle wind sum 1 and P winding zero force at least one wide companion and both for abs(a)>=2. Retain only wide levels and auxiliary P labels after release; opposite short-arc argument excludes each remote collapse. Odd global 5/6-mark degree, P opposite color to all protected marks. No nearest-marker switching or square. Conditional paper; integer Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: at_least_one_wide}
+      - {file: SquarePeg/UnmarkedAspect.lean, symbol: both_wide}
+    python: []
+    tests: []
+    source: docs/proper-wide-ray-extension.md

@@ -129,6 +129,8 @@ import SquarePeg.MarkerSideBridge
 
 import SquarePeg.SideAspectTransfer
 
+import SquarePeg.UnmarkedAspect
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1382,3 +1384,10 @@ open SquarePeg
 #print axioms SquarePeg.SideAspectTransfer.support_prediction_beyond
 #print axioms SquarePeg.SideAspectTransfer.aspect_corner
 #print axioms SquarePeg.SideAspectTransfer.extended_leg
+
+#print axioms SquarePeg.UnmarkedAspect.diagonal_residual
+#print axioms SquarePeg.UnmarkedAspect.diagonal_readout
+#print axioms SquarePeg.UnmarkedAspect.exposing_no_extension
+#print axioms SquarePeg.UnmarkedAspect.rectangle_graph
+#print axioms SquarePeg.UnmarkedAspect.at_least_one_wide
+#print axioms SquarePeg.UnmarkedAspect.both_wide
