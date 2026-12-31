@@ -13939,3 +13939,73 @@ results:
     python: []
     tests: []
     source: docs/marked-diagonal-recut.md
+
+  - id: conditional_midpoint_half_ladder
+    title: "Midpoint-off half-ray marker ladder"
+    statement: "Original narrow exterior base with midpoint clearance: one-sided midpoint winding K fixes an odd complete marker half and complementary label, with k-j relation. Extreme K does not force global class or exclude midpoint contact. Exact twist realizes arbitrary local K. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/conditional-midpoint-ladder.md
+
+  - id: midpoint_contact_threshold_transport
+    title: "Genuine midpoint-contact threshold charge"
+    statement: "Selected actual midpoint L-arc contact stratum carries difference of adjacent fixed-gap degree weighted by K threshold; smaller true triangles and signed charge retained. Neither smaller fixed-gap degree nor fourth corner contact follows. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: midpoint_children}
+    python: []
+    tests: []
+    source: docs/midpoint-contact-transport.md
+
+  - id: broken_chord_complete_marker_ladder
+    title: "Midpoint-free complete diagonal marker fiber"
+    statement: "Close opposite arc via two true legs, not diagonal chord. For fixed cyclic sign σ, original n_Y=N,q_Y=q and actual subtriangle sum s=a+b, exact signed ray fiber mass 1[s≤q−N−σ]−1[s≤0]. Narrow exterior has sole odd s=0 fiber even at midpoint. Ordinary degree/winding paper; integer formula Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: fiber_reindex}
+      - {file: SquarePeg/BrokenChord.lean, symbol: narrow_exterior_fiber}
+      - {file: SquarePeg/BrokenChord.lean, symbol: split_sum}
+    python: []
+    tests: []
+    source: docs/broken-chord-marker-ladder.md
+
+  - id: open_marker_support_implies_outer_prediction
+    title: "Open diagonal support marker forces predicted corner outside hull"
+    statement: "Supporting functional at M forces strict e(Y)<e(M)<e(W) by affine relation and noncollinearity. All q=0 at support; q≠0 globally protects M. Scalar Lean pending CI, geometry paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: marker_support_prediction}
+    python: []
+    tests: []
+    source: docs/broken-chord-marker-ladder.md
+
+  - id: zero_sum_split_marker_charge_balance
+    title: "Complete zero-sum nonzero-a marker charge dichotomy"
+    statement: "For positive order s=0 and nonzero a, X,Z protected. Odd Y-M charge either Y narrow and X,Z,M protected with true-pair charge, or M narrow and X,Y,Z protected with marker-only charge and exterior q=0,N=0. Even complete threshold degree balances modes, not individual refinements. All four break sectors odd under sole narrow right-hot hypotheses already on s=0. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BrokenChord.lean, symbol: split_protection}
+      - {file: SquarePeg/BrokenChord.lean, symbol: nonzero_old_y}
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-charges.md
+
+  - id: zero_sum_marker_extra_protection
+    title: "Extra segment fibers and marker-only twist obstruction"
+    statement: "Positive extra segment fibers from nonzero M-opposite winding protect further actual marks. Negative-ray fibers in marker-only mode can have unbounded ratio; new gap properness not automatic. Exact local twist at support realizes marker-only split labels, not global oddness. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-extra-fibers.md
+
+  - id: midpoint_binary_subdivision_bound
+    title: "Finite complete midpoint binary subdivision at positive size"
+    statement: "For fixed Jordan curve and positive lower initial side, full binary midpoint subdivision of both children cannot persist unboundedly by empty interior, mesh diameter contraction and compactness. Does not transport degree to a child, and first missing midpoint need not retain label. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/zero-sum-marker-charges.md

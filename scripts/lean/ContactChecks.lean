@@ -1033,3 +1033,10 @@ open SquarePeg
 #print axioms SquarePeg.SupportShear.opposite_completion
 #print axioms SquarePeg.SupportShear.kite_affine
 #print axioms SquarePeg.SupportShear.open_marker_parameter
+#print axioms SquarePeg.BrokenChord.fiber_reindex
+#print axioms SquarePeg.BrokenChord.narrow_exterior_fiber
+#print axioms SquarePeg.BrokenChord.split_sum
+#print axioms SquarePeg.BrokenChord.split_protection
+#print axioms SquarePeg.BrokenChord.nonzero_old_y
+#print axioms SquarePeg.BrokenChord.marker_support_prediction
+#print axioms SquarePeg.BrokenChord.midpoint_children
