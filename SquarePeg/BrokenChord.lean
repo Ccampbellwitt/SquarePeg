@@ -43,12 +43,12 @@ theorem marker_support_prediction {x y z w m lam : ℝ}
   have hb := mul_nonneg hl.le (sub_nonneg.mpr hw)
   have ey : y=m := by
     by_contra hne
-    have hlt : y<m := lt_of_le_of_ne hy hne
+    have hlt : y < m := lt_of_le_of_ne hy hne
     have hp := mul_pos (sub_pos.mpr hu) (sub_pos.mpr hlt)
     linarith
   have ew : w=m := by
     by_contra hne
-    have hlt : w<m := lt_of_le_of_ne hw hne
+    have hlt : w < m := lt_of_le_of_ne hw hne
     have hp := mul_pos hl (sub_pos.mpr hlt)
     linarith
   apply hn
