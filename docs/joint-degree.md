@@ -421,3 +421,26 @@ of fine mesh, and ordinary degree comparison (paper). To use
 physical side instead of gap also requires actual side-strip
 charts or an additional size equation. Gauss supplied the
 source proof and the gap-band application sketch. CI pending.
+
+
+## 9. Integer layers on the actual moving zero space
+
+[IntegerFlux](../SquarePeg/IntegerFlux.lean) formalizes the proposed
+finite-layer construction of §8. For compact moving zero locus
+Z={G=0} of a continuous cube residual, a continuous integer mass m
+on Z has finite range. The clopen level subsets and their complements
+are compact, have disjoint images under the subtype inclusion,
+and admit continuous separating functions equal to -1 on their
+level and +1 elsewhere. The sum of masked face fluxes with integer
+coefficients conserves across the moving cube once every nonzero
+mass root misses the lateral boundary. An end without any nonzero
+mass root has eventually zero weighted flux; the proof interpolates
+the mask to one positive everywhere while holding the end residual
+fixed. This argument permits unselected lateral zeros.
+
+These Lean sources are submitted for CI, not yet verified. Even
+with them, the physical gap-cell application must identify the
+initial nonzero geometric weighted degree with this grid flux and
+prove the endpoint comparison and mesh independence. No original
+Jordan joint Brouwer degree identity follows solely from the
+abstract conservation theorem. The sources are Gauss's contribution.

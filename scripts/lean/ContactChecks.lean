@@ -1,3 +1,5 @@
+import SquarePeg.IntegerFlux
+import SquarePeg.MarkerComplement
 import SquarePeg.ObserverMarker
 import SquarePeg.MaskedFlux
 import SquarePeg.ContactTurn
@@ -778,6 +780,14 @@ open SquarePeg
 
 #print axioms SquarePeg.Grid.masked_flux_weighted
 #print axioms SquarePeg.Grid.selected_masked_cube_flux
+
+#print axioms SquarePeg.Grid.exists_layer_mask
+#print axioms SquarePeg.Grid.exists_finite_masks
+#print axioms SquarePeg.Grid.integer_flux_transport
+#print axioms SquarePeg.Grid.masked_end_zero
+#print axioms SquarePeg.Grid.integer_flux_zero_end
+#print axioms SquarePeg.MarkerComplement.offset_contact
+#print axioms SquarePeg.MarkerComplement.complementary_square
 
 #print axioms StripEnds.approaches_of_mem
 #print axioms StripEnds.Approaches.subset_closure
