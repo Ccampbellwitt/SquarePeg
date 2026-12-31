@@ -168,3 +168,14 @@ ingredients; Erdős independently checked cancellation, units,
 compact isolation, holes and generic PL approximation. Lead
 integrated the proof, tests and source. The unrestricted conjecture
 and full geometric Lean proof remain open.
+
+
+## 5. Refinement formalization submitted
+
+The repaired finite boundary and compact path modules built
+at f9d0bdc. The new EndpointNeighborhood and GridRefinement
+modules implement the compact uniform neighborhoods and common
+refinement route of §4; their source states exact
+sliceFlux_refinement, sliceFlux_stable and sliceFlux_boundary.
+These new files await Lean CI. They do not yet formalize
+identification with ordinary planar Brouwer degree.

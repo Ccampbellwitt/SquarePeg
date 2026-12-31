@@ -3,8 +3,8 @@
 Not a verification of continuation on an arbitrary Jordan curve.
 All inequalities below use fixed-point outward intervals.
 """
-from spiral_intervals import ONE, S
-from test_angle_lifts import prediction, theta
+from spiral_intervals import ONE, S, norm
+from test_angle_lifts import prediction, theta, vertex
 from test_double_projection import side_sign
 from test_spiral_degrees import roots
 
@@ -27,6 +27,10 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
     count = 0
     for start, j, middle, ext, sign, b, a, c, hit in roots(num, 1, "diagonal"):
         count += 1
+        # Check the widened inner cap before any label filtering.
+        vb, vc = vertex(b, opening), vertex(c, opening)
+        side_sq = norm((vb[0]-vc[0], vb[1]-vc[1])).scale(1, 2)
+        assert all(v[0].b < 100*side_sq.a for v in (a,b,c))
         n = tuple(reading(*v, opening) for v in
                   [(a,b,c,-90), (b,c,a,-45), (c,a,b,-45)])
         h = None
@@ -36,9 +40,13 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
             h = tuple(reading(*v, opening) for v in
                       [(a,b,q,-45), (b,a,q,90), (c,a,q,-90)])
         x,y,z = -hit,-start-ONE.scale(j),-start-ONE.scale(1-j)
+        # Exact two-leg corner B=-r,C=r has normalized B/(C-B)=-1/2.
+        assert y.scale(2).b < -S or y.scale(2).a > -S
         if n == (-90,-45,-45) and h == (315,90,270):
             assert j and not middle and y.b < z.a and z.b < x.a
             assert z.b < 0
+            assert 100*(-z).a > 75*(-y).b
+            assert 100*(-z).b < 94*(-y).a
             carrier.append((z*(x-z).inv(),y,sign))
         elif n == (270,-405,-45) and not middle == bool(j):
             assert x.b < y.a
@@ -112,6 +120,10 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
     # Fixed-C closing charge from any T to the collapsed gap.
     # Use B/C as the increasing normalized closing coordinate;
     # the normalized signs agree with the unit-gap row.
+    for x,y,z,k in reverse:
+        assert x.a>0 and z.a>0 and 100*z.b<117*x.a
+        if y.a>0:
+            assert 100*x.a>121*y.b
     rv=[(y*z.inv(),k) for x,y,z,k in reverse]
     assert sum(k for _,k in rv)==0
     for _,x,y,z,k in interior:
@@ -134,12 +146,14 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
     assert [k for *_,k in eout]==[1,-1]
     for x,y,z,k in eout:
         assert y.a>0 and 100*y.b<179*z.a
+        assert 100*z.a>51*y.b
         assert all(t[2].b<z.a for t in interior)
     for _,x,y,z,k in interior:
         if y.b<0:
             assert 100*z.a>179*(-y).b
         else:
             assert 100*z.a>198*y.b
+            assert 100*y.b<51*z.a
             assert 100*y.b<66*(-x).a
 
 

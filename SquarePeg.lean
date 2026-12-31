@@ -1117,3 +1117,7 @@ import SquarePeg.MarkerComplement
 import SquarePeg.GridBoundary
 import SquarePeg.EndpointPaths
 import SquarePeg.DiagonalMarkerDisk
+
+import SquarePeg.AllGapMarks
+import SquarePeg.EndpointNeighborhood
+import SquarePeg.GridRefinement

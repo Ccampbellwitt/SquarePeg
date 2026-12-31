@@ -1,3 +1,6 @@
+import SquarePeg.AllGapMarks
+import SquarePeg.EndpointNeighborhood
+import SquarePeg.GridRefinement
 import SquarePeg.GridBoundary
 import SquarePeg.EndpointPaths
 import SquarePeg.DiagonalMarkerDisk
@@ -796,3 +799,14 @@ open SquarePeg
 #print axioms SquarePeg.DiagonalMarkerDisk.polygon_bound
 #print axioms SquarePeg.DiagonalMarkerDisk.squared_radius_bound
 #print axioms SquarePeg.DiagonalMarkerDisk.uniform_squared_radius
+
+#print axioms SquarePeg.AllGapMarks.gap_bound
+#print axioms SquarePeg.AllGapMarks.gap_tendsto_zero
+#print axioms SquarePeg.AllGapMarks.no_alternate_gap
+#print axioms SquarePeg.BoxWinding.uniform_endpoint_neighborhood
+#print axioms SquarePeg.BoxWinding.uniform_surviving_path
+#print axioms SquarePeg.BoxWinding.uniform_subface_mask
+#print axioms SquarePeg.BoxWinding.uniform_grid_surviving_paths
+#print axioms SquarePeg.Grid.sliceFlux_refinement
+#print axioms SquarePeg.Grid.sliceFlux_stable
+#print axioms SquarePeg.Grid.sliceFlux_boundary

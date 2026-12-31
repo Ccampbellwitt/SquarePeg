@@ -282,3 +282,18 @@ model's full cap, persistence and micro-deletion hypotheses, and
 the final second-pass inequality still needs to be integrated.
 The extended exact profile test and prior local gap-switch test
 passed Python CI. No wider-model or unrestricted theorem is claimed.
+
+
+## 9. Conditional branch audit
+
+[Wider branch audit](wider-branch-audit.md) records the same-reference
+group selection, folded two-leg signed transport with first-hit
+rectangles, fixed-gap second complementary pass, finite left
+descent, right-lower cases with or without I upper, and upper-only
+case. The independently audited replacements avoid assuming a
+unique exterior seed, a missing R/T diagonal anchor, or fixed
+truncations across iterations. I's local charge is −1. Wider
+inner cap constant 10 is needed. The full widened physical-side
+marked I degree and cap/persistence/micro-deletion hypotheses
+still need to be integrated; this is conditional geometry,
+not a theorem for arbitrary Jordan curves.

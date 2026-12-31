@@ -245,3 +245,16 @@ conditional reduction. The wide-opening component
 construction, right/upper comparison hypotheses, final
 second-pass geometric comparison and full Lean proof
 remain to be verified. The unrestricted theorem is open.
+
+
+## 5. Second-pass audit
+
+The conditional [wider branch audit](wider-branch-audit.md#3-left-lower-t-second-pass-and-finite-descent)
+completes the second-pass comparison route with enlarged anchors,
+fixed compact test interval and finite backwards descent. It
+does not assume a common positive gap across every iteration:
+the wide member of the last family supplies the uniform margin
+backwards. Euclid and Gauss independently checked the closing
+order, saturation, top-reach and noncollapse safeguards.
+The inherited widened cap construction remains to be verified
+on the actual marked I selection.
