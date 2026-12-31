@@ -1409,3 +1409,9 @@ open SquarePeg
 
 #print axioms SquarePeg.RectangleDiagonal.rhombus_diagonal_difference
 #print axioms SquarePeg.RectangleDiagonal.rhombus_diagonal_floor
+
+#print axioms SquarePeg.RectangleDiagonal.local_shape_defect_D
+#print axioms SquarePeg.RectangleDiagonal.local_shape_defect_T
+#print axioms SquarePeg.RectangleDiagonal.collinear_wall_interval
+#print axioms SquarePeg.RectangleDiagonal.outer_retarget_bracket
+#print axioms SquarePeg.RectangleDiagonal.outer_retarget_beyond

@@ -79,4 +79,30 @@ theorem rhombus_diagonal_floor {vx vy ux uy : ℝ}
     (heq : ux^2+uy^2=vx^2+vy^2) (hdot : 0≤vx*ux+vy*uy) :
     2*(vx^2+vy^2)≤(vx+ux)^2+(vy+uy)^2 := by nlinarith
 
+/-- Shape-defect identity for the explicit local parallelogram model. -/
+theorem local_shape_defect_D (s t : ℝ) :
+    (1+s+s^2)^2+(-s+s^2)^2-((t+t^2)^2+(1-t+t^2)^2)
+      = (s+t)*(2+(s-t)*(4+2*(s^2+t^2))) := by ring
+
+theorem local_shape_defect_T (s t : ℝ) :
+    (1+s+s^2)*(t+t^2)+(-s+s^2)*(1-t+t^2)
+      = t-s+(s+t)^2+2*s^2*t^2 := by ring
+
+/-- Positive unequal antipodal legs place the fourth mark inside the longer leg. -/
+theorem collinear_wall_interval {s t : ℝ} (ht : 0 < t) (hst : t < s) :
+    0 < s-t ∧ s-t < s := by constructor <;> linarith
+
+/-- Interior interpolation keeps the predicted point strictly bracketed. -/
+theorem outer_retarget_bracket {x t l : ℝ} (hxt : x < t) (hl : 0 < l) (hh : l < 1) :
+    x < x+l*(t-x) ∧ x+l*(t-x) < t := by
+  have h₁ := mul_pos hl (sub_pos.mpr hxt)
+  have h₂ := mul_pos (sub_pos.mpr hh) (sub_pos.mpr hxt)
+  constructor <;> nlinarith
+
+/-- Extension past the outer mark keeps both actual marks before prediction. -/
+theorem outer_retarget_beyond {x t l : ℝ} (hxt : x < t) (hl : 1 < l) :
+    t < x+l*(t-x) := by
+  have h := mul_pos (sub_pos.mpr hl) (sub_pos.mpr hxt)
+  nlinarith
+
 end SquarePeg.RectangleDiagonal
