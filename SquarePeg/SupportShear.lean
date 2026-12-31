@@ -58,8 +58,8 @@ theorem kite_affine {A B t : ℂ} :
     · linear_combination t*Complex.I_mul_I
     · ring
 
-theorem open_marker_parameter {λ t : ℝ}
-    (hl : 0<λ) (hu : λ<1) (h : 2*t*λ=1) : 1/2<t := by
+theorem open_marker_parameter {lam t : ℝ}
+    (hl : 0<lam) (hu : lam<1) (h : 2*t*lam=1) : 1/2<t := by
   by_contra! hn
   have hm := mul_le_mul_of_nonneg_right hn hl.le
   nlinarith
