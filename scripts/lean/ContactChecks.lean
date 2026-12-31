@@ -1,4 +1,5 @@
 import SquarePeg.ObserverMarker
+import SquarePeg.MaskedFlux
 import SquarePeg.ContactTurn
 import SquarePeg.ArcBalance
 import SquarePeg.ChordSplit
@@ -774,6 +775,9 @@ open SquarePeg
 #print axioms SquarePeg.ObserverMarker.nonzero_marker
 #print axioms SquarePeg.ObserverMarker.level_interior
 #print axioms SquarePeg.ObserverMarker.three_arc_level
+
+#print axioms SquarePeg.Grid.masked_flux_weighted
+#print axioms SquarePeg.Grid.selected_masked_cube_flux
 
 #print axioms StripEnds.approaches_of_mem
 #print axioms StripEnds.Approaches.subset_closure
