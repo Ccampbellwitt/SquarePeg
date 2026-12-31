@@ -127,6 +127,8 @@ import SquarePeg.SupportIncidence
 
 import SquarePeg.MarkerSideBridge
 
+import SquarePeg.SideAspectTransfer
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1375,3 +1377,8 @@ open SquarePeg
 #print axioms SquarePeg.MarkerSideBridge.half_flux
 #print axioms SquarePeg.MarkerSideBridge.positive_angular_level
 #print axioms SquarePeg.MarkerSideBridge.negative_angular_level
+
+#print axioms SquarePeg.SideAspectTransfer.high_box_bounds
+#print axioms SquarePeg.SideAspectTransfer.support_prediction_beyond
+#print axioms SquarePeg.SideAspectTransfer.aspect_corner
+#print axioms SquarePeg.SideAspectTransfer.extended_leg

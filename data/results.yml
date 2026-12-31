@@ -14706,3 +14706,43 @@ results:
     python: []
     tests: []
     source: docs/predicted-side-angular-fibers.md
+
+  - id: remote_exposed_support_side_aspect
+    title: "Remote exposed support and compact actual side aspect box"
+    statement: "Complete original odd class has uniquely exposed P remote all true cell closures. Matching P-split refinement retains odd marker cut. High-box size and aspect bounds keep true vertices distinct. Conditional paper; scalar Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: high_box_bounds}
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: support_prediction_beyond}
+    python: []
+    tests: []
+    source: docs/fixed-support-side-aspect-transfer.md
+
+  - id: positive_new_triangle_aspect_one
+    title: "Positive new actual square triangle with extended genuine leg"
+    statement: "Odd complete sigma=1 side transfers to rho=1 sigma>1. New actual square triangle Y,X,P has prediction between Y and actual Z. Enlarged high-box gluing reaches marker and new triangle faces in both halves, not necessarily original K_*. No fourth contact. Conditional paper; coordinate Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: aspect_corner}
+      - {file: SquarePeg/SideAspectTransfer.lean, symbol: extended_leg}
+    python: []
+    tests: []
+    source: docs/fixed-support-side-aspect-transfer.md
+
+  - id: fixed_support_both_rectangle_aspects
+    title: "Actual nondegenerate rectangles of both aspect ranges at same support"
+    statement: "Empty extreme aspect rows and remote uniquely exposed P force positive rectangle walls at aspects below and above one by contradiction. No rectangle-only connectivity claimed; marker collision at rectangle wall not counted as square. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-support-side-aspect-transfer.md
+
+  - id: actual_joint_marker_half_fiber_counterexample
+    title: "Exact embedded joint marker half-fiber has unequal refined parity"
+    statement: "Three exact annular twists fix X,Y,Z,P, n=q=0 and matching P labels with unique support. Executed outward interval JS certificate isolates all ray hits: complete r=-1 masses zero both halves, exact alpha=beta=0 masses -1 and 0. Refutes pointwise refined inheritance, no global degree or square-free claim. Not Lean."
+    status: computational
+    lean: []
+    python: []
+    tests: []
+    source: docs/joint-marker-half-fiber-counterexample.md
