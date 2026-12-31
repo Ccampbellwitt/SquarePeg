@@ -1437,3 +1437,9 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.exterior_wide_marker_nonzero
 #print axioms SquarePeg.RectangleDiagonal.interior_wide_marker_nonzero
 #print axioms SquarePeg.RectangleDiagonal.opposite_pocket_index
+#print axioms SquarePeg.RectangleDiagonal.nested_template_depth_separation
+#print axioms SquarePeg.RectangleDiagonal.nested_template_splice_depth
+#print axioms SquarePeg.RectangleDiagonal.vertical_bracket_aspects
+#print axioms SquarePeg.RectangleDiagonal.reflected_favorable_exception
+#print axioms SquarePeg.RectangleDiagonal.toward_zero_positive_threshold
+#print axioms SquarePeg.RectangleDiagonal.toward_zero_negative_threshold
