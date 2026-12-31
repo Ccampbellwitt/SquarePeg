@@ -68,6 +68,10 @@ import SquarePeg.MedialBranch
 import SquarePeg.MedialFan
 import SquarePeg.WeightedExcursion
 import SquarePeg.AcutePin
+import SquarePeg.AcuteSweep
+import SquarePeg.ChordSweep
+import SquarePeg.AcuteArm
+import SquarePeg.PinExcision
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -981,6 +985,7 @@ open SquarePeg
 #print axioms WeightedExcursion.ends
 #print axioms WeightedExcursion.linked
 #print axioms WeightedExcursion.joint
+#print axioms WeightedExcursion.local_change_at_cuts
 #print axioms WeightedExcursion.local_change
 #print axioms AcutePin.dia_eq
 #print axioms AcutePin.adj_eq
@@ -1003,3 +1008,34 @@ open SquarePeg
 #print axioms AcutePin.three
 #print axioms AcutePin.fromC_identity
 #print axioms AcutePin.linked_arc
+#print axioms AcuteSweep.along
+#print axioms AcuteSweep.circle
+#print axioms AcuteSweep.sizes
+#print axioms AcuteSweep.exact_length
+#print axioms AcuteSweep.above
+#print axioms AcuteSweep.lower
+#print axioms AcuteSweep.across
+#print axioms AcuteSweep.before
+#print axioms AcuteSweep.reach
+#print axioms AcuteSweep.protected_contact
+#print axioms ChordSweep.factor_ne
+#print axioms ChordSweep.old_iff
+#print axioms ChordSweep.ends
+#print axioms ChordSweep.real_bound
+#print axioms ChordSweep.norm_bound
+#print axioms ChordSweep.region
+#print axioms ChordSweep.bounds
+#print axioms ChordSweep.pin_clear
+#print axioms ChordSweep.chord
+#print axioms ChordSweep.offset
+#print axioms ChordSweep.strict_record
+#print axioms AcuteArm.displacement
+#print axioms AcuteArm.distinct_arms
+#print axioms AcuteArm.same_arm
+#print axioms PinExcision.pos_read
+#print axioms PinExcision.neg_read
+#print axioms PinExcision.glue
+#print axioms PinExcision.ignore
+#print axioms PinExcision.moving_cut
+#print axioms PinExcision.outside
+#print axioms PinExcision.localize

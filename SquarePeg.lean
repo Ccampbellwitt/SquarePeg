@@ -1127,3 +1127,7 @@ import SquarePeg.MedialBranch
 import SquarePeg.MedialFan
 import SquarePeg.WeightedExcursion
 import SquarePeg.AcutePin
+import SquarePeg.AcuteSweep
+import SquarePeg.ChordSweep
+import SquarePeg.AcuteArm
+import SquarePeg.PinExcision

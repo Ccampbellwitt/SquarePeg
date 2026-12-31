@@ -121,3 +121,31 @@ def counts(pin):
 def test_pin_colors_and_absence_of_a_square_at_either_pin():
     assert counts(PINS[0]) == (4, 2)
     assert counts(PINS[1]) == (3, 1)
+
+
+def moving_contact(s, ea, ed):
+    """Return the actual A, its fourth-corner winding, and sweep winding."""
+    pin = (0, s)
+    local = [sub(v, pin) for v in POLYGON]
+    path = [sub(v, pin) for v in PATH]
+    a, b = edges(local)[ea]
+    c, d = edges(list(map(half, local)))[ed]
+    hits = intersect(a, b, c, d)
+    assert len(hits) == 1 and hits.isdisjoint((a, b, c, d))
+    p, = hits
+    color = winding(p, list(map(turn, local)))
+    weight = winding(p, list(map(half, path)) + path[::-1])
+    return advance(pin, p, 1), color, weight
+
+
+def test_individual_acute_hits_can_cross_a_fixed_cut():
+    # Exact endpoints of two affine moves, on the same center path.
+    for s in [F(0), F(1, 4), F(1, 2), F(3, 4), F(1)]:
+        for ea, ed, a0, a1, color, weight in [
+            (4, 14, (F(49544407, 183794), F(-40209365, 183794)),
+             (F(24781873, 91897), F(-20034200, 91897)), 0, 1),
+            (13, 6, (-20, -681), (F(-933, 49), -681), -1, -1),
+        ]:
+            assert a0 != a1
+            actual = moving_contact(s, ea, ed)
+            assert actual == (advance(a0, sub(a1, a0), s), color, weight)
