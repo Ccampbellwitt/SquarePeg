@@ -132,6 +132,7 @@ import SquarePeg.SideAspectTransfer
 import SquarePeg.UnmarkedAspect
 
 import SquarePeg.RectangleDiagonal
+import SquarePeg.SupportLabel
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
