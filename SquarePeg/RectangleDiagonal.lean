@@ -353,4 +353,30 @@ theorem contact_row_rotation {u v f c : ℝ}
 theorem contact_endpoint_cancellation {q : ℤ} (hq : q%2=1) :
     q+(-q)=0 ∧ (-q)%2=1 := by omega
 
+/-- Equal full predicted face parities force a common odd actual D endpoint. -/
+theorem common_contact_endpoint {ap am bp bm : ℤ}
+    (ha : ap%2=am%2) (hb : bp%2=bm%2) (hs : (ap+bp)%2=1) :
+    (ap%2=1 ∧ am%2=1 ∧ bp%2=0 ∧ bm%2=0) ∨
+    (bp%2=1 ∧ bm%2=1 ∧ ap%2=0 ∧ am%2=0) := by omega
+
+/-- The filled-pocket comparison converts the virtual label to a genuine one. -/
+theorem contact_complement_winding {w g : ℤ} (h : w+g=1) :
+    g=1-w := by omega
+
+/-- Given odd C-side sum and unit A-fiber, the reversed row at A has B's parity. -/
+theorem reversed_contact_A_charge {a b g : ℤ} (h : (a+b)%2=1)
+    (hg : (a+g)%2=1) : g%2=b%2 := by omega
+
+/-- The zero B-fiber implies equal parities of correct and reversed B rows. -/
+theorem reversed_contact_B_charge {b g : ℤ} (h : (b+g)%2=0) :
+    b%2=g%2 := by omega
+
+/-- A shared D endpoint B forces either differing C endpoint or odd reversed charge. -/
+theorem common_B_contact_recut {a b g : ℤ} (h : (a+b)%2=1)
+    (hg : (a+g)%2=1) : a%2=1 ∨ g%2=1 := by omega
+
+/-- The nonzero marker level protects both chronological orders except at k=1. -/
+theorem nonunit_contact_marker {k : ℤ} (h0 : k≠0) (h1 : k≠1) :
+    k≠0 ∧ 1-k≠0 := by omega
+
 end SquarePeg.RectangleDiagonal
