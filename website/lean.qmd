@@ -36,6 +36,8 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[NormalSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/NormalSweep.lean) checks the signed excess, separation bounds, reciprocal legs and selection from an essential phase. The [fixed-length degree argument](research/normal-sweep.md) is on paper.
+
 [MovingProbes](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/MovingProbes.lean) checks selection on an essential component, concentration, power and overhang formulas for the [moving probe argument](research/moving-probes.md). The parity step and the construction of the example are on paper.
 
 [GapSector](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/GapSector.lean) checks compact selection from adaptive requests and the sharp distance and angle bounds for the [distant pair test](research/gap-sector.md). The degree input is on paper.

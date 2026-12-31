@@ -30,6 +30,8 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**Keeping the base fixed.** The [signed excess test](research/normal-sweep.md) isolates the middle collision while keeping both diagonal equations exact. The simultaneous zero remains open.
+
 **Moving the interior point.** [One curve can realize all four readings](research/spiral-probes.md) around every interior point. Square exclusion imposes [a stronger winding requirement](research/moving-probes.md) and would put every interior point on the short side of an inscribed rectangle. A [connected sweep](research/polar-sweep.md) gives a size guarantee for curves fitting in a strip whose width equals an interior disk’s diameter.
 
 **Both signs on one family.** [The fixed-gap argument](research/gap-sector.md) makes each midpoint projection change sign on the same connected family. The zeros may be different. A separate angular test gives a square with a lower bound on its side if the angles between the distant points fail to cover a neighborhood of 45 degrees. A [second argument](research/alternating-arms.md) excludes alternating graph arms in a narrow cone.

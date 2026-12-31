@@ -5,6 +5,7 @@ import SquarePeg.SignedMidpoint
 import SquarePeg.FoldedRays
 import SquarePeg.GapSector
 import SquarePeg.MovingProbes
+import SquarePeg.NormalSweep
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -175,3 +176,41 @@ open SquarePeg
 #print axioms MovingProbes.trapezoid_products
 #print axioms MovingProbes.common_zero
 #print axioms MovingProbes.protected_box
+
+#print axioms NormalSweep.midpoint
+#print axioms NormalSweep.opposite_side
+#print axioms NormalSweep.diagonal_factor
+#print axioms NormalSweep.orthogonal
+#print axioms NormalSweep.lengths
+#print axioms NormalSweep.equal_iff
+#print axioms NormalSweep.midpoint_iff
+#print axioms NormalSweep.joint_iff
+#print axioms NormalSweep.square_frame
+#print axioms NormalSweep.axis_frame
+#print axioms NormalSweep.short_base
+#print axioms NormalSweep.radius
+#print axioms NormalSweep.left_end
+#print axioms NormalSweep.right_end
+#print axioms NormalSweep.leg_clearance
+#print axioms NormalSweep.legs
+#print axioms NormalSweep.axis_clearance
+#print axioms NormalSweep.hub_coordinates
+#print axioms NormalSweep.shear_identity
+#print axioms NormalSweep.reciprocal
+#print axioms NormalSweep.leg_product
+#print axioms NormalSweep.passage
+#print axioms NormalSweep.side_ratio
+#print axioms NormalSweep.diagonal_turn
+#print axioms NormalSweep.common_midpoint
+#print axioms NormalSweep.signed_slice
+#print axioms NormalSweep.signed_square
+#print axioms NormalSweep.collision
+#print axioms NormalSweep.end_swap
+#print axioms NormalSweep.side_squares
+#print axioms NormalSweep.band_clearance
+#print axioms NormalSweep.signed_gap
+#print axioms NormalSweep.kite
+#print axioms NormalSweep.fixed_excess_zero
+#print axioms NormalSweep.sector_bound
+#print axioms NormalSweep.ray_sector
+#print axioms NormalSweep.ray_errors
