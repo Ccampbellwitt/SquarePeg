@@ -1085,3 +1085,11 @@ import SquarePeg.DiagonalFibers
 import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
+import SquarePeg.JordanRows
+import SquarePeg.PhysicalSideIndex
+import SquarePeg.OutwardRay
+import SquarePeg.ReturnBand
+import SquarePeg.SideBridge
+import SquarePeg.JordanSide
+import SquarePeg.CapSector
+import SquarePeg.JordanCarrier

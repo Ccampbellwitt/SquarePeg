@@ -26,6 +26,14 @@ import SquarePeg.DiagonalFibers
 import SquarePeg.FoldTransport
 import SquarePeg.CommonSection
 import SquarePeg.RadialReach
+import SquarePeg.JordanRows
+import SquarePeg.PhysicalSideIndex
+import SquarePeg.OutwardRay
+import SquarePeg.ReturnBand
+import SquarePeg.SideBridge
+import SquarePeg.JordanSide
+import SquarePeg.CapSector
+import SquarePeg.JordanCarrier
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -569,3 +577,69 @@ open SquarePeg
 #print axioms RadialReach.no_outer_P
 #print axioms RadialReach.ray_lift
 #print axioms FoldTransport.SectionData.geometric_compare
+#print axioms JordanRows.shift
+#print axioms JordanRows.total
+#print axioms JordanRows.reading
+#print axioms JordanRows.mapped_around
+#print axioms JordanRows.mapped_reading
+#print axioms JordanRows.miss
+#print axioms JordanRows.Collar.bc
+#print axioms JordanRows.Collar.ac
+#print axioms JordanRows.Collar.ckd
+#print axioms JordanRows.Collar.cks
+#print axioms JordanRows.Collar.WeightData.diagonal_inside
+#print axioms JordanRows.Collar.WeightData.lateral_inside
+#print axioms JordanRows.Collar.WeightData.agreement
+#print axioms JordanRows.Collar.WeightData.jordan_rows
+#print axioms JordanRows.Collar.key_pair
+#print axioms JordanRows.Collar.gap_cont
+#print axioms JordanRows.Collar.X_diag
+#print axioms JordanRows.Collar.marker_cont
+#print axioms JordanRows.Collar.jordan_marked_compare
+#print axioms PhysicalSideIndex.Label.read_on
+#print axioms PhysicalSideIndex.Label.trace_cont
+#print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_congr
+#print axioms PhysicalSideIndex.Label.index_add
+#print axioms PhysicalSideIndex.Label.index_zero
+#print axioms PhysicalSideIndex.Label.marked_congr
+#print axioms OutwardRay.left_of_support
+#print axioms OutwardRay.angle_exp
+#print axioms OutwardRay.angle_continuous
+#print axioms OutwardRay.angle_signs
+#print axioms OutwardRay.semicircle_bounds
+#print axioms OutwardRay.ray_at_angle
+#print axioms OutwardRay.outward_ray
+#print axioms OutwardRay.marked_ray
+#print axioms OutwardRay.cap_width
+#print axioms OutwardRay.contact_gain
+#print axioms ReturnBand.moving_level
+#print axioms ReturnBand.full_band
+#print axioms ReturnBand.width
+#print axioms ReturnBand.detour
+#print axioms SideBridge.same_mass
+#print axioms SideBridge.compare_initial
+#print axioms ReturnBand.across_observers
+#print axioms JordanSide.prior_rim
+#print axioms JordanSide.rim_pos
+#print axioms JordanSide.rim_floor
+#print axioms JordanSide.H_cont
+#print axioms JordanSide.inner_walls
+#print axioms JordanSide.inner_rim
+#print axioms JordanSide.rim_marker
+#print axioms JordanSide.physical_compare
+#print axioms CapSector.bounds
+#print axioms CapSector.sector
+#print axioms JordanCarrier.Data.cleared
+#print axioms JordanCarrier.Data.compare
+#print axioms JordanCarrier.Data.value
+#print axioms JordanCarrier.Data.physical_closed
+#print axioms JordanCarrier.Data.section_closed
+#print axioms JordanCarrier.Data.physical_hit
+#print axioms JordanCarrier.Data.vanish
+#print axioms JordanCarrier.Data.same_component
+#print axioms JordanCarrier.point_eq
+#print axioms JordanCarrier.point_cont
+#print axioms JordanCarrier.rawInner_cont
+#print axioms JordanCarrier.rawOuter_cont
+#print axioms JordanCarrier.local_cluster
