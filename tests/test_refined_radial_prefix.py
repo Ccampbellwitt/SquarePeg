@@ -89,3 +89,31 @@ def test_same_signed_q_two_complete_arc_prefixes():
         assert [(wind(C[:j+1],Z),wind(C[j:],X)) for j in ids]==expected
         assert sum((1 if i%2==0 else -1) for i,j in enumerate(ids) if C[j][1]>Q[1] and expected[i]==(0,0))==inner
         assert sum((1 if i%2==0 else -1) for i,j in enumerate(ids) if C[j][1]>Q[1])==0
+
+def test_signed_prefix_not_binary_21_hits():
+    p=(6,14,19,1,11,9,3,17,16,4,8,12,0,20,13,7,5,15,18,2,10)
+    h=lambda i:-265+10*i
+    x0=(-5,h(p[0]))
+    z0=(5,h(p[-1]))
+    C=[x0,(0,h(p[0]))]
+    ids=[1]
+    for i in range(len(p)-1):
+        w=20*(abs(p[i+1]-p[i])+1)
+        x=w if i%2==0 else -w
+        C.extend([(x,h(p[i])),(x,h(p[i+1])),(0,h(p[i+1]))])
+        ids.append(len(C)-1)
+    C.append(z0)
+    for i,(a,b) in enumerate(zip(C,C[1:])):
+        assert a!=b and not on(a,b,Q)
+        if i>0:
+            assert not (cross(C[i-1],a,b)==0 and dot(sub(C[i-1],a),sub(b,a))>0)
+        for j in range(i+2,len(C)-1):
+            assert not hit(a,b,C[j],C[j+1])
+    expected=[(0,0),(1,0),(1,0),(0,0),(0,1),(-1,1),(-1,0),(0,0),(0,0),(-1,0),(-1,1),(0,1),(0,0),(1,0),(1,0),(0,0),(0,-1),(1,-1),(1,-1),(0,-1),(0,0)]
+    assert [(wind(C[:j+1],z0),wind(C[j:],x0)) for j in ids]==expected
+    rows=[(p[i],1 if i%2==0 else -1) for i in range(len(p)) if expected[i]==(0,0)]
+    assert rows==[(6,1),(1,-1),(17,-1),(16,1),(0,1),(7,-1),(10,1)]
+    assert sum(s for r,s in rows)==1
+    assert sum(s for r,s in rows if r>=17)==-1
+    assert sum(s for r,s in rows if r<17)==2
+    assert sum(1 if i%2==0 else -1 for i,r in enumerate(p) if r>=17)==0

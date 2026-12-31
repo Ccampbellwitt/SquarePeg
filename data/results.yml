@@ -14903,3 +14903,98 @@ results:
     python: []
     tests: []
     source: docs/distinct-cell-cross-side-levels.md
+
+  - id: global_nonacute_parallelogram_shape_fan
+    title: "Single compactified actual fan for both rectangle aspects and obtuse rhombi"
+    statement: "At exposed P root-free far shape edges give path degree equality per global clopen, then proper ray continuation over E; one compactified component hits all three at every P. Genuine noncollinear connected fan under strict separation. Global collinear/collapse connections possible. Conditional paper, independently audited."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-nonacute-parallelogram-fan.md
+
+  - id: complete_nonacute_collinear_wall_zero_charge
+    title: "Complete proper angle-pi wall with all marks protected and zero charges"
+    statement: "Unequal-leg wall retains genuine a,b,w_X,w_Z and surviving split labels; missing loops recovered one-sided, not assigned at wall. All four protected and proper, gap and fixed-P charges zero per complete global clopen. Zero-net reconnection possible. Conditional paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: collinear_wall_interval}
+    python: []
+    tests: []
+    source: docs/nonacute-collinear-wall.md
+
+  - id: nonacute_fan_common_shrinking_size_break
+    title: "One shape carrier at every common shrinking size and break"
+    statement: "Adjacent gap collar gives zero wall break charges in every global clopen. Shape paths through complete wall to root-free -1 give tall/low/obtuse equality at each small max-side size and break. For each P-adjacent odd break one component meets all 3 exactly, distinct-cell collapse same S. Not fixed-size connected slice. Conditional paper audited."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/nonacute-shrinking-size-fan.md
+
+  - id: terminal_radial_record_positive_shape_fans
+    title: "Genuine noncollinear fans at shrinking terminal-arm radial records"
+    statement: "In distinct adjacent cells short b/a loop confines opposite wide vertex to terminal-arm hull; radial record P gives uniform angle/leg floors. Actual positive connected nonacute fan hits 3 rays at every record, shrinking to S at corresponding break. Terminal hull aperture >90. Separate record components, no square. Conditional paper audited."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/terminal-record-support-fans.md
+
+  - id: actual_local_parallelogram_shape_linking_countermodel
+    title: "Isolated actual parallelogram shape loop with four opposite local rays odd"
+    statement: "Explicit arcs give exact circle s^2+t^2=epsilon^2, shape defect winds once and misses square. Exact split labels via annular twist, generic PL perturbation excludes squares at P only. Local paper countermodel, no global degree claim; scalar Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: local_shape_defect_D}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: local_shape_defect_T}
+    python: []
+    tests: []
+    source: docs/local-parallelogram-shape-linking.md
+
+  - id: signed_refined_prefix_nonbinary_21_hits
+    title: "Exact 21-hit signed inner prefix -1 and reflected 2"
+    statement: "Exact nested arches and winding table, endpoint moves and collar/twist give support and exterior Q with signed q_P=1. Refutes binary signed prefix; full signed degree +1. No arbitrary-integer or global conjecture counterexample."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_refined_radial_prefix.py]
+    source: docs/refined-radial-prefix-countermodels.md
+
+  - id: distinct_cell_outer_even_level_retarget
+    title: "Complete outer even-level marks and bracket/new rectangle alternative"
+    statement: "2|a|-1 strict wide outer levels. Compact tau in [0,1] retarget R=X+tau(T-X); 1=e_low+s=e_high+s same strict-bracket triangle face or marked new rectangle. Proper release, full w=k radial same-cell fiber. No unweighted projection. Conditional paper audited."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: outer_retarget_bracket}
+    python: []
+    tests: []
+    source: docs/distinct-cell-outer-side-retarget.md
+
+  - id: outer_retarget_both_inner_or_bracket
+    title: "Continue past outer marker to complete both-inner alternative"
+    statement: "Compact tau>=1 gives q=e_low=e_high, both strict inner X<T<R triangle or strict bracket, s+q odd. Distinct cells and X wide bound tau at fixed support; both proper after release. Conditional paper audited."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: outer_retarget_beyond}
+    python: []
+    tests: []
+    source: docs/outer-retarget-continuation-zero-exit.md
+
+  - id: favorable_outer_retarget_zero_marked_same_cell_exit
+    title: "Favorable same-cell marked exit zero forces odd bracket"
+    statement: "When T,Y,Z all opposite cell (choosable for abs(a)>=2), odd exit recuts P to other endpoint A of old X cell. Exact full fiber isotope pocket arc to hull mouth fixes base, roots remain strict PT and genuine labels, final empty. Hence s odd q even. Conditional paper audited; unfavorable abs(a)=1 open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/outer-retarget-continuation-zero-exit.md
+
+  - id: favorable_outer_retarget_paired_exact_pocket_bracket
+    title: "Same-root exact paired inner/outer markers in one old cell, prediction in its exterior pocket"
+    statement: "At global support recut A, full exact old-X scalar fiber zero with base P,Z,Y,T fixed. Square exclusion splits at R, per-base m_in=m_out and joint product m_in*m_out=m_in. Insert independent old-type markers X_in<R<X_out<T on same actual ray, proper via wide a and k short-loop constraints. If R outside closed old pocket cutoff survives isotope, inner fiber zero; odd charge localizes R in interior exterior pocket. Conditional paper Lead audited; still no contact."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/outer-retarget-paired-pocket-bracket.md
