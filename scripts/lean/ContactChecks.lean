@@ -1460,3 +1460,11 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.reversed_contact_B_charge
 #print axioms SquarePeg.RectangleDiagonal.common_B_contact_recut
 #print axioms SquarePeg.RectangleDiagonal.nonunit_contact_marker
+
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_norm
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum_mem_segment
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum_eq_zero
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_origin_mem_segment
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_support_vanishes
+#print axioms SquarePeg.RectangleDiagonal.same_ray_sum_norm_gt
