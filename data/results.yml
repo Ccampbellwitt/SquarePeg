@@ -13452,3 +13452,39 @@ results:
     python: []
     tests: [tests/test_medial_branch.py]
     source: docs/medial-branch.md
+
+  - id: acute_excursion
+    title: "Two colors on a common weighted acute excursion"
+    statement: "Paper comparison gives opposite acute colors on one exterior excursion for overlapping interiors and a split across two pins for disjoint interiors, under the all-orders branch hypotheses. Lean verifies scalar selection, the acute predictions and genuine intervening triangles conditional on the selected index."
+    status: conditional
+    lean:
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: off_gap}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: gap}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: ends}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: linked}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: joint}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: local_change}
+      - {file: SquarePeg/AcutePin.lean, symbol: dia_eq}
+      - {file: SquarePeg/AcutePin.lean, symbol: adj_eq}
+      - {file: SquarePeg/AcutePin.lean, symbol: dia_midpoint}
+      - {file: SquarePeg/AcutePin.lean, symbol: midpoint_dia}
+      - {file: SquarePeg/AcutePin.lean, symbol: adj_midpoint}
+      - {file: SquarePeg/AcutePin.lean, symbol: side_ratio}
+      - {file: SquarePeg/AcutePin.lean, symbol: square}
+      - {file: SquarePeg/AcutePin.lean, symbol: same_diagonal}
+      - {file: SquarePeg/AcutePin.lean, symbol: strip_zero}
+      - {file: SquarePeg/AcutePin.lean, symbol: strip_one}
+      - {file: SquarePeg/AcutePin.lean, symbol: strip_dia}
+      - {file: SquarePeg/AcutePin.lean, symbol: strip_affine}
+      - {file: SquarePeg/AcutePin.lean, symbol: middle_bound}
+      - {file: SquarePeg/AcutePin.lean, symbol: strict_strip}
+      - {file: SquarePeg/AcutePin.lean, symbol: strict_dia}
+      - {file: SquarePeg/AcutePin.lean, symbol: strip_frame}
+      - {file: SquarePeg/AcutePin.lean, symbol: slot}
+      - {file: SquarePeg/AcutePin.lean, symbol: clear}
+      - {file: SquarePeg/AcutePin.lean, symbol: three}
+      - {file: SquarePeg/AcutePin.lean, symbol: fromC_identity}
+      - {file: SquarePeg/AcutePin.lean, symbol: linked_arc}
+    python: []
+    tests: [tests/test_acute_excursion.py]
+    source: docs/acute-excursion.md

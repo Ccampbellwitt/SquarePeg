@@ -79,6 +79,8 @@ import SquarePeg.CenterPhase
 import SquarePeg.MedialContact
 import SquarePeg.MedialBranch
 import SquarePeg.MedialFan
+import SquarePeg.WeightedExcursion
+import SquarePeg.AcutePin
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1028,3 +1030,30 @@ open SquarePeg
 #print axioms MedialFan.sector
 #print axioms MedialFan.unsorted
 #print axioms MedialFan.forward_cone
+#print axioms WeightedExcursion.off_gap
+#print axioms WeightedExcursion.gap
+#print axioms WeightedExcursion.ends
+#print axioms WeightedExcursion.linked
+#print axioms WeightedExcursion.joint
+#print axioms WeightedExcursion.local_change
+#print axioms AcutePin.dia_eq
+#print axioms AcutePin.adj_eq
+#print axioms AcutePin.dia_midpoint
+#print axioms AcutePin.midpoint_dia
+#print axioms AcutePin.adj_midpoint
+#print axioms AcutePin.side_ratio
+#print axioms AcutePin.square
+#print axioms AcutePin.same_diagonal
+#print axioms AcutePin.strip_zero
+#print axioms AcutePin.strip_one
+#print axioms AcutePin.strip_dia
+#print axioms AcutePin.strip_affine
+#print axioms AcutePin.middle_bound
+#print axioms AcutePin.strict_strip
+#print axioms AcutePin.strict_dia
+#print axioms AcutePin.strip_frame
+#print axioms AcutePin.slot
+#print axioms AcutePin.clear
+#print axioms AcutePin.three
+#print axioms AcutePin.fromC_identity
+#print axioms AcutePin.linked_arc
