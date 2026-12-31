@@ -236,7 +236,9 @@ theorem weightedSlice_sample_congr {F : Box → ℂ} (cf : Continuous F)
     obtain ⟨ε,hε,quiet⟩ := delta_curl e
     refine ⟨F ⁻¹' ball (F x) ε,(isOpen_ball.preimage cf).mem_nhds (mem_ball_self hε),?_⟩
     intro p hp q hq r hr s hs _ _ _
-    simp [quiet _ _ _ _ hp hq hr hs])
+    have z : faceChange (F p) (F q) (F r) (F s) = 0 :=
+      quiet _ _ _ _ hp hq hr hs
+    simp only [z,mul_zero])
   filter_upwards [f] with n eq
   unfold weightedSlice
   exact Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj =>
@@ -266,8 +268,9 @@ theorem marked_product {F : Box → ℂ} (cf : Continuous F)
     have ev (k : ℤ) : (k:ℝ)*maskWeight (D k).h z.val =
         if M.m z=k then (k:ℝ) else 0 := by
       have nn : (D k).h z.val<0 ↔ M.m z=k := (D k).negative z
-      rw [maskWeight,nn]
-      split <;> simp
+      by_cases e : M.m z=k
+      · rw [maskWeight,if_pos (nn.mpr e),if_pos e,mul_one]
+      · rw [maskWeight,if_neg (fun h => e (nn.mp h)),if_neg e,mul_zero]
     unfold w
     rw [show (∑ k ∈ s, (k:ℝ)*maskWeight (D k).h z.val) =
       ∑ k ∈ s, if M.m z=k then (k:ℝ) else 0 from Finset.sum_congr rfl fun k _ => ev k]
@@ -275,7 +278,8 @@ theorem marked_product {F : Box → ℂ} (cf : Continuous F)
     · rw [zero,Int.cast_zero]
       apply Finset.sum_eq_zero
       intro k hk
-      exact if_neg (fun e => hs.1 (e.symm ▸ hk))
+      have nk : k≠0 := fun e => hs.1 (e ▸ hk)
+      exact if_neg (Ne.symm nk)
     have hmem : M.m z ∈ s := hs.2 z zero
     have e := Finset.sum_eq_single_of_mem (M.m z) hmem
       (fun j _ ne => show (if M.m z=j then (j:ℝ) else 0)=0 from if_neg (Ne.symm ne))
@@ -304,7 +308,12 @@ theorem marked_product {F : Box → ℂ} (cf : Continuous F)
     rw [a,b] <;> rfl
   have eq := weightedSlice_sample_congr cf (fun n x => (column h B.b x n:ℝ)) w close
   have read := M.index_read cf hs (fun k => (D k).h) (fun k => (D k).cont)
-    (fun k z => (D k).sign z)
+    (fun k z => by
+      by_cases e : M.m z=k
+      · rw [if_pos e]
+        exact ((D k).sign z).trans (if_pos (show z ∈ {z : BaseZero F | M.m z=k} from e))
+      · rw [if_neg e]
+        exact ((D k).sign z).trans (if_neg (show z ∉ {z : BaseZero F | M.m z=k} from e)))
   filter_upwards [eq,read] with n a b
   unfold markedSample
   rw [a]
