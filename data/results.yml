@@ -12253,3 +12253,58 @@ results:
     python: []
     tests: []
     source: docs/ordered-observers.md
+
+  - id: double_projection_balance
+    title: "Signed probe prefixes and individual charges"
+    statement: "For arbitrary integer carrier coefficients the two readings yield a sum of squares. Conservation forces each charge to vanish. The conditional component conclusion uses the original signed weight. The height construction and conservation on the probe space are paper inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: prefix_identity}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: local_charge}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: flux_identity}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: squares_nonneg}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: vanishing}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: original_component}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: side_collision}
+    python: []
+    tests: []
+    source: docs/double-projection.md
+
+  - id: double_projection_rows
+    title: "Diagonal and side order of the model triangles"
+    statement: "Integer intervals at 216, 243 and 252 degrees check all 466 normalized roots. The signed prefix of the lower probes before every selected carrier is zero in diagonal order and one in side order."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/double-projection.md
+
+  - id: double_projection_marked_transfer
+    title: "A transfer on the original positive 216 degree family"
+    statement: "Paper argument for the prescribed limiting tip. The original positively supported marked family reaches a square or has a shrinking end outside all three model classes and the local access and graph tests. No unrestricted Jordan conclusion."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/double-projection.md
+
+  - id: one_incoming_arm
+    title: "One incoming graph and an arbitrarily folded outgoing arm"
+    statement: "The paper chart and predecessor argument exclude the one-arm return and a repeated-abscissa extension. Lean checks the strict quadrant implication and the earlier compact extrema contradiction."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: strict_quadrant}
+      - {file: SquarePeg/SidePassage.lean, symbol: no_double_predecessors}
+    python: []
+    tests: []
+    source: docs/one-arm.md
+
+  - id: folded_separator_descent
+    title: "Folded arms on opposite sides of an exterior graph"
+    statement: "For the original marked carrier, a separated crossing forces a visit by the predicted corner to the downward vertical at the tip. This excludes nonnegative incoming heights, a symmetric cone of slope less than one, and a common nonvertical secant. Lean checks the first-hit descent on a compact crossing. The argument lifts and chart are paper inputs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: no_first_hit_descent}
+    python: []
+    tests: []
+    source: docs/one-arm.md

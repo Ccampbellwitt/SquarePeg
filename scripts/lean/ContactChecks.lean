@@ -19,6 +19,7 @@ import SquarePeg.PivotPassage
 import SquarePeg.AnglePassage
 import SquarePeg.SidePassage
 import SquarePeg.OrderedObservers
+import SquarePeg.DoubleProjection
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -483,3 +484,13 @@ open SquarePeg
 #print axioms OrderedObservers.positive_piece
 #print axioms OrderedObservers.positive_transport
 #print axioms OrderedObservers.common_positive_seed
+
+#print axioms DoubleProjection.prefix_identity
+#print axioms DoubleProjection.local_charge
+#print axioms DoubleProjection.flux_identity
+#print axioms DoubleProjection.squares_nonneg
+#print axioms DoubleProjection.vanishing
+#print axioms DoubleProjection.original_component
+#print axioms DoubleProjection.side_collision
+#print axioms DoubleProjection.strict_quadrant
+#print axioms DoubleProjection.no_first_hit_descent
