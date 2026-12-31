@@ -13733,3 +13733,72 @@ results:
     python: []
     tests: []
     source: docs/three-gap-charge-obstruction.md
+
+  - id: moving_arc_winding_thresholds
+    title: "Actual opposite-arc moving winding threshold degree"
+    statement: "On common actual remaining-pair gap with fixed odd original q classes, threshold jumps give nonzero selected arc/complementary-index fibers on both foot arcs. No-wide changed thresholds exactly binary interior q/all-zero exterior q. Same vs opposite new prediction sign parity depends on global sign-specific mass. New true observer role/order/winding fixed conditionally, no square. Lean arithmetic pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: noWide_iff}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: exceptional}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: transported_N}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: transported_L}
+      - {file: SquarePeg/MovingArcThreshold.lean, symbol: sign_dichotomy}
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: reciprocal_two_ladder_threshold
+    title: "Global periodic-product and two-ladder charge transfer"
+    statement: "Actual scalar P/R hit sets disjoint; periodic product of corrected moving loop winding thresholds transfers odd sign/q-selected charge to fixed new true-observer winding and prediction threshold. Selected q charge can cancel when unmarked; abstract narrow plaquette permits no wide observer. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: symmetric_actual_pair_gap
+    title: "Actual directed leg or diagonal gap chart"
+    statement: "Three cyclic complex targets, nondegenerate residual factors and rational true-angle readouts; symmetric protected cuts and two collars for arbitrary directed pair. Odd actual full-vector or retained global selected charge required. Both protected endpoints forbid high roles in low-order sector. Lean algebra pending CI; geometric degree paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SymmetricGap.lean, symbol: first_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: last_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: middle_residual}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: distinct_third}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: ratio_equiv}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: turn_product}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: leg_norms}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: diagonal_norm_factor}
+      - {file: SquarePeg/SymmetricGap.lean, symbol: positive_diagonal_factor}
+    python: []
+    tests: []
+    source: docs/symmetric-directed-gap.md
+
+  - id: local_projected_prefix_degree
+    title: "Actual local prefix projection retains odd new scalar selection"
+    statement: "Mod-two degree of admitted old I/E bracketing pairs is a clopen prefix bit on alternate true roots; finite product/excision projects the odd joint threshold degree. Fixed new label persists to shrinking endpoint in fixed original cell/q selection. Local only, not unweighted nor global across recuts."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SymmetricGap.lean, symbol: bracket_parity}
+    python: []
+    tests: []
+    source: docs/projected-local-prefix.md
+
+  - id: global_projected_pair_bit
+    title: "Global projected old-pair degree label on actual new triangles"
+    statement: "On original global common leg-gap cylinder select globally odd I/E q classes; projected degree of I-to-E arcs containing new threshold root is clopen for all positive gaps and gives odd new degree with w=1. No moving-target extension, same local p, or unweighted full-vector oddness."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/moving-arc-threshold.md
+
+  - id: dual_projected_alternating_carrier
+    title: "One actual global alternating ordered-pair quartet carrier"
+    statement: "Global threshold total zero yields w=0 odd too. Reverse incidence over independent odd new classes gives odd alternating old I/E insertion; compact band clipping and nested Hausdorff limits yield connected quartet across all positive gaps, all four ordered feet distinct. No equal physical side, distinct remote limit, or square yet. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-dual-projected-carrier.md

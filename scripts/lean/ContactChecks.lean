@@ -86,6 +86,8 @@ import SquarePeg.OutwardMarker
 import SquarePeg.ActualGapChart
 import SquarePeg.ProtectedObserverOrder
 import SquarePeg.DiagonalAlternation
+import SquarePeg.SymmetricGap
+import SquarePeg.MovingArcThreshold
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1005,3 +1007,18 @@ open SquarePeg
 #print axioms SquarePeg.DiagonalAlternation.same_sign_weight
 #print axioms SquarePeg.DiagonalAlternation.same_sign_odd
 #print axioms SquarePeg.DiagonalAlternation.some_sign_odd
+#print axioms SquarePeg.SymmetricGap.first_residual
+#print axioms SquarePeg.SymmetricGap.last_residual
+#print axioms SquarePeg.SymmetricGap.middle_residual
+#print axioms SquarePeg.SymmetricGap.distinct_third
+#print axioms SquarePeg.SymmetricGap.ratio_equiv
+#print axioms SquarePeg.SymmetricGap.turn_product
+#print axioms SquarePeg.SymmetricGap.leg_norms
+#print axioms SquarePeg.SymmetricGap.diagonal_norm_factor
+#print axioms SquarePeg.SymmetricGap.positive_diagonal_factor
+#print axioms SquarePeg.SymmetricGap.bracket_parity
+#print axioms SquarePeg.MovingArcThreshold.noWide_iff
+#print axioms SquarePeg.MovingArcThreshold.exceptional
+#print axioms SquarePeg.MovingArcThreshold.transported_N
+#print axioms SquarePeg.MovingArcThreshold.transported_L
+#print axioms SquarePeg.MovingArcThreshold.sign_dichotomy
