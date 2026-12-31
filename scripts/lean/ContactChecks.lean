@@ -68,6 +68,9 @@ import SquarePeg.SelectedJump
 import SquarePeg.ProbeEnd
 import SquarePeg.ProbePassage
 
+import SquarePeg.ProbePolygon
+import SquarePeg.ProbeSeed
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -879,3 +882,24 @@ open SquarePeg
 #print axioms ProbeEnd.diagonal_passage
 #print axioms ProbeEnd.side_passage
 #print axioms ProbeEnd.square_of_tests
+#print axioms ProbePolygon.compact
+#print axioms ProbePolygon.gap
+#print axioms ProbePolygon.span
+#print axioms ProbePolygon.liftable
+#print axioms ProbePolygon.row_sub
+#print axioms ProbePolygon.row_test
+#print axioms ProbePolygon.rim_test
+#print axioms ProbePolygon.edge_info
+#print axioms ProbePolygon.fold_window
+#print axioms ProbePolygon.no_return
+#print axioms ProbePolygon.reaches_floor
+#print axioms ProbePolygon.reaches_compact
+#print axioms ProbePolygon.clip
+#print axioms ProbePolygon.common
+#print axioms ProbePolygon.floor_iff
+#print axioms ProbePolygon.locus_compact
+#print axioms ProbePolygon.seeds_compact
+#print axioms ProbePolygon.seeded_visit
+#print axioms ProbePolygon.locus_eq
+#print axioms ProbePolygon.common_seed
+#print axioms ProbePolygon.nested

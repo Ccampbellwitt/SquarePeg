@@ -13293,3 +13293,33 @@ results:
     python: []
     tests: [tests/test_probe_end.py, tests/test_return_classes.py]
     source: docs/probe-end.md
+
+  - id: direct_probe
+    title: "Direct extraction of a diagonal probe through nested polygons"
+    statement: "The positive limiting 216 degree tip with the stated phase, local model and persistence inputs yields a square without an initial marked degree or any restriction on returns along the rest of the curve. Lean extracts a common genuine seed and nested connections to either floor under the explicit sign and isolation hypotheses. The Jordan realization and subsequent geometric comparisons are paper arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProbePolygon.lean, symbol: compact}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: gap}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: span}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: liftable}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: row_sub}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: row_test}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: rim_test}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: edge_info}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: fold_window}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: no_return}
+      - {file: SquarePeg/ProbePolygon.lean, symbol: reaches_floor}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: reaches_compact}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: clip}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: common}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: floor_iff}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: locus_compact}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: seeds_compact}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: seeded_visit}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: locus_eq}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: common_seed}
+      - {file: SquarePeg/ProbeSeed.lean, symbol: nested}
+    python: []
+    tests: [tests/test_probe_polygon.py, tests/test_probe_end.py, tests/test_return_classes.py]
+    source: docs/direct-probe.md
