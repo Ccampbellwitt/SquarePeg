@@ -67,8 +67,11 @@ theorem sign_dichotomy
   have ht : τ^2=1 := by
     rcases mass with rfl | rfl <;> norm_num
   obtain ⟨k, hk⟩ : ∃ k : ℤ, e*τ=1+2*k := by
-    rcases dir with rfl | rfl <;> rcases mass with rfl | rfl <;>
-      first | exact ⟨0, by norm_num⟩ | exact ⟨-1, by norm_num⟩
+    rcases dir with rfl | rfl <;> rcases mass with rfl | rfl
+    · exact ⟨0, by norm_num⟩
+    · exact ⟨-1, by norm_num⟩
+    · exact ⟨-1, by norm_num⟩
+    · exact ⟨0, by norm_num⟩
   have hd : a-b=τ-2*b := by omega
   have hsq : a^2+b^2=1-2*(a*b) := by
     calc
