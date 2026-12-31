@@ -95,6 +95,57 @@ theorem alternating {X Y : Set (ℝ × ℝ)} {a b c d : ℝ}
   have same : q.val = p.val := Prod.ext m (add_left_cancel eb)
   exact miss ⟨_,p.property,same ▸ q.property⟩
 
+/-- Alternation without fixing which endpoint of each pair is first. -/
+def AlternatingOrder (a c b d : ℝ) : Prop :=
+  (a < b ∧ b < c ∧ c < d) ∨ (a < d ∧ d < c ∧ c < b) ∨
+  (c < b ∧ b < a ∧ a < d) ∨ (c < d ∧ d < a ∧ a < b) ∨
+  (b < a ∧ a < d ∧ d < c) ∨ (b < c ∧ c < d ∧ d < a) ∨
+  (d < a ∧ a < b ∧ b < c) ∨ (d < c ∧ c < b ∧ b < a)
+
+/-- Two opposite starting orders force alternation in at least one
+projection when the remote lower endpoints are distinct. -/
+theorem alternating_of_switch {l u rd ed ef rf t w : ℝ}
+    (hd : l < rd ∧ rd < ed ∧ ed < u)
+    (hf : l < ef ∧ ef < rf ∧ rf < u)
+    (ht : t < l ∨ u < t) (hw : w < l ∨ u < w) (ne : t ≠ w) :
+    AlternatingOrder rd t ed w ∨ AlternatingOrder rf t ef w := by
+  rcases hd with ⟨ldr,rde,edu⟩
+  rcases hf with ⟨lfe,efr,rfu⟩
+  rcases ht with tl|ut <;> rcases hw with wl|uw
+  · rcases lt_or_gt_of_ne ne with tw|wt
+    · have h : t < w ∧ w < rd ∧ rd < ed := ⟨tw,wl.trans ldr,rde⟩
+      exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl h))))
+    · have h : w < t ∧ t < ef ∧ ef < rf := ⟨wt,tl.trans lfe,efr⟩
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))
+  · have h : t < ef ∧ ef < rf ∧ rf < w := ⟨tl.trans lfe,efr,rfu.trans uw⟩
+    exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+  · have h : w < rd ∧ rd < ed ∧ ed < t := ⟨wl.trans ldr,rde,edu.trans ut⟩
+    exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))
+  · rcases lt_or_gt_of_ne ne with tw|wt
+    · have h : rd < ed ∧ ed < t ∧ t < w := ⟨rde,edu.trans ut,tw⟩
+      exact Or.inl (Or.inl h)
+    · have h : ef < rf ∧ rf < w ∧ w < t := ⟨efr,rfu.trans uw,wt⟩
+      exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+
+theorem alternating_unordered {X Y : Set (ℝ × ℝ)} {a c b d : ℝ}
+    (kx : IsCompact X) (nx : IsConnected X) (ky : IsCompact Y) (ny : IsConnected Y)
+    (hx : ∀ p ∈ X, 0 ≤ p.2) (hy : ∀ p ∈ Y, 0 ≤ p.2)
+    (xa : (a,0) ∈ X) (xc : (c,0) ∈ X) (yb : (b,0) ∈ Y) (yd : (d,0) ∈ Y)
+    (order : AlternatingOrder a c b d) : (X ∩ Y).Nonempty := by
+  rcases order with o|o|o|o|o|o|o|o
+  · exact alternating kx nx ky ny hx hy xa xc yb yd o.1 o.2.1 o.2.2
+  · exact alternating kx nx ky ny hx hy xa xc yd yb o.1 o.2.1 o.2.2
+  · exact alternating kx nx ky ny hx hy xc xa yb yd o.1 o.2.1 o.2.2
+  · exact alternating kx nx ky ny hx hy xc xa yd yb o.1 o.2.1 o.2.2
+  · rw [inter_comm]
+    exact alternating ky ny kx nx hy hx yb yd xa xc o.1 o.2.1 o.2.2
+  · rw [inter_comm]
+    exact alternating ky ny kx nx hy hx yb yd xc xa o.1 o.2.1 o.2.2
+  · rw [inter_comm]
+    exact alternating ky ny kx nx hy hx yd yb xa xc o.1 o.2.1 o.2.2
+  · rw [inter_comm]
+    exact alternating ky ny kx nx hy hx yd yb xc xa o.1 o.2.1 o.2.2
+
 /-- Injectively flatten the strip into the half-plane. The bottom
 maps to the positive axis and the top to the negative axis. -/
 def stripMap (p : ℝ × ℝ) : ℝ × ℝ :=
