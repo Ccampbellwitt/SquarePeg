@@ -1449,3 +1449,7 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.thales_leg_difference
 #print axioms SquarePeg.RectangleDiagonal.thales_lower_radius
 #print axioms SquarePeg.RectangleDiagonal.marked_toward_zero_l1
+#print axioms SquarePeg.RectangleDiagonal.compensated_contact_sweep
+#print axioms SquarePeg.RectangleDiagonal.fixed_contact_min_eq_distance
+#print axioms SquarePeg.RectangleDiagonal.contact_row_rotation
+#print axioms SquarePeg.RectangleDiagonal.contact_endpoint_cancellation

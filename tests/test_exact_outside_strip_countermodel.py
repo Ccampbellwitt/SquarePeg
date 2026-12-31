@@ -1,6 +1,14 @@
 """Exact pointwise certificate; not a square-free Jordan curve."""
 
-def test_exact_outside_strip_countermodel():
+import pytest
+
+@pytest.mark.parametrize(("detour","inside_k","inside_lc"), [
+    ([],1,0),
+    ([(200,1000),(-150,800),(-180,940)],0,0),
+    ([(200,1150),(100,1200)],1,1),
+    ([(200,1150),(100,1200),(20,1000),(-150,800),(-180,940)],0,1),
+])
+def test_exact_outside_strip_countermodel(detour, inside_k, inside_lc):
     from fractions import Fraction as F
     P=(0,0); R=(1000,0); S=(6000,0)
     A=(-1000,-3000); B=(5500,5000); C=(-3000,5000); D=(-2500,-500)
@@ -33,10 +41,11 @@ def test_exact_outside_strip_countermodel():
     assert O.index(S)==16 and O.index(Xi)==1
     p1=[S]+m[1:17][::-1]+[(400,F(1,200)),W]
     p2=[E2,(100,F(1,200)),m[0],m[-1],m[-2],m[-3],B]
-    inner=[W,(400,-110),U,J,Q,(2000,J[1]),T,Y,Z,(0,1300),
+    inner=[W,(400,-110),U,J,Q,(2000,J[1]),T,Y,*detour,Z,(0,1300),
            (2500,1300),(2500,-350),(1000,-270),(400,-115),(150,-43),E2]
     G=E+ret+p1[1:]+inner[1:]+p2[1:]+[C,D]
-    assert len(G)==73
+    j=len(detour)
+    assert len(G)==73+j
 
     def det(a,b,c):
         return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
@@ -74,9 +83,9 @@ def test_exact_outside_strip_countermodel():
         ds=[det(a,b,p) for a,b in edges(H)]
         assert min(ds)>=0
         if min(ds)==0: support.append(i)
-    assert support==[1,31,70,71,72]
+    assert support==[1,31,70+j,71+j,72+j]
     assert [G.index(q) for q in [P,A,L,Xo,Xi,M,S,W,J,Q,T,Y,Z,B]] == [
-        0,1,4,10,15,17,31,49,52,53,55,56,57,70]
+        0,1,4,10,15,17,31,49,52,53,55,56,57+j,70+j]
     assert [wind(DX,q) for q in [R,T,Y,Z,J,Q,P,W,U]]==[-1,0,0,0,0,0,0,0,0]
     assert wind(G,R)==0
 
@@ -193,8 +202,9 @@ def test_exact_outside_strip_countermodel():
         assert q==expected_q
         assert windf(GG,pred)==expected_in
         assert windf(list(map(cv,DX)),pred)==0
+        assert windf(arc(cv(S),cv(B)),pred)==expected_in-1
 
     verify_thales(889,((F(500),F(20)),(F(120),F(0))),
-                  M,0,(0,0,1),1)
+                  M,0,(0,inside_k-1,1),inside_k)
     verify_thales(56016001000000,((F(500),F(1,20002)),(N[1],F(0))),
-                  N,1,(0,-1,1),0)
+                  N,1,(0,inside_lc-1,1),inside_lc)

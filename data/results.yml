@@ -15244,3 +15244,61 @@ results:
     python: []
     tests: [tests/test_marked_descent_cancellation.py]
     source: docs/marked-descent-cancellation.md
+
+  - id: fixed_support_aspect_contact_closure
+    title: "Positive unequal rectangle contacts on both sides of the original predicted family"
+    statement: "Conditional fixed-support endpoint aspect release with noncollapse and compact closure/clopen degree extraction, meets equal aspect and both actual unequal contact faces. Not connected actual contact locus."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-support-aspect-contact.md
+
+  - id: fixed_s_compensated_marked_contact
+    title: "Exact marked actual rectangle contact row by compensated sweep and min cut"
+    statement: "Fixed-S odd W,h=0 row, pocket-loop compensation and Schoenflies collar, weak two-X cuts, compact row rotation to odd actual contact degree separately f>0 and f<0. Conditional paper with scalar Lean identities."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: compensated_contact_sweep}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: contact_row_rotation}
+    python: []
+    tests: []
+    source: docs/fixed-S-marked-contact-degree.md
+
+  - id: fixed_s_reduced_actual_contact_degree
+    title: "Complete elimination of two old-X fibers and odd reduced actual rectangle contact rows"
+    statement: "Min cut equals pocket distance, full virtual state and complete odd ray factors on positive epsilon face; eliminate both X markers, compact contact homotopy and graph coordinate incidence. Odd exact actual four-vertex rows separately each aspect sign with T,W and outside fixed-S restriction retained."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: fixed_contact_min_eq_distance}
+    python: []
+    tests: []
+    source: docs/fixed-S-reduced-contact-degree.md
+
+  - id: actual_rectangle_contact_support_strip
+    title: "Connected actual-contact support strip separately on each aspect side"
+    statement: "Genuine F(S')=0 and k nonzero prevent collapse; three-face component and exact support compensated identities, full W fibers. Differing endpoint odd support yields global recut, same endpoint can cancel; no aspect crossing."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: contact_endpoint_cancellation}
+    python: []
+    tests: []
+    source: docs/actual-contact-support-strip.md
+
+  - id: four_thales_prediction_patterns
+    title: "All four local inside/outside prediction patterns at the same Thales bracket"
+    statement: "Exact rational polygon variants and quadratic-field predictions: both inside, both matching exterior, either mixed order, same original full local winding and aspect labels."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_exact_outside_strip_countermodel.py]
+    source: docs/four-thales-prediction-patterns.md
+
+  - id: actual_wide_contact_disconnect
+    title: "Connected positive wide-label triangle family with disconnected actual rectangle contact locus"
+    statement: "64-vertex exact polygon, selected segment-restricted true n=(0,-1,1) family; opposite transverse rectangle contacts at x=1200,2800 separated by nonactual unit-aspect prediction. No full odd/all-gap class or square exclusion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_actual_contact_disconnect.py]
+    source: docs/actual-contact-disconnect.md
