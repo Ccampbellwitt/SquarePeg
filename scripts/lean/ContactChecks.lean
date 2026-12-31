@@ -1022,3 +1022,7 @@ open SquarePeg
 #print axioms SquarePeg.MovingArcThreshold.transported_N
 #print axioms SquarePeg.MovingArcThreshold.transported_L
 #print axioms SquarePeg.MovingArcThreshold.sign_dichotomy
+#print axioms SquarePeg.ThreeSupport.no_two_rows
+#print axioms SquarePeg.ThreeSupport.sector_omits
+#print axioms SquarePeg.ThreeSupport.other_role
+#print axioms SquarePeg.ThreeSupport.positive_zero_middle

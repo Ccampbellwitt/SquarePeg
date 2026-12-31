@@ -13802,3 +13802,70 @@ results:
     python: []
     tests: []
     source: docs/global-dual-projected-carrier.md
+
+  - id: three_support_pair_zero
+    title: "Three supporting cuts eliminate two-protected pair degree"
+    statement: "A globally clopen actual positive selection avoiding three supporting cuts at both directed endpoints splits into lift-order and cell sectors omitting one extreme gap row. Its degree vanishes. Wide observers avoid supports; geometry and degree paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ThreeSupport.lean, symbol: no_two_rows}
+      - {file: SquarePeg/ThreeSupport.lean, symbol: sector_omits}
+      - {file: SquarePeg/ThreeSupport.lean, symbol: positive_zero_middle}
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: global_role_recut_parity
+    title: "Actual global role recut parity"
+    statement: "The identical globally clopen selection has even sum of three middle-role degrees; exactly two odd charts if one odd. Global projected weights retained; local prefixes not automatically. Paper recut; Lean parity implication pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ThreeSupport.lean, symbol: other_role}
+    python: []
+    tests: []
+    source: docs/global-role-recut.md
+
+  - id: diagonal_threshold_half_turn
+    title: "Signed diagonal threshold reciprocity"
+    statement: "Diagonal half-gap reversal and periodic products yield signed threshold reciprocity and exact D(j,1-j)=0. Partial labels only; does not remove narrow q alternatives. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-role-recut.md
+
+  - id: inherited_support_cell_transport
+    title: "Inherited support cell for reciprocal actual global bit"
+    statement: "One complementary global projected bit inherits the old wide shared endpoint's fixed support cell. Its other endpoint must be narrow in odd new classes. Both bits can be odd at the same new full true vector; not unweighted-wide oddness. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: global_marker_break_colors
+    title: "Actual marked pair gaps and cyclic break colors"
+    statement: "Under properness and clopen complete marker fiber hypotheses, directed-pair degree equals cyclic break color difference. All protected marks have equal color; in the odd two-wide and inside-marker case both odd breaks adjacent to the unique nonwide vertex. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-support-sectors.md
+
+  - id: localized_two_ladder_wide_transport
+    title: "Wide support-cell localized threshold transport"
+    statement: "Nonbinary threshold at original wide endpoint yields new retained odd exactly-two-wide class; if right role wide, odd weighted diagonal charge. Missing compatible unmarked sign partner. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-localized-transport.md
+
+  - id: alternating_quartet_same_point_model
+    title: "Same-point parameter-only alternating quartet obstruction"
+    statement: "Exact rational parameter quartet with disjoint side and diagonal projections and common endpoint at both rims. Not metric Jordan realization or counterexample to the conjecture. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/alternating-quartet-countermodel.md
