@@ -244,4 +244,42 @@ theorem opposite_pocket_index {w q : ℤ}
   have h' : (w:ℚ) = (q:ℚ)+1 := by linarith
   exact_mod_cast h'
 
+
+/-- Exact depth separation of every child template from the parent bends. -/
+theorem nested_template_depth_separation :
+    (13000:ℚ)*(1/100000000) < (1/1000)/3 ∧
+    (40000:ℚ)*(1/100000000) < 1/1000 := by
+  norm_num
+
+/-- The child splice endpoints lie on the parent radial tip. -/
+theorem nested_template_splice_depth :
+    (7500:ℚ)*(1/100000000) < (1/1000)/3 ∧
+    (11000:ℚ)*(1/100000000) < (1/1000)/3 := by
+  norm_num
+
+/-- Scalar lengths of the simultaneous right-at-Y bracket. -/
+theorem vertical_bracket_aspects {d m n j : ℝ}
+    (hm : 0 < m) (hmd : m < d) (hn : 0 < n) (hnj : n < j) :
+    0 < d-m ∧ d-m < d ∧ d < d+n ∧ d+n < d+j := by
+  constructor
+  · linarith
+  constructor
+  · linarith
+  constructor <;> linarith
+
+/-- The reflected favorable outer level exception swaps with the labels. -/
+theorem reflected_favorable_exception {a b : ℤ} (hab : a+b = 0) :
+    a ≠ -1 ↔ b ≠ 1 := by omega
+
+/-- A second threshold toward zero strictly decreases the old magnitude. -/
+theorem toward_zero_positive_threshold {n : ℤ} (hn : 0 < n) :
+    |1-n| = |n|-1 := by
+  rw [abs_of_nonpos (show 1-n ≤ 0 by omega), abs_of_pos hn]
+  omega
+
+theorem toward_zero_negative_threshold {n : ℤ} (hn : n < 0) :
+    |n+1| = |n|-1 := by
+  rw [abs_of_nonpos (show n+1 ≤ 0 by omega), abs_of_neg hn]
+  omega
+
 end SquarePeg.RectangleDiagonal

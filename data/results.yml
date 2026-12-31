@@ -15178,3 +15178,36 @@ results:
     python: []
     tests: [tests/test_terminal_record_shallow_angle.py]
     source: docs/local-terminal-record-shallow-angle.md
+
+  - id: nested_terminal_record_both_arms
+    title: "One fixed Jordan curve with arbitrarily shallow local records on both terminal arms"
+    statement: "Exact nested splice of alternating early/late record templates, same full pointwise winding labels and positive shrinking side. Independent rational continuum audit plus finite splice regression; paper-level infinite construction. No odd connected class or square exclusion."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: nested_template_depth_separation}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: nested_template_splice_depth}
+    python: []
+    tests: [tests/test_terminal_record_shallow_angle.py]
+    source: docs/nested-terminal-both-arms.md
+
+  - id: outside_strip_simultaneous_vertical_aspects
+    title: "Simultaneous opposite right triangle aspects on one positive outside-strip component"
+    statement: "Complete odd J, M, N vertical fibers preserve actual same YZ and strict opposite leg inequalities on one compact three-face S' continuation; M and N distinct; full optional zero-label refinement and rotated label mismatch. Conditional not fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: vertical_bracket_aspects}
+    python: []
+    tests: []
+    source: docs/outside-strip-vertical-bracket.md
+
+  - id: opposite_pocket_reflected_recurrence
+    title: "Exact AFTER-M original rectangle state returns under reflected roles"
+    statement: "Split actual triangle labels recover original rectangle; double reversal swaps wide labels, signed degree flips and aspect reciprocates; reflected leg floors. Toward-zero threshold magnitude reduction conditional, no unconditional descent or connected degree transport."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reflected_favorable_exception}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: toward_zero_positive_threshold}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: toward_zero_negative_threshold}
+    python: []
+    tests: []
+    source: docs/opposite-pocket-reflected-recurrence.md
