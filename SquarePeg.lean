@@ -1125,3 +1125,5 @@ import SquarePeg.CenterPhase
 import SquarePeg.MedialContact
 import SquarePeg.MedialBranch
 import SquarePeg.MedialFan
+import SquarePeg.WeightedExcursion
+import SquarePeg.AcutePin
