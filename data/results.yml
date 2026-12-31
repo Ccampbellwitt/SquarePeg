@@ -13185,3 +13185,44 @@ results:
     python: []
     tests: [tests/test_center_rays.py]
     source: docs/inflated-radii.md
+
+  - id: medial_branch
+    title: "Odd degree between nearest contacts and decreasing radius records"
+    statement: "Paper branch extraction under square exclusion using separate eligible or all-orders tests. Lean verifies the patch, countability, fixed-cut excursion, fixed-contact, angle and order estimates with explicit inputs. No common diagonal or noncollapse is established."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MedialContact.lean, symbol: dot_le}
+      - {file: SquarePeg/MedialContact.lean, symbol: dot_coords}
+      - {file: SquarePeg/MedialContact.lean, symbol: ordered}
+      - {file: SquarePeg/MedialContact.lean, symbol: strip_estimate}
+      - {file: SquarePeg/MedialContact.lean, symbol: graph}
+      - {file: SquarePeg/MedialContact.lean, symbol: open_cell}
+      - {file: SquarePeg/MedialContact.lean, symbol: disjoint_cells}
+      - {file: SquarePeg/MedialContact.lean, symbol: centroid}
+      - {file: SquarePeg/MedialContact.lean, symbol: countable_triple}
+      - {file: SquarePeg/MedialContact.lean, symbol: finite_patches}
+      - {file: SquarePeg/MedialContact.lean, symbol: spoke_identity}
+      - {file: SquarePeg/MedialContact.lean, symbol: unique_spoke}
+      - {file: SquarePeg/MedialContact.lean, symbol: no_spoke}
+      - {file: SquarePeg/MedialContact.lean, symbol: power}
+      - {file: SquarePeg/MedialContact.lean, symbol: tangent_bound}
+      - {file: SquarePeg/MedialContact.lean, symbol: wide_pair}
+      - {file: SquarePeg/MedialBranch.lean, symbol: pin}
+      - {file: SquarePeg/MedialBranch.lean, symbol: eventually_zero}
+      - {file: SquarePeg/MedialBranch.lean, symbol: excursion}
+      - {file: SquarePeg/MedialBranch.lean, symbol: slope}
+      - {file: SquarePeg/MedialBranch.lean, symbol: locked_arc}
+      - {file: SquarePeg/MedialBranch.lean, symbol: bracket_width}
+      - {file: SquarePeg/MedialBranch.lean, symbol: threshold}
+      - {file: SquarePeg/MedialBranch.lean, symbol: long_chord}
+      - {file: SquarePeg/MedialBranch.lean, symbol: fixed_contact}
+      - {file: SquarePeg/MedialFan.lean, symbol: sin_margin}
+      - {file: SquarePeg/MedialFan.lean, symbol: polynomial}
+      - {file: SquarePeg/MedialFan.lean, symbol: loss}
+      - {file: SquarePeg/MedialFan.lean, symbol: sin_loss}
+      - {file: SquarePeg/MedialFan.lean, symbol: sector}
+      - {file: SquarePeg/MedialFan.lean, symbol: unsorted}
+      - {file: SquarePeg/MedialFan.lean, symbol: forward_cone}
+    python: []
+    tests: [tests/test_medial_branch.py]
+    source: docs/medial-branch.md

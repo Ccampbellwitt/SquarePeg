@@ -63,6 +63,9 @@ import SquarePeg.FiniteDeletion
 import SquarePeg.InflatedRadii
 import SquarePeg.CenterRays
 import SquarePeg.CenterPhase
+import SquarePeg.MedialContact
+import SquarePeg.MedialBranch
+import SquarePeg.MedialFan
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -939,3 +942,35 @@ open SquarePeg
 #print axioms CenterPhase.continuous_det
 #print axioms CenterPhase.det_zero
 #print axioms CenterPhase.sections
+#print axioms MedialContact.dot_le
+#print axioms MedialContact.dot_coords
+#print axioms MedialContact.ordered
+#print axioms MedialContact.strip_estimate
+#print axioms MedialContact.graph
+#print axioms MedialContact.open_cell
+#print axioms MedialContact.disjoint_cells
+#print axioms MedialContact.centroid
+#print axioms MedialContact.countable_triple
+#print axioms MedialContact.finite_patches
+#print axioms MedialContact.spoke_identity
+#print axioms MedialContact.unique_spoke
+#print axioms MedialContact.no_spoke
+#print axioms MedialContact.power
+#print axioms MedialContact.tangent_bound
+#print axioms MedialContact.wide_pair
+#print axioms MedialBranch.pin
+#print axioms MedialBranch.eventually_zero
+#print axioms MedialBranch.excursion
+#print axioms MedialBranch.slope
+#print axioms MedialBranch.locked_arc
+#print axioms MedialBranch.bracket_width
+#print axioms MedialBranch.threshold
+#print axioms MedialBranch.long_chord
+#print axioms MedialBranch.fixed_contact
+#print axioms MedialFan.sin_margin
+#print axioms MedialFan.polynomial
+#print axioms MedialFan.loss
+#print axioms MedialFan.sin_loss
+#print axioms MedialFan.sector
+#print axioms MedialFan.unsorted
+#print axioms MedialFan.forward_cone
