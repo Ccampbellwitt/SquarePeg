@@ -1415,3 +1415,10 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.collinear_wall_interval
 #print axioms SquarePeg.RectangleDiagonal.outer_retarget_bracket
 #print axioms SquarePeg.RectangleDiagonal.outer_retarget_beyond
+
+#print axioms SquarePeg.RectangleDiagonal.bracket_row_determinant
+#print axioms SquarePeg.RectangleDiagonal.bracket_row_det_pos
+#print axioms SquarePeg.RectangleDiagonal.pocket_split_orientations
+#print axioms SquarePeg.RectangleDiagonal.pocket_aspect_split_det
+#print axioms SquarePeg.RectangleDiagonal.pocket_aspect_ceiling
+#print axioms SquarePeg.RectangleDiagonal.pocket_midpoint_defect

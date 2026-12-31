@@ -1,0 +1,31 @@
+# Upward leg-aspect retarget of the full pocket marker
+
+Conditional paper continuation of the free acute-narrow projection and full diagonal marker. It starts with the favorable odd free class at fixed P=A, not with an arbitrary component or a partial marker fiber.
+
+## Complete geometric entry row
+
+Normalize the physical frame (by the positive side and rotation) as P=0,Z=i,Y=1+i, R=1, with M=u+i(1-u), 0<u<1. Keep actual cyclic order P,M,Y,Z, M in old J_X=(A,S), Y<Z in adjacent J_Z=(S,B). Retain exactly the two genuine positively ordered split triangles
+    n(P,M,Z)=(0,a,b), n(M,Y,Z)=(0,0,0),  a=-b!=0.
+At fixed P=A this enlarged COMPLETE marked entry row (no q or R-pocket predicate) is odd. Indeed over every true base, a selected M is precisely a root in the open ZR ray with ell_1=wind(Y->Z+ZY;M)=0 and ell_2=wind(Z->P+PZ;M)=a, provided true n_Z=b. Split chord correction gives true n_Z=b, support P gives n_P=0, and sum gives n_Y=a. Conversely over these true labels, the selected loop values and support imply all split labels as in the diagonal marker note.
+
+Use the complete pocket interval parity test for ell=(0,a) on closed D_X intersected with ZR. This works even for arbitrary predicted R possibly outside H: a selected mouth point is impossible because ell_2=a!=0 while any mouth point on the support line has winding zero for the loop Z->P+PZ in H (the loop misses the open mouth and S; P=A itself cannot lie on ZR). Thus the only endpoint contribution of a selected inside-pocket sheet is R itself. Square exclusion keeps R off Gamma. Parity is one exactly when R is in int D_X and q_P=0,q_Y=a, then q_Z=b by the exterior sum. It is zero on all other bases. Hence the full fixed-P=A marked row equals mod-two the odd free n=q exterior-pocket row by compact scalar fiber/graph elimination. This equality is essential: simply forgetting q from an arbitrarily selected marked component would not justify the entry degree.
+
+## Upward aspect box
+
+Now vary t>=1, keeping exact physical geometry in the normalized frame
+    P=0, Z=i, Y=t+i, M=u+i(1-u), 0<u<=1.
+Keep only the above complete split labels, cell and cyclic-order predicates. The old true triangle P,Y,Z remains genuinely positively ordered, and at Z its n=b by adding the two split loops and the straight triangle correction P M Y (Z outside that triangle). The true n_P=0 by fixed P support, hence n_Y=a. These are not q labels; they are automatic on this full fixed-P box.
+
+For the degree transfer, one may use the same collinearity row for M on the bisector, plus the two-component residual imposing Y=Z+t J(Z-P) with the rotation J chosen to match the displayed frame. At t=1 this is ordinary initial square-triangle residual plus the actual marker line row; passing to this shape box is a scalar affine/nonzero-factor change of local residual on the positive-size band. The relevant free variables at fixed P are the parameter values of M,Y,Z; at fixed t there are three scalar residual rows. All label refinements are compact/clopen on their zeros, so ordinary degree conservation across t- and u-faces applies without transversality.
+
+At fixed P=A, |PZ| has a positive floor by the remote closed J_Z, and |YZ| is bounded by diameter, so t has a finite ceiling. The u=0 end cannot occur: M=Z would identify their common possible cell endpoint S, whereas P and Y are both remote from Z by the side floor and t>=1; each complementary parameter arc between M,Z contains one of P,Y by cyclic order. Injectivity and circular order prohibit such a partial collision. All other pair collisions are excluded by the displayed geometry on the compact t interval with u>0. M and Z cannot meet cell endpoints by the nonzero windings in P,M,Z; Y cannot meet one by its nonzero true n_Y=a. Thus no support/cell/order/label exits, no lower u exit, no partial degeneration, and no upper t exit. The only high face is u=1. Entry oddness forces its COMPLETE fixed-P face odd. At t=1 the u=1 point M=R would be an actual square, excluded; compactness therefore makes t>1 on this face.
+
+At u=1, P,M,Z is a genuine square triangle right at P, with new prediction R'=1+i, and Y=t+i lies STRICTLY beyond R' on the ray ZY. The retained split labels of M,Y,Z are all zero; the actual true triangle P,Y,Z has n=(0,a,b) in roles P,Y,Z. Thus this is an odd narrow-right square-triangle class with an actual exterior-to-the-completed-leg marker (beyond R') in the same cell as Z, not necessarily a triangle whose actual prediction is in the exterior of Gamma.
+
+## Release and limitations
+
+Release P, retaining the exact face geometry with t>1, both split labels, the original true labels n(P,Y,Z)=(0,a,b), and order/cells. On positive base side bands, t is diameter-bounded, t=1 excluded by square exclusion, and all marks protected except P. If P,M,Z collapse but Y remains remote (possible algebraically via t->infinity), the actual arc Z->P is the short parameter side (complement contains remote Y), hence its winding at Y is zero; contradict n_Y=a. Thus all four marks collapse together. Ordinary fixed-support graph recut preserves odd directed P-Z and P-Y gap classes; the marked gap-color identity gives odd P-M since all protected-mark pairs have zero gap degree. No collapse proof is asserted outside these retained labels.
+
+Optional inner face: if the complete entry subrow u<1/2 has odd degree and its boundary is clear (otherwise there is already an actual square triangle P,M,Z right at M), the same upward box cuts at u=1/2, producing an odd fixed-P face on that square-triangle wall. This is conditional on the lower-half degree, not inferred from the total odd row. At u=1/2 the fourth corner of the smaller square is not known to lie on Gamma.
+
+This is a new complete-degree retarget, not a square proof. The outer marker Y cannot yet be discarded to claim an unweighted bare narrow-right class, and the t>1 exit does not force t=1. Conditional ordinary-degree paper argument; no Lean certification. Independent retarget audit passed conditionally, including the complete entry, arbitrary R outside H, and proper high-face comparison.
