@@ -1422,3 +1422,10 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.pocket_aspect_split_det
 #print axioms SquarePeg.RectangleDiagonal.pocket_aspect_ceiling
 #print axioms SquarePeg.RectangleDiagonal.pocket_midpoint_defect
+
+#print axioms SquarePeg.RectangleDiagonal.reverse_mouth_det
+#print axioms SquarePeg.RectangleDiagonal.reverse_mouth_outside
+#print axioms SquarePeg.RectangleDiagonal.signed_ladder_relation
+#print axioms SquarePeg.RectangleDiagonal.signed_ladder_telescopes
+#print axioms SquarePeg.RectangleDiagonal.terminal_record_far_marker_bound
+#print axioms SquarePeg.RectangleDiagonal.terminal_record_angle_bound
