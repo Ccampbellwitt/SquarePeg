@@ -46,7 +46,7 @@ theorem uniform_endpoint_neighborhood {F : Box → ℂ} {h : Box → ℝ}
     obtain ⟨r,hr,law⟩ := delta_curl hx
     obtain ⟨s,hs,loc⟩ := local_path_delta hx
     let η := min r (min s (dist (0:ℂ) (F x)))
-    have hη : 0 < η := lt_min hr (lt_min hs (dist_pos.mpr hx.symm))
+    have hη : 0 < η := lt_min hr (lt_min hs (dist_pos.mpr (Ne.symm hx)))
     have le₁ : η ≤ r := min_le_left _ _
     have le₂ : η ≤ s := (min_le_right r _).trans (min_le_left s _)
     have le₃ : η ≤ dist (0:ℂ) (F x) :=
@@ -220,7 +220,10 @@ theorem uniform_grid_surviving_paths {F : Box → ℂ} {h : Box → ℝ}
   · intro j J k hk near survive
     let a : Box := (node n j,node n k)
     let b : Box := (node n J,node n k)
-    have ab : dist b a < δ := max_lt (near.trans_lt hs) (by simp [hd])
+    have ab : dist b a < δ := by
+      change max (dist (node n J) (node n j)) (dist (node n k) (node n k)) < δ
+      rw [dist_self]
+      exact max_lt (near.trans_lt hs) hd
     unfold EdgePathGood
     apply loc a b ab (verticalPath n J k) (verticalPath_cont _ _ _)
       (fun t => (verticalPath_near hn hk near t).trans_lt hs)
@@ -234,7 +237,10 @@ theorem uniform_grid_surviving_paths {F : Box → ℂ} {h : Box → ℝ}
   · intro j k K hj near survive
     let a : Box := (node n j,node n k)
     let b : Box := (node n j,node n K)
-    have ab : dist b a < δ := max_lt (by simp [hd]) (near.trans_lt hs)
+    have ab : dist b a < δ := by
+      change max (dist (node n j) (node n j)) (dist (node n K) (node n k)) < δ
+      rw [dist_self]
+      exact max_lt hd (near.trans_lt hs)
     unfold EdgePathGood
     apply loc a b ab (horizontalPath n j K) (horizontalPath_cont _ _ _)
       (fun t => (horizontalPath_near hn hj near t).trans_lt hs)
