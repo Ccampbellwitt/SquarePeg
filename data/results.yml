@@ -15409,3 +15409,19 @@ results:
     python: []
     tests: []
     source: docs/support-winding-label.md
+  - id: obtuse_wall_exclusion
+    title: "Obtuse wall excluded modulo label/loop hypotheses in Lean"
+    statement: "Long-leg t>1 case cannot carry genuine nonzero label p about Y on a supporting-half-plane loop avoiding Y; equal-leg t=1 forces Y=P and is excluded by vertex distinctness or injective parametrization at distinct parameters alone; combined obtuse_wall_excluded closes all three trichotomy cases modulo explicit label/loop/distinctness hypotheses. Sharpness: t=2 circle loop label 2pi without containment, degenerate t=1 algebra realizable. Label construction, arc-plus-chord loop hypotheses, limiting arc-shrinking, degree remain paper; C4/ROOT open."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_long_leg_no_nonzero_label}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_equal_leg_collapse}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_equal_leg_no_distinct}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_equal_leg_no_injective_params}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_no_nonzero_label}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_excluded}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_long_leg_label_sharp}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_equal_leg_realizable}
+    python: []
+    tests: []
+    source: docs/obtuse-wall-exclusion.md
