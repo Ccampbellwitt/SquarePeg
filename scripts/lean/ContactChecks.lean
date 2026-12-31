@@ -132,6 +132,7 @@ import SquarePeg.SideAspectTransfer
 import SquarePeg.UnmarkedAspect
 
 import SquarePeg.RectangleDiagonal
+import SquarePeg.SupportLabel
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1464,3 +1465,17 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.opposite_support_heights
 #print axioms SquarePeg.RectangleDiagonal.three_shape_face_parity
 #print axioms SquarePeg.RectangleDiagonal.unit_fiber_contact_parity
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_norm
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum_mem_segment
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_sum_eq_zero
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_origin_mem_segment
+#print axioms SquarePeg.RectangleDiagonal.opposite_ray_support_vanishes
+#print axioms SquarePeg.RectangleDiagonal.same_ray_sum_norm_gt
+
+#print axioms SquarePeg.SupportLabel.change_eq_zero_of_im_nonneg_loop
+#print axioms SquarePeg.SupportLabel.change_eq_zero_of_halfplane_loop
+#print axioms SquarePeg.SupportLabel.support_label_eq_zero
+#print axioms SquarePeg.SupportLabel.obtuse_wall_label_eq_zero
+#print axioms SquarePeg.SupportLabel.obtuse_wall_short_leg_no_nonzero_label
+#print axioms SquarePeg.SupportLabel.change_exp_loop

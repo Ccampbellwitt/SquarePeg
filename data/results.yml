@@ -15383,3 +15383,29 @@ results:
     python: []
     tests: [tests/test_acute_parallelogram_collinear_escape.py]
     source: docs/acute-angle-zero-escape.md
+  - id: opposite_ray_wall_trichotomy
+    title: "Opposite-ray (obtuse angle wall) parallelogram trichotomy in Lean"
+    statement: "Legs v=-t*u, t>0: t<1 puts fourth vertex in segment P-R, t=1 collapses it to P, t>1 puts P between fourth vertex and R; support functional nonnegative on both legs vanishes on both and the sum. Same-ray acute wall has no betweenness/collapse. Winding contradictions and degree remain paper; C4/ROOT open."
+    status: lean
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_ray_sum_mem_segment}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_ray_sum_eq_zero}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_ray_origin_mem_segment}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: opposite_ray_support_vanishes}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: same_ray_sum_norm_gt}
+    python: []
+    tests: []
+    source: docs/opposite-ray-wall-trichotomy.md
+  - id: support_winding_label
+    title: "Support winding label vanishes; obtuse-wall short-leg case excluded in Lean"
+    statement: "A loop avoiding an observer Y in a closed half-plane whose boundary line passes through Y has argument change 0 about Y; at the opposite-ray wall v=-t*u, t>0, support on both legs puts Y=P+u+v on the supporting line, so the t<1 trichotomy case cannot carry a genuine nonzero label about Y on such a loop. Full circle loop has change 2pi, so half-plane hypothesis is essential. Label construction/nonvanishing, arc-plus-chord loop hypotheses, degree remain paper; C4/ROOT open."
+    status: lean
+    lean:
+      - {file: SquarePeg/SupportLabel.lean, symbol: change_eq_zero_of_halfplane_loop}
+      - {file: SquarePeg/SupportLabel.lean, symbol: support_label_eq_zero}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_label_eq_zero}
+      - {file: SquarePeg/SupportLabel.lean, symbol: obtuse_wall_short_leg_no_nonzero_label}
+      - {file: SquarePeg/SupportLabel.lean, symbol: change_exp_loop}
+    python: []
+    tests: []
+    source: docs/support-winding-label.md
