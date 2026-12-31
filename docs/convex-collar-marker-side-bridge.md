@@ -1,0 +1,41 @@
+# Actual fixed-support-row continuation into a predicted-side face, with a convex-collar refinement
+
+Conditional paper topology for the original universal odd marked carrier of PR #306. Does not force W=P or an unrestricted square.
+
+## 1. Target-square zero space and the omitted opposite support
+
+Fix eligible P and one original clopen A of odd common marked charge mu(A). The target-square incidence uses the actual original marked residuals plus
+    P=Y+u(Z-Y)+v(X-Y), 0<=u,v<=1.
+All its actual roots have uniformly positive original side as in fixed-support-predicted-square-crossing (collapse would put P in all fixed protected cell closures). On this compact root space the two true-coordinate faces u=0,v=0 are clear; only predicted-side faces u=1 or v=1 can be hit. Their shared corner W is clear by square exclusion.
+
+Let L be a nonzero outward supporting functional maximizing at P. Every actual target root has L(W)>L(P): P is a convex combination of the four square corners and the three true corners have strictly smaller functional values. Choose any actual opposite support Q minimizing L on the hull (such a curve point exists). M cannot equal Q on any target root, because Y is strictly hull-interior and W=Y+(M-Y)/lambda with 0<lambda<1, giving L(W)<L(Q) if M=Q. Thus all these roots admit a global continuous real boundary-parameter coordinate m cut at Q, and P has one fixed lift p in its interior.
+
+Append the last scalar m-p to the target-square incidence (now equal row/variable dimension). Its zero is exactly original M=P. Indeed for M=P the unique auxiliary square coordinates are u=v=lambda, strictly inside the unit square. Conversely m=p is M=P. Eliminating the two square-coordinate graph variables gives precisely the actual original fixed-M=P degree mu(A)=1 modulo two; the affine square map is invertible by positive true side. This is not a residual-only or selected-shape degree.
+
+## 2. A compact actual continuum from M=P to a predicted side
+
+The compact target-square zero set has a clopen localized charge given by the appended m-p row. Suppose no connected component met both its M=P roots and any predicted-side face roots. Compact Hausdorff quasicomponent separation would give a clopen subset of the zeros containing the entire M=P set, missing all predicted-side faces. On its ordinary compact isolator the first (one-higher) actual residual system has no zeros on any lateral or square boundary. The last real row m-p can therefore be homotoped to a nonzero constant, retaining zero boundary throughout, so its degree is zero. Contradiction to the fixed-M=P degree one. Thus at least one compact connected actual continuum joins the fixed M=P row to one predicted side. This does not assume the odd predicted-side alternative; it applies on any original odd A and does not claim which of the two faces is reached.
+
+For the nested odd clopen A_n of the universal original component K_*, choose such compact continua and pass to a Hausdorff convergent subsequence with the same predicted face in the compact product of actual parameter and square-coordinate spaces. Positive size is uniform for this fixed eligible target, and the limit lies in K_* and still meets the actual fixed M=P row and that predicted side. This couples the support row to the actual target-square family, rather than merely extracting a diagonal-to-side crossing that could use a remote diagonal ray.
+
+## 3. Local convex-support collar comparison
+
+For this refinement ASSUME there is a whole two-sided parameter collar I=(p-epsilon,p+epsilon) whose image lies in the hull boundary, not merely an isolated support P. Shrink it uniformly as needed. The eligible-support compactness gives positive side and uniform strict hull-interior clearance of Y on original selected roots with M in its closure. In particular Y remains remote from P.
+
+Use G=cross(Y-P,W-P). On actual roots
+    G=lambda^(-1) cross(Y-P,M-P).
+For M in the hull collar, M!=P, this has sign -sign(m-p). To see this, the line through P and strict interior Y cuts a nondegenerate hull chord with its other endpoint beyond Y, uniformly remote P. The positively oriented hull boundary immediately after P lies on the right of the directed line P->Y and immediately before P on its left. No other crossing of that line in the small collar is possible. This gives the claimed strict cross signs uniformly, without smoothness of the convex arc. On this collar G=0 if and only if M=P; in that case P is strictly between Y and W, since 0<lambda<1. Choose a sufficiently small scalar isolator (or use clopen segment projection sign) so the full [Y,W] incidence agrees with the cross row at all its zeros. Its local degree at the fixed target P therefore agrees modulo two with m-p via the matching strict collar-end signs (multiply G by -1). This is the actual fixed-M=P charge.
+
+On a target-square root put A0=Z-Y, B0=X-Y=i A0. Then
+    G=cross(A0+B0,u A0+v B0)=(v-u)|A0|².
+Thus u-v has exactly the sign of m-p on the collar; local diagonal roots are precisely actual M=P, and their scalar degree on the target-square system is the same as m-p, including nontransverse roots.
+
+There is a clean remote comparison as well. If M in I is supporting then [M,W] except its endpoint M is wholly OUTSIDE H, since the ray Y->M->W goes strictly beyond M's supporting line. Thus no interior [M,W] incidence can have M in I. Near target P these incidence roots are positive compact, stay outside a smaller collar, and their two endpoints miss P in the limit. The interior d_MW extends to the actual remote support-target row. At P its incidence zeros are exactly the remote [Y,W] hits: P between Y and W, M before P, with lambda<lambda_P. The scalar cross residuals differ by a positive factor, cross(M-P,W-P)=(1-lambda)G. This identifies the complete remote charge with d_MW on every original clopen A. In the odd predicted-side branch it is even, not necessarily even on arbitrary components of the target-square root space.
+
+## 4. Component dichotomy with local/remote diagonal separation
+
+Under the same convex collar, the target-square diagonal root set D=(u=v) splits into two compact sets L0=(M=P) and R0=(M outside the collar). They are relatively clopen in D. For each odd A_n, enumerate clopen cuts of the compact target-square zero set and retain nested odd-degree neighborhoods for the L0 charge (the scalar m-p degree). Their intersection is one connected component, by the compact quasicomponent theorem, with odd neighborhood basis for that charge. It meets L0, and necessarily some predicted side by the no-boundary cancellation of section 2. If it is disjoint from R0, choose the shrinking odd isolators also missing R0. On each, the diagonal u-v row has exact L0 degree, odd by the local sign comparison. Its opposite signs on the two predicted faces give the ordinary boundary balance (e.g. restrict to each sign half of square-coordinate domain), so both predicted faces have odd degree on these isolators. The component meets both faces by compactness. Otherwise it meets R0, a genuine remote diagonal with strict lambda<lambda_P. Thus a component contains the actual support row and either BOTH predicted sides, or at least ONE predicted side AND a remote diagonal. Taking Hausdorff limits over nested original A_n, fixing the alternative and side by subsequence, yields such a positive continuum in K_*. Uniform collar separation keeps a selected remote hit remote.
+
+A simple sufficient geometry excluding all remote diagonal hits is visibility of P from the retained Y set: for every admissible Y, (Y,P) misses Gamma. For a diagonal target root M would lie in that open segment unless M=P; hence all such roots have lambda=lambda_P. The preceding continuum then meets both predicted sides through an actual fixed support row. This visibility is not automatic even on a convex support arc: M can lie on other interior detours.
+
+Neither this equality nor these target-fixed continua give lambda_P=1. The actual support row has lambda_P<1 by the strict support inequalities, and W remains outside H. The missing fourth contact needs additional cross-support or other global geometry. In particular no completion of the unrestricted conjecture, and no Lean topology claimed.

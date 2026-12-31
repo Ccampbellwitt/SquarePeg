@@ -1,0 +1,27 @@
+# Local support-target triangle charges and boundary bumping
+
+**Conditional paper extension.** In the predicted-side odd alternative on an original compact connected carrier K_* of universal-support-segment-charge, fix eligible support P. The complete actual target-fixed predicted-square set R_P can be identified with the subset of original configurations whose nondegenerate predicted square contains P, since auxiliary square coordinates u,v are unique. It is compact and positive by the support floor. No square exclusion conclusion.
+
+## Localized charge identity
+
+For any fixed original clopen A in K (such as a chosen cofinal A_n), define R_P using ALL its actual target-fixed positive roots, not just R_P intersect K_*. For any clopen part B of this full R_P, choose disjoint isolating neighborhoods of B and its complement in the original configuration space. Every predicted-square target root with target z sufficiently close to P lies in these neighborhoods (positive support floor and compactness); membership gives the indicated restriction on nearby targets without asserting that B extends to a clopen subset of the entire original global carrier. All segment incidence roots used below are inside the predicted square, so these neighborhoods isolate their corresponding parts as well.
+
+On each of the two closed triangular coordinate halves of R_P, B restricts to a clopen piece; ordinary boundary degree balance, with true-side and vertex clearance, gives the same mod-two predicted-side and diagonal degree ν_B. The three predicted segment rows (XW,YW,ZW) near interior z→P have the same localized degree as at P: all endpoints stay clear (X,Y,Z strict hull interiors, W≠P by square exclusion). Thus ν_B is also the nearby diagonal incidence degree.
+
+Let μ_B denote the actual fixed-M=P row degree localized to B. Every fixed-support root belongs to R_P. All YM incidence roots near P approach such fixed-support roots, and the local support collar shear applies within the chosen B isolator (as in universal-support-segment-charge). In particular the localized complete [Y,M] incidence degree is μ_B for interior targets sufficiently near P. For interior z, the collinear actual segment [Y,W] splits at the actual mark M into [Y,M] and [M,W], with no endpoint equality since M is on Γ. Their two incidence tests have the same local scalar equations up to nonzero factors by actual segment-parameter elimination. Excision therefore gives
+\[
+ d_{MW,B}(z)=\nu_B+\mu_B\pmod2 \qquad (z\in\Omega,\ z\to P).
+\]
+This is a precise local conservation identity, not global target continuation for B independently of the other original roots. A side-odd B with no actual M=P has odd beyond-marker incidence near P. The whole predicted-side odd alternative has d_MW=0, so such a local odd beyond charge must be compensated elsewhere. It can be compensated by a separate B with ν_B=0,μ_B=1; no parity contradiction or equality within the first part follows.
+
+The exact strict-clearance crossing countermodel is compatible with this: both triangular halves share one actual diagonal root and ν_B=1, while μ_B=0. Its missing global compensation was not claimed.
+
+## Positive connected connection of a marker-at-support root to a predicted side
+
+Use now connectedness of the SAME original K_*. The set R_P∩K_* is a nonempty compact positive-size subset. It contains actual M=P support configurations from the universal original degree and contains both predicted-side face roots from the odd predicted-side alternative and its nested clopen basis. If it equals K_*, it is already connected and meets both sides. Otherwise every component of this closed proper subset meets its relative boundary in K_* by the elementary boundary-bumping theorem for continua: a component contained in the relative interior has a clopen neighborhood in the compact subset disjoint from its boundary (use compact Hausdorff component/quasicomponent equality and finite subcovers); that neighborhood would be clopen in connected K_*, impossible.
+
+Every relative boundary point has P on the predicted square boundary, since strictly interior square containment is open on the continuous nondegenerate configurations. P cannot be on true sides or corners (strictly interior hull true marks), nor be W (square exclusion). Thus every component of R_P∩K_* reaches at least one of the two predicted sides. In particular EACH actual M=P support configuration in K_* is connected at strictly positive size, with the SAME fixed target P inside the predicted square, to a predicted-side hit. This uses the connected original carrier, not just independent local degrees. The local track countermodel has no M=P and does not test this additional connection.
+
+This does not imply that a component containing a support marker meets BOTH predicted sides, carries an odd side degree, or that the support marker belongs to one of the previously extracted odd-face crossing continua. Nor does it give W=P. An isolated/clopen component may have ν_B=0 while still reaching a side, and an arbitrary nonisolated component has no separate degree justified here. The obstruction is now global coordination of the two local charges and their possible separate components, rather than absence of a connection from support marker to any predicted side.
+
+Independent Erdos conservation and boundary-bumping observation.
