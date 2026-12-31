@@ -13323,3 +13323,44 @@ results:
     python: []
     tests: [tests/test_probe_polygon.py, tests/test_probe_end.py, tests/test_return_classes.py]
     source: docs/direct-probe.md
+
+  - id: finite_spiral_chart
+    title: "One finite 216 degree chart with an arbitrary smaller core"
+    statement: "A sufficiently close parametrized positive chart isolated from the complementary arc forces a square with a large actual boundary turn on paper. Lean checks the radial parametrization estimate, small-side exclusions given the cut and fixed-scale tests, and calibrated reverse comparison with a surviving tag. The finite geometric realization and full proof are outside the build. C4 and ROOT remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/FiniteArm.lean, symbol: record_cont}
+      - {file: SquarePeg/FiniteArm.lean, symbol: record_mono}
+      - {file: SquarePeg/FiniteArm.lean, symbol: record_bounds}
+      - {file: SquarePeg/FiniteArm.lean, symbol: radius_cont}
+      - {file: SquarePeg/FiniteArm.lean, symbol: radius_strict}
+      - {file: SquarePeg/FiniteArm.lean, symbol: radius_ends}
+      - {file: SquarePeg/FiniteArm.lean, symbol: radius_image}
+      - {file: SquarePeg/FiniteArm.lean, symbol: radius_error}
+      - {file: SquarePeg/FiniteArm.lean, symbol: straighten}
+      - {file: SquarePeg/FiniteArm.lean, symbol: arm_norm}
+      - {file: SquarePeg/FiniteArm.lean, symbol: arm_cont}
+      - {file: SquarePeg/FiniteArm.lean, symbol: core}
+      - {file: SquarePeg/FiniteArm.lean, symbol: recognize}
+      - {file: SquarePeg/ProbeCut.lean, symbol: curve}
+      - {file: SquarePeg/ProbeCut.lean, symbol: local_turn}
+      - {file: SquarePeg/ProbeCut.lean, symbol: safe}
+      - {file: SquarePeg/ProbeCut.lean, symbol: high}
+      - {file: SquarePeg/ProbeCut.lean, symbol: side_square}
+      - {file: SquarePeg/ProbeCut.lean, symbol: meet}
+      - {file: SquarePeg/ProbeCut.lean, symbol: separated}
+      - {file: SquarePeg/ProbeCut.lean, symbol: bound}
+      - {file: SquarePeg/ProbeCut.lean, symbol: tag_wide}
+      - {file: SquarePeg/ProbeCut.lean, symbol: tag_limit}
+      - {file: SquarePeg/ProbeCut.lean, symbol: tagged_bound}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: exclude}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: annulus}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: central}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: upper}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: at_limit}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: ends}
+      - {file: SquarePeg/FiniteDeletion.lean, symbol: high_end}
+      - {file: SquarePeg/ExteriorTurn.lean, symbol: boundary_change}
+    python: []
+    tests: [tests/test_finite_spiral.py, tests/test_probe_polygon.py, tests/test_probe_end.py, tests/test_return_classes.py]
+    source: docs/finite-spiral-chart.md

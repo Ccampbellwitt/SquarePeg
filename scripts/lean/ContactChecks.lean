@@ -70,6 +70,9 @@ import SquarePeg.ProbePassage
 
 import SquarePeg.ProbePolygon
 import SquarePeg.ProbeSeed
+import SquarePeg.FiniteArm
+import SquarePeg.ProbeCut
+import SquarePeg.FiniteDeletion
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -903,3 +906,36 @@ open SquarePeg
 #print axioms ProbePolygon.locus_eq
 #print axioms ProbePolygon.common_seed
 #print axioms ProbePolygon.nested
+#print axioms ExteriorTurn.boundary_change
+#print axioms FiniteArm.record_cont
+#print axioms FiniteArm.record_mono
+#print axioms FiniteArm.record_bounds
+#print axioms FiniteArm.radius_cont
+#print axioms FiniteArm.radius_strict
+#print axioms FiniteArm.radius_ends
+#print axioms FiniteArm.radius_image
+#print axioms FiniteArm.radius_error
+#print axioms FiniteArm.straighten
+#print axioms FiniteArm.arm_norm
+#print axioms FiniteArm.arm_cont
+#print axioms FiniteArm.core
+#print axioms FiniteArm.recognize
+#print axioms ProbeCut.curve
+#print axioms ProbeCut.local_turn
+#print axioms ProbeCut.safe
+#print axioms ProbeCut.high
+#print axioms ProbeCut.side_square
+#print axioms ProbeCut.meet
+#print axioms ProbeCut.separated
+#print axioms ProbeCut.bound
+#print axioms ProbeCut.tag_wide
+#print axioms ProbeCut.tag_limit
+#print axioms ProbeCut.TaggedSquare.square
+#print axioms ProbeCut.tagged_bound
+#print axioms FiniteDeletion.exclude
+#print axioms FiniteDeletion.annulus
+#print axioms FiniteDeletion.central
+#print axioms FiniteDeletion.upper
+#print axioms FiniteDeletion.at_limit
+#print axioms FiniteDeletion.ends
+#print axioms FiniteDeletion.high_end

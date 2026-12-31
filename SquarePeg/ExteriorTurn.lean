@@ -104,6 +104,18 @@ private theorem radial (D : ChartData γ) {P : ℂ} {a d : ℝ}
   obtain ⟨_, hzd, hld⟩ := hz d hd r hr
   exact no_half D (h₀ a ha).1 hext (h₀ a ha).2 (h₀ d hd).2 hza hzd hla hld he
 
+/-- Both orders, with arbitrary genuine targets. In particular they
+can lie on the same side of the observer in a local parameter chart. -/
+theorem boundary_change (D : ChartData γ) {P U V : ℂ}
+    (hp : 0 < ‖P - γ t‖) (ball : ∀ Z : ℂ, ‖Z - P‖ < ‖P - γ t‖ → D.ρ Z < 0)
+    (hu : U ∈ range γ) (hv : V ∈ range γ)
+    (nu : γ t ≠ U) (nv : γ t ≠ V) :
+    |(D.χ (γ t) U - D.χ (γ t) V) - (D.χ P U - D.χ P V)| < 1/2 := by
+  obtain ⟨a,rfl⟩ := hu
+  obtain ⟨d,rfl⟩ := hv
+  exact abs_lt.mpr ⟨by linarith only [radial D hp ball nv nu],
+    by linarith only [radial D hp ball nu nv]⟩
+
 /-- At an exterior disk contact every negative lower bound on the real turn
 holds for all sufficiently short incoming and outgoing parameter gaps. -/
 theorem cut_gt (D : ChartData γ) (h : BallAt γ D t) {ε : ℝ} (hε : 0 < ε) :
