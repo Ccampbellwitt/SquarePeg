@@ -84,6 +84,8 @@ import SquarePeg.MatchedWeighted
 import SquarePeg.LocalMiddleCharge
 import SquarePeg.OutwardMarker
 import SquarePeg.ActualGapChart
+import SquarePeg.ProtectedObserverOrder
+import SquarePeg.DiagonalAlternation
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -992,3 +994,14 @@ open SquarePeg
 #print axioms SquarePeg.ActualGapChart.Window.actualSelection
 #print axioms SquarePeg.ActualGapChart.Window.sizeCut_cont
 #print axioms SquarePeg.ActualGapChart.Window.physical_cut_index
+#print axioms SquarePeg.ProtectedObserverOrder.short_gap_order
+#print axioms SquarePeg.ProtectedObserverOrder.long_gap_order
+#print axioms SquarePeg.ProtectedObserverOrder.low_sector
+#print axioms SquarePeg.ProtectedObserverOrder.high_x_sector
+#print axioms SquarePeg.ProtectedObserverOrder.high_y_sector
+#print axioms SquarePeg.ProtectedObserverOrder.protected_low_nonzero
+#print axioms SquarePeg.ProtectedObserverOrder.remaining_role_charge
+#print axioms SquarePeg.ProtectedObserverOrder.negative_fiber_odd
+#print axioms SquarePeg.DiagonalAlternation.same_sign_weight
+#print axioms SquarePeg.DiagonalAlternation.same_sign_odd
+#print axioms SquarePeg.DiagonalAlternation.some_sign_odd

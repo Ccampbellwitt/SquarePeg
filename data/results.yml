@@ -13677,3 +13677,59 @@ results:
     python: []
     tests: []
     source: docs/arbitrary-all-gap.md
+
+  - id: strict_interior_odd_cells
+    title: "Strict-interior nested odd protected cells"
+    statement: "Stable additive mod-two low-gap charges with odd periodic monodromy admit a nested odd cell chain whose foot is strictly interior to every cell; no bounded variation assumption. Paper topology."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/protected-observer-order.md
+
+  - id: wide_observer_order_sector
+    title: "Global protected-order all-gap charge sectors"
+    statement: "Two globally wide original gap endpoints split the actual positive root selection by clopen lift order, excluding both high roles from the odd low sector; opposite signed remote caps follow under original geometric degree hypotheses. Other wide pairs block one high role. Zero/one-wide cases and contact open. Lean scalar source awaiting CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: short_gap_order}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: long_gap_order}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: low_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: high_x_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: high_y_sector}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: protected_low_nonzero}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: remaining_role_charge}
+    python: []
+    tests: []
+    source: docs/protected-observer-order.md
+
+  - id: common_diagonal_gap_alternating_pair
+    title: "Actual common diagonal-gap odd quadruple continuation"
+    statement: "Transfer original I/E odd pair degree to common positive beta; diagonal winding zero and sign-resolved scalar cancellation on complementary first-parameter arcs give odd same-sign two-fiber mass. Actual compact alternating distinct acute-pair quadruples preserve positive size and clearance on bands, not common physical side, fixed new label or remote point. Paper geometry and scalar Lean source."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: same_sign_weight}
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: same_sign_odd}
+      - {file: SquarePeg/DiagonalAlternation.lean, symbol: some_sign_odd}
+      - {file: SquarePeg/ProtectedObserverOrder.lean, symbol: negative_fiber_odd}
+    python: []
+    tests: []
+    source: docs/common-diagonal-gap.md
+
+  - id: transverse_positive_role_bubble_bands
+    title: "Local nonzero transverse degrees with compensated roles at all small sizes"
+    statement: "Exact convex polygon prototypes embedded in one oscillating Jordan germ give both signs and two roles at every sufficiently small size. Exact designated opposite-degree partner roots cancel; cut-neck fold crosses actual square. Exact rational tests passed locally; not global square-free, not whole-cell charge."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_transverse_bubbles.py]
+    source: docs/positive-role-bubble-bands.md
+
+  - id: abstract_three_gap_phase_obstruction
+    title: "Abstract three-gap recut and shared-side phase obstruction"
+    statement: "Exact abstract residual and parameter triple paths satisfy role compensation, both-leg odd and diagonal-even constraints and four disjoint side-ray graphs with common phase. Not a Jordan realization and missing complete actual diagonal/side root incidence."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/three-gap-charge-obstruction.md

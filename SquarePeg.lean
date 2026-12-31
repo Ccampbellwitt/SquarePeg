@@ -1147,3 +1147,5 @@ import SquarePeg.MatchedWeighted
 import SquarePeg.LocalMiddleCharge
 import SquarePeg.OutwardMarker
 import SquarePeg.ActualGapChart
+import SquarePeg.ProtectedObserverOrder
+import SquarePeg.DiagonalAlternation
