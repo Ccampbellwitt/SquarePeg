@@ -1443,3 +1443,9 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.reflected_favorable_exception
 #print axioms SquarePeg.RectangleDiagonal.toward_zero_positive_threshold
 #print axioms SquarePeg.RectangleDiagonal.toward_zero_negative_threshold
+#print axioms SquarePeg.RectangleDiagonal.thales_virtual_prefix
+#print axioms SquarePeg.RectangleDiagonal.thales_circle_right
+#print axioms SquarePeg.RectangleDiagonal.thales_opposite_circle
+#print axioms SquarePeg.RectangleDiagonal.thales_leg_difference
+#print axioms SquarePeg.RectangleDiagonal.thales_lower_radius
+#print axioms SquarePeg.RectangleDiagonal.marked_toward_zero_l1
