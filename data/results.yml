@@ -13454,7 +13454,7 @@ results:
       - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_cont}
       - {file: SquarePeg/MarkedProduct.lean, symbol: fiberMass_clear}
       - {file: SquarePeg/MarkedProduct.lean, symbol: actualJointHomeomorph}
-      - {file: SquarePeg/MarkedProduct.lean, symbol: ofActual}
+      - {file: SquarePeg/MarkedProduct.lean, symbol: MarkedSelection.ofActual}
       - {file: SquarePeg/MarkedProduct.lean, symbol: exists_gate}
       - {file: SquarePeg/MarkedProduct.lean, symbol: gate_column}
       - {file: SquarePeg/MarkedProduct.lean, symbol: weightedSlice_sample_congr}
