@@ -201,4 +201,47 @@ theorem terminal_record_angle_bound {a b d x y r : ℝ}
     _ = (a^2+b^2)*(x^2+(1+y)^2) := by ring
     _ = 2*r^2*(1+y) := by rw [hr, he]; ring
 
+/-- The two endpoint sides of an odd middle row have the same total parity. -/
+theorem outside_strip_parity {ac bc ad bd : ℤ}
+    (hc : (ac+bc)%2=1) (hd : (ad+bd)%2=1) :
+    ((ac+ad)%2=0 ∧ (bc+bd)%2=0) ∨
+    ((ac+ad)%2=1 ∧ (bc+bd)%2=1) := by omega
+
+/-- A zero signed bare row forces odd mass on the complementary part. -/
+theorem bare_odd_compensation {s c : ℤ} (hs : s%2=1)
+    (hz : s+c=0) : c%2=1 := by omega
+
+/-- A circle tangent at the excluded prediction has strictly larger P-radius away from it. -/
+theorem tangent_marker_disk_strict {d s x y : ℝ}
+    (hd : 0 < d) (hs : d < s)
+    (h : (x-s)^2+y^2=(s-d)^2)
+    (hne : 0 < (x-d)^2+y^2) : d^2 < x^2+y^2 := by
+  have hp : 0 < 2*(s-d)*(x-d) := by nlinarith only [h,hne]
+  have hx : 0 < x-d := by
+    by_contra! hh
+    have hm := mul_nonpos_of_nonneg_of_nonpos
+      (show 0 ≤ 2*(s-d) by linarith) hh
+    linarith
+  have hm := mul_pos (show 0 < s by linarith) hx
+  nlinarith only [h,hm]
+
+/-- Nonmatching exterior label forces a nonzero acute marker count. -/
+theorem exterior_wide_marker_nonzero {a b p m z : ℤ}
+    (hab : a+b=0) (hq : p+m+z=0)
+    (hne : p≠0 ∨ m≠a ∨ z≠b) :
+    a-m≠0 ∨ b-z≠0 := by omega
+
+/-- In the interior the only vanishing-wide-count label is the right-hot state. -/
+theorem interior_wide_marker_nonzero {a b p m z : ℤ}
+    (hab : a+b=0) (hq : p+m+z=1)
+    (hne : p≠1 ∨ m≠a ∨ z≠b) :
+    a-m≠0 ∨ b-z≠0 := by omega
+
+/-- The calibrated pair of virtual sweeps, expressed in turns. -/
+theorem opposite_pocket_index {w q : ℤ}
+    (h : (-(1:ℚ)/4+(w:ℚ))-(1/8+(q:ℚ))=5/8) :
+    w=q+1 := by
+  have h' : (w:ℚ) = (q:ℚ)+1 := by linarith
+  exact_mod_cast h'
+
 end SquarePeg.RectangleDiagonal

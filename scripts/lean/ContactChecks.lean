@@ -1429,3 +1429,11 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.signed_ladder_telescopes
 #print axioms SquarePeg.RectangleDiagonal.terminal_record_far_marker_bound
 #print axioms SquarePeg.RectangleDiagonal.terminal_record_angle_bound
+
+#print axioms SquarePeg.RectangleDiagonal.outside_strip_parity
+#print axioms SquarePeg.RectangleDiagonal.bare_odd_compensation
+#print axioms SquarePeg.RectangleDiagonal.tangent_marker_disk_strict
+
+#print axioms SquarePeg.RectangleDiagonal.exterior_wide_marker_nonzero
+#print axioms SquarePeg.RectangleDiagonal.interior_wide_marker_nonzero
+#print axioms SquarePeg.RectangleDiagonal.opposite_pocket_index
