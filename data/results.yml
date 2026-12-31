@@ -15211,3 +15211,36 @@ results:
     python: []
     tests: []
     source: docs/opposite-pocket-reflected-recurrence.md
+
+  - id: outside_strip_thales_nonzero_bracket
+    title: "Simultaneous opposite right triangle aspects on one actual diagonal with nonzero observer labels"
+    statement: "Complete virtual prefix via all-zero M fiber, two odd Thales-quarter C fibers, lower g endpoint protection; exact n=(0,a,b) on both unequal right triangles and same compact outside-strip three-face component. Complementary predictions straddle actual Z, no equality."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: thales_virtual_prefix}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: thales_circle_right}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: thales_opposite_circle}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: thales_leg_difference}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: thales_lower_radius}
+    python: []
+    tests: []
+    source: docs/outside-strip-thales-bracket.md
+
+  - id: exact_outside_strip_local_countermodel
+    title: "Exact vertical and Thales local bracket countermodel with positive prediction clearance"
+    statement: "73-vertex rational polygon and exact quadratic-field circle intersections, all original and optional local labels plus opposite rectangle prediction signs. R exterior at distance >0.09 side. Pointwise only, not original odd carrier or square-free."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_exact_outside_strip_countermodel.py]
+    source: docs/exact-outside-strip-countermodel.md
+
+  - id: marked_toward_zero_descent_cancellation
+    title: "Conditional strict marked label descent and abstract projected cancellation"
+    statement: "All-gap marked properness gives narrow base and smaller L1 when compensation moves toward zero. Exact scalar fixed-gap table allows two odd bit classes cancel under identical new n/q, not a geometric realization."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: marked_toward_zero_l1}
+    python: []
+    tests: [tests/test_marked_descent_cancellation.py]
+    source: docs/marked-descent-cancellation.md

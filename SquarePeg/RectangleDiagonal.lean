@@ -282,4 +282,39 @@ theorem toward_zero_negative_threshold {n : ℤ} (hn : n < 0) :
   rw [abs_of_nonpos (show n+1 ≤ 0 by omega), abs_of_neg hn]
   omega
 
+
+/-- A zero observer split fixes the virtual prefix label. -/
+theorem thales_virtual_prefix {a b p : ℤ}
+    (hab : a+b=0) (hap : a+p=0) : p=b := by omega
+
+/-- Diameter-circle equation is the vanishing right-angle dot product. -/
+theorem thales_circle_right {d x y : ℝ}
+    (h : x^2+y^2=d*(x+y)) : x*(x-d)+y*(y-d)=0 := by
+  nlinarith only [h]
+
+/-- Antipodal completion remains on the same diameter circle. -/
+theorem thales_opposite_circle {d x y : ℝ}
+    (h : x^2+y^2=d*(x+y)) :
+    (d-x)^2+(d-y)^2=d*((d-x)+(d-y)) := by
+  nlinarith only [h]
+
+/-- The two diameter legs have opposite comparisons on opposite sides of x+y=d. -/
+theorem thales_leg_difference (d x y : ℝ) :
+    x^2+y^2-((d-x)^2+(d-y)^2)=2*d*(x+y-d) := by ring
+
+/-- Lower quarter avoids the original P-centered radius-d marker. -/
+theorem thales_lower_radius {d x y : ℝ}
+    (hd : 0<d) (h : x^2+y^2=d*(x+y)) (hs : x+y<d) :
+    x^2+y^2<d^2 := by
+  have hm := mul_pos hd (sub_pos.mpr hs)
+  nlinarith only [h,hm]
+
+/-- Under the retained narrow-base hypothesis both new integer magnitudes decrease. -/
+theorem marked_toward_zero_l1 {B : ℤ} (hB : 1≤B) :
+    |1-B|+|B-1|=2*B-2 ∧ |1-B|+|B|=2*B-1 := by
+  have hn : 1-B≤0 := by omega
+  have hp : 0≤B-1 := by omega
+  have h0 : 0≤B := by omega
+  simp [abs_of_nonpos hn, abs_of_nonneg hp, abs_of_nonneg h0] <;> omega
+
 end SquarePeg.RectangleDiagonal
