@@ -156,8 +156,9 @@ theorem joint {u v : ℝ → ℝ}
 /-- Isolate a change of sign on a compact subinterval where a
 prescribed open condition holds throughout. No isolation of
 individual contacts is assumed. -/
-theorem local_change (cf : Continuous f) (P : Potential f) (ab : a ≤ b)
-    (fa : f a ≠ 0) (fb : f b ≠ 0) (ne : P.index a b ≠ 0)
+theorem local_change_at_cuts (cf : Continuous f) (P : Potential f) (ab : a ≤ b)
+    (fa : f a = 0 → P.neg a - P.pos a = 0) (fb : f b = 0 → P.neg b - P.pos b = 0)
+    (ne : P.index a b ≠ 0)
     (U : Set ℝ) (op : IsOpen U)
     (sel : ∀ x ∈ Icc a b, f x = 0 → P.neg x - P.pos x ≠ 0 → x ∈ U) :
     ∃ p q, a < p ∧ p < q ∧ q < b ∧ Icc p q ⊆ U ∧ Opp (f p) (f q) := by
@@ -166,8 +167,8 @@ theorem local_change (cf : Continuous f) (P : Potential f) (ab : a ≤ b)
   have eq (x) (hx : x ∈ S) (e : f x = 0) : P.neg x = P.pos x := by
     apply sub_eq_zero.mp
     by_contra n
-    exact hx.2 ⟨sel _ hx.1 e n,hx.1.1.lt_of_ne (by rintro rfl; exact fa e),
-      hx.1.2.lt_of_ne (by rintro rfl; exact fb e)⟩
+    exact hx.2 ⟨sel _ hx.1 e n,hx.1.1.lt_of_ne (by rintro rfl; exact n (fa e)),
+      hx.1.2.lt_of_ne (by rintro rfl; exact n (fb e))⟩
   have c : ContinuousOn P.value S := by
     rw [continuousOn_iff_continuous_restrict]
     let L := P.pull (Subtype.val : S → ℝ) continuous_subtype_val
@@ -217,6 +218,14 @@ theorem local_change (cf : Continuous f) (P : Potential f) (ab : a ≤ b)
   exact ⟨y,x,ap.trans_lt hy.1,e,hx.2.trans_le qb,(Icc_subset_Ioo hy.1 hx.2).trans sub,
     Or.inl ⟨yn,xp⟩⟩
 
+
+/-- Special case with both cuts off the zero locus. -/
+theorem local_change (cf : Continuous f) (P : Potential f) (ab : a ≤ b)
+    (fa : f a ≠ 0) (fb : f b ≠ 0) (ne : P.index a b ≠ 0)
+    (U : Set ℝ) (op : IsOpen U)
+    (sel : ∀ x ∈ Icc a b, f x = 0 → P.neg x - P.pos x ≠ 0 → x ∈ U) :
+    ∃ p q, a < p ∧ p < q ∧ q < b ∧ Icc p q ⊆ U ∧ Opp (f p) (f q) := by
+  exact local_change_at_cuts cf P ab (fun e => (fa e).elim) (fun e => (fb e).elim) ne U op sel
 
 end SquarePeg.WeightedExcursion
 end

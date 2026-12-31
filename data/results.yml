@@ -13488,3 +13488,44 @@ results:
     python: []
     tests: [tests/test_acute_excursion.py]
     source: docs/acute-excursion.md
+
+  - id: local_acute_tests
+    title: "Localize both acute colors and replace the earlier center arc by a chord"
+    statement: "For an all-orders odd medial end under square exclusion, each color yields a local sign-changing subarc at one of the two nearest pins, with a connected family of earlier center matches. At a strict radius record r the selected contacts have side longer than 2r and a crosscut separates the earlier start from both pins. The two colors may use different pins. Lean checks scalar excision with common jumps on the disagreement set, the coincident-arm secants, the conditional projection and size bounds, and the circle-to-chord estimates. The degree inputs, limiting comparison, planar strip and crosscut arguments are on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/AcuteSweep.lean, symbol: along}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: circle}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: sizes}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: exact_length}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: above}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: lower}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: across}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: before}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: reach}
+      - {file: SquarePeg/AcuteSweep.lean, symbol: protected_contact}
+      - {file: SquarePeg/ChordSweep.lean, symbol: factor_ne}
+      - {file: SquarePeg/ChordSweep.lean, symbol: old_iff}
+      - {file: SquarePeg/ChordSweep.lean, symbol: ends}
+      - {file: SquarePeg/ChordSweep.lean, symbol: real_bound}
+      - {file: SquarePeg/ChordSweep.lean, symbol: norm_bound}
+      - {file: SquarePeg/ChordSweep.lean, symbol: region}
+      - {file: SquarePeg/ChordSweep.lean, symbol: bounds}
+      - {file: SquarePeg/ChordSweep.lean, symbol: pin_clear}
+      - {file: SquarePeg/ChordSweep.lean, symbol: chord}
+      - {file: SquarePeg/ChordSweep.lean, symbol: offset}
+      - {file: SquarePeg/ChordSweep.lean, symbol: strict_record}
+      - {file: SquarePeg/AcuteArm.lean, symbol: displacement}
+      - {file: SquarePeg/AcuteArm.lean, symbol: distinct_arms}
+      - {file: SquarePeg/AcuteArm.lean, symbol: same_arm}
+      - {file: SquarePeg/PinExcision.lean, symbol: pos_read}
+      - {file: SquarePeg/PinExcision.lean, symbol: neg_read}
+      - {file: SquarePeg/PinExcision.lean, symbol: glue}
+      - {file: SquarePeg/PinExcision.lean, symbol: ignore}
+      - {file: SquarePeg/PinExcision.lean, symbol: moving_cut}
+      - {file: SquarePeg/PinExcision.lean, symbol: outside}
+      - {file: SquarePeg/PinExcision.lean, symbol: localize}
+      - {file: SquarePeg/WeightedExcursion.lean, symbol: local_change_at_cuts}
+    python: []
+    tests: [tests/test_acute_excursion.py]
+    source: docs/local-acute-tests.md
