@@ -1110,3 +1110,6 @@ import SquarePeg.ReturnChord
 import SquarePeg.ReturnOrder
 
 import SquarePeg.ObserverMarker
+
+import SquarePeg.IntegerFlux
+import SquarePeg.MarkerComplement

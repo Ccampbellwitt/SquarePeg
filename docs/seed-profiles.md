@@ -201,3 +201,62 @@ lower limit at w, but a low-row index can escape at w itself:
 transport only up to v<w does not exclude a T hit with c>=w.
 The wider-model contradiction still needs this and the original
 cap persistence audit. No complete 243/252 proof is claimed.
+
+
+## 7. Extra exterior probe and signed closing row
+
+Erdős found a further exact class X with exterior prediction in the
+original missing-A chart, recharting (J,U,V)=(Q,C,B) in enumerator
+(A,B,C) coordinates, with winding readings (-90,315,-45). The extended
+interval test gives three X roots for each wider opening: an incoming
+mixed-arm root of sign -1 after every I and before every T and R, and
+two outgoing roots of signs +1,-1 after all T. Strict ratio
+separators separate their candidate starting attachments. In
+particular incoming Q/|B|>1.07, outgoing C/B<1.79, all incoming
+T C/|B|>1.79, outgoing T C/B>1.98 and B/|A|<.66. Independently
+replayed integer intervals verify these root-level facts; CI of the
+extended Python transcription is pending.
+
+This suggests the following conditional right-lower strategy.
+Use X_D=(b,c) against the T_D projections and X_S=(b,q)
+against T_V=(a,b); their positive-size coincident ordered pairs
+are forbidden by geometry or give a square. The 315° observation
+at C is the candidate protected cut. If I has upper visits and
+T has a right lower limit w>P, the protected rail and diagonal
+comparison can force X either upper or lower at a parameter at
+least w. A complementary alternating side comparison with the
+low T projection then forces a lower X_S limit at w. Comparing
+X to T on the starting row now captures the signed -1 R prefix.
+If the actual caps and attachments persist and transport forces
+R lower w, the reverse self-side comparison bounds every
+admitted R terminal c<w. Then simultaneous T and X late visits
+would force another late R. A T late visit paired instead with
+a strictly earlier X lower closure gives an alternating side
+crossing. The resulting bound c_T<w would enable the
+first-outward-radius contradiction to the 270° observer reading.
+Each implication uses the original full connected continuations
+and requires verification of the recut, protected cap, first-hit
+attachments and side-crossing hypotheses; root profiles alone
+are insufficient.
+
+For the left-lower case (particularly the final outgoing T avoiding
+the old ratio separator), the extended exact test verifies that the
+fixed-C closure in increasing B/C from every T hit has R net
+charge +1, while the entire R row has charge 0. A candidate
+replacement for the diagonal starting attachment is a signed
+fixed-C closing-row comparison. To use it away from the exact
+germ, one must prove the **uniform zero total charge of the folded
+local tiny-gap row** after micro-deletion, transport the +1
+closing charge on the original clipped cap, extract a clopen set
+excluding remote bottom hits, and locate a connected reverse
+target family. A second complementary comparison would then
+enable a strict interleaved chain of endpoint marks over a fixed
+compact parameter interval; the tangent-disk margin would bound
+its length. None of the required uniform folded row, clopen
+isolation or full connected-lift steps is proved here. This is
+a concrete continuation target, not a proof of the wider models.
+
+These new comparisons were proposed and tested by Erdős; Euclid's
+separate [gap-switch obstruction](marker-gap-switch.md) cautions
+against substituting local labels for actual attachments. The
+unrestricted conjecture remains open.

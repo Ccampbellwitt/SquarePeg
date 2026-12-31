@@ -13072,3 +13072,46 @@ results:
     python: []
     tests: []
     source: docs/joint-degree.md
+
+  - id: marker_gap_switch_local
+    title: "Two local gap-end roles with identical observer labels"
+    statement: "Exact interval enclosures exhibit both middle roles in the same reverse inside double spiral, with n=q=(0,1,0); the 180-degree pair has the same A-segment odd level and both fractions above 3/5. These are local configurations, not a connected gap-switch carrier or closed Jordan counterexample. New Python verification awaits CI."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_marker_gap_switch.py]
+    source: docs/marker-gap-switch.md
+
+  - id: complementary_marker_fractions
+    title: "Complementary marker fractions on a common ordered pair force a square"
+    statement: "For the stated two complex marked equations at common U and V, real fractions summing to one give b=-ia. If U differs from V and the four specified vertices lie on the set, this produces an inscribed positive-size square. The actual common pair and complementary fractions are not established. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkerComplement.lean, symbol: offset_contact}
+      - {file: SquarePeg/MarkerComplement.lean, symbol: complementary_square}
+    python: []
+    tests: []
+    source: docs/marker-gap-switch.md
+
+  - id: wider_auxiliary_profiles
+    title: "Auxiliary exterior probe and fixed-C closing charge at wider openings"
+    statement: "Exact model profiles at 243 and 252 degrees give three auxiliary X roots and strict ratio and row margins. Every T fixed-C closing row has net reverse charge +1, while the entire R row has charge zero. The uniform folded tiny-gap index and global connected continuation are not established; the new test awaits CI."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/seed-profiles.md
+
+  - id: integer_moving_flux
+    title: "Transport of compact discrete integer labels on moving zero spaces"
+    statement: "Source-level Lean construction of finite continuous mask layers on the actual zero space of a continuous cube residual, conserved weighted angular grid flux with nonzero-layer lateral clearance, and zero selected end flux. No extension to the whole half-locus is required. Endpoint mesh independence and geometric Brouwer-degree identity remain open. CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/IntegerFlux.lean, symbol: exists_layer_mask}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: exists_finite_masks}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: integer_flux_transport}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: masked_end_zero}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: integer_flux_zero_end}
+    python: []
+    tests: []
+    source: docs/joint-degree.md

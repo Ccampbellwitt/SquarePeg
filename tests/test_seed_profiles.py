@@ -23,7 +23,7 @@ def reading(observer, first, second, residue, opening):
 
 
 def profile(num, opening, expected, diagonal_separator, side_separator):
-    carrier, exterior, interior, reverse, other = [], [], [], [], []
+    carrier, exterior, interior, reverse, other, auxiliary = [], [], [], [], [], []
     count = 0
     for start, j, middle, ext, sign, b, a, c, hit in roots(num, 1, "diagonal"):
         count += 1
@@ -53,6 +53,10 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
                 interior.append((side,x,y,z,sign))
             else:
                 other.append(side)
+        elif not j and not middle and ext and n == (-90,315,-45):
+            # Here the enumerator's (A,B,C) = (Q,C,B) in the original chart.
+            assert z.b < y.a and y.b < x.a and x.a > 0
+            auxiliary.append((x,y,z,sign))
         elif n == (270,-45,-45) and h == (-45,-270,-90):
             assert j and middle and y.b < x.a and x.b < z.a and z.a > 0
             assert y.sign() != 0
@@ -105,6 +109,38 @@ def profile(num, opening, expected, diagonal_separator, side_separator):
     for _,x,y,z,k in interior:
         assert all(y.a > r[1].b or y.b < r[1].a for r in reverse)
         assert sum(r[-1] for r in reverse if r[1].b < y.a) == -1
+    # Fixed-C closing charge from any T to the collapsed gap.
+    # Use B/C as the increasing normalized closing coordinate;
+    # the normalized signs agree with the unit-gap row.
+    rv=[(y*z.inv(),k) for x,y,z,k in reverse]
+    assert sum(k for _,k in rv)==0
+    for _,x,y,z,k in interior:
+        v=y*z.inv()
+        assert all(v.b < f.a or f.b < v.a for f,_ in rv)
+        assert sum(k for f,k in rv if v.b < f.a)==1
+
+    # Extra exterior Q hit, whose predicted original A is outside.
+    # Its incoming mixed-arm cluster is between every carrier and
+    # every T on the original unit-gap row. It precedes every R.
+    assert len(auxiliary)==3
+    ein=[r for r in auxiliary if r[2].b<0]
+    eout=sorted([r for r in auxiliary if r[2].a>0],key=lambda r:r[2].a)
+    assert len(ein)==1 and ein[0][-1]==-1
+    ex,ey,ez,_=ein[0]
+    assert ey.b<0 and 100*ex.a>107*(-ez).b
+    assert all(y.b<ez.a for _,y,_ in carrier)
+    assert all(ez.b<y.a for _,x,y,z,k in interior)
+    assert all(ez.b<y.a for x,y,z,k in reverse)
+    assert [k for *_,k in eout]==[1,-1]
+    for x,y,z,k in eout:
+        assert y.a>0 and 100*y.b<179*z.a
+        assert all(t[2].b<z.a for t in interior)
+    for _,x,y,z,k in interior:
+        if y.b<0:
+            assert 100*z.a>179*(-y).b
+        else:
+            assert 100*z.a>198*y.b
+            assert 100*y.b<66*(-x).a
 
 
 def test_seed_profiles():
