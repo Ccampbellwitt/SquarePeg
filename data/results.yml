@@ -13869,3 +13869,73 @@ results:
     python: []
     tests: []
     source: docs/alternating-quartet-countermodel.md
+
+  - id: fixed_other_vertex_odd_cut
+    title: "Odd fixed-other-vertex degree outside a protected cell closure"
+    statement: "Same actual globally clopen odd class recut to V=s by appending h-h_s(U) and shearing to fixed gap with strict end signs. Positive side lower bound from distance to closed protected arc; no forced point inside cell. Degree paper, scalar Lean pending CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: high_excluded}
+      - {file: SquarePeg/SupportShear.lean, symbol: low_excluded}
+      - {file: SquarePeg/SupportShear.lean, symbol: end_signs}
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: adjacent_wide_cells_affine_image
+    title: "Distinct wide support-free cells and actual affine completion coverage"
+    statement: "Refine same odd actual selection by maximal support-free cells. Their closures meet, distinct cells oriented-adjacent; fixed narrow vertex swept outside common endpoint. Connected crossings and continuous argument lift on actual arc-product rectangle force affine completion image to contain Jordan closed domain. No weighted extension into interior or square claim. Paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: right_completion}
+      - {file: SquarePeg/SupportShear.lean, symbol: opposite_completion}
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: support_cone_narrow_hits
+    title: "Strict hull cone and joint support restrictions at fixed narrow support hits"
+    statement: "Two-wide inside prediction cannot hit any hull support cone opening ≤90 degrees. Every such sharp support must lie in both wide cell closures; same cell has ≤2, distinct ≤1. Joint support-function inequalities not sufficient, convex relaxed counterexample. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/fixed-narrow-vertex-support.md
+
+  - id: complete_pocket_marker_cell
+    title: "Complete inside-ray marker parity forces pocket incidence"
+    statement: "Support-free pocket closes by hull chord exterior to Jordan interior. For ray TQ with Q inside, complete marker fiber in a pocket containing neither opposite-arc endpoint cancels at fixed narrow cut, with stated protected-cell and odd-degree hypotheses. Wide-associated marker must share other wide cell; narrow-associated marker one of the two wide cells. Do not truncate levels. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-pocket-marker-fibers.md
+
+  - id: two_pocket_twist_local_obstruction
+    title: "Exact local two-pocket twist retains both wide inside markers"
+    statement: "Explicit local annular twist with distinct adjacent exterior pockets, inside prediction and both odd complete wide marker fibers. Alternating triangle-ray endpoints do not imply crossing. Not a global degree class or square-free Jordan counterexample. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/support-pocket-marker-fibers.md
+
+  - id: open_diagonal_marker_metric_recut
+    title: "Actual open diagonal marker pair chart and threshold-resolved degree"
+    statement: "For Y→M directed marker gap, t=1/(2λ)>1/2 yields X=Y+t(1+i)(M-Y), Z=Y+t(1-i)(M-Y). Complete scalar degree zero, exact threshold pair parity equals lower square-diagonal threshold parity by face winding. Algebra Lean pending CI; geometry, elimination and degree paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SupportShear.lean, symbol: kite_affine}
+      - {file: SquarePeg/SupportShear.lean, symbol: open_marker_parameter}
+    python: []
+    tests: []
+    source: docs/marked-diagonal-recut.md
+
+  - id: narrow_marked_four_breaks
+    title: "All four odd marked break sectors in conditional right-hot pattern"
+    statement: "Under strong q-refined unweighted no-wide and sole narrow right-hot assumptions, complete positive opposite-arc diagonal-marker pair degree even; true-pair degrees imply alternating four gap colors. Other even true-pair marked classes may cancel marker-only charge; no selected E-only parity or square. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/marked-diagonal-recut.md

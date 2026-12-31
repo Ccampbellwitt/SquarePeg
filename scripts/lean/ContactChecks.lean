@@ -1026,3 +1026,10 @@ open SquarePeg
 #print axioms SquarePeg.ThreeSupport.sector_omits
 #print axioms SquarePeg.ThreeSupport.other_role
 #print axioms SquarePeg.ThreeSupport.positive_zero_middle
+#print axioms SquarePeg.SupportShear.high_excluded
+#print axioms SquarePeg.SupportShear.low_excluded
+#print axioms SquarePeg.SupportShear.end_signs
+#print axioms SquarePeg.SupportShear.right_completion
+#print axioms SquarePeg.SupportShear.opposite_completion
+#print axioms SquarePeg.SupportShear.kite_affine
+#print axioms SquarePeg.SupportShear.open_marker_parameter
