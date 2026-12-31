@@ -131,6 +131,8 @@ import SquarePeg.SideAspectTransfer
 
 import SquarePeg.UnmarkedAspect
 
+import SquarePeg.RectangleDiagonal
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1391,3 +1393,11 @@ open SquarePeg
 #print axioms SquarePeg.UnmarkedAspect.rectangle_graph
 #print axioms SquarePeg.UnmarkedAspect.at_least_one_wide
 #print axioms SquarePeg.UnmarkedAspect.both_wide
+
+#print axioms SquarePeg.RectangleDiagonal.all_level_count
+#print axioms SquarePeg.RectangleDiagonal.strict_inner_combo
+#print axioms SquarePeg.RectangleDiagonal.reciprocal_product
+#print axioms SquarePeg.RectangleDiagonal.local_jacobian
+#print axioms SquarePeg.RectangleDiagonal.graph_determinant_negative
+#print axioms SquarePeg.RectangleDiagonal.retarget_graph
+#print axioms SquarePeg.RectangleDiagonal.retarget_one_collapse

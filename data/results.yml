@@ -14790,3 +14790,74 @@ results:
     python: []
     tests: []
     source: docs/proper-wide-ray-extension.md
+
+  - id: compact_paired_rectangle_odd_carrier
+    title: "One connected paired actual rectangle carrier on shared parameter complement"
+    statement: "Complete product fixed-P degree one on compact positive intervals gives paired connected continuum in prescribed odd factor components over closure of eligible P range. Both positive over interior; no common vertex beyond P or aspect linkage. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/compact-paired-rectangle-carrier.md
+
+  - id: complete_rectangle_interior_diagonal_levels
+    title: "All exact interior diagonal levels retain odd proper actual rectangle degree"
+    statement: "At fixed exposed P exact nonendpoint levels have unit signed degree; 2|a|-1 independent interior marks, proper global release and all protected. Odd XP gaps on both aspect sides. Conditional paper; algebra Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: all_level_count}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: strict_inner_combo}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reciprocal_product}
+    python: []
+    tests: []
+    source: docs/rectangle-interior-diagonal-levels.md
+
+  - id: complete_rectangle_outer_wide_diagonal_levels
+    title: "Proper wide negative diagonal marks together with all interior marks"
+    statement: "Exact chosen outer levels guarantee new nonzero observer winding in at least one reverse auxiliary triangle at support, odd full product and finite exact-label refinement. Remote collapse forbidden by short opposite arcs. Combined interior and outer fibers give 4|a|+2 genuine proper marks, all protected except P; finite count not unbounded. Conditional paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: all_level_count}
+    python: []
+    tests: []
+    source: docs/rectangle-outer-diagonal-levels.md
+
+  - id: exact_local_opposite_aspect_same_labels
+    title: "Actual local opposite-aspect rectangle branches with identical split labels"
+    statement: "Exact polygon and annular twist realize aspect 1/2 and 2 at same support, true cells and exact labels, same nonzero local signed degree. Abstract full-gap graph tests degree-only inference. No complete global degree or square-free claim. Paper; algebra Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: local_jacobian}
+    python: []
+    tests: []
+    source: docs/rectangle-opposite-aspect-local-obstruction.md
+
+  - id: common_diagonal_paired_sweep_countermodel
+    title: "Common-diagonal paired sweep and local odd perturbation countermodel"
+    statement: "Annular routing and twists yield same labels and common actual P,Y across exposed support arc; perturbation gives local transverse odd rows, shared complete diagonal marks also possible. No complete global degree or square-free claim. Paper; determinant Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: graph_determinant_negative}
+    python: []
+    tests: []
+    source: docs/paired-rectangle-local-degree-countermodel.md
+
+  - id: narrow_right_square_triangle_retarget_both_sides
+    title: "Odd proper narrow-right square triangles with inside and beyond diagonal marks"
+    statement: "Q=P+L(Y-P), exact split labels and individual old observer loops persist through midpoint (omit old n_Y). Compact L boxes transfer each odd rectangle aspect entry to equal-leg faces in both L halves. Global release both proper marked classes, right P narrow, other marks protected; no square. Conditional paper; algebra Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: retarget_graph}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: retarget_one_collapse}
+    python: []
+    tests: []
+    source: docs/rectangle-narrow-right-retarget.md
+
+  - id: narrow_right_complete_bisector_free_bit_classes
+    title: "Complete bisector parity yields two odd free narrow-right triangle classes"
+    statement: "Support negative ray absent, full exact zero-prefix bisector degree one, inside and beyond bits complementary. Same-cell complete Y fibers give disjoint odd free triangle parity classes with negative bit zero. Distinct cells may truncate fibers; no sign of Q or connection proved. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/rectangle-narrow-right-retarget.md

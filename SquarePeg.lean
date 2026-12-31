@@ -1193,3 +1193,5 @@ import SquarePeg.MarkerSideBridge
 import SquarePeg.SideAspectTransfer
 
 import SquarePeg.UnmarkedAspect
+
+import SquarePeg.RectangleDiagonal
