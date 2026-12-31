@@ -13227,7 +13227,7 @@ results:
 
   - id: upper_carrier
     title: "Upper clearance for a fixed supported carrier"
-    statement: "For the positive 216 degree starting model under the marked-degree and collar hypotheses with square exclusion, the supported carrier cannot escape at gap one. Lean excludes upper escape for explicit attached projections, comparison data, gap protection and lifted turns. The extraction of those inputs on the curve, including the side reading and signed transport, is on paper. Upper escape of the exterior probe remains open."
+    statement: "For the positive 216 degree starting model under the marked-degree and collar hypotheses with square exclusion, the supported carrier cannot escape at gap one. Lean excludes upper escape for explicit attached projections, comparison data, gap protection and lifted turns. The extraction of those inputs on the curve, including the side reading and signed transport, is on paper. The subsequent probe_end result treats the remaining probe alternative."
     status: conditional
     lean:
       - {file: SquarePeg/StripEnds.lean, symbol: approaches_of_mem}
@@ -13255,3 +13255,41 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/upper-carrier.md
+
+  - id: probe_end
+    title: "Two diagonal windows and a reverse side comparison"
+    statement: "Under the positive limiting 216 degree tip and stated cap, persistence and probe hypotheses, an upper probe on the left is impossible when there is no lower probe on the left. Lean derives a genuine square from the two diagonal tests, a compatible side test and the attached projection data. Their construction and the angle arguments on a Jordan curve are on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/SelectedJump.lean, symbol: increment}
+      - {file: SquarePeg/SelectedJump.lean, symbol: transport}
+      - {file: SquarePeg/SelectedJump.lean, symbol: detour}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: chord_zero}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: chord_pos}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: small_of_zero}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: horizontal}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: no_low_before}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: reverse_floor}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: chord_eq_size}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: route_compact}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: route_connected}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: route_clear}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: restrict_test}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: reaches_route}
+      - {file: SquarePeg/ProbeEnd.lean, symbol: no_upper}
+      - {file: SquarePeg/ProbePassage.lean, symbol: back_gap}
+      - {file: SquarePeg/ProbePassage.lean, symbol: unique_gap}
+      - {file: SquarePeg/ProbePassage.lean, symbol: lift_gap}
+      - {file: SquarePeg/ProbePassage.lean, symbol: apex_cont}
+      - {file: SquarePeg/ProbePassage.lean, symbol: side_cont}
+      - {file: SquarePeg/ProbePassage.lean, symbol: apex_size}
+      - {file: SquarePeg/ProbePassage.lean, symbol: apex_ne}
+      - {file: SquarePeg/ProbePassage.lean, symbol: on_diagonal}
+      - {file: SquarePeg/ProbePassage.lean, symbol: images_compact}
+      - {file: SquarePeg/ProbePassage.lean, symbol: short_diagonal}
+      - {file: SquarePeg/ProbePassage.lean, symbol: diagonal_passage}
+      - {file: SquarePeg/ProbePassage.lean, symbol: side_passage}
+      - {file: SquarePeg/ProbePassage.lean, symbol: square_of_tests}
+    python: []
+    tests: [tests/test_probe_end.py, tests/test_return_classes.py]
+    source: docs/probe-end.md
