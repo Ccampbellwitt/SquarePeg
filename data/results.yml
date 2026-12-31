@@ -14498,3 +14498,60 @@ results:
     python: []
     tests: []
     source: docs/fixed-support-linking-countermodel.md
+
+  - id: complete_bisector_split_winding_fiber
+    title: "Exact jointly refined bisector-marker fiber"
+    statement: "Embedded planar arc straightening with moving endpoints preserves both true chord-closed winding labels on compact equidistance zero set. Signed complete fiber is one for zero shifts, zero for all others; fixed exposed polar row gives a=m,b=-m. Paper geometry; scalar identities Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/BisectorFiber.lean, symbol: residual_dot}
+      - {file: SquarePeg/BisectorFiber.lean, symbol: chord_parameter_zero}
+      - {file: SquarePeg/BisectorFiber.lean, symbol: exact_split}
+    python: []
+    tests: []
+    source: docs/complete-bisector-fiber.md
+
+  - id: same_cell_exact_partial_end_cancellation
+    title: "Actual same-cell exact-label partial-end recut"
+    statement: "Compact aspect-to-fixed-short-gap homotopy of actual incidence rows with graph elimination; the exact complete marker fiber and complete radial mass give zero partial-end parity in same-cell remote class. Arbitrary projected bits not asserted. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/complete-bisector-fiber.md
+
+  - id: global_marker_only_support_sweep
+    title: "Global actual marker-only support sweep"
+    statement: "Refine original proper odd geometric class by protected cells; gap colors give all narrow/wide odd pair degrees. Their closures intersect, distinct ones are directed-adjacent with uniform two-ended collapse. Odd fixed narrow support sweep outside common closure, support aperture strictly greater than pi/2. Conditional paper geometry."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-marker-support-sweep.md
+
+  - id: partial_exterior_pocket_chord_countermodel
+    title: "Local endpoint partial-pocket winding countermodel"
+    statement: "Twisted polygon realizes actual marker-only geometry and all labels at initial endpoint of one protected cell with Y in another, while p nonzero. Completing full detour is valid; replacing partial chord is not. Additional tail negative-ray fiber at anchored support. No original global oddness or square exclusion. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-marker-support-sweep.md
+
+  - id: acute_cell_complete_partial_wall_zero
+    title: "Acute-cell-only support recut removes midpoint-fiber truncation"
+    statement: "Refine one old acute cell, not Y. Exposed average and equal acute radii plus order keep old Y and primed M remote on full actual shape boxes. Complete fixed-gap exact split weights give zero total partial-wall degree including different acute cells. Not componentwise or positive compact loop. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/acute-cell-complete-partial-wall.md
+
+  - id: marker_only_global_segment_carrier
+    title: "One actual segment-incidence carrier spans all interior targets and eligible supports"
+    statement: "Actual odd M-U gap recut by continuous radial angular sweep pi gives odd interior marked segment incidence for each U=X,Y,Z. Nested clopen isolation on compact closure gives one connected carrier over closure of Jordan interior, positive actual M=P at every eligible support outside common closure. Component fixed-support degree unproved; boundary may collapse. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/global-marker-support-sweep.md

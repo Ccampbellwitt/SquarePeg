@@ -1183,3 +1183,5 @@ import SquarePeg.PinLimit
 import SquarePeg.CommonTangent
 import SquarePeg.TwoPoles
 import SquarePeg.RadialPair
+
+import SquarePeg.BisectorFiber
