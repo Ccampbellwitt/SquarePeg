@@ -73,6 +73,9 @@ import SquarePeg.ProbeSeed
 import SquarePeg.FiniteArm
 import SquarePeg.ProbeCut
 import SquarePeg.FiniteDeletion
+import SquarePeg.InflatedRadii
+import SquarePeg.CenterRays
+import SquarePeg.CenterPhase
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -939,3 +942,54 @@ open SquarePeg
 #print axioms FiniteDeletion.at_limit
 #print axioms FiniteDeletion.ends
 #print axioms FiniteDeletion.high_end
+#print axioms InflatedRadii.cost_nonneg
+#print axioms InflatedRadii.cost_cont
+#print axioms InflatedRadii.cost_cycle
+#print axioms InflatedRadii.disc_cycle
+#print axioms InflatedRadii.expansion
+#print axioms InflatedRadii.sufficient
+#print axioms InflatedRadii.no_change
+#print axioms InflatedRadii.admissible
+#print axioms InflatedRadii.critical
+#print axioms InflatedRadii.closed_annulus
+#print axioms InflatedRadii.realize
+#print axioms InflatedRadii.proxy
+#print axioms InflatedRadii.Fits.radii
+#print axioms InflatedRadii.Fits.diameter
+#print axioms InflatedRadii.Fits.tangent
+#print axioms InflatedRadii.Fits.order
+#print axioms InflatedRadii.Fits.side
+#print axioms InflatedRadii.Fits.square
+#print axioms InflatedRadii.unscaled
+#print axioms InflatedRadii.Fits.side_floor
+#print axioms CenterRays.k_pos
+#print axioms CenterRays.kk
+#print axioms CenterRays.one_lt
+#print axioms CenterRays.radial_identity
+#print axioms CenterRays.radial_change
+#print axioms CenterRays.Exceptional.positive
+#print axioms CenterRays.Exceptional.inflated
+#print axioms CenterRays.Exceptional.other
+#print axioms CenterRays.farther
+#print axioms CenterRays.Exceptional.away
+#print axioms CenterRays.Exceptional.comparable
+#print axioms CenterRays.ray_iff
+#print axioms CenterRays.predictions
+#print axioms CenterRays.norm_rays
+#print axioms CenterRays.equal_diagonals
+#print axioms CenterRays.zero
+#print axioms CenterRays.quadrant
+#print axioms CenterRays.other_predictions
+#print axioms CenterRays.Exceptional.restore
+#print axioms CenterPhase.spanning
+#print axioms CenterPhase.continuous_x
+#print axioms CenterPhase.continuous_y
+#print axioms CenterPhase.continuous_residual
+#print axioms CenterPhase.nonzero
+#print axioms CenterPhase.continuous_request
+#print axioms CenterPhase.request_ne
+#print axioms CenterPhase.sector_bound
+#print axioms CenterPhase.sector
+#print axioms CenterPhase.continuous_det
+#print axioms CenterPhase.det_zero
+#print axioms CenterPhase.sections
