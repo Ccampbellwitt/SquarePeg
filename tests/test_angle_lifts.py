@@ -49,6 +49,10 @@ def test_angle_lifts():
     total, interior, ordered, flat = 0, 0, 0, 0
     table = []
     for start, j, inside, positive, sign, b, a, c, hit in roots(4, 1, "diagonal"):
+        # Test the side cutoff before filtering by order or by Q.
+        vb, va = vertex(b), vertex(a)
+        side_sq = norm((vb[0]-va[0], vb[1]-va[1]))
+        assert a[0].b < 25*side_sq.a
         total += 1
         if positive:
             continue
