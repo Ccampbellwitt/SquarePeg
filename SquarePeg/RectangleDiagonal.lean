@@ -105,4 +105,40 @@ theorem outer_retarget_beyond {x t l : ℝ} (hxt : x < t) (hl : 1 < l) :
   have h := mul_pos (sub_pos.mpr hl) (sub_pos.mpr hxt)
   nlinarith
 
+/-- Determinant of the two collinearity rows at a strict bracket. -/
+theorem bracket_row_determinant (a b : ℝ) :
+    (-b)*(a-1)-a*(1-b) = b-a := by ring
+
+/-- The local residual row change is invertible in strict bracket order. -/
+theorem bracket_row_det_pos {a b : ℝ} (ha : a < 1) (hb : 1 < b) :
+    0 < (-b)*(a-1)-a*(1-b) := by
+  rw [bracket_row_determinant]
+  linarith
+
+/-- Both diagonal subtriangles retain positive orientation at an interior mark. -/
+theorem pocket_split_orientations {u : ℝ} (hu : 0 < u) (hv : u < 1) :
+    0 < u ∧ 0 < 1-u := by
+  constructor <;> linarith
+
+/-- The signed area of the complementary split triangle at general aspect. -/
+theorem pocket_aspect_split_det (t u : ℝ) :
+    (t-u)*u - u*(-u) = t*u := by ring
+
+/-- An exact aspect box is bounded if the side has a positive floor. -/
+theorem pocket_aspect_ceiling {d t D : ℝ} (hd : 0 < d) (h : t*d ≤ D) :
+    t ≤ D/d := (le_div_iff₀ hd).2 h
+
+/-- At the interior split the right-angle defect vanishes only at midpoint. -/
+theorem pocket_midpoint_defect {u : ℝ} (hu : 0 < u) :
+    (-u)*(1-u)+u*u = 0 ↔ u = 1/2 := by
+  have h : (-u)*(1-u)+u*u = u*(2*u-1) := by ring
+  rw [h]
+  constructor
+  · intro he
+    rcases mul_eq_zero.mp he with hz | hz
+    · linarith
+    · linarith
+  · intro he
+    norm_num [he]
+
 end SquarePeg.RectangleDiagonal

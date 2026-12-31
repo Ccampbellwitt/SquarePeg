@@ -14998,3 +14998,63 @@ results:
     python: []
     tests: []
     source: docs/outer-retarget-paired-pocket-bracket.md
+
+  - id: complete_pocket_sheet_indicator
+    title: "Complete old-X pocket-state scalar endpoint parity"
+    statement: "Full selected state on closed disk-ray, finite isolation intervals and ordinary winding endpoint parity; full old-X inner/out parity equals complete endpoint-state indicator. Fixed support A, favorable class, independently audited conditional."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/old-marker-pocket-sheet-parity.md
+
+  - id: free_acute_narrow_n_equals_q
+    title: "Unweighted free actual triangle with matching prediction windings"
+    statement: "Disjoint arc sweep and complete T-level projection; exact n=q on specified cells and exterior pocket, odd ordinary degree, whole collapse at S. Removes all auxiliary marks; no fourth contact. Independently audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: bracket_row_determinant}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: bracket_row_det_pos}
+    python: []
+    tests: []
+    source: docs/pocket-bracket-free-triangle-projection.md
+
+  - id: pocket_nq_local_counterexample
+    title: "Exact rational local n=q pocket countermodel"
+    statement: "61-vertex Jordan polygon with paired bracket, exact n=q and exterior missing R. Contains another square at P; not square-free globally. Exact BigInt checks, Python reproduction pending CI."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_pocket_n_equals_q.py]
+    source: docs/pocket-n-equals-q-local-countermodel.md
+
+  - id: free_pocket_exact_diagonal_split
+    title: "Full actual diagonal marker with exact split winding labels"
+    statement: "Complete odd fixed-support marker fiber and proper released marked class; split n=(0,a,b) and all-zero other triangle. Marked gap-color transfer, no midpoint guarantee. Independently audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: pocket_split_orientations}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: pocket_midpoint_defect}
+    python: []
+    tests: []
+    source: docs/free-pocket-diagonal-marker.md
+
+  - id: free_diagonal_upward_aspect_outer_marker
+    title: "Complete aspect retarget to narrow-right square triangle with beyond marker"
+    statement: "Full t=1 entry odd without q or pocket, positive size and order exclude u=0, bounded t; u=1,t>1 high face odd. Proper actual marked class; not an unweighted projection or square. Independently audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: pocket_aspect_split_det}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: pocket_aspect_ceiling}
+    python: []
+    tests: []
+    source: docs/free-pocket-diagonal-upward-retarget.md
+
+  - id: free_pocket_high_face_projection_dichotomy
+    title: "Complete high-face projection to free narrow-right or after-order class"
+    statement: "All ray crossings with exact exterior state, selected mouth excluded. Before-order odd equals free n=q in new exterior pocket plus distinct proper marked reverse-order class. Exactly one odd, no square verdict. Independently audited conditional."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/free-pocket-high-face-projection.md
