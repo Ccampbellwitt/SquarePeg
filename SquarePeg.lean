@@ -1081,3 +1081,4 @@ import SquarePeg.OrderedObservers
 import SquarePeg.DoubleProjection
 import SquarePeg.NearestWinding
 import SquarePeg.TurningSectors
+import SquarePeg.DiagonalFibers

@@ -83,7 +83,11 @@ def test_angle_lifts():
         assert 383*S < v.a <= v.b < 425*S
         assert 563*S < w.a <= w.b < 1385*S
         assert b[0].b < q2.a and c[0].b < q2.a and a[0].b < q2.a
-        assert 45*S < (v-u).a <= (v-u).b < 135*S
+        # Radial and angular margins used for the two diagonal marks.
+        # The first coordinate of each model point encloses squared radius.
+        assert 48*S < (v-u).a <= (v-u).b < 125*S
+        assert 10000*a[0].b < 54**2*c[0].a
+        assert c[0].b < b[0].a
         assert w.a//S == w.b//S
         table.append((w.a//S, sign, a[1]))
     print("All, interior, cyclic, zero opposite windings:", total, interior, ordered, flat)
