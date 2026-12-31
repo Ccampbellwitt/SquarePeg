@@ -2,6 +2,7 @@ import Mathlib
 /-! Scalar identities used in rectangle diagonal insertion and retargeting.
 Geometric degree and winding topology remain paper-level. -/
 namespace SquarePeg.RectangleDiagonal
+open scoped BigOperators
 theorem all_level_count {a : ℤ} (ha : a ≠ 0) :
     (if 0 < a then a else -a-1) +
     (if 0 < a then a-1 else -a) = 2*|a|-1 := by
@@ -140,5 +141,64 @@ theorem pocket_midpoint_defect {u : ℝ} (hu : 0 < u) :
     · linarith
   · intro he
     norm_num [he]
+
+/-- Clockwise perpendicular from a positively directed nonzero hull mouth. -/
+theorem reverse_mouth_det (x y t : ℝ) :
+    x*(-t*x)-y*(t*y) = -t*(x^2+y^2) := by ring
+
+theorem reverse_mouth_outside {x y t : ℝ} (ht : 0 < t)
+    (hv : 0 < x^2+y^2) : x*(-t*x)-y*(t*y) < 0 := by
+  rw [reverse_mouth_det]
+  have h := mul_pos ht hv
+  linarith
+
+/-- Eliminate the common signed entry from the two complete fiber rows. -/
+theorem signed_ladder_relation {N U B A Aprev : ℤ}
+    (h₁ : B+A = -N) (h₂ : U = B+Aprev) :
+    N+U = Aprev-A := by omega
+
+/-- A finite signed label ladder telescopes without any sign assumption. -/
+theorem signed_ladder_telescopes (N U A : ℕ → ℤ)
+    (h : ∀ j, N j+U j = A (j+1)-A j) (k : ℕ) :
+    (∑ j ∈ Finset.range k, (N j+U j)) = A k-A 0 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ih, h k]
+    omega
+
+/-- Two orthogonal inward radial inequalities and the far marker bound. -/
+theorem terminal_record_far_marker_bound {a b d L r : ℝ}
+    (hd : 0 < d) (hL : 1 ≤ L)
+    (hx : 2*a ≤ -L*d) (hy : 2*b ≤ -d)
+    (hr : a^2+b^2=r^2) :
+    (L*d)^2+d^2 ≤ 4*r^2 := by
+  have hLd : 0 ≤ L*d := mul_nonneg (by linarith) hd.le
+  have hx' := mul_nonneg (show 0 ≤ -2*a-L*d by linarith)
+    (show 0 ≤ -2*a+L*d by linarith)
+  have hy' := mul_nonneg (show 0 ≤ -2*b-d by linarith)
+    (show 0 ≤ -2*b+d by linarith)
+  have hx'' : (L*d)^2 ≤ 4*a^2 := by nlinarith only [hx']
+  have hy'' : d^2 ≤ 4*b^2 := by nlinarith only [hy']
+  nlinarith only [hx'', hy'', hr]
+
+/-- At a record disk the lower radial marker bounds size by angular spread. -/
+theorem terminal_record_angle_bound {a b d x y r : ℝ}
+    (hd : 0 < d) (hunit : x^2+y^2=1)
+    (hz : 2*b ≤ -d) (hu : 2*(a*x+b*y) ≤ -d)
+    (hr : a^2+b^2=r^2) :
+    d^2 ≤ 2*r^2*(1+y) := by
+  have hs : a*x+b*(1+y) ≤ -d := by linarith
+  have hm := mul_nonneg
+    (show 0 ≤ -(a*x+b*(1+y))-d by linarith)
+    (show 0 ≤ -(a*x+b*(1+y))+d by linarith)
+  have hsq : d^2 ≤ (a*x+b*(1+y))^2 := by nlinarith only [hm]
+  have he : x^2+(1+y)^2 = 2*(1+y) := by nlinarith only [hunit]
+  calc
+    d^2 ≤ (a*x+b*(1+y))^2 := hsq
+    _ ≤ (a*x+b*(1+y))^2+(a*(1+y)-b*x)^2 :=
+      le_add_of_nonneg_right (sq_nonneg _)
+    _ = (a^2+b^2)*(x^2+(1+y)^2) := by ring
+    _ = 2*r^2*(1+y) := by rw [hr, he]; ring
 
 end SquarePeg.RectangleDiagonal

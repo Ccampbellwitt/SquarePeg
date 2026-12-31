@@ -15058,3 +15058,63 @@ results:
     python: []
     tests: []
     source: docs/free-pocket-high-face-projection.md
+
+  - id: virtual_late_cell_half_levels
+    title: "Complete late-cell inner levels and fixed-support half crossing"
+    statement: "Exact virtual disk state, unit half levels yield actual W in PR and signed half circle U at A; no half-only global release."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/virtual-inner-levels-radial-half.md
+
+  - id: proper_semicircle_detour_marker
+    title: "Proper embedded half-circle and negative-ray path marker"
+    statement: "Retain full target path endpoints R and P excluded, fixed support half degree odd, proper full marked row with negative detour elsewhere."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/proper-half-circle-marker.md
+
+  - id: bilateral_exact_lower_half_records
+    title: "Same selected lower-half radial marker on both terminal arms"
+    statement: "For both k signs choose lower neighboring level, retain exact m_U and both w_i,w_o=k by full isotope; proper global detour and genuine lower half at both terminal support arms. Conditional independently audited."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/bilateral-lower-half-terminal-markers.md
+
+  - id: reverse_order_fixed_support_return
+    title: "Fixed-support reverse u-box and diagonal free projection"
+    statement: "Hull-mouth determinant excludes adjacent collapse at fixed A; odd free reverse triangle q=n−e_Z. Global proper if b≠1; b=1 wall explicit. Independently reviewed conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reverse_mouth_det}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reverse_mouth_outside}
+    python: []
+    tests: []
+    source: docs/reverse-order-diagonal-return.md
+
+  - id: bilateral_signed_label_ladder
+    title: "Bilateral edge aspect and finite signed label ladder"
+    statement: "Full signed inner/outer face transfer; N_s+U_(a−s)=A_(s−1)−A_s, finite support, exact same-base paired markers from odd free class, not independent face degrees. No sign contradiction. Audited conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: signed_ladder_relation}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: signed_ladder_telescopes}
+    python: []
+    tests: []
+    source: docs/bilateral-edge-label-ladder.md
+
+  - id: terminal_record_radial_bounds
+    title: "Quantitative bilateral terminal record disk inequalities"
+    statement: "At selected terminal support rows, record disk yields (Ld)^2+d^2≤4r^2 and d^2≤2r^2(1+y). Excludes nonzero relative size at antipodal angle limit, not zero size ratio or fourth clearance. Elementary conditional."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: terminal_record_far_marker_bound}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: terminal_record_angle_bound}
+    python: []
+    tests: []
+    source: docs/terminal-record-radial-bounds.md
