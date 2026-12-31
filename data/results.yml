@@ -15302,3 +15302,45 @@ results:
     python: []
     tests: [tests/test_actual_contact_disconnect.py]
     source: docs/actual-contact-disconnect.md
+
+  - id: common_actual_D_support_endpoint
+    title: "Same odd D-side support for both actual aspect signs"
+    statement: "Under reduced actual-contact support strip, a compact predicted quadrant at each fixed support compares both actual D-side sign degrees to one predicted square row. Exactly one common odd endpoint; no actual aspect crossing."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: common_contact_endpoint}
+    python: []
+    tests: []
+    source: docs/actual-contact-D-side-parity.md
+
+  - id: C_side_reversed_contact_winding
+    title: "Reversed C marker chronology and intrinsic complementary winding"
+    statement: "Exterior pushed compensation keeps both chronology classes; the filled pocket gives virtual winding plus genuine complementary winding one. Zero virtual label gives G=1, proper global recut if the complete reversed row is odd."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: contact_complement_winding}
+    python: []
+    tests: []
+    source: docs/actual-contact-C-side-parity.md
+
+  - id: C_side_complete_ray_fiber_parities
+    title: "Complete C-side predicted ray fiber parities and nonunit marker recut"
+    statement: "Pocket indicator times winding-state parity gives unit A and even B zero-level fibers; reversed charges equal correct C B charge. Common D endpoint B yields global unequal rectangle recut on each aspect sign; m=k extends A recut when k is neither zero nor one. No cross-aspect connection."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reversed_contact_A_charge}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: reversed_contact_B_charge}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: common_B_contact_recut}
+      - {file: SquarePeg/RectangleDiagonal.lean, symbol: nonunit_contact_marker}
+    python: []
+    tests: []
+    source: docs/actual-contact-C-ray-fibers.md
+
+  - id: C_side_wrong_order_contact_countermodel
+    title: "Exact 103-vertex wrong-order C contact and predicted approach"
+    statement: "Rational simple polygon with true wide rectangle labels, virtual S' zero, G=1 and wrong chronology S' before R despite physical P<R<T<S'. Interior predicted R_n approaches R with compensated sweep pi; affine vertical scaling gives either unequal aspect. Local only; no global odd row or square exclusion."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_c_side_wrong_order_ghost.py]
+    source: docs/C-side-wrong-order-ghost.md

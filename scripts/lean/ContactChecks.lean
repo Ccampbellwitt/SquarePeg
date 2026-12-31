@@ -1453,3 +1453,10 @@ open SquarePeg
 #print axioms SquarePeg.RectangleDiagonal.fixed_contact_min_eq_distance
 #print axioms SquarePeg.RectangleDiagonal.contact_row_rotation
 #print axioms SquarePeg.RectangleDiagonal.contact_endpoint_cancellation
+
+#print axioms SquarePeg.RectangleDiagonal.common_contact_endpoint
+#print axioms SquarePeg.RectangleDiagonal.contact_complement_winding
+#print axioms SquarePeg.RectangleDiagonal.reversed_contact_A_charge
+#print axioms SquarePeg.RectangleDiagonal.reversed_contact_B_charge
+#print axioms SquarePeg.RectangleDiagonal.common_B_contact_recut
+#print axioms SquarePeg.RectangleDiagonal.nonunit_contact_marker
