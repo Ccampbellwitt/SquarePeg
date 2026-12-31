@@ -80,7 +80,7 @@ def chord_crossing(u, v, q):
     return k if ell.sign() == k else 0
 
 
-def q_labels(vs):
+def q_labels(vs, interior=True):
     """The q_T arc-and-chord windings on positive boundary orientation."""
     ps = [point(v) for v in vs]
     q = sub(add(ps[1], ps[2]), ps[0])
@@ -106,19 +106,31 @@ def q_labels(vs):
         labels[3 - i - j] = (primitive(vs[j]) - primitive(vs[i])
                               - chord_crossing(ps[i], ps[j], q))
     # The third avoiding arc is the long complementary one.
-    # Since Q is strictly inside, the three windings sum to one.
-    labels[order[1]] = 1 - labels[order[0]] - labels[order[2]]
+    # The three windings sum to the inside indicator.
+    labels[order[1]] = int(interior) - labels[order[0]] - labels[order[2]]
     return order, tuple(labels), q, rho2, theta
 
 
 def test_exact_all_gap_marker_charges():
     rows = Counter()
     signed = Counter()
+    exterior = Counter()
+    exterior_signed = Counter()
     total = 0
     for start, j, inside, positive, sign, b, a, c, hit in roots(5, -1, "diagonal"):
         total += 1
+        # Exhaust the all-gap size chart before filtering signs/labels.
+        side_sq = norm(sub(point(a), point(b)))
+        assert all(v[0].b < 16*side_sq.a for v in (a,b,c))
         n, middle = triangle_data(start, j, inside, b, a, c, hit)
-        if not positive or n != (0, 1, 0):
+        if n != (0, 1, 0):
+            continue
+        if not positive:
+            assert bool(j) != inside
+            order, q_wind, *_ = q_labels((a,b,c), interior=False)
+            assert order[1] == middle
+            exterior[middle,q_wind] += 1
+            exterior_signed[middle,q_wind] += sign
             continue
         assert bool(j) != inside  # reverse ABC order
         order, q_wind, q, rho2, theta = q_labels((a, b, c))
@@ -161,6 +173,8 @@ def test_exact_all_gap_marker_charges():
     middle_b = tuple(sum(n * m[i] for (mid, q), n in rows.items() if mid == 1
                          for m in [(1 + q[0], q[1] - 1, q[2])])
                      for i in range(3))
+    assert exterior == {(1,(-1,1,0)):9, (1,(0,0,0)):2, (0,(0,0,0)):6}
+    assert exterior_signed == {(1,(-1,1,0)):1, (1,(0,0,0)):0, (0,(0,0,0)):0}
     assert all_gap == (13, 0, 2)
     assert middle_b == (11, 0, 2)
 

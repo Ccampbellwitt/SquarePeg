@@ -1,3 +1,8 @@
+import SquarePeg.CappedPair
+import SquarePeg.AngularMask
+import SquarePeg.AngularIndex
+import SquarePeg.AngularPhysical
+import SquarePeg.AngularWeighted
 import SquarePeg.AllGapMarks
 import SquarePeg.EndpointNeighborhood
 import SquarePeg.GridRefinement
@@ -842,3 +847,24 @@ open SquarePeg
 #print axioms UpperCarrier.lower_impossible
 #print axioms UpperCarrier.no_upper
 #print axioms UpperCarrier.upper_clearance
+
+#print axioms SquarePeg.CappedPair.low_equal
+#print axioms SquarePeg.CappedPair.equal_or_above
+#print axioms SquarePeg.CappedPair.comparable
+#print axioms SquarePeg.AngularIndex.weightedSlice_congr
+#print axioms SquarePeg.AngularIndex.localFlux_congr
+#print axioms SquarePeg.AngularIndex.localFlux_zero
+#print axioms SquarePeg.AngularIndex.localFlux_add
+#print axioms SquarePeg.AngularIndex.localFlux_germ_congr
+#print axioms SquarePeg.AngularIndex.exists_mask
+#print axioms SquarePeg.AngularIndex.mask_stable
+#print axioms SquarePeg.AngularIndex.index_holds_for
+#print axioms SquarePeg.AngularIndex.index_empty
+#print axioms SquarePeg.AngularIndex.index_union
+#print axioms SquarePeg.AngularIndex.index_germ_congr
+#print axioms SquarePeg.AngularIndex.index_all_circulation
+#print axioms SquarePeg.AngularIndex.physicalLayer_index
+#print axioms SquarePeg.AngularIndex.Multiplicity.exists_support
+#print axioms SquarePeg.AngularIndex.Multiplicity.finiteIndex_congr
+#print axioms SquarePeg.AngularIndex.Multiplicity.index_read
+#print axioms SquarePeg.AngularIndex.MovingMultiplicity.index_transport

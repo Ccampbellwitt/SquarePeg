@@ -297,3 +297,18 @@ inner cap constant 10 is needed. The full widened physical-side
 marked I degree and cap/persistence/micro-deletion hypotheses
 still need to be integrated; this is conditional geometry,
 not a theorem for arbitrary Jordan curves.
+
+
+## 10. Widened starting transfer and review
+
+[Wider starting transfer](wider-start-transfer.md) gives the actual
+original I label equivalence, −1 oriented physical base degree
+and +1 marker fiber, K=10 empty cap and explicit micro-deletion
+disk margins, per-clopen common collar and same-seed T height
+group under the inherited model assumptions. The expanded exact
+test checks original n/q equivalence and physical orientation.
+Erdős and Gauss independently derived/checked the identities,
+micro-deletion and cofinal selection, complementing the earlier
+branch audit. This is a conditional model-specific paper route
+under the inherited sector and connected-selection machinery,
+not a Lean-verified or unrestricted theorem.

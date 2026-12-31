@@ -257,3 +257,22 @@ positive-model return branches and formal degree
 refinement. The unrestricted theorem, general odd
 all-gap selection and remote fourth-contact conversion
 remain open.
+
+
+## 6. Robust finite chart and two actual signs
+
+[Finite all-gap chart](finite-all-gap.md) transfers the two odd
+sign charges at ONE fixed physical side under sufficiently close
+parametrized isolated approximation, including arbitrary smaller
+cores. The complementary class reverse-exterior q=(−1,1,0)
+has 9 roots, odd degree, with no guaranteed segment marker.
+The inner AQ-marked 13 and exterior 9 charges supply two guarded
+all-gap cap continuations, both out of the cell. [Capped-size
+synchronization](synchronized-caps.md) retains their fixed seed
+pair through the excursion with equal sizes below a fixed
+positive threshold and both above it otherwise. This is not
+a common base: the [same-observer positive band](same-observer-180.md)
+explicitly keeps opposite clearances even at equal side and
+observer. [Remote endpoint orders](endpoint-orders-180.md)
+give further conditional constraints but leave majority B/B
+same-mode returns open. All new exact regressions passed locally.

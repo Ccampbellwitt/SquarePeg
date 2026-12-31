@@ -486,3 +486,24 @@ await CI. The ordinary planar Brouwer-degree formula remains
 a paper theorem, as do the full Jordan and physical-side
 application. Next formalize an intrinsic stabilized angular
 index and its localization/product properties.
+
+
+## 12. Intrinsic stabilized integer index source
+
+Gauss's AngularMask develops fine-grid locality, zero, disjoint
+additivity and germ excision for actual selected zero loci.
+AngularIndex defines the index of a clopen selection whose
+selected roots are interior, using eventual stable flux. It
+states independence of mask, additivity, empty selection,
+residual germ excision and normalization by boundary circulation.
+AngularPhysical compares that intrinsic selection with the
+earlier physical gated layer wherever the existing half-locus
+label is available; local germ excision is enough, with no
+global gate extension for arbitrary selections.
+AngularWeighted defines finite integer layers on the exact
+zero subtype, proves support independence and states conservation
+on arbitrary moving cubes with only nonzero selected roots
+side-clear. These are new Lean SOURCES, not verified until CI.
+The original ordinary planar degree comparison remains on paper,
+and the full marked Jordan collar construction still requires
+formal instantiation.

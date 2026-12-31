@@ -179,3 +179,19 @@ refinement route of §4; their source states exact
 sliceFlux_refinement, sliceFlux_stable and sliceFlux_boundary.
 These new files await Lean CI. They do not yet formalize
 identification with ordinary planar Brouwer degree.
+
+
+## 6. Intrinsic angular index submitted
+
+The [AngularMask](../SquarePeg/AngularMask.lean) and
+[AngularIndex](../SquarePeg/AngularIndex.lean) source builds
+mask independence, zero, additivity, germ excision and
+normalization onto the refinement source. [AngularPhysical](../SquarePeg/AngularPhysical.lean)
+compares special earlier gated layers by locality.
+[AngularWeighted](../SquarePeg/AngularWeighted.lean) supplies
+finite support independence and intrinsic moving integer
+index transport. The Lean CI for these sources and the
+preceding refinement is pending. The ordinary planar
+Brouwer-degree theorem of §1 is still on paper; a verified
+abstract angular index is not alone a full Jordan
+physical-side construction.

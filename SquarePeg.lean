@@ -1125,3 +1125,9 @@ import SquarePeg.GridRefinement
 import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
+
+import SquarePeg.CappedPair
+import SquarePeg.AngularMask
+import SquarePeg.AngularIndex
+import SquarePeg.AngularPhysical
+import SquarePeg.AngularWeighted

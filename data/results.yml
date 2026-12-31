@@ -13255,3 +13255,86 @@ results:
     python: []
     tests: [tests/test_return_classes.py]
     source: docs/upper-carrier.md
+
+
+  - id: synchronized_caps
+    title: "Fixed-seed capped-size synchronized continuation"
+    statement: "Two compact guarded cap continua from fixed seeds at d to chosen remote visits at e<d<b admit one compact connected product family joining the paired endpoints with min(s1,b)=min(s2,b). Exact equal sides below b, both high otherwise; comparable sizes throughout. Paper continuum proof via low-set separation and finite equality graphs, with scalar Lean implications submitted. This does not identify either pair of physical marks."
+    status: conditional
+    lean:
+      - {file: SquarePeg/CappedPair.lean, symbol: low_equal}
+      - {file: SquarePeg/CappedPair.lean, symbol: equal_or_above}
+      - {file: SquarePeg/CappedPair.lean, symbol: comparable}
+    python: []
+    tests: []
+    source: docs/synchronized-caps.md
+
+  - id: finite_180_all_gap_two_signs
+    title: "Two odd all-gap charges survive an isolated finite 180-degree chart"
+    statement: "For sufficiently close isolated parametrized negative-pitch 180-degree approximation with arbitrary smaller core, uniform fixed exterior tangent cuts and positive-side residual box isolation transfer 13 AQ-marked interior and 9 exterior roots of fixed q labels to odd degree in the same protected cell. The two no-gap-wall caps synchronize at low sizes and shrink outside the cell. Paper theorem under square exclusion; no common base or general arbitrary-germ selection."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/finite-all-gap.md
+
+  - id: same_observer_band_obstruction
+    title: "Same observer and positive side do not complete a square on a connected band"
+    statement: "Explicit rational simple polygon with exact same-B opposite-sign triangles of equal side and the reverse 180-degree marked labels at every side in [0.999,1.001]. Genuine open AQ marker stays interior to its segment. Neither prediction meets the polygon on the band. Does not realize the original cap continuations or a globally square-free curve."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_same_observer_180.py]
+    source: docs/same-observer-180.md
+
+  - id: complementary_endpoint_orders_180
+    title: "Three complementary strip endpoint comparisons for reverse 180-degree returns"
+    statement: "Under the specified finite-chart starting attachments and endpoint clearance, alternating complementary projections force actual square contact or cross-matched remote edge-end limits. The finite strict-order/deck table leaves majority B-middle starts returning B,B without alternation; degree need not retain minority or last exterior seed. Conditional comparison not general fourth contact."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_endpoint_orders_180.py]
+    source: docs/endpoint-orders-180.md
+
+  - id: wider_marked_start_transfer
+    title: "Widened original marked side degree and cap construction"
+    statement: "For prescribed positive limiting 243/252-degree model under inherited sector straightening, persistence and ordinary degree machinery, original cyclic marked I labels coincide with the wider observer class, signed physical-side degree is -1 times marker +1, cap K=10 and explicit exterior disk margins apply; common collar holds per original clopen V and cofinal T height group has one seed. Conditional widened branch proof route, geometric Lean instantiation and full end-to-end review remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-start-transfer.md
+
+  - id: angular_index_locality
+    title: "Intrinsic stabilized angular index and locality"
+    statement: "New Lean source asserts weighted fine-grid locality, mask representation independence, empty/disjoint additivity, and local residual germ comparison for clopen selections of actual planar zeros with interior clearance. Stabilized index normalized by circulation. CI pending; ordinary planar Brouwer identity remains a paper theorem."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularMask.lean, symbol: weightedSlice_congr}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_congr}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_zero}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_add}
+      - {file: SquarePeg/AngularMask.lean, symbol: localFlux_germ_congr}
+      - {file: SquarePeg/AngularIndex.lean, symbol: exists_mask}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_holds_for}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_empty}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_union}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_germ_congr}
+      - {file: SquarePeg/AngularIndex.lean, symbol: index_all_circulation}
+    python: []
+    tests: []
+    source: docs/endpoint-degree.md
+
+  - id: intrinsic_physical_weighted_index
+    title: "Intrinsic physical layer bridge and moving integer index"
+    statement: "Pending Lean source identifies earlier gated physical-side layer index using local residual germ comparison, proves independence of finite integer support on actual zero subtype and states moving-cube intrinsic index conservation with only nonzero-layer roots side clear. Full geometric Jordan physical-side joint degree instantiation and ordinary planar degree theorem are not formalized."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularPhysical.lean, symbol: physicalLayer_index}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: exists_support}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: finiteIndex_congr}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: index_read}
+      - {file: SquarePeg/AngularWeighted.lean, symbol: index_transport}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
