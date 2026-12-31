@@ -400,4 +400,113 @@ theorem three_shape_face_parity {lo hi rh : ℤ}
 theorem unit_fiber_contact_parity {base total error : ℤ}
     (h : total=base+2*error) (ht : total%2=1) : base%2=1 := by omega
 
+/-! ## Opposite-ray (obtuse angle wall) parallelogram trichotomy
+
+At the `θ → π` wall of the obtuse parallelogram release
+(`docs/actual-support-obtuse-shape.md`, PR #320) the two legs from the
+support vertex `P` become opposite rays: `v = -t • u` with `t > 0`, where
+`u = R - P`, `v = Z - P` and the fourth vertex is `Y = P + u + v`.
+The paper argument splits on `|u| ⋚ |v|`, i.e. on `t ⋚ 1`.  The scalar
+height consequence is `opposite_support_heights` in PR #320; the theorems
+below formalize the actual betweenness/collapse geometry of the three
+cases, which is what the winding contradictions in the paper consume.
+They do not formalize the winding labels or the degree argument. -/
+
+/-- Opposite-ray legs: the fourth vertex displacement is `(1 - t) • u`. -/
+theorem opposite_ray_sum {u v : ℂ} {t : ℝ} (hv : v = -(t : ℂ) * u) :
+    u + v = ((1 - t : ℝ) : ℂ) * u := by
+  rw [hv]; push_cast; ring
+
+/-- Norm comparison at the opposite-ray wall is exactly `t ⋚ 1`. -/
+theorem opposite_ray_norm {u v : ℂ} {t : ℝ} (ht : 0 < t)
+    (hv : v = -(t : ℂ) * u) : ‖v‖ = t * ‖u‖ := by
+  rw [hv, norm_mul, norm_neg, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos ht]
+
+/-- Short opposite leg (`t < 1`, i.e. `|v| < |u|`): the fourth vertex
+displacement lies strictly between the support vertex and `R`, i.e.
+`Y` is in the interior of segment `P R` when `u ≠ 0`.  This is the
+configuration the paper excludes via the genuine nonzero label `r`
+(the arc `Z → P` and chord `Z P` both miss a support point `Y`). -/
+theorem opposite_ray_sum_mem_segment {u v : ℂ} {t : ℝ}
+    (ht : 0 < t) (h1 : t < 1) (hv : v = -(t : ℂ) * u) :
+    u + v ∈ segment ℝ (0 : ℂ) u ∧ u + v = (1 - t) • u := by
+  have hsum : u + v = (1 - t) • u := by
+    rw [opposite_ray_sum hv]
+    simp [Complex.real_smul]
+  refine ⟨?_, hsum⟩
+  rw [hsum]
+  refine ⟨t, 1 - t, ht.le, by linarith, by ring, ?_⟩
+  simp [smul_smul]
+
+/-- Equal opposite legs (`t = 1`): the fourth vertex collapses onto the
+support vertex, `Y = P`, while `R, Z` stay remote if `u ≠ 0`.  This is
+the cyclic-collision case of the paper argument. -/
+theorem opposite_ray_sum_eq_zero {u v : ℂ} (hv : v = -u) :
+    u + v = 0 := by rw [hv]; exact add_neg_cancel u
+
+/-- Long opposite leg (`t > 1`, i.e. `|v| > |u|`): the support vertex
+lies strictly between the fourth vertex and `R`.  This is the
+configuration the paper excludes via the genuine nonzero label `p`
+(the arc `P → R` and chord `R P` both miss a support point `Y`). -/
+theorem opposite_ray_origin_mem_segment {u v : ℂ} {t : ℝ}
+    (h1 : 1 < t) (hv : v = -(t : ℂ) * u) :
+    (0 : ℂ) ∈ segment ℝ (u + v) u := by
+  have ht : (0:ℝ) < t := by linarith
+  have hsum : u + v = (1 - t) • u := by
+    rw [opposite_ray_sum hv]
+    simp [Complex.real_smul]
+  rw [hsum]
+  refine ⟨1 / t, 1 - 1 / t, div_nonneg zero_le_one ht.le, ?_, ?_, ?_⟩
+  · have : 1 / t ≤ 1 := by
+      rw [div_le_one ht]; linarith
+    linarith
+  · ring
+  · have hcoef : (1 / t) * (1 - t) + (1 - 1 / t) = 0 := by
+      field_simp
+    rw [smul_smul, ← add_smul, hcoef, zero_smul]
+
+/-- Support half-plane at the wall: if a real linear functional is
+nonnegative on both opposite-ray legs (both vertices in the supporting
+half-plane through `P`), it vanishes on both legs and on the fourth
+vertex displacement: all of `R, Z, Y` lie on the supporting line.
+This holds even when `P` is a nonextreme point of a flat hull face. -/
+theorem opposite_ray_support_vanishes {u v : ℂ} {t : ℝ}
+    (ht : 0 < t) (hv : v = -(t : ℂ) * u)
+    (ℓ : ℂ →ₗ[ℝ] ℝ) (hu : 0 ≤ ℓ u) (hvv : 0 ≤ ℓ v) :
+    ℓ u = 0 ∧ ℓ v = 0 ∧ ℓ (u + v) = 0 := by
+  have hℓv : ℓ v = -t * ℓ u := by
+    rw [hv]
+    have : (-(t : ℂ) * u) = (-t) • u := by
+      simp [Complex.real_smul]
+    rw [this, map_smul]; simp
+  have hu0 : ℓ u = 0 := by
+    by_contra hne
+    have hpos : 0 < ℓ u := lt_of_le_of_ne hu (Ne.symm hne)
+    have : ℓ v < 0 := by rw [hℓv]; exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr ht) hpos
+    linarith
+  refine ⟨hu0, by rw [hℓv, hu0]; simp, by rw [map_add, hu0]; simp [hℓv, hu0]⟩
+
+/-- Sharpness: the acute wall has no such trichotomy.  Same-ray legs
+`v = t • u` with `t > 0` put the fourth vertex strictly beyond `R`:
+`‖u + v‖ > ‖u‖` for `u ≠ 0`, so `Y` is never between `P` and `R` and
+never collapses to `P`.  This matches the exact acute collinear-escape
+regression in PR #320 (`docs/acute-angle-zero-escape.md`). -/
+theorem same_ray_sum_norm_gt {u v : ℂ} {t : ℝ}
+    (ht : 0 < t) (hu : u ≠ 0) (hv : v = (t : ℂ) * u) :
+    ‖u‖ < ‖u + v‖ ∧ u + v ≠ 0 := by
+  have hsum : u + v = ((1 + t : ℝ) : ℂ) * u := by
+    rw [hv]; push_cast; ring
+  have hnorm : ‖u + v‖ = (1 + t) * ‖u‖ := by
+    rw [hsum, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by linarith : (0:ℝ) < 1 + t)]
+  have hupos : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  constructor
+  · rw [hnorm]; nlinarith
+  · intro h
+    rw [h] at hnorm
+    simp only [norm_zero] at hnorm
+    have : (0:ℝ) < (1 + t) * ‖u‖ := by positivity
+    linarith
+
 end SquarePeg.RectangleDiagonal
