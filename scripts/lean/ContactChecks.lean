@@ -125,6 +125,8 @@ import SquarePeg.BisectorFiber
 
 import SquarePeg.SupportIncidence
 
+import SquarePeg.MarkerSideBridge
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -1368,3 +1370,8 @@ open SquarePeg
 #print axioms SquarePeg.SupportIncidence.supporting_mark
 #print axioms SquarePeg.SupportIncidence.prediction_beyond_support
 #print axioms SquarePeg.SupportIncidence.triangle_dichotomy
+
+#print axioms SquarePeg.MarkerSideBridge.outside_true_triangle
+#print axioms SquarePeg.MarkerSideBridge.half_flux
+#print axioms SquarePeg.MarkerSideBridge.positive_angular_level
+#print axioms SquarePeg.MarkerSideBridge.negative_angular_level

@@ -14639,3 +14639,70 @@ results:
     python: []
     tests: []
     source: docs/all-support-kite-sweep-countermodel.md
+
+  - id: fixed_support_marker_both_ordered_sides
+    title: "Actual support-marker to both ordered predicted-side faces in both branches"
+    statement: "Opposite support Q forbidden as M in fixed P predicted square; real parameter cut gives exact odd M=P row by affine coordinate elimination. Half-box flux odd on each side of marker cut; nested odd isolation and compact limit gives one connected positive actual carrier in original component meeting M=P and predicted-side roots before and after P, not necessarily distinct edges. Conditional paper; scalar half parity Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MarkerSideBridge.lean, symbol: half_flux}
+    python: []
+    tests: []
+    source: docs/fixed-support-marker-side-bridge.md
+
+  - id: support_off_diagonal_split_labels
+    title: "Fixed support P preserves original genuine split winds off diagonal"
+    statement: "On actual bridge component P outside true triangle, u+v>1. P lies on actual opposite arc; genuine split labels constant through M=P, supporting P windings zero. At predicted side obtain actual new right triangle at wide X or Z with aspect strictly less than one. Paper; support-coordinate inequality Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MarkerSideBridge.lean, symbol: outside_true_triangle}
+    python: []
+    tests: []
+    source: docs/fixed-support-marker-side-bridge.md
+
+  - id: convex_collar_support_diagonal_degree_split
+    title: "Local convex support collar and actual diagonal charge split"
+    statement: "Under two-sided actual hull boundary collar, cross sign identifies local full predicted diagonal incidence at P exactly with actual M=P row, and remote degree equals beyond-mark charge. Cofinal odd component reaches either both predicted sides or one side and remote diagonal. Visibility excludes remote hits. No W=P implication. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/convex-collar-marker-side-bridge.md
+
+  - id: fixed_target_local_component_charge
+    title: "Localized target-square face and beyond-marker charge identity"
+    statement: "For clopen B of full actual fixed-target square roots in fixed original clopen A, side/diagonal degree ν and M=P degree μ_B give nearby beyond-marker incidence ν+μ_B mod2. Does not assign independent degree to nonisolated component. Boundary bumping uses connected original carrier to connect each M=P root to at least one predicted side. Conditional paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-support-component-charge.md
+
+  - id: strict_clearance_local_square_crossing
+    title: "Exact same-cell predicted-square crossing with strict marker clearance"
+    statement: "Polygon and annular twist realize clopen connected exact old labels, transverse odd side and common diagonal root with lambda=3/5<lambda_P=3/4. No global odd original degree or square-free claim. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/strict-clearance-predicted-square-countermodel.md
+
+  - id: local_marker_side_bridge_countermodel
+    title: "Exact local full marker-to-both-sides bridge without fourth contact"
+    statement: "Polar arc and twist realize support M=P, ordered predicted side roots, local odd cuts, exact old labels and one fixed support-free cell while W strictly exterior. Does not establish universal support incidence or global degree. Paper."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/local-marker-side-bridge-countermodel.md
+
+  - id: complete_r_level_side_fibers
+    title: "Complete unrefined angular prefix fiber on predicted sides"
+    statement: "With fixed P on side and exact r_P nonzero, W beyond hull, signed complete r-level Z→P/P→X counts are ±1 on one side and 0 on other according to r sign. No transfer to individual a,b,alpha,beta refinement. Conditional paper; scalar endpoint levels Lean pending."
+    status: conditional
+    lean:
+      - {file: SquarePeg/MarkerSideBridge.lean, symbol: positive_angular_level}
+      - {file: SquarePeg/MarkerSideBridge.lean, symbol: negative_angular_level}
+    python: []
+    tests: []
+    source: docs/predicted-side-angular-fibers.md
