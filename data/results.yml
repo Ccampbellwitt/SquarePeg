@@ -13338,3 +13338,55 @@ results:
     python: []
     tests: []
     source: docs/joint-degree.md
+
+  - id: common_ray_marker_both_signs
+    title: "Model-free common fixed ray marking of both selected signs"
+    statement: "For opposite arc about T in fixed boundary order epsilon and true n, signed physical ray degrees are n_T+epsilon*[T=A] and -n_T. Choose an odd positive ray for positive order or odd negative ray for reverse order, independent of Q sign and q labels. Both original pair selections receive distinct genuine ray marks under inherited odd degree; positive reverse rays are available when their coefficient is nonzero. Does not force shared ray/base, opposite coefficient regimes, or extension-marker collapse. Paper theorem and supporting Lean source awaiting CI."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayMarker.lean, symbol: positive_ray}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_ray}
+      - {file: SquarePeg/RayMarker.lean, symbol: positive_odd}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_negative_odd}
+      - {file: SquarePeg/RayMarker.lean, symbol: reverse_positive_zero}
+    python: []
+    tests: [tests/test_ray_markers.py]
+    source: docs/ray-markers.md
+
+  - id: signed_180_physical_compensation
+    title: "Both 180-degree pitches have identical refined signed physical charges"
+    statement: "Complete exact interval 152-root profiles at each pitch give physical-side signed I=-1 and E=+1 in increasing true parameters for fixed n and q. Exterior beyond-Q marker and interior segment marker both have scalar H degree -1 in actual boundary orientation; marked four-row signs are +1 and -1. Global selected physical degree zero under square exclusion forces opposite compensation outside certified common-side cells. Does not establish arbitrary-germ selection, common base, or a fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RayMarker.lean, symbol: kite_charge}
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/signed-180-charges.md
+
+  - id: angular_readout_recut_factor
+    title: "Intrinsic angular boundary readout, chart recut and nonzero-factor invariance"
+    statement: "Submitted Lean source reads actual selected boundary circulation and signed finite fiber-layer balances, establishes pullback invariance under selected-clear continuous sweep, explicit rectangular recut, and multiplication by nowhere-zero continuous complex factor. Numerical diagonal-means readout belongs to that chart only. Actual Jordan chart and original ordinary joint degree identity still require instantiation; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_boundary}
+      - {file: SquarePeg/AngularReadout.lean, symbol: weightedSlice_sum_scale}
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_signed_balance}
+      - {file: SquarePeg/AngularReadout.lean, symbol: index_all_of_turn}
+      - {file: SquarePeg/AngularReadout.lean, symbol: diagonalMeans_index}
+      - {file: SquarePeg/AngularRecut.lean, symbol: exists_pullback_selection}
+      - {file: SquarePeg/AngularRecut.lean, symbol: index_reparameterize}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleMap_cont}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleSweep_cont}
+      - {file: SquarePeg/AngularRecut.lean, symbol: rectangleSweep_clear}
+      - {file: SquarePeg/AngularRecut.lean, symbol: index_rectangle_recut}
+      - {file: SquarePeg/AngularFactor.lean, symbol: exists_factor_selection}
+      - {file: SquarePeg/AngularFactor.lean, symbol: index_factor_sweep}
+      - {file: SquarePeg/AngularFactor.lean, symbol: boxContract_cont}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_cont}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_ne_zero}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_zero}
+      - {file: SquarePeg/AngularFactor.lean, symbol: nonzeroFactorSweep_one}
+      - {file: SquarePeg/AngularFactor.lean, symbol: index_nonzero_factor}
+    python: []
+    tests: []
+    source: docs/joint-degree.md

@@ -507,3 +507,42 @@ side-clear. These are new Lean SOURCES, not verified until CI.
 The original ordinary planar degree comparison remains on paper,
 and the full marked Jordan collar construction still requires
 formal instantiation.
+
+## 13. Boundary readout and geometric chart transformations
+
+Gauss's [AngularReadout](../SquarePeg/AngularReadout.lean) gives
+the intrinsic selected index as normalized actual surviving-edge
+boundary circulation, and linearity for a finite collection of
+possibly overlapping clopen marker selections with signed integer
+masses. Whenever those masses sum pointwise to the base indicator,
+their weighted sum is the base index; the same formula applies to
+fixed ray multiplicities. Its diagonalMeans_index reads the
+already established boundary turn −1 as intrinsic index −1
+for that particular midpoint-mismatch chart.
+
+[AngularRecut](../SquarePeg/AngularRecut.lean) proves invariance
+under a continuous sweep of chart pullbacks with lateral clearance
+of the SELECTED zeros. It instantiates affine positive-axis
+rectangle recuts containing the original selected roots strictly
+inside their final sides; unselected zeros are allowed on swept
+walls. [AngularFactor](../SquarePeg/AngularFactor.lean) proves
+invariance under multiplication by a continuous nowhere-zero
+complex factor k on a box, using the explicit homotopy
+K(t,x)=exp(t log k(0)) k(t x)/k(0). All moving zeros are precisely
+the original zeros, with identical masks and clearance.
+
+These are source-level additions awaiting Lean CI. They address
+two chart-transformation ingredients of the original
+matched-ends degree: the parameter shear/recut and the continuous
+normalization factor (-1-i)/(1-F) wherever F≠1 is established
+from distinct genuine endpoints. They do NOT assert that the
+diagonal-means chart is already the odd inside-root chart.
+The actual shear/orientation, nonvanishing factor hypothesis,
+and selected wall clearance must still be verified in that chart.
+Nonmonotone physical side cannot be treated as an invertible
+gap coordinate; the three-row size homotopy is needed. The
+marked-fiber equality is valid for the full prescribed fibers
+(or separately identified genuine clopen integer multiplicities),
+not for an arbitrary partial V without mass computation.
+Next formalize the genuine BaseZero scalar-fiber product
+identification directly and instantiate actual Jordan data.

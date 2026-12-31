@@ -80,13 +80,13 @@ def chord_crossing(u, v, q):
     return k if ell.sign() == k else 0
 
 
-def q_labels(vs, interior=True):
+def q_labels(vs, interior=True, pitch=-1):
     """The q_T arc-and-chord windings on positive boundary orientation."""
     ps = [point(v) for v in vs]
     q = sub(add(ps[1], ps[2]), ps[0])
     rho2 = norm(q)
     theta = angle(q)
-    theta0 = HALF_K * log(rho2)  # negative pitch: K log |Q|
+    theta0 = (HALF_K * log(rho2)).scale(-pitch)  # -pitch*K*log |Q|
 
     def primitive(v):
         # At radius <= |Q| the outward ray can't have been crossed.
@@ -179,5 +179,48 @@ def test_exact_all_gap_marker_charges():
     assert middle_b == (11, 0, 2)
 
 
+def test_both_pitch_physical_side_charges():
+    """Exact physical three-row degree, not merely mod-two gap counts."""
+    profiles = {
+        -1: {(False, (-1, 1, 0), 1): (9, 1),
+             (False, (0, 0, 0), 0): (6, 0),
+             (False, (0, 0, 0), 1): (2, 0),
+             (True, (-1, 1, 1), 1): (2, 0),
+             (True, (0, 1, 0), 0): (2, 0),
+             (True, (0, 1, 0), 1): (11, -1)},
+         1: {(False, (-1, 1, 0), 1): (3, 1),
+             (False, (0, 1, -1), 1): (2, 0),
+             (True, (0, 1, 0), 1): (1, -1)},
+    }
+    for pitch, expected in profiles.items():
+        counts, signed = Counter(), Counter()
+        total = 0
+        for start, j, inside, positive, sign, b, a, c, hit in roots(5, pitch, "diagonal"):
+            total += 1
+            side_sq = norm(sub(point(a), point(b)))
+            assert all(v[0].b < 16*side_sq.a for v in (a, b, c))
+            n, middle = triangle_data(start, j, inside, b, a, c, hit)
+            if n != (0, 1, 0):
+                continue
+            order, q, *_ = q_labels((a, b, c), interior=positive, pitch=pitch)
+            assert order[1] == middle
+            assert bool(j) != inside
+            # F=C-A-i(B-A), rows Re F, Im F, side-d;
+            # orientation is increasing signed-radius parameters (a,b,c).
+            # The exact Jacobian sign is sign(dot(B,C))*sign(a*b*c).
+            physical = dot(point(b), point(c)).sign()*a[1]*b[1]*c[1]
+            assert physical in (-1, 1)
+            key = positive, q, middle
+            counts[key] += 1
+            signed[key] += physical
+        assert total == 152
+        assert {key: (v, signed[key]) for key, v in counts.items()} == expected
+        assert sum(v for (pos, q, _), v in signed.items()
+                   if pos and q == (0, 1, 0)) == -1
+        assert sum(v for (pos, q, _), v in signed.items()
+                   if not pos and q == (-1, 1, 0)) == 1
+
+
 if __name__ == "__main__":
     test_exact_all_gap_marker_charges()
+    test_both_pitch_physical_side_charges()

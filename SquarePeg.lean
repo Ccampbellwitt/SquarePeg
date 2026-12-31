@@ -1131,3 +1131,8 @@ import SquarePeg.AngularMask
 import SquarePeg.AngularIndex
 import SquarePeg.AngularPhysical
 import SquarePeg.AngularWeighted
+
+import SquarePeg.RayMarker
+import SquarePeg.AngularReadout
+import SquarePeg.AngularRecut
+import SquarePeg.AngularFactor

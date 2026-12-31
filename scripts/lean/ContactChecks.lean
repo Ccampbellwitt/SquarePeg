@@ -69,6 +69,11 @@ import SquarePeg.StripEnds
 import SquarePeg.UpperCarrier
 import SquarePeg.ReverseLimit
 
+import SquarePeg.RayMarker
+import SquarePeg.AngularReadout
+import SquarePeg.AngularRecut
+import SquarePeg.AngularFactor
+
 open SquarePeg
 #print axioms ContactTurn.continuous_err
 #print axioms ContactTurn.err_rot
@@ -868,3 +873,29 @@ open SquarePeg
 #print axioms SquarePeg.AngularIndex.Multiplicity.finiteIndex_congr
 #print axioms SquarePeg.AngularIndex.Multiplicity.index_read
 #print axioms SquarePeg.AngularIndex.MovingMultiplicity.index_transport
+
+#print axioms SquarePeg.RayMarker.positive_ray
+#print axioms SquarePeg.RayMarker.reverse_ray
+#print axioms SquarePeg.RayMarker.positive_odd
+#print axioms SquarePeg.RayMarker.reverse_negative_odd
+#print axioms SquarePeg.RayMarker.reverse_positive_zero
+#print axioms SquarePeg.RayMarker.kite_charge
+#print axioms SquarePeg.AngularIndex.index_boundary
+#print axioms SquarePeg.AngularIndex.weightedSlice_sum_scale
+#print axioms SquarePeg.AngularIndex.index_signed_balance
+#print axioms SquarePeg.AngularIndex.index_all_of_turn
+#print axioms SquarePeg.AngularIndex.diagonalMeans_index
+#print axioms SquarePeg.AngularIndex.exists_pullback_selection
+#print axioms SquarePeg.AngularIndex.index_reparameterize
+#print axioms SquarePeg.AngularIndex.rectangleMap_cont
+#print axioms SquarePeg.AngularIndex.rectangleSweep_cont
+#print axioms SquarePeg.AngularIndex.rectangleSweep_clear
+#print axioms SquarePeg.AngularIndex.index_rectangle_recut
+#print axioms SquarePeg.AngularIndex.exists_factor_selection
+#print axioms SquarePeg.AngularIndex.index_factor_sweep
+#print axioms SquarePeg.AngularIndex.boxContract_cont
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_cont
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_ne_zero
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_zero
+#print axioms SquarePeg.AngularIndex.nonzeroFactorSweep_one
+#print axioms SquarePeg.AngularIndex.index_nonzero_factor
