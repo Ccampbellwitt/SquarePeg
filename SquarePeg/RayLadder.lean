@@ -23,7 +23,7 @@ theorem short_long_threshold {w l j : ℤ} (hw : 0 ≤ w ∧ w ≤ 1) :
   omega
 
 /-- The wide short threshold is constant ONE across a narrow
-long marker. This is the endpoint of the ordered prefix degree. -/
+long marker. This is the endpoint of the ordered prefixMass degree. -/
 theorem prefix_endpoint {w : ℤ} (hw : 0 ≤ w ∧ w ≤ 1) :
     -1 ≤ -w := by
   omega
@@ -57,10 +57,10 @@ theorem prefix_telescope (f : ℕ → ℤ) (n : ℕ) :
 and the selected long fibers have total mass +1. The existence
 and continuity of the geometric fiber masses are separate. -/
 theorem ordered_product {ι : Type*} (s : Finset ι)
-    (prefix mass : ι → ℤ)
-    (hp : ∀ i ∈ s, prefix i = -1)
+    (prefixMass mass : ι → ℤ)
+    (hp : ∀ i ∈ s, prefixMass i = -1)
     (hm : (∑ i ∈ s, mass i)=1) :
-    (∑ i ∈ s, prefix i * mass i) = -1 := by
+    (∑ i ∈ s, prefixMass i * mass i) = -1 := by
   calc
     _ = ∑ i ∈ s, -(mass i) := by
       apply Finset.sum_congr rfl

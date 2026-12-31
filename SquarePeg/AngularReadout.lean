@@ -74,12 +74,19 @@ theorem index_signed_balance {κ : Type*} {F : Box → ℂ} (cf : Continuous F)
     have eval (k : κ) :
         (m k:ℝ) * maskWeight (B k).h z.val =
           ((if z ∈ (A k).roots then m k else 0 : ℤ):ℝ) := by
-      rw [maskWeight,(B k).negative z]
-      split <;> simp
+      by_cases hz : z ∈ (A k).roots
+      · have hh := ((B k).negative z).mpr hz
+        simp [maskWeight,hh,hz]
+      · have hh : ¬ (B k).h z.val < 0 :=
+          fun h => hz (((B k).negative z).mp h)
+        simp [maskWeight,hh,hz]
     have hs : maskWeight H.h z.val =
         ((if z ∈ S.roots then 1 else 0 : ℤ):ℝ) := by
-      rw [maskWeight,H.negative z]
-      split <;> simp
+      by_cases hz : z ∈ S.roots
+      · have hh := (H.negative z).mpr hz
+        simp [maskWeight,hh,hz]
+      · have hh : ¬ H.h z.val < 0 := fun h => hz ((H.negative z).mp h)
+        simp [maskWeight,hh,hz]
     unfold w
     rw [hs,← bal z,Int.cast_sum]
     exact Finset.sum_congr rfl fun k _ => eval k
