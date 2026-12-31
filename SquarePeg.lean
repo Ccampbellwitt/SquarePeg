@@ -1136,3 +1136,6 @@ import SquarePeg.FiniteDeletion
 import SquarePeg.InflatedRadii
 import SquarePeg.CenterRays
 import SquarePeg.CenterPhase
+import SquarePeg.MedialContact
+import SquarePeg.MedialBranch
+import SquarePeg.MedialFan
