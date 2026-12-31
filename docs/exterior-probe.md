@@ -357,3 +357,5 @@ by comparing the side projections one still needs coincidence at
 The model assumptions, annulus construction, application to Jordan
 curves and degree comparisons are paper steps. No formalization of
 the full argument or unrestricted square theorem is claimed.
+
+**Subsequent conditional result.** [Removing original carrier upper clearance](carrier-upper.md) constructs the distinguished probe from the side reading alone and excludes both probe escape modes even when the original carrier has an upper sequence. The positive starting model and original geometric degree are still inputs; the unrestricted theorem is open.
