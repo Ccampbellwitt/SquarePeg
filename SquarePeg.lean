@@ -1121,3 +1121,7 @@ import SquarePeg.DiagonalMarkerDisk
 import SquarePeg.AllGapMarks
 import SquarePeg.EndpointNeighborhood
 import SquarePeg.GridRefinement
+
+import SquarePeg.StripEnds
+import SquarePeg.UpperCarrier
+import SquarePeg.ReverseLimit
