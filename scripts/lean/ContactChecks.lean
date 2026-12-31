@@ -1,3 +1,13 @@
+import SquarePeg.AllGapMarks
+import SquarePeg.EndpointNeighborhood
+import SquarePeg.GridRefinement
+import SquarePeg.GridBoundary
+import SquarePeg.EndpointPaths
+import SquarePeg.DiagonalMarkerDisk
+import SquarePeg.IntegerFlux
+import SquarePeg.MarkerComplement
+import SquarePeg.ObserverMarker
+import SquarePeg.MaskedFlux
 import SquarePeg.ContactTurn
 import SquarePeg.ArcBalance
 import SquarePeg.ChordSplit
@@ -34,6 +44,21 @@ import SquarePeg.SideBridge
 import SquarePeg.JordanSide
 import SquarePeg.CapSector
 import SquarePeg.JordanCarrier
+import SquarePeg.JointSlice
+import SquarePeg.JointBoundary
+import SquarePeg.PhysicalWinding
+import SquarePeg.PhysicalCells
+import SquarePeg.JointGrid
+import SquarePeg.JointForm
+import SquarePeg.FiberAngle
+import SquarePeg.JointAssembly
+import SquarePeg.ReturnSector
+import SquarePeg.RadiusTransfer
+import SquarePeg.ReversePassage
+import SquarePeg.ReturnSides
+import SquarePeg.ReturnIteration
+import SquarePeg.ReturnChord
+import SquarePeg.ReturnOrder
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -599,6 +624,7 @@ open SquarePeg
 #print axioms PhysicalSideIndex.Label.read_on
 #print axioms PhysicalSideIndex.Label.trace_cont
 #print axioms PhysicalSideIndex.Label.index_eq_row
+#print axioms PhysicalSideIndex.Label.index_recut
 #print axioms PhysicalSideIndex.Label.index_congr
 #print axioms PhysicalSideIndex.Label.index_add
 #print axioms PhysicalSideIndex.Label.index_zero
@@ -620,6 +646,7 @@ open SquarePeg
 #print axioms SideBridge.same_mass
 #print axioms SideBridge.compare_initial
 #print axioms ReturnBand.across_observers
+#print axioms ReturnBand.observer_rectangle
 #print axioms JordanSide.prior_rim
 #print axioms JordanSide.rim_pos
 #print axioms JordanSide.rim_floor
@@ -643,3 +670,143 @@ open SquarePeg
 #print axioms JordanCarrier.rawInner_cont
 #print axioms JordanCarrier.rawOuter_cont
 #print axioms JordanCarrier.local_cluster
+#print axioms JointSlice.fine
+#print axioms JointSlice.sign_near
+#print axioms JointSlice.germ
+#print axioms JointSlice.adjusted_near
+#print axioms JointSlice.edge_radius
+#print axioms JointSlice.column_near
+#print axioms JointBoundary.embed_cont
+#print axioms JointBoundary.embed_inj
+#print axioms JointBoundary.exists_gate
+#print axioms JointBoundary.gate_column
+#print axioms PhysicalWinding.edge_change
+#print axioms PhysicalWinding.safe_edge
+#print axioms PhysicalWinding.exists_gate
+#print axioms PhysicalWinding.Gate.continuous
+#print axioms PhysicalWinding.Gate.joint_zero
+#print axioms PhysicalWinding.Gate.circulation_eq
+#print axioms PhysicalWinding.index_scale
+#print axioms PhysicalWinding.Gate.singleton
+#print axioms PhysicalWinding.part_sum
+#print axioms PhysicalWinding.weighted_winding
+#print axioms PhysicalCells.continuous_raw
+#print axioms PhysicalCells.local_cells
+#print axioms PhysicalCells.unchanged
+#print axioms PhysicalCells.gated_cells
+#print axioms PhysicalCells.gated_total
+#print axioms PhysicalCells.physical_cells
+#print axioms JointGrid.unique
+#print axioms JointGrid.product
+#print axioms JointGrid.continuous_det
+#print axioms JointGrid.selector_exists
+#print axioms JointGrid.jordan_degree
+#print axioms JointGrid.both_rows
+#print axioms JointGrid.supported_iff
+#print axioms JointGrid.prescribed
+#print axioms JointForm.entry_eq
+#print axioms JointForm.total_eq
+#print axioms FiberAngle.signal_cont
+#print axioms FiberAngle.signal_ne_zero
+#print axioms FiberAngle.signal_change
+#print axioms FiberAngle.endpoint
+#print axioms FiberAngle.family
+#print axioms JointAssembly.weights
+#print axioms JointAssembly.total_weight
+#print axioms ReturnSector.corner
+#print axioms ReturnSector.outward
+#print axioms ReturnSector.incompatible
+#print axioms ReturnSector.radial_gap
+#print axioms ReturnSector.moving_dot
+#print axioms ReturnSector.transverse
+#print axioms ReturnSector.strong_transverse
+#print axioms JointAssembly.marker_ends
+#print axioms JointAssembly.physical_lift
+#print axioms JointAssembly.cofinal_cluster
+#print axioms ReturnSector.outgoing_gap
+#print axioms ReturnSector.incoming_gap
+#print axioms ReturnSector.chord_excess
+#print axioms ReturnSector.observer_contact
+#print axioms ReturnSector.observer_residual
+#print axioms ReturnSector.quarter_contact
+#print axioms DoubleProjection.exterior_difference
+#print axioms DoubleProjection.exterior_readings
+#print axioms DoubleProjection.exterior_earlier
+#print axioms DoubleProjection.exterior_clearance
+#print axioms DoubleProjection.exterior_depth
+#print axioms DoubleProjection.probe_opposite
+#print axioms DoubleProjection.common_base_error
+#print axioms DoubleProjection.common_base_contact
+#print axioms RadiusTransfer.incompatible_increments
+#print axioms RadiusTransfer.localize
+#print axioms RadiusTransfer.transfer
+#print axioms RadiusTransfer.corner
+#print axioms ReversePassage.middle_index
+#print axioms ReversePassage.selected_crossing
+#print axioms ReversePassage.outside_crossing
+#print axioms ReversePassage.third_visit
+#print axioms ReversePassage.reverse_turns
+#print axioms ReversePassage.later_turns
+#print axioms ReversePassage.threshold_jump
+#print axioms ReversePassage.calibrated_crossing
+#print axioms ReturnSides.level_identity
+#print axioms ReturnSides.alternating
+#print axioms ReturnSides.alternating_of_switch
+#print axioms ReturnSides.alternating_unordered
+#print axioms ReturnSides.stripMap_injective
+#print axioms ReturnSides.strip_alternating
+#print axioms ReturnSides.complementary_side
+#print axioms ReturnSides.smaller_gap
+#print axioms ReturnSides.common_gap
+#print axioms ReturnSides.contact
+#print axioms ReturnIteration.separator
+#print axioms ReturnIteration.advance
+#print axioms ReturnIteration.wide_member
+#print axioms ReturnIteration.compose_reset
+#print axioms ReturnIteration.no_iteration
+#print axioms ReturnChord.beyond_apex
+#print axioms ReturnChord.chord_observer_width
+#print axioms ReturnChord.marked_angles
+#print axioms ReturnOrder.bounded_descent
+#print axioms ReturnOrder.carrier_after
+#print axioms ReturnOrder.transfer_after
+#print axioms ReturnOrder.strict_upper
+#print axioms ReturnOrder.reverse_apex
+#print axioms ReturnOrder.auxiliary_after
+#print axioms ReturnOrder.auxiliary_gap
+
+#print axioms SquarePeg.ObserverMarker.positive_balance
+#print axioms SquarePeg.ObserverMarker.reverse_balance
+#print axioms SquarePeg.ObserverMarker.nonzero_marker
+#print axioms SquarePeg.ObserverMarker.level_interior
+#print axioms SquarePeg.ObserverMarker.three_arc_level
+
+#print axioms SquarePeg.Grid.masked_flux_weighted
+#print axioms SquarePeg.Grid.selected_masked_cube_flux
+
+#print axioms SquarePeg.Grid.exists_layer_mask
+#print axioms SquarePeg.Grid.exists_finite_masks
+#print axioms SquarePeg.Grid.integer_flux_transport
+#print axioms SquarePeg.Grid.masked_end_zero
+#print axioms SquarePeg.Grid.integer_flux_zero_end
+#print axioms SquarePeg.MarkerComplement.offset_contact
+#print axioms SquarePeg.MarkerComplement.complementary_square
+
+#print axioms SquarePeg.Grid.range_summation_by_parts
+#print axioms SquarePeg.Grid.weighted_face_boundary
+#print axioms SquarePeg.BoxWinding.local_path_delta
+#print axioms SquarePeg.BoxWinding.compact_path_delta
+#print axioms SquarePeg.DiagonalMarkerDisk.polygon_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.squared_radius_bound
+#print axioms SquarePeg.DiagonalMarkerDisk.uniform_squared_radius
+
+#print axioms SquarePeg.AllGapMarks.gap_bound
+#print axioms SquarePeg.AllGapMarks.gap_tendsto_zero
+#print axioms SquarePeg.AllGapMarks.no_alternate_gap
+#print axioms SquarePeg.BoxWinding.uniform_endpoint_neighborhood
+#print axioms SquarePeg.BoxWinding.uniform_surviving_path
+#print axioms SquarePeg.BoxWinding.uniform_subface_mask
+#print axioms SquarePeg.BoxWinding.uniform_grid_surviving_paths
+#print axioms SquarePeg.Grid.sliceFlux_refinement
+#print axioms SquarePeg.Grid.sliceFlux_stable
+#print axioms SquarePeg.Grid.sliceFlux_boundary

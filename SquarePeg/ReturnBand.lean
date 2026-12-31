@@ -147,4 +147,60 @@ theorem across_observers (cf : Continuous f) (a b : B)
   rintro _ ⟨x,hx,rfl⟩
   exact sj hx
 
+/-- Prescribe both an angular level f and an observer position g. The
+bounds on the position at the two witnesses apply only inside the band.
+One continuum meets all continuous pairs of targets. -/
+theorem observer_rectangle (cf : Continuous f) (cg : Continuous g)
+    (start : ∀ b, 1 < f (b,0)) (stop : ∀ b, f (b,1) < 0) (a b : B)
+    (lo : ∀ t, f (a,t) ∈ Icc (0:ℝ) 1 → g (a,t) < 0)
+    (hi : ∀ t, f (b,t) ∈ Icc (0:ℝ) 1 → 1 < g (b,t)) :
+    ∃ S : Set (B × I), IsCompact S ∧ IsConnected S ∧
+      (∀ x ∈ S, f x ∈ Icc (0:ℝ) 1 ∧ g x ∈ Icc (0:ℝ) 1) ∧
+      Forces S (fun x u v => f x = (u:ℝ) ∧ g x = (v:ℝ)) := by
+  let K := {x | f x ∈ Icc (0:ℝ) 1 ∧ g x ∈ Icc (0:ℝ) 1}
+  have ck : IsClosed K := (isClosed_Icc.preimage cf).inter (isClosed_Icc.preimage cg)
+  let R (x : B × I) (u v : I) := f x = (u:ℝ) ∧ g x = (v:ℝ)
+  have force : Forces K R := by
+    intro u v cu cv
+    let F (x : B × I) := f x - (u x:ℝ)
+    have cF : Continuous F := cf.sub (continuous_subtype_val.comp cu)
+    have left (y : B) : 0 < F (y,0) :=
+      sub_pos.mpr (lt_of_le_of_lt (u (y,0)).2.2 (start y))
+    have right (y : B) : F (y,1) < 0 :=
+      sub_neg.mpr (lt_of_lt_of_le (stop y) (u (y,1)).2.1)
+    obtain ⟨T,_,kt,full⟩ := DiagonalFibers.connected_lift a cF left right
+    obtain ⟨x,hx,ex⟩ := (show a ∈ (fun z : LocalDegree.Zeros F => z.val.1) '' T by
+      rw [full]; trivial)
+    obtain ⟨y,hy,ey⟩ := (show b ∈ (fun z : LocalDegree.Zeros F => z.val.1) '' T by
+      rw [full]; trivial)
+    have band (z : LocalDegree.Zeros F) : f z.val ∈ Icc (0:ℝ) 1 := by
+      have e : f z.val = (u z.val:ℝ) := sub_eq_zero.mp z.property
+      rw [e]
+      exact (u z.val).property
+    let G (z : LocalDegree.Zeros F) := g z.val - (v z.val:ℝ)
+    have cG : Continuous G := (cg.sub (continuous_subtype_val.comp cv)).comp
+      continuous_subtype_val
+    have low : G x < 0 := by
+      refine sub_neg.mpr (lt_of_lt_of_le ?_ (v x.val).2.1)
+      have e : x.val = (a,x.val.2) := Prod.ext ex rfl
+      have h := band x
+      rw [e] at h ⊢
+      exact lo _ h
+    have high : 0 < G y := by
+      refine sub_pos.mpr (lt_of_le_of_lt (v y.val).2.2 ?_)
+      have e : y.val = (b,y.val.2) := Prod.ext ey rfl
+      have h := band y
+      rw [e] at h ⊢
+      exact hi _ h
+    obtain ⟨z,_,eq⟩ := kt.isPreconnected.intermediate_value hx hy cG.continuousOn
+      (show (0:ℝ) ∈ Icc _ _ from ⟨low.le,high.le⟩)
+    have eg : g z.val = (v z.val:ℝ) := sub_eq_zero.mp eq
+    have hg : g z.val ∈ Icc (0:ℝ) 1 := by rw [eg]; exact (v z.val).property
+    exact ⟨z.val,⟨band z,hg⟩,sub_eq_zero.mp z.property,eg⟩
+  obtain ⟨S,ss,cs,ks,fs⟩ := ForceComponent.component ck.isCompact
+    (R := R) (fun u v cu cv => ck.inter ((isClosed_eq cf
+      (continuous_subtype_val.comp cu)).inter (isClosed_eq cg
+        (continuous_subtype_val.comp cv)))) force
+  exact ⟨S,cs,ks,fun _ hx => ss hx,fs⟩
+
 end SquarePeg.ReturnBand

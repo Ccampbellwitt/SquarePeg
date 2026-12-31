@@ -12622,3 +12622,605 @@ results:
     python: []
     tests: []
     source: docs/interior-excursion.md
+
+  - id: joint_marked_columns
+    title: "Markers at exact and nearby base points"
+    statement: "Under sign separation on the joint zero set, signed samples on nearby determinant fibers recover the marked index even for intervals of zeros. A simultaneous lift reads the signed mass in its terminal angle."
+    status: conditional
+    lean:
+      - {file: SquarePeg/JointSlice.lean, symbol: fine}
+      - {file: SquarePeg/JointSlice.lean, symbol: sign_near}
+      - {file: SquarePeg/JointSlice.lean, symbol: germ}
+      - {file: SquarePeg/JointSlice.lean, symbol: adjusted_near}
+      - {file: SquarePeg/JointSlice.lean, symbol: edge_radius}
+      - {file: SquarePeg/JointSlice.lean, symbol: column_near}
+      - {file: SquarePeg/JointBoundary.lean, symbol: embed_cont}
+      - {file: SquarePeg/JointBoundary.lean, symbol: embed_inj}
+      - {file: SquarePeg/JointBoundary.lean, symbol: exists_gate}
+      - {file: SquarePeg/JointBoundary.lean, symbol: gate_column}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_cont}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_ne_zero}
+      - {file: SquarePeg/FiberAngle.lean, symbol: signal_change}
+      - {file: SquarePeg/FiberAngle.lean, symbol: endpoint}
+      - {file: SquarePeg/FiberAngle.lean, symbol: family}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: joint_physical_grid
+    title: "Cubical form and the two gap rows"
+    statement: "The selected physical grid index eventually equals the Jordan weight and both low row indices under the cleared collar hypotheses. Disjoint selections need cover the union only at the physical cutoff to give additivity."
+    status: conditional
+    lean:
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: edge_change}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: safe_edge}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: exists_gate}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.continuous}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.joint_zero}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.circulation_eq}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: index_scale}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: Gate.singleton}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: part_sum}
+      - {file: SquarePeg/PhysicalWinding.lean, symbol: weighted_winding}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: continuous_raw}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: local_cells}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: unchanged}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: gated_cells}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: gated_total}
+      - {file: SquarePeg/PhysicalCells.lean, symbol: physical_cells}
+      - {file: SquarePeg/JointGrid.lean, symbol: unique}
+      - {file: SquarePeg/JointGrid.lean, symbol: product}
+      - {file: SquarePeg/JointGrid.lean, symbol: continuous_det}
+      - {file: SquarePeg/JointGrid.lean, symbol: selector_exists}
+      - {file: SquarePeg/JointGrid.lean, symbol: jordan_degree}
+      - {file: SquarePeg/JointGrid.lean, symbol: both_rows}
+      - {file: SquarePeg/JointGrid.lean, symbol: supported_iff}
+      - {file: SquarePeg/JointGrid.lean, symbol: prescribed}
+      - {file: SquarePeg/JointForm.lean, symbol: entry_eq}
+      - {file: SquarePeg/JointForm.lean, symbol: total_eq}
+      - {file: SquarePeg/JointAssembly.lean, symbol: weights}
+      - {file: SquarePeg/JointAssembly.lean, symbol: total_weight}
+      - {file: SquarePeg/JointAssembly.lean, symbol: marker_ends}
+      - {file: SquarePeg/JointAssembly.lean, symbol: physical_lift}
+      - {file: SquarePeg/JointAssembly.lean, symbol: cofinal_cluster}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: return_sector_algebra
+    title: "Angular and transverse inequalities"
+    statement: "The dot minus determinant identity excludes a common outward sheet under the angular upper bound. The missed-chord bound forces a quantitative displacement of the moving middle mark at 45 degrees."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: corner}
+      - {file: SquarePeg/ReturnSector.lean, symbol: outward}
+      - {file: SquarePeg/ReturnSector.lean, symbol: incompatible}
+      - {file: SquarePeg/ReturnSector.lean, symbol: radial_gap}
+      - {file: SquarePeg/ReturnSector.lean, symbol: moving_dot}
+      - {file: SquarePeg/ReturnSector.lean, symbol: transverse}
+      - {file: SquarePeg/ReturnSector.lean, symbol: strong_transverse}
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/return-sector.md
+
+  - id: initial_joint_brouwer
+    title: "The original degree on every clopen selection at the starting tip"
+    statement: "On paper under the stated cap and persistent cluster hypotheses the original initial degree equals the sum of retained cluster weights for each clopen selection and at every smaller truncation. The proof uses one common window and a signed marker homotopy."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/joint-degree.md
+
+  - id: nested_return_quadrant
+    title: "A paired return quadrant and a transverse displacement"
+    statement: "At a 45 degree gap the surviving order forces a connected return and prediction pairing over a closed quadrant without a small relative gain assumption. At 45 degrees the moving middle mark stays a definite fraction of the prediction displacement off that line. Strict nesting remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_joint_return.py]
+    source: docs/return-sector.md
+
+  - id: outgoing_limit_quadrant
+    title: "An outgoing sweep of at least 270 degrees"
+    statement: "On the original clipped family with a limiting gap from 0 to 45 degrees, the outgoing arm alone has every limiting direction from 90 through 360 degrees. The proof uses the late diagonal hit or a cone maximum of the middle projection."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: outgoing_gap}
+      - {file: SquarePeg/ReturnSector.lean, symbol: incoming_gap}
+    python: []
+    tests: []
+    source: docs/outgoing-limit.md
+
+  - id: separated_local_quadrants
+    title: "Separated quadrants with positive individual degree"
+    statement: "One explicit Jordan curve admits local separated quarter circles, the specified marked winding labels and degree +1 at individual roots on infinitely many scales. Its displayed families omit the maximizing middle mark required by the original continuation."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_nested_quadrant.py]
+    source: docs/nested-quadrant.md
+
+  - id: clipped_chord_sweep
+    title: "Return chords through the shrinking end"
+    statement: "The marked clipping at a limiting 45 degree gap has a connected family of chord incidences over a sector including the shrinking point. Under the indicated arm restrictions the shrinking point is also forced onto the selected diagonal at positive side. The support argument bounds the limiting maximal angle from below by 225 degrees plus the arctangent of the positive root of a cubic."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_chord_sweep.py]
+    source: docs/chord-sweep.md
+
+  - id: returning_observer_visits
+    title: "The earlier arc seen from a second diagonal mark"
+    statement: "On the marked 45 degree return, the second diagonal projection covers the returning arc. At every sufficiently near outgoing observer an earlier equal-radius pair turns clockwise more than 90 degrees. When the apex also sweeps the observer, at most five earlier marks give more than 270 degrees of angular variation. Approaching the threshold on one fixed positive-side family forces fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSector.lean, symbol: chord_excess}
+      - {file: SquarePeg/ReturnSector.lean, symbol: observer_contact}
+    python: []
+    tests: [tests/test_record_return.py]
+    source: docs/record-return.md
+
+  - id: fixed_cut_observer
+    title: "A positive side bound at a fixed earlier cut"
+    statement: "On suitably late marked clippings with fixed barriers, a common outgoing interval of second diagonal marks is separated from the earlier arc. The side has a uniform lower bound there. Equal-radius turns and positive excess for unrelated pairs occur on one oscillating Jordan arm even with nearest cuts."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_record_return.py]
+    source: docs/observer-sweeps.md
+
+  - id: selected_right_angle_visits
+    title: "Right angles and simultaneous observer readings"
+    statement: "The marked 45 degree clipping forces both quarter-circle visits on the fixed interval at side at least d0, and separately one connected sweep of observer position and diagonal angle. Connectedness on the exact right-angle set between opposite imbalances would imply fourth contact. This last connectedness is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnBand.lean, symbol: observer_rectangle}
+      - {file: SquarePeg/ReturnSector.lean, symbol: observer_residual}
+      - {file: SquarePeg/ReturnSector.lean, symbol: quarter_contact}
+    python: []
+    tests: [tests/test_selected_visits.py]
+    source: docs/selected-visits.md
+
+  - id: selected_positive_interval
+    title: "Positive local degree with separated right-angle visits"
+    statement: "A polygon admits a continuous marked interval of triangles with positive local degree on the displayed side slices, both quarter visits and a full rectangle of readings. The diagonal excess stays above 15 in the given coordinates. The interval lacks the full continuation and clipping hypotheses."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_selected_visits.py]
+    source: docs/selected-example.md
+
+  - id: apex_cut_incidence
+    title: "The shrinking point on the first part of the diagonal"
+    statement: "For incoming limiting directions ending below 135 degrees and a suitable choice of outgoing barrier, the marked return reaches Z on the segment from A to X excluding A, with W_Z equal to 180 degrees. This also covers outgoing limiting directions starting at 45 degrees."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/apex-cut.md
+
+  - id: exterior_probe_end
+    title: "A distinguished exterior probe shares the lower ends of the carrier"
+    statement: "Under square exclusion and the initial collar hypotheses, a common marked carrier with no upper shrinking sequence forces one exterior probe from a specified positive cluster. Every lower shrinking limit of that probe is in the low limit set of every such carrier. Upper shrinking limits require full directions."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_difference}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/exterior-probe.md
+
+  - id: exterior_earlier_clearance
+    title: "An earlier mark approaching the exterior prediction"
+    statement: "At a common lower end with a limiting 45 degree gap an earlier boundary mark on the exterior probe approaches its predicted corner relative to the side at nearest apex witnesses. The sides can shrink."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_readings}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_earlier}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_clearance}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: exterior_depth}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/exterior-clearance.md
+
+  - id: matched_outgoing_base
+    title: "A common first endpoint on an outgoing arc"
+    statement: "Under the exterior probe hypotheses at a common 45 degree end with alpha below beta plus 45, a compact connected family matches the first endpoint of the two side pairs over one fixed outgoing arc. Both sides have a uniform positive lower bound. Reversing the order of the other endpoints on this set would give fourth contact."
+    status: conditional
+    lean:
+      - {file: SquarePeg/DoubleProjection.lean, symbol: probe_opposite}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: common_base_error}
+      - {file: SquarePeg/DoubleProjection.lean, symbol: common_base_contact}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/common-base.md
+
+  - id: record_prediction_sector
+    title: "Actual predictions around a first support record"
+    statement: "Under the marked 45 degree return hypotheses, at each indicated first height record the interior predictions cover a connected angular interval. A boundary departure must leave the angular window before passing the prediction radii. This still allows escape in another direction."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/record-sector.md
+
+  - id: alternating_diagonal_ends
+    title: "Alternating endpoints on the diagonal cylinder"
+    statement: "Under the distinguished exterior probe hypotheses, a common lower end with limiting gap of positive width L forces alpha at least L plus 90 degrees. Both continuing families must attain C equal to the shrinking point at arbitrarily small positive sides. For alpha below L plus 315 degrees, each must also attain B there, with an earlier incoming quarter turn on the probe. The two passages place the same observer inside one diagonal and outside the other segment on its line."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/alternating-ends.md
+
+  - id: reversed_side_attachments
+    title: "All three marks visit a shared shrinking point"
+    statement: "Under the distinguished probe hypotheses at any positive limiting gap, the reversed side order at the starting tip forces entirely incoming and entirely outgoing configurations in each union. Each of A, B and C separately visits the shrinking point at arbitrarily small positive sides."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/side-attachments.md
+
+  - id: radius_transfer
+    title: "Opposite radius signs on one carrier and on an equal-radius continuum"
+    statement: "At a shared positive gap under the side attachment hypotheses both signs occur on one compact original carrier crossing. For beta below L plus 45 both occur on one part avoiding A equal to Z. A separate positive-size continuum preserves equal radii, with only the pair B,C retained throughout. The winding of the apex gives a reverse-order triangle family. The fourth contact is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: incompatible_increments}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: localize}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: transfer}
+      - {file: SquarePeg/RadiusTransfer.lean, symbol: corner}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/radius-transfer.md
+
+  - id: reverse_passage
+    title: "Two classified positive-size crossings at a shared return"
+    statement: "Under the positive-gap comparison hypotheses a single reverse-order continuum has all three observer visits with turns 270, -45, -45. A second continuum has B < C < Q, third turn 315 and the apex separated from the observer. The index and support lemmas assume the chart and endpoint data. The crossings may be disjoint."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReversePassage.lean, symbol: middle_index}
+      - {file: SquarePeg/ReversePassage.lean, symbol: selected_crossing}
+      - {file: SquarePeg/ReversePassage.lean, symbol: outside_crossing}
+      - {file: SquarePeg/ReversePassage.lean, symbol: third_visit}
+      - {file: SquarePeg/ReversePassage.lean, symbol: reverse_turns}
+      - {file: SquarePeg/ReversePassage.lean, symbol: later_turns}
+      - {file: SquarePeg/ReversePassage.lean, symbol: threshold_jump}
+      - {file: SquarePeg/ReversePassage.lean, symbol: calibrated_crossing}
+    python: []
+    tests: [tests/test_double_projection.py]
+    source: docs/reverse-passage.md
+
+  - id: return_classes
+    title: "Opposite radius signs paired over a common boundary arc"
+    statement: "Under the positive-gap return hypotheses with sufficiently small initial cutoffs, refined signed comparisons from the 216 degree model give two actual Q < B < T < C families. They have equal radii and opposite strict excesses on a compact connected set of pairs covering a common observer arc. This comparison alone allows different base pairs."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReversePassage.lean, symbol: selected_crossing}
+      - {file: SquarePeg/DiagonalFibers.lean, symbol: connected_lift}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-classes.md
+
+  - id: return_sides
+    title: "Alternating side projections at a fixed boundary observer"
+    statement: "Under the 216 degree starting comparison and positive-gap return hypotheses, the reverse class cannot keep its two side projections disjoint. The crossing lemma and the common positive limiting gap imply a square under the indicated geometric inputs. Without an angular gap at most one lower probe limit survives, strictly before the starting tip. The tip attachments, original degree transport and tangent-disk application are paper arguments."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: level_identity}
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating}
+      - {file: SquarePeg/ReturnSides.lean, symbol: smaller_gap}
+      - {file: SquarePeg/ReturnSides.lean, symbol: common_gap}
+      - {file: SquarePeg/ReturnSides.lean, symbol: contact}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-sides.md
+
+  - id: return_iteration
+    title: "Finite iteration over a fixed interval of last marks"
+    statement: "Under the positive 216 degree starting, degree and no-upper-carrier hypotheses with square exclusion, the distinguished probe cannot shrink at a lower gap. The formal finite comparison theorem assumes the connected replacements and fixed observer estimate. Their curve application is on paper."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnIteration.lean, symbol: separator}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: advance}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: wide_member}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: compose_reset}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: no_iteration}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-iteration.md
+
+  - id: return_chord
+    title: "Connected later chord extensions and a protected observer"
+    statement: "Under the return iteration hypotheses, the upper probe admits connected extra ray contacts and two perpendicular chords at its apex. The algebraic implications take the geometric inputs as hypotheses. Both additional radial equalities and the original geometric degree remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnChord.lean, symbol: beyond_apex}
+      - {file: SquarePeg/ReturnChord.lean, symbol: chord_observer_width}
+      - {file: SquarePeg/ReturnChord.lean, symbol: marked_angles}
+    python: []
+    tests: [tests/test_return_chord.py]
+    source: docs/return-chord.md
+
+  - id: common_end_spiral_obstruction
+    title: "Local double-spiral common-end obstruction"
+    statement: "Outward interval checks realize the local I/E/R angular labels and later chord marks on a common double logarithmic germ. A compact subdivision with analytic tails excludes squares on the infinite arms, not the closing cap. This does not realize the original global degree-bearing connections or refute the conjecture."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_return_chord.py]
+    source: docs/return-chord.md
+
+  - id: return_order
+    title: "Strict shared-return order by reversed diagonal and finite descent"
+    statement: "Under the original finite return iteration hypotheses, alternating diagonal and side comparisons force c_i>z, a_e>z, a_r>z, and c_e-1,c_r-1<z on the specified original unions. The abstract descent and strict-order implications take the geometric attachments and gap floor as inputs. The upper return itself, original carrier upper escape and geometric degree transport remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnOrder.lean, symbol: bounded_descent}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: carrier_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: transfer_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: strict_upper}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: reverse_apex}
+    python: []
+    tests: []
+    source: docs/return-order.md
+
+  - id: auxiliary_x_return
+    title: "Strict auxiliary X observer and conditional upper escape exclusion"
+    statement: "Under the return-order hypotheses, a fixed-top X connection through the initial comparison has c_x>z; a positive-side sequence cannot approach equality. Upper X escape at or before P is excluded, and escape after P is excluded through the incoming-C cluster under the side-attachment hypotheses. Selection of the total signed charge, lower X escape and the original E upper return remain open. Lean checks abstract order and gap implications only."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnOrder.lean, symbol: auxiliary_after}
+      - {file: SquarePeg/ReturnOrder.lean, symbol: auxiliary_gap}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-x.md
+
+  - id: auxiliary_x_charge
+    title: "Isolation of the incoming auxiliary charge"
+    statement: "Under return-x hypotheses, the distinguished exterior side separates the incoming and outgoing X starting clusters on every compact connection. Compact clopen transport then isolates the initial -1 charge and a comparison through the protected cut forces lower visits at z. The proof is conditional on the original geometric degree and does not independently exclude lower X escape."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+      - {file: SquarePeg/ReturnIteration.lean, symbol: separator}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-x-charge.md
+
+  - id: return_upper_exclusion
+    title: "Conditional exclusion of the upper exterior probe"
+    statement: "Under the positive 216 degree starting model, original geometric degree, square exclusion and no-upper-carrier hypotheses, the exterior/reverse complementary sides and their reversed starting attachments force an intersection. This contradicts square exclusion at a positive side or on paths proved disjoint. The abstract strip crossing and complementary square implication are Lean results; the attachments and original global degree are paper inputs. Original carrier upper escape and the unrestricted theorem remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+      - {file: SquarePeg/ReturnSides.lean, symbol: complementary_side}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/return-upper.md
+
+  - id: carrier_upper_clearance_removed
+    title: "Remove the no-upper-carrier assumption within the positive model"
+    statement: "The side reading alone isolates the distinguished exterior seed. If the original carrier shrinks upper, protected-cut comparisons force reverse lower visits at any exterior lower return; finite descent or the reverse self-side and first-radius contradiction exclude that return. High-strip transport then forces a reverse upper visit before P, and complementary exterior/reverse side alternation excludes the exterior upper return. Combined with return_upper_exclusion this contradicts square exclusion under the original positive 216 degree model and geometric degree inputs, without original upper clearance. The unrestricted conjecture and full Lean geometric degree remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_of_switch}
+      - {file: SquarePeg/ReturnSides.lean, symbol: alternating_unordered}
+      - {file: SquarePeg/ReturnSides.lean, symbol: strip_alternating}
+    python: []
+    tests: [tests/test_return_classes.py]
+    source: docs/carrier-upper.md
+
+  - id: model_free_observer_marking_target
+    title: "Refined observer marking criterion without a spiral model"
+    statement: "On the positive-order inside triple class, signed odd observer-level crossings are governed by m=1+n_A-q_A. A nonzero degree refined class with nonzero m supplies a marked equation; ordinary inside parity alone does not give that class. The local convex pentagon has interior prediction and no mark on the open diagonal, so the required refined selection and original starting orders remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/seed-profiles.md
+
+  - id: wider_seed_probe_profiles
+    title: "Exact replacement probe profiles at 243 and 252 degrees"
+    statement: "Integer interval root enumeration excludes an early exterior probe at both openings. The interior probe T instead has total and every carrier-side prefix +1; the reverse class R contributes -1 to the diagonal prefix from any I to any T. The last outgoing T includes two cancelling R roots and lacks the uniform first-hit separator. This checks starting profiles only, not global continuation or the unrestricted conjecture."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/seed-profiles.md
+
+  - id: physical_row_recut
+    title: "Scalar index invariance under a charge-free cutoff recut"
+    statement: "A narrower physical cutoff with unchanged residual, restricted labels, and zero discarded row charge has the same scalar index. This is a common-row implication under explicit hypotheses, not the moving joint Brouwer degree. Lean source added for CI verification."
+    status: lean
+    lean:
+      - {file: SquarePeg/PhysicalSideIndex.lean, symbol: index_recut}
+    python: []
+    tests: []
+    source: docs/seed-profiles.md
+
+  - id: triple_observer_balance
+    title: "Three opposite-arc count balance"
+    statement: "The positive and reverse order signed marker counts sum respectively to 1-q and q under the stated winding identities. A sum-one class with the prescribed endpoint residues and continuous lifts has a strict half-integer observer level on one of three arcs. The geometric winding identities are paper inputs; Lean source awaits CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/ObserverMarker.lean, symbol: positive_balance}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: reverse_balance}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: level_interior}
+      - {file: SquarePeg/ObserverMarker.lean, symbol: three_arc_level}
+    python: []
+    tests: [tests/test_observer_markers.py]
+    source: docs/observer-markers.md
+
+  - id: model_free_marked_pairing
+    title: "Model-free same-point paired marked selection"
+    statement: "Under square exclusion and the published odd winding, summing the three segment types on the appropriate sign preserves the original odd degree in each nested cell. Connected pairs over compact common-side or gap bands retain one extra distinct opposite-arc boundary mark in an open segment to the prediction. The cap built using guarded gap-cell walls gives a fixed marked seed with an excursion through positive side before outer shrinking. The mark need not be a square corner and the outer point can equal the starting point. Product degree, Jordan geometry and compact extraction remain on paper; the unrestricted theorem is open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/ObserverMarker.lean, symbol: three_arc_level}
+    python: []
+    tests: [tests/test_observer_markers.py]
+    source: docs/observer-markers.md
+
+  - id: selected_grid_side_clearance
+    title: "Moving masked flux with clearance only of selected zeros"
+    statement: "The discrete weighted curl is divergence-free and opposite-face sums agree if weighted side fluxes vanish. For a continuous cube map and separator nonzero on zeros, it suffices that the negative selected zeros miss lateral sides; unselected zeros may reach them. This supplies moving-cut conservation for later integer-marker-weight transport, not yet the original Jordan joint degree. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/GridFlux.lean, symbol: masked_flux_weighted}
+      - {file: SquarePeg/MaskedFlux.lean, symbol: selected_masked_cube_flux}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: marker_gap_switch_local
+    title: "Two local gap-end roles with identical observer labels"
+    statement: "Exact interval enclosures exhibit both middle roles in the same reverse inside double spiral, with n=q=(0,1,0); the 180-degree pair has the same A-segment odd level and both fractions above 3/5. These are local configurations, not a connected gap-switch carrier or closed Jordan counterexample. New Python verification awaits CI."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_marker_gap_switch.py]
+    source: docs/marker-gap-switch.md
+
+  - id: complementary_marker_fractions
+    title: "Complementary marker fractions on a common ordered pair force a square"
+    statement: "For the stated two complex marked equations at common U and V, real fractions summing to one give b=-ia. If U differs from V and the four specified vertices lie on the set, this produces an inscribed positive-size square. The actual common pair and complementary fractions are not established. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkerComplement.lean, symbol: offset_contact}
+      - {file: SquarePeg/MarkerComplement.lean, symbol: complementary_square}
+    python: []
+    tests: []
+    source: docs/marker-gap-switch.md
+
+  - id: wider_auxiliary_profiles
+    title: "Auxiliary exterior probe and fixed-C closing charge at wider openings"
+    statement: "Exact model profiles at 243 and 252 degrees give three auxiliary X roots and strict ratio and row margins. Every T fixed-C closing row has net reverse charge +1, while the entire R row has charge zero. The uniform folded tiny-gap index and global connected continuation are not established; the new test awaits CI."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/seed-profiles.md
+
+  - id: integer_moving_flux
+    title: "Transport of compact discrete integer labels on moving zero spaces"
+    statement: "Source-level Lean construction of finite continuous mask layers on the actual zero space of a continuous cube residual, conserved weighted angular grid flux with nonzero-layer lateral clearance, and zero selected end flux. No extension to the whole half-locus is required. Endpoint mesh independence and geometric Brouwer-degree identity remain open. CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/IntegerFlux.lean, symbol: exists_layer_mask}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: exists_finite_masks}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: integer_flux_transport}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: masked_end_zero}
+      - {file: SquarePeg/IntegerFlux.lean, symbol: integer_flux_zero_end}
+    python: []
+    tests: []
+    source: docs/joint-degree.md
+
+  - id: masked_endpoint_geometric_degree
+    title: "Eventual masked grid flux equals original fixed-gap localized degree"
+    statement: "For a continuous planar box residual and continuous separator nonzero at roots, selected roots interior, sufficiently fine negative-mask cells isolate exactly those roots. Oriented boundary cancellation and genuine path increments identify masked flux with 2π times the chosen localized Brouwer degree, including holes, nonisolated roots and rejected boundary roots. Finite integer layers and scalar fiber product give the original marked joint degree in this fixed-gap chart. This is a paper theorem under the explicit chart hypotheses; full Lean comparison and physical-side transfer remain open."
+    status: conditional
+    lean:
+      - {file: SquarePeg/GridBoundary.lean, symbol: weighted_face_boundary}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: compact_path_delta}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
+
+  - id: grid_boundary_path_comparison
+    title: "Weighted face boundary cancellation and local path increments"
+    statement: "Lean source proves the finite weighted face sum boundary formula, local exact principal delta agreement with continuous path change, and its compact uniform version. Full polyomino isolator/excision comparison remains on paper; CI pending."
+    status: lean
+    lean:
+      - {file: SquarePeg/GridBoundary.lean, symbol: range_summation_by_parts}
+      - {file: SquarePeg/GridBoundary.lean, symbol: weighted_face_boundary}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: local_path_delta}
+      - {file: SquarePeg/EndpointPaths.lean, symbol: compact_path_delta}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
+
+  - id: diagonal_marker_empty_disk
+    title: "Sharp tangent disk bound for a diagonal marker"
+    statement: "A disk tangent to R=A+lambda(Q-A) avoiding all four square vertices has squared radius at most s squared times (lambda squared + (1-lambda) squared)/2, strictly below s squared/2 for interior lambda. Applies to exterior disks when Q is interior and interior disks when Q is exterior. Gives local parameter cuts independent of spiral model but no unconditional same-point switch exclusion. Lean scalar source and exact polygon regression await CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/DiagonalMarkerDisk.lean, symbol: squared_radius_bound}
+      - {file: SquarePeg/DiagonalMarkerDisk.lean, symbol: uniform_squared_radius}
+    python: []
+    tests: [tests/test_diagonal_marker_disk.py]
+    source: docs/diagonal-marker-disk.md
+
+  - id: side_marker_disk_obstruction
+    title: "Local side marker admits arbitrarily large tangent disks"
+    statement: "The explicit reverse-order polygon family with interior Q and side marker R has an exterior tangent disk of any radius D>=1 at unit side; direct rational checks for four radii and a sharp diagonal polygon accompany the paper inequality. Not a square-free Jordan counterexample; Python CI pending."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_diagonal_marker_disk.py]
+    source: docs/diagonal-marker-disk.md
+
+  - id: wider_folded_closing_lift
+    title: "Conditional folded closing-row signed transport at wider openings"
+    statement: "Under the widened model's complete cap and persistence/micro-deletion hypotheses, full capped local R row charge 0 and fixed-C closing charge +1 survive folds. Saturation of every capped closure and local-row root followed by clopen approximation and connected lift yields actual R targets over the T test family at fixed positive gap; auxiliary-top and enlarged first-hit attachments cover outgoing starting clusters. The final second-pass inequality and whole wider-model integration are not yet verified."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-left-return.md
+
+
+  - id: all_gap_degree_defect
+    title: "Protected all-gap physical-side charge and remote continuation"
+    statement: "At fixed true-observer tangent cuts with turn magnitude at least 270 degrees, both cyclic gap ends are guarded for small sides. The physical-side degree in a cell is the difference of its two limiting gap charges. A nonzero difference yields a fixed-seed cap with no gap wall and a shrinking limit outside the cell. Paper theorem under the explicit degree and selection hypotheses; existence of a defect for arbitrary curves remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/all-gap-charge.md
+
+  - id: exact_180_all_gap_marked
+    title: "Odd all-gap AQ charge in the exact negative-pitch 180-degree germ"
+    statement: "Complete exact interval enumeration has 11 middle-B and 2 middle-A AQ roots in the fixed q=(0,1,0) class, giving odd total local degree; with protected all-gap cuts this forces a distinct remote shrinking point under square exclusion. The result assumes an exact germ and established paper degree continuation, not a general folded limit or fourth contact."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_all_gap_markers.py, tests/test_spiral_closure.py]
+    source: docs/all-gap-charge.md
+
+  - id: split_mark_gap
+    title: "Two protected long-arc marks exclude alternate gap limit"
+    statement: "Ordered lifts a<c<x<y<a+1 imply 0<c-a<1-(y-x). If x tends to p and y to p+1, the gap tends to zero, not one. Geometric split marker degree remains conditional and the exact middle-B 180-degree roots have zero split counts. Lean source awaiting CI."
+    status: lean
+    lean:
+      - {file: SquarePeg/AllGapMarks.lean, symbol: gap_bound}
+      - {file: SquarePeg/AllGapMarks.lean, symbol: gap_tendsto_zero}
+      - {file: SquarePeg/AllGapMarks.lean, symbol: no_alternate_gap}
+    python: []
+    tests: [tests/test_all_gap_markers.py]
+    source: docs/all-gap-charge.md
+
+  - id: wider_conditional_branch_audit
+    title: "Conditional widened-model branch comparisons and finite descent"
+    statement: "Under complete widened marked I degree, cap, persistence and micro-deletion hypotheses, same-reference T height selection, signed two-leg first-hit transport, enlarged complementary attachments and finite backward descent give left, right and upper-only contradiction routes. The widened input construction still requires integration; exact profile margins do not establish it."
+    status: conditional
+    lean: []
+    python: []
+    tests: [tests/test_seed_profiles.py]
+    source: docs/wider-branch-audit.md
+
+  - id: endpoint_grid_refinement
+    title: "Exact angular grid refinement and eventual endpoint mesh stability"
+    statement: "Lean source for uniform endpoint neighborhoods and equality of masked angular flux under mesh refinement, eventual independence using common product mesh, and true continuous path increments on surviving edges. New source awaiting CI; ordinary planar degree comparison and physical-side geometry remain on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_endpoint_neighborhood}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_surviving_path}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_subface_mask}
+      - {file: SquarePeg/EndpointNeighborhood.lean, symbol: uniform_grid_surviving_paths}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_refinement}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_stable}
+      - {file: SquarePeg/GridRefinement.lean, symbol: sliceFlux_boundary}
+    python: []
+    tests: [tests/test_endpoint_grid.py]
+    source: docs/endpoint-degree.md
