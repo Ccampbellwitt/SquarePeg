@@ -36,6 +36,28 @@ touches Lean files. `lake build` only warns about `sorry`, so `tests/test_lean_s
 also fails the Python test suite if any module contains `sorry`, `admit`, `native_decide`
 or a new `axiom`.
 
+[AnglePassage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/AnglePassage.lean) checks positive degree localization, the signed-ray case split for all integer turns, and the resulting square under the [geometric and degree inputs](research/angle-passage.md). The computation of those inputs remains on paper.
+
+[PivotPassage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/PivotPassage.lean) checks the two angular exits, radial comparisons, component selection by signed degree, side bound and square extraction with the degree and separation inputs supplied by the [paper argument](research/pivot-passage.md).
+
+[LiftedRise](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/LiftedRise.lean) checks angle separation and the radial gain forced by a segment crossing. The [continuation argument](research/lifted-rise.md) supplies the remaining geometric inputs on paper.
+
+[SpiralSupportWall](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/SpiralSupportWall.lean) checks the radii identity, the angle of a forced outward rise, support projection, the scalar calculus maximum and extraction from an actual hit. The [argument for reversing arcs](research/spiral-support-wall.md) uses separate winding, degree and interval calculations.
+
+[MarkedHeight](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/MarkedHeight.lean) checks the clopen transfer given the count and exit hypotheses, the height interval and the square identity. The [height proof](research/height-return.md) includes the paper arguments and the independent interval certificates for the notched cap.
+
+[NestedTransport](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/NestedTransport.lean) verifies the pivot formulas and the abstract continuation from a conserved count in the [nested transport proof](research/nested-transport.md). The winding and degree arguments are separate.
+
+[SpiralCancellation](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/SpiralCancellation.lean) checks connected transport from a conserved count, the swept interval, angle arithmetic and finite lists. The [geometric arguments](research/spiral-cancellation.md) use separate interval certificates.
+
+[SpiralClosure](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/SpiralClosure.lean) verifies the compact continuation from conserved counts, the six separation bounds and selected estimates for [closing the spiral](research/spiral-closure.md). The winding table and degree construction are separate.
+
+[CollapseJunction](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/CollapseJunction.lean) checks the reversal, sign and separation calculations for the [two orientations](research/collapse-junction.md). The degree argument is on paper and the spiral uses integer interval tests.
+
+[RhombusSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/RhombusSweep.lean) checks the size estimates and the implication from a connected ratio crossing to a square. The [existence argument for separated arcs](research/rhombus-sweep.md) is on paper.
+
+[InwardPassage](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/InwardPassage.lean) checks the deformation, sight angles, width estimates and the square implication on a connected family. The [degree argument](research/inward-passage.md) is on paper.
+
 [NormalSweep](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/NormalSweep.lean) checks the signed excess, separation bounds, reciprocal legs and selection from an essential phase. The [fixed-length degree argument](research/normal-sweep.md) is on paper.
 
 [MovingProbes](https://github.com/Ccampbellwitt/SquarePeg/blob/main/SquarePeg/MovingProbes.lean) checks selection on an essential component, concentration, power and overhang formulas for the [moving probe argument](research/moving-probes.md). The parity step and the construction of the example are on paper.

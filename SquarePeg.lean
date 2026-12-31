@@ -1065,3 +1065,14 @@ import SquarePeg.FoldedRays
 import SquarePeg.GapSector
 import SquarePeg.MovingProbes
 import SquarePeg.NormalSweep
+import SquarePeg.InwardPassage
+import SquarePeg.RhombusSweep
+import SquarePeg.CollapseJunction
+import SquarePeg.SpiralClosure
+import SquarePeg.SpiralCancellation
+import SquarePeg.NestedTransport
+import SquarePeg.MarkedHeight
+import SquarePeg.SpiralSupportWall
+import SquarePeg.LiftedRise
+import SquarePeg.PivotPassage
+import SquarePeg.AnglePassage

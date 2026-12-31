@@ -30,6 +30,28 @@ conditional, or open.
 [Lean sources](https://github.com/Ccampbellwitt/SquarePeg/tree/main/SquarePeg){.btn .btn-outline-secondary .btn-sm}
 [Launch Explorer](explorer.qmd){.btn .btn-outline-primary .btn-sm}
 
+**A fourth corner on one connected family.** The [marked diagonal argument](research/angle-passage.md) reaches a square for the prescribed 216° spiral tip when neither arm reverses by more than 45°. There is no radial growth bound. The unrestricted conjecture remains open.
+
+**Continuing through a pivot.** The [new angular tests](research/pivot-passage.md) prove a positive square on the [alternating example](research/pivot-example.md) even though the [entire alternating component](research/pivot-detour.md) keeps the predicted corner inside. The unrestricted problem remains open.
+
+**Outward radial rises.** The [lifted angle argument](research/lifted-rise.md) forces a square if the radius does not increase at exactly plus or minus 90 degrees on the indicated incoming arc. A [connected example](research/quarter-rise-example.md) shows why a rise alone is possible. The general conjecture stays open.
+
+**Reversing incoming arcs.** The [farthest-point argument](research/spiral-support-wall.md) removes pitch bounds for the prescribed spiral tip. It suffices that on the incoming arc from a farthest point, radius does not increase on ordered angular advances from 90 to 180 degrees. Both radius and angle may reverse infinitely often. Arbitrary completions remain open.
+
+**A positive square on the spiral.** With the incoming logarithmic arm continued to a supporting point, a [connected family of trapezoids](research/height-return.md) reaches height one. On the specific notched example, interval bounds locate a square of side between 28.19 and 28.21 on the radius-64 cap construction. The general joining arc remains open.
+
+**Three triangles sharing one mark.** The [nested count](research/nested-transport.md) forces a specific exterior return at the pivot on any hypothetical square-free completion. The [two examples](research/nested-examples.md) distinguish single configurations from connected transport.
+
+**Where cancellation must occur.** [Two distant tips](research/spiral-cancellation.md) can balance all signed counts. Their order still forces a square. The new argument constrains an entire arc on any hypothetical square-free completion.
+
+**Closing the spiral.** [Three winding labels](research/spiral-closure.md) give a positive-size connected family at the specified 216 degree tip with locally graphical joins. A second argument covers irregular joins satisfying a sector bound.
+
+**What happens at zero size.** The [two orientations](research/collapse-junction.md) show why matching sizes at one point can fail on a double spiral. An additional global parity comparison forces a square for the stated class of spiral tips.
+
+**Centered rhombi.** For two separated arcs with the specified end caps, [one connected family](research/rhombus-sweep.md) contains both strict diagonal inequalities. All sides have a positive lower bound. This gives a square within this class.
+
+**Two shrinking sides.** The [new continuation](research/inward-passage.md) connects both signs at a fixed base length while retaining perpendicularity. A reversal in widths on two folded arcs suffices for a square of controlled size.
+
 **Keeping the base fixed.** The [signed excess test](research/normal-sweep.md) isolates the middle collision while keeping both diagonal equations exact. The simultaneous zero remains open.
 
 **Moving the interior point.** [One curve can realize all four readings](research/spiral-probes.md) around every interior point. Square exclusion imposes [a stronger winding requirement](research/moving-probes.md) and would put every interior point on the short side of an inscribed rectangle. A [connected sweep](research/polar-sweep.md) gives a size guarantee for curves fitting in a strip whose width equals an interior disk’s diameter.

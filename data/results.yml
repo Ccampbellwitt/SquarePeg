@@ -11646,3 +11646,509 @@ results:
     python: []
     tests: []
     source: docs/normal-sweep.md
+
+  - id: inward_passage_lemmas
+    title: "Perpendicular continuation and positive-size crossing"
+    statement: "The deformation keeps the diagonals perpendicular and avoids adjacent collisions. The two-arc gap estimates localize all marks. On a connected family with the stated shape, separation and reversed width comparisons, a centered square follows. The side belongs to the given height interval."
+    status: lean
+    lean:
+      - {file: SquarePeg/InwardPassage.lean, symbol: ratio}
+      - {file: SquarePeg/InwardPassage.lean, symbol: perp}
+      - {file: SquarePeg/InwardPassage.lean, symbol: equal_test}
+      - {file: SquarePeg/InwardPassage.lean, symbol: solve}
+      - {file: SquarePeg/InwardPassage.lean, symbol: recovered}
+      - {file: SquarePeg/InwardPassage.lean, symbol: clearance}
+      - {file: SquarePeg/InwardPassage.lean, symbol: no_adjacent}
+      - {file: SquarePeg/InwardPassage.lean, symbol: real_floor}
+      - {file: SquarePeg/InwardPassage.lean, symbol: centered_rhombus}
+      - {file: SquarePeg/InwardPassage.lean, symbol: real_center}
+      - {file: SquarePeg/InwardPassage.lean, symbol: apex_offsets}
+      - {file: SquarePeg/InwardPassage.lean, symbol: sight_products}
+      - {file: SquarePeg/InwardPassage.lean, symbol: sight_bounds}
+      - {file: SquarePeg/InwardPassage.lean, symbol: sight_end}
+      - {file: SquarePeg/InwardPassage.lean, symbol: reflected}
+      - {file: SquarePeg/InwardPassage.lean, symbol: diagonal_coordinates}
+      - {file: SquarePeg/InwardPassage.lean, symbol: gaps}
+      - {file: SquarePeg/InwardPassage.lean, symbol: mean_bound}
+      - {file: SquarePeg/InwardPassage.lean, symbol: all_gaps}
+      - {file: SquarePeg/InwardPassage.lean, symbol: windows}
+      - {file: SquarePeg/InwardPassage.lean, symbol: comparison}
+      - {file: SquarePeg/InwardPassage.lean, symbol: exact_center}
+      - {file: SquarePeg/InwardPassage.lean, symbol: square_at_crossing}
+      - {file: SquarePeg/InwardPassage.lean, symbol: square_on_family}
+      - {file: SquarePeg/InwardPassage.lean, symbol: physical_window}
+      - {file: SquarePeg/InwardPassage.lean, symbol: center_coordinates}
+      - {file: SquarePeg/InwardPassage.lean, symbol: physical_size}
+    python: []
+    tests: []
+    source: docs/inward-passage.md
+
+  - id: inward_passage_geometry
+    title: "Joining the shrinking families and a criterion for folded arcs"
+    statement: "Under square exclusion and absence of real inward contacts in the selected order, both shrinking branches lie on a connected set with perpendicular diagonals through opposite rhombus imbalances. Two folded arcs with a reversal of the specified widths force a positive square. The general simultaneous crossing remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/inward-passage.md
+
+  - id: rhombus_sweep_bounds
+    title: "Positive size along a centered rhombus family"
+    statement: "The midpoint and diagonal constraints give exact horizontal and vertical bounds and equal sides. For a connected ratio crossing with the stated vertex and height conditions, the same family contains a square of side in [m,M]."
+    status: lean
+    lean:
+      - {file: SquarePeg/RhombusSweep.lean, symbol: coordinates}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: cross_heights}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: horizontal_gaps}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: vertical_band}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: one_pair}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: homotopy_gap}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: ratio_bounds}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: transverse}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: span}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: width_floor}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: shape_equation}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: flat_sign}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: flat_model}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: flat_uniqueness}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: diagonal_ratio}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: strict_imbalance}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: rhombus_sides}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: diagonal_identity}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: positive_diagonals}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: protected_ratio}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: square_length}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: square_at_ratio_one}
+      - {file: SquarePeg/RhombusSweep.lean, symbol: connected_square}
+    python: []
+    tests: []
+    source: docs/rhombus-sweep.md
+
+  - id: rhombus_sweep_geometry
+    title: "A connected crossing with two separated arcs and end caps"
+    statement: "For the specified arcs and caps, one connected family of centered rhombi spans a closed ratio interval about one, with every side bounded below. The degree construction is on paper. The general positive-size crossing remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/rhombus-sweep.md
+
+  - id: collapse_junction_bounds
+    title: "Reversing the order on a symmetric arc"
+    statement: "Half-turn and label reversal preserve the base length and exchange the two rhombus equations with opposite signs. The centered family cannot be joined across the sign gap in a square-free set. Selected size, disk, and parity estimates are also checked."
+    status: lean
+    lean:
+      - {file: SquarePeg/CollapseJunction.lean, symbol: reverse_base}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: reverse_errors}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: reverse_gap}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: reverse_twice}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: compose_centers}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: sector_swap}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: centers}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: four_sides}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: vectors}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: normalized_gap}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: signed_gap}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: imaginary_unit}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: square_here}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: no_bridge}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: rescale}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: matched_scale}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: spiral_floors}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: spiral_gap}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: monotone_exclusion}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: parity_transfer}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: unmatched}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: clear_contact}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: acute_observers}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: chord_clearance}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: paired_reach}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: disk_mouth}
+      - {file: SquarePeg/CollapseJunction.lean, symbol: two_circle_hits}
+    python: []
+    tests: []
+    source: docs/collapse-junction.md
+
+  - id: collapse_spiral_signs
+    title: "Two strict diagonal orders on the double spiral"
+    statement: "Integer interval bounds certify ordered opposite-imbalance rhombi of both signs, canonical lifts, five transverse contacts on the canonical shifted ray, and the winding sums for two spiral openings. The reduction to degree and all scales is on paper."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_junction_spiral.py, tests/test_junction_winding.py, tests/test_spiral_degrees.py, tests/spiral_intervals.py]
+    source: docs/collapse-junction.md
+
+  - id: collapse_orientation_comparison
+    title: "Two geometric orientations at a positive cutoff"
+    statement: "A match between the specified mod-two counts forces a positive-size rhombus crossing or a connected family of squares. Any square-free Jordan curve must have an asymmetric accumulation site. General matching is open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/collapse-junction.md
+
+  - id: spiral_closure_lean
+    title: "Connected continuation from conserved counts"
+    statement: "A nonzero conserved count on clopen pieces of the compact solution space yields one connected component across the ratio band and a square under the stated contact hypotheses. The elementary winding-count arithmetic and distance bounds are also checked."
+    status: lean
+    lean:
+      - {file: SquarePeg/SpiralClosure.lean, symbol: turn}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: midpoint}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: diagonal}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: ratio}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: perpendicular}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: leg}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: other_leg}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: leg_floor}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: six_bounds}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: square}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: spans}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: band}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: counted_square}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: force_compensation}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: sign_sectors}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: mixture}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: outside_turning}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: bisector_dist}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: inside_turning}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: root_two}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: stop_radius}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: ray_floor}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: branch_floor}
+      - {file: SquarePeg/SpiralClosure.lean, symbol: completion}
+    python: []
+    tests: []
+    source: docs/spiral-closure.md
+
+  - id: spiral_closure_intervals
+    title: "Three winding labels and two barriers on a spiral"
+    statement: "Integer intervals certify the full local winding table, two forbidden rays and a continuous branch of triangle completions via strict signs and derivative bounds. The reductions to degree and continuation are on paper."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_closure.py, tests/test_spiral_degrees.py, tests/test_spiral_join.py, tests/spiral_intervals.py]
+    source: docs/spiral-closure.md
+
+  - id: spiral_closure_result
+    title: "Positive-size crossing at the 216-degree spiral"
+    statement: "The specified spiral with the stated local graph or diameter bounds elsewhere has a compact connected crossing. An independent proof gives a crossing on arbitrary joining arcs avoiding one outer sector, with a quantitative sweep for the circular join. The unrestricted case remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/spiral-closure.md
+
+  - id: spiral_cancellation_lean
+    title: "Connected transport, common swept interval and crossing lists"
+    statement: "A conserved nonzero window count implies connected transport. Two continuous marks cover their common intermediate interval. Lean checks the angle arithmetic, one length ratio, the finite lists and a passage bound."
+    status: lean
+    lean:
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: transport}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: double_sweep}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: observer_turns}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: first_barrier}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: second_barrier}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: acute_ratio}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: blocks}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: joints}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: passage_scale}
+      - {file: SquarePeg/SpiralCancellation.lean, symbol: opposite_charges}
+    python: []
+    tests: []
+    source: docs/spiral-cancellation.md
+
+  - id: spiral_cancellation_intervals
+    title: "Compensation at two further spiral openings and a second passage"
+    statement: "The signed winding tables for 243 and 252 degrees cancel that for 216 degrees at the same pitch. Integer intervals verify the lists and seven successive phase bounds used in the first passage proof."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_compensating_spiral.py, tests/test_spiral_passage.py, tests/test_spiral_degrees.py, tests/test_spiral_closure.py, tests/spiral_intervals.py]
+    source: docs/spiral-cancellation.md
+
+  - id: spiral_cancellation_result
+    title: "Two observer tests between the pivot and a compensating collapse"
+    statement: "The excursion and signed compensation are compatible. Under square exclusion a connected set of triangles forces two angular tests along a whole intervening arc. The unrestricted join remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/spiral-cancellation.md
+
+  - id: nested_transport_lean
+    title: "Nesting, pivot exit and radial return"
+    statement: "Lean checks shared-mark rigidity, transport from a conserved count, pivot geometry and estimates. The degree construction is on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/NestedTransport.lean, symbol: same_first}
+      - {file: SquarePeg/NestedTransport.lean, symbol: same_second}
+      - {file: SquarePeg/NestedTransport.lean, symbol: strict_order}
+      - {file: SquarePeg/NestedTransport.lean, symbol: same_side}
+      - {file: SquarePeg/NestedTransport.lean, symbol: pivot_exit}
+      - {file: SquarePeg/NestedTransport.lean, symbol: pivot_geometry}
+      - {file: SquarePeg/NestedTransport.lean, symbol: lifted_rise}
+      - {file: SquarePeg/NestedTransport.lean, symbol: radial_return}
+      - {file: SquarePeg/NestedTransport.lean, symbol: turning_obstruction}
+      - {file: SquarePeg/NestedTransport.lean, symbol: cap_floor}
+    python: []
+    tests: []
+    source: docs/nested-transport.md
+
+  - id: nested_transport_intervals
+    title: "A nonzero signed count of straddling triples and two test curves"
+    statement: "Integer intervals check all 19 straddling triples and the two examples with individual exit or nested sweep configurations."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_nested_transport.py, tests/test_junction_winding.py, tests/test_two_sign_sweep.py, tests/test_notched_exit.py, tests/test_cap_path.py]
+    source: docs/nested-examples.md
+
+  - id: nested_transport_result
+    title: "A forced exterior return in the 216 degree model"
+    statement: "An arbitrary square-free completion would force a connected nested triple reaching an exterior B at the pivot with a radial return. The pointwise opposite-sign sweep no longer suffices. The general completion is open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/nested-transport.md
+
+  - id: height_return_lean
+    title: "Marked contact continuation and the height criterion"
+    statement: "Lean verifies the abstract transfer assuming a clopen count and exit exclusions, chord identities, inequality steps and square extraction, including the bounded cap crossing from its branch data. The geometric inputs are on paper."
+    status: lean
+    lean:
+      - {file: SquarePeg/MarkedHeight.lean, symbol: same_degree_at_equality}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: rotated_chords}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: seed_sheet}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: outer_derivative}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: outer_order}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: inner_crossing}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: comparison_barrier}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: strip_bounds}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: height_square}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: marked_transfer}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: height_range}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: family_square}
+      - {file: SquarePeg/MarkedHeight.lean, symbol: middle_cap_square}
+    python: []
+    tests: []
+    source: docs/height-return.md
+
+  - id: height_return_intervals
+    title: "Fourth contact gap on the initial spiral section"
+    statement: "The integer checks enclose all 405 weak triples. Only the two exterior rows can occur at short heights, and all 19 alternating starts have the same lifted chord differences."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_height_return.py]
+    source: docs/height-return.md
+
+  - id: height_return_result
+    title: "Crossing unit height with the incoming spiral continued to a support"
+    statement: "For the prescribed spiral germ with exact incoming arm to a support, a connected family of marked trapezoids covers heights 0.95 to 1.01 at positive separation. Other incoming arcs are subject to explicit exit obstructions. The unrestricted case remains open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/height-return.md
+
+  - id: cap_height_intervals
+    title: "Strict crossing on the radius-64 notched cap"
+    statement: "Interval bounds on 256 closed angle intervals certify the branches used in the continuation proof. The middle height reaches one at 2.614 to 2.616 degrees with side between 28.19 and 28.21."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_cap_height.py]
+    source: docs/height-return.md
+
+  - id: spiral_support_wall_lean
+    title: "Support projections and the angular decay inequality"
+    statement: "Lean checks the opposite radii identity, the forced rise and its angle, the support comparison, crossing given the clopen count, square extraction, the exponential projection maximum and the scalar decay obstruction. The degree and interval inputs are separate."
+    status: lean
+    lean:
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: upper_support}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: lower_support}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: paired_support}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: lower_side}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: radial_faces}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: partner_square}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: transport_hit}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: projection_deriv}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: projection_le}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: tilted_bound}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: linear_identity}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: decay_obstruction}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: aligned_loss}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: tail_bound}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: noise_secant}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: opposite_radii}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: farthest_rise}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: rise_sector}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: rise_angle}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: aligned_unit}
+      - {file: SquarePeg/SpiralSupportWall.lean, symbol: quarter_squeeze}
+    python: []
+    tests: []
+    source: docs/spiral-support-wall.md
+
+  - id: spiral_support_wall_intervals
+    title: "Two windows at the support and a wider window"
+    statement: "Integer enclosures check the radial and angular faces, the initial partner sides, the terminal support inequalities and the decay threshold."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_spiral_support_wall.py, tests/test_wide_spiral.py]
+    source: docs/spiral-support-wall.md
+
+  - id: spiral_support_wall_result
+    title: "A square despite reversals on the incoming arm"
+    statement: "For the prescribed 216 degree tip or its limiting untwisted phases, radial nonincrease only at ordered gaps from 90 through 180 degrees on the incoming arc from a global maximum suffices. Two other tests apply at supporting points. A separate argument limits sustained radial decay even when angles reverse. Completely unrestricted incoming arcs are open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/spiral-support-wall.md
+
+  - id: lifted_rise_lean
+    title: "Lift separation and the factor one plus square root of two"
+    statement: "The lift comparison, the quarter-turn equations, the forced rise from a supplied segment hit and the two height levels on a connected set are formalized. The geometric degree and winding inputs are separate."
+    status: lean
+    lean:
+      - {file: SquarePeg/LiftedRise.lean, symbol: K_pos}
+      - {file: SquarePeg/LiftedRise.lean, symbol: K_sq}
+      - {file: SquarePeg/LiftedRise.lean, symbol: common_lift}
+      - {file: SquarePeg/LiftedRise.lean, symbol: lift_drop}
+      - {file: SquarePeg/LiftedRise.lean, symbol: minimum_exit}
+      - {file: SquarePeg/LiftedRise.lean, symbol: no_collision}
+      - {file: SquarePeg/LiftedRise.lean, symbol: predicted}
+      - {file: SquarePeg/LiftedRise.lean, symbol: negative_quarter}
+      - {file: SquarePeg/LiftedRise.lean, symbol: face_norms}
+      - {file: SquarePeg/LiftedRise.lean, symbol: small_face}
+      - {file: SquarePeg/LiftedRise.lean, symbol: large_face}
+      - {file: SquarePeg/LiftedRise.lean, symbol: rise_either_arc}
+      - {file: SquarePeg/LiftedRise.lean, symbol: pivot_exit}
+      - {file: SquarePeg/LiftedRise.lean, symbol: forced_rise}
+      - {file: SquarePeg/LiftedRise.lean, symbol: positive_quarter}
+      - {file: SquarePeg/LiftedRise.lean, symbol: quarter_excess}
+      - {file: SquarePeg/LiftedRise.lean, symbol: quarter_deficit}
+      - {file: SquarePeg/LiftedRise.lean, symbol: level_before_cut}
+      - {file: SquarePeg/LiftedRise.lean, symbol: two_levels}
+      - {file: SquarePeg/LiftedRise.lean, symbol: perpendicular_rise}
+      - {file: SquarePeg/LiftedRise.lean, symbol: rise_step}
+      - {file: SquarePeg/LiftedRise.lean, symbol: high_start}
+    python: []
+    tests: []
+    source: docs/lifted-rise.md
+
+  - id: lifted_rise_interval
+    title: "Five incoming crossings and the connected example"
+    statement: "Outward interval bounds check the phase brackets and the two moving arcs of the example attaining an exact quarter-turn rise."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_lifted_seed.py, tests/test_quarter_rise.py]
+    source: docs/quarter-rise-example.md
+
+  - id: lifted_rise_geometry
+    title: "A large radial rise or a constrained quarter turn"
+    statement: "On the specified tip, nonincrease at exactly plus and minus 90 degrees suffices. Separately, square exclusion forces a radius gain above one plus square root of two or an exact quarter-turn rise on the arc from a least lifted angle. Without the large gain there is also an exceptional backward turn or a family reaching the pivot. An actual completion shows why order and the inside prediction alone do not forbid the rise."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/lifted-rise.md
+
+  - id: pivot_passage_lean
+    title: "Passing the pivot in the angle constraints"
+    statement: "Lean checks both angular face laws, turn indices, the radius excess, the noncollapse estimate, selection by signed sum, cancellation of an isolated pair and the connected hit given compactness, ray comparisons and the clopen degree data."
+    status: lean
+    lean:
+      - {file: SquarePeg/PivotPassage.lean, symbol: resolve}
+      - {file: SquarePeg/PivotPassage.lean, symbol: anchor_face}
+      - {file: SquarePeg/PivotPassage.lean, symbol: other_face}
+      - {file: SquarePeg/PivotPassage.lean, symbol: norm_pos_ray}
+      - {file: SquarePeg/PivotPassage.lean, symbol: norm_neg_ray}
+      - {file: SquarePeg/PivotPassage.lean, symbol: anchor_radii}
+      - {file: SquarePeg/PivotPassage.lean, symbol: other_radii}
+      - {file: SquarePeg/PivotPassage.lean, symbol: lifted_indices}
+      - {file: SquarePeg/PivotPassage.lean, symbol: opposite_index}
+      - {file: SquarePeg/PivotPassage.lean, symbol: radial_excess}
+      - {file: SquarePeg/PivotPassage.lean, symbol: band_exclusion}
+      - {file: SquarePeg/PivotPassage.lean, symbol: radius_pair}
+      - {file: SquarePeg/PivotPassage.lean, symbol: pivot_norms}
+      - {file: SquarePeg/PivotPassage.lean, symbol: pivot_stays_inside}
+      - {file: SquarePeg/PivotPassage.lean, symbol: side_floor}
+      - {file: SquarePeg/PivotPassage.lean, symbol: component_floor}
+      - {file: SquarePeg/PivotPassage.lean, symbol: lifted_endpoint}
+      - {file: SquarePeg/PivotPassage.lean, symbol: positive_hit}
+      - {file: SquarePeg/PivotPassage.lean, symbol: second_pivot}
+      - {file: SquarePeg/PivotPassage.lean, symbol: component_balance}
+      - {file: SquarePeg/PivotPassage.lean, symbol: positive_component}
+      - {file: SquarePeg/PivotPassage.lean, symbol: pair_reconnect}
+    python: []
+    tests: []
+    source: docs/pivot-passage.md
+
+  - id: pivot_passage_intervals
+    title: "The combined signed slice and the alternating family"
+    statement: "Outward interval enclosures confirm the nine initial crossings, phase thresholds and the separation estimates for a whole component with infinitely many alternating comparisons."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_pivot_seed.py, tests/test_pivot_example.py, tests/test_pivot_detour.py]
+    source: docs/pivot-example.md
+
+  - id: pivot_passage_geometry
+    title: "An interval of one turn for the predicted corner"
+    statement: "With the prescribed or limiting 216 degree spiral tip, the angle of either free mark may diverge at the pivot. The continuation forces a positive square or a strict three-radius inequality. Sufficient tests include an incoming phase oscillation at most 331 degrees or a global-to-tail bound of 691 degrees. A whole alternating component can miss the fourth contact even on a curve with a square."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/pivot-passage.md
+
+  - id: marked_diagonal_turns
+    title: "Signed ray counts and a component with positive initial degree"
+    statement: "Given lifted ray counts, winding bounds and angular reversal strictly below the two ray clearances, the exit data are inconsistent for every integer turn. With compactness and a positive additive initial index satisfying continuation, a single positively supported component contains the fourth contact with a positive side floor."
+    status: lean
+    lean:
+      - {file: SquarePeg/AnglePassage.lean, symbol: positive_local}
+      - {file: SquarePeg/AnglePassage.lean, symbol: meets}
+      - {file: SquarePeg/AnglePassage.lean, symbol: finite_charge}
+      - {file: SquarePeg/AnglePassage.lean, symbol: forbidden_phase}
+      - {file: SquarePeg/AnglePassage.lean, symbol: lost_mark}
+      - {file: SquarePeg/AnglePassage.lean, symbol: collapsed_limit}
+      - {file: SquarePeg/AnglePassage.lean, symbol: negative_frame}
+      - {file: SquarePeg/AnglePassage.lean, symbol: angle_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: separated_ray}
+      - {file: SquarePeg/AnglePassage.lean, symbol: radius_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: observer_margin}
+      - {file: SquarePeg/AnglePassage.lean, symbol: ray_nonneg}
+      - {file: SquarePeg/AnglePassage.lean, symbol: b_index}
+      - {file: SquarePeg/AnglePassage.lean, symbol: c_index}
+      - {file: SquarePeg/AnglePassage.lean, symbol: no_exit}
+      - {file: SquarePeg/AnglePassage.lean, symbol: side_and_diagonals}
+      - {file: SquarePeg/AnglePassage.lean, symbol: extend_ray}
+      - {file: SquarePeg/AnglePassage.lean, symbol: observer_bound}
+      - {file: SquarePeg/AnglePassage.lean, symbol: positive_contact}
+    python: []
+    tests: []
+    source: docs/angle-rays.md
+
+  - id: marked_diagonal_seed
+    title: "The enlarged angular slice on the exact spiral"
+    statement: "Among 164 normalized triples, 122 have interior predictions. All 122 avoid every opposite-ray lift by more than 0.328 degrees. The cyclic order and winding filters select nine base roots with signed sum one."
+    status: computational
+    lean: []
+    python: []
+    tests: [tests/test_angle_lifts.py]
+    source: docs/angle-seed.md
+
+  - id: marked_diagonal_continuation
+    title: "Folded spiral arms with at most 45 degrees of reversal"
+    statement: "For the prescribed exact or limiting 216 degree spiral, the marked continuation reaches an inscribed square on one component under both angular reversal bounds. The paper proof also allows a larger angle from the global phase range. The planar signed-ray and degree arguments remain on paper. Arbitrary reversals and unrestricted Jordan curves remain open."
+    status: conditional
+    lean: []
+    python: []
+    tests: []
+    source: docs/angle-passage.md

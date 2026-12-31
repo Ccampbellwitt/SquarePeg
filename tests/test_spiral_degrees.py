@@ -49,14 +49,14 @@ def roots(num, pitch, probe="middle", divisor=1, gap=1):
     A cell is discarded only with a strict exclusion or a known unique,
     inadmissible root. No floating-point operations.
     """
-    assert num in (4, 5) and pitch in (-1, 1)
+    assert num in (3, 4, 5, 13) and pitch in (-1, 1)
     assert probe in ("middle", "diagonal", "side")
     assert divisor in (1, 2) and gap in (-1, 1)
     assert gap > 0 or probe == "side"
     if divisor == 2:
         assert num == 4 and probe != "middle"
     if probe == "diagonal":
-        assert num == 4 and (divisor == 2 or pitch == -1)
+        assert divisor == 1 or num == 4
         first = ONE.scale(1, 2), ONE.scale(-1, 2)
         second = ONE.scale(1, 2), ONE.scale(1, 2)
     elif probe == "side":
@@ -65,7 +65,7 @@ def roots(num, pitch, probe="middle", divisor=1, gap=1):
     else:
         first = ONE, ONE
         second = R(0), -ONE
-    delta = PI.scale(num, 5)
+    delta = PI.scale(num, 20 if num == 13 else 5)
     turn = cis(-delta)
     unit = ONE, R(0)
     for order, g, h, arm in product((0, 1), (-1, 1), (-1, 1), (-1, 1)):
