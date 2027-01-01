@@ -1197,3 +1197,5 @@ import SquarePeg.UnmarkedAspect
 import SquarePeg.RectangleDiagonal
 
 import SquarePeg.SupportLabel
+
+import SquarePeg.AcuteLabel

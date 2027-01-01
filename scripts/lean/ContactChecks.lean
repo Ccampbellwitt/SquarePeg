@@ -133,6 +133,7 @@ import SquarePeg.UnmarkedAspect
 
 import SquarePeg.RectangleDiagonal
 import SquarePeg.SupportLabel
+import SquarePeg.AcuteLabel
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1479,3 +1480,9 @@ open SquarePeg
 #print axioms SquarePeg.SupportLabel.obtuse_wall_label_eq_zero
 #print axioms SquarePeg.SupportLabel.obtuse_wall_short_leg_no_nonzero_label
 #print axioms SquarePeg.SupportLabel.change_exp_loop
+
+#print axioms SquarePeg.AcuteLabel.change_loop_eq_two_pi_mul_int
+#print axioms SquarePeg.AcuteLabel.label_transfer_of_observer_path
+#print axioms SquarePeg.AcuteLabel.label_ne_zero_transfer
+#print axioms SquarePeg.AcuteLabel.acute_wall_observer_beyond_chords
+#print axioms SquarePeg.AcuteLabel.label_transfer_avoidance_sharp
