@@ -15438,3 +15438,20 @@ results:
     python: []
     tests: []
     source: docs/acute-collinear-label-transfer.md
+  - id: exceptional_unit_winding
+    title: "Exceptional unit winding and common support parity in Lean"
+    statement: "Exactly one common odd D-side support for both aspect signs; ghost parity g_A=g_B=e_B, common support A gives even ghosts and no recut trigger, differing C endpoint gives odd ghosts; wrong-order winding G=1-k nonzero iff k!=1, both sectors protected exactly for k not in {0,1}; fiber levels m=0 and m=k unit for k!=0. Abstract parity countermodel satisfies all relations with common A, even ghosts, k=1, so parity alone cannot force recut or actual aspect crossing. Degree, fiber parity, label construction, starting model remain paper; C4/ROOT open."
+    status: lean
+    lean:
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: common_support_unique}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: aspect_signs_share_support}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: ghost_parity}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: common_A_ghosts_even}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: differing_endpoint_ghosts_odd}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: wrong_sector_label_ne_zero_iff}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: both_sectors_protected_of_ne}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: unit_fiber_levels}
+      - {file: SquarePeg/ExceptionalUnitWinding.lean, symbol: parity_countermodel_no_recut_trigger}
+    python: []
+    tests: []
+    source: docs/exceptional-unit-winding.md
