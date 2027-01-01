@@ -134,6 +134,7 @@ import SquarePeg.UnmarkedAspect
 import SquarePeg.RectangleDiagonal
 import SquarePeg.SupportLabel
 import SquarePeg.AcuteLabel
+import SquarePeg.ExceptionalUnitWinding
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1486,3 +1487,14 @@ open SquarePeg
 #print axioms SquarePeg.AcuteLabel.label_ne_zero_transfer
 #print axioms SquarePeg.AcuteLabel.acute_wall_observer_beyond_chords
 #print axioms SquarePeg.AcuteLabel.label_transfer_avoidance_sharp
+
+#print axioms SquarePeg.ExceptionalUnitWinding.common_support_unique
+#print axioms SquarePeg.ExceptionalUnitWinding.aspect_signs_share_support
+#print axioms SquarePeg.ExceptionalUnitWinding.ghost_parity
+#print axioms SquarePeg.ExceptionalUnitWinding.common_A_ghosts_even
+#print axioms SquarePeg.ExceptionalUnitWinding.differing_endpoint_ghosts_odd
+#print axioms SquarePeg.ExceptionalUnitWinding.wrong_sector_label_ne_zero_iff
+#print axioms SquarePeg.ExceptionalUnitWinding.both_sectors_protected_of_ne
+#print axioms SquarePeg.ExceptionalUnitWinding.unit_winding_wrong_sector_unprotected
+#print axioms SquarePeg.ExceptionalUnitWinding.unit_fiber_levels
+#print axioms SquarePeg.ExceptionalUnitWinding.parity_countermodel_no_recut_trigger

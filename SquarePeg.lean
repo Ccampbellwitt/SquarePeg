@@ -1199,3 +1199,5 @@ import SquarePeg.RectangleDiagonal
 import SquarePeg.SupportLabel
 
 import SquarePeg.AcuteLabel
+
+import SquarePeg.ExceptionalUnitWinding
