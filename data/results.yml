@@ -15425,3 +15425,16 @@ results:
     python: []
     tests: []
     source: docs/obtuse-wall-exclusion.md
+  - id: acute_collinear_label_transfer
+    title: "Acute collinear label transfer in Lean"
+    statement: "Loop winding labels are quantized multiples of 2pi and constant along any observer path avoiding the loop, nonvanishing included; at the same-ray acute wall v=t u the observer Y=P+u+v lies on neither leg chord and beyond both leg endpoints, so p/r labels stay genuine at the wall. Sharpness: circle label 2pi about origin, 0 about exterior observer; avoidance essential. Label construction, actual-family avoidance, degree, starting model remain paper; C4/ROOT open."
+    status: lean
+    lean:
+      - {file: SquarePeg/AcuteLabel.lean, symbol: change_loop_eq_two_pi_mul_int}
+      - {file: SquarePeg/AcuteLabel.lean, symbol: label_transfer_of_observer_path}
+      - {file: SquarePeg/AcuteLabel.lean, symbol: label_ne_zero_transfer}
+      - {file: SquarePeg/AcuteLabel.lean, symbol: acute_wall_observer_beyond_chords}
+      - {file: SquarePeg/AcuteLabel.lean, symbol: label_transfer_avoidance_sharp}
+    python: []
+    tests: []
+    source: docs/acute-collinear-label-transfer.md
