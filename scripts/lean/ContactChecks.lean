@@ -135,6 +135,83 @@ import SquarePeg.RectangleDiagonal
 import SquarePeg.SupportLabel
 import SquarePeg.AcuteLabel
 import SquarePeg.ExceptionalUnitWinding
+import SquarePeg.TerminalSweep
+import SquarePeg.PolarSlit
+import SquarePeg.TerminalRays
+import SquarePeg.TerminalRecut
+import SquarePeg.TerminalAperture
+
+import SquarePeg.RadialPhaseBands
+import SquarePeg.RadialComparison
+import SquarePeg.RadialDrift
+import SquarePeg.RadialWalk
+import SquarePeg.RadialNetwork
+import SquarePeg.RadialContact
+import SquarePeg.CubicalParity
+import SquarePeg.CubicalSum
+import SquarePeg.CubicalFaces
+import SquarePeg.Miranda
+import SquarePeg.MirandaFamily
+import SquarePeg.CubicalCut
+import SquarePeg.CubicalLocal
+import SquarePeg.CubicalIndex
+import SquarePeg.CubicalSupport
+import SquarePeg.CubicalSigns
+import SquarePeg.CubicalShared
+import SquarePeg.RadialWitness
+import SquarePeg.RadialTags
+import SquarePeg.RadialComponent
+import SquarePeg.HollowPitch
+import SquarePeg.HollowShape
+import SquarePeg.HollowExclusion
+import SquarePeg.SquareReplacement
+import SquarePeg.HollowTurns
+import SquarePeg.CountableReplacement
+import SquarePeg.ChordReplacement
+import SquarePeg.ActionTransfer
+import SquarePeg.ActionBand
+import SquarePeg.ActionSquare
+import SquarePeg.ActionScale
+import SquarePeg.ActionContacts
+import SquarePeg.ActionWindow
+import SquarePeg.SixPhase
+import SquarePeg.SixPassage
+import SquarePeg.SixBalance
+import SquarePeg.SixWeights
+import SquarePeg.SixDeform
+import SquarePeg.SixWalls
+import SquarePeg.SixTilt
+import SquarePeg.SixComponent
+import SquarePeg.SixChords
+import SquarePeg.SixActual
+import SquarePeg.ActionOrder
+import SquarePeg.ActionCritical
+import SquarePeg.ActionPin
+import SquarePeg.ActionCut
+import SquarePeg.ActionCoverage
+import SquarePeg.ActionAngle
+import SquarePeg.ActionSweep
+import SquarePeg.ActionRectangle
+import SquarePeg.ActionRange
+import SquarePeg.ActionContract
+import SquarePeg.ActionBarrier
+import SquarePeg.ActionEscape
+import SquarePeg.ActionNode
+import SquarePeg.NodeCover
+import SquarePeg.NodeWord
+import SquarePeg.NodeDescent
+import SquarePeg.NodeParity
+import SquarePeg.NodeLift
+import SquarePeg.NodeDynamics
+import SquarePeg.NodeBarrier
+import SquarePeg.NodeCollar
+import SquarePeg.NodeCircuit
+import SquarePeg.NodeGate
+import SquarePeg.NodeExamples
+import SquarePeg.NodeCluster
+import SquarePeg.NodeTime
+import SquarePeg.NodeSurvival
+import SquarePeg.NodeAlternative
 
 open SquarePeg
 #print axioms ContactTurn.continuous_err
@@ -1498,3 +1575,455 @@ open SquarePeg
 #print axioms SquarePeg.ExceptionalUnitWinding.unit_winding_wrong_sector_unprotected
 #print axioms SquarePeg.ExceptionalUnitWinding.unit_fiber_levels
 #print axioms SquarePeg.ExceptionalUnitWinding.parity_countermodel_no_recut_trigger
+
+#print axioms SquarePeg.TerminalSweep.height_continuous
+#print axioms SquarePeg.TerminalSweep.arcChord_halfplane
+#print axioms SquarePeg.TerminalSweep.no_label_at_minimum
+#print axioms SquarePeg.TerminalSweep.swept_tail_strict_drop
+#print axioms SquarePeg.TerminalSweep.connected_tail_drop
+#print axioms SquarePeg.TerminalSweep.supported_sweep_floor
+#print axioms SquarePeg.TerminalSweep.no_supported_terminal_sweep
+
+#print axioms SquarePeg.PolarSlit.polar_crossing
+#print axioms SquarePeg.PolarSlit.Slit.no_pass
+#print axioms SquarePeg.PolarSlit.Slit.lower
+#print axioms SquarePeg.PolarSlit.Slit.upper_bound
+#print axioms SquarePeg.PolarSlit.exterior_lift_bound
+#print axioms SquarePeg.PolarSlit.label_nonneg
+#print axioms SquarePeg.PolarSlit.first_label_nonneg
+#print axioms SquarePeg.PolarSlit.last_label_nonneg
+
+#print axioms SquarePeg.TerminalRays.Ahead.trans
+#print axioms SquarePeg.TerminalRays.full_turn_hits_ray
+#print axioms SquarePeg.TerminalRays.farthest_earlier
+#print axioms SquarePeg.TerminalRays.escape_interval
+#print axioms SquarePeg.TerminalRays.escape_open
+#print axioms SquarePeg.TerminalRays.return_before_site
+#print axioms SquarePeg.TerminalRays.left_limit_hit
+#print axioms SquarePeg.TerminalRays.incoming_or_clear
+#print axioms SquarePeg.TerminalRays.incoming_of_full_turns
+
+#print axioms SquarePeg.TerminalRecut.EarlierTurn.hit
+#print axioms SquarePeg.TerminalRecut.End.enters_incoming
+#print axioms SquarePeg.TerminalRecut.End.cut
+#print axioms SquarePeg.TerminalRecut.incoming_recut
+
+#print axioms SquarePeg.TerminalAperture.PrefixLabel.drop
+#print axioms SquarePeg.TerminalAperture.prefix_minimum
+#print axioms SquarePeg.TerminalAperture.enters_incoming
+#print axioms SquarePeg.TerminalAperture.height_recut
+#print axioms SquarePeg.TerminalAperture.marker_nonacute
+#print axioms SquarePeg.TerminalAperture.obtuse_tail
+
+#print axioms SquarePeg.RadialPhase.sine_band
+#print axioms SquarePeg.RadialPhase.reflected_sine_band
+#print axioms SquarePeg.RadialPhase.opposite_sine_bands
+
+#print axioms SquarePeg.RadialPhase.Corridor.passage
+#print axioms SquarePeg.RadialPhase.ordered_error
+#print axioms SquarePeg.RadialPhase.Passage.match_pair
+
+#print axioms SquarePeg.RadialPhase.Step.neg
+#print axioms SquarePeg.RadialPhase.Background.neg
+#print axioms SquarePeg.RadialPhase.Step.drift_zero
+#print axioms SquarePeg.RadialPhase.tail_upper
+#print axioms SquarePeg.RadialPhase.tail_bounds
+
+#print axioms SquarePeg.RadialPhase.Walk.concat
+#print axioms SquarePeg.RadialPhase.Walk.reps
+#print axioms SquarePeg.RadialPhase.Walk.shorten
+#print axioms SquarePeg.RadialPhase.Walk.bound_of_short
+
+#print axioms SquarePeg.RadialPhase.Link.neg
+#print axioms SquarePeg.RadialPhase.Walk.reflect
+#print axioms SquarePeg.RadialPhase.Walk.shadow
+#print axioms SquarePeg.RadialPhase.Test.neg
+#print axioms SquarePeg.RadialPhase.Test.short_bound
+#print axioms SquarePeg.RadialPhase.Test.escape
+#print axioms SquarePeg.RadialPhase.Test.walk_bound
+#print axioms SquarePeg.RadialPhase.Test.upper
+#print axioms SquarePeg.RadialPhase.Test.oscillation
+
+#print axioms SquarePeg.RadialPhase.determinant_factor
+#print axioms SquarePeg.RadialPhase.determinant_upper
+#print axioms SquarePeg.RadialPhase.determinant_lower
+#print axioms SquarePeg.RadialPhase.link_of_corridors
+
+#print axioms SquarePeg.Cubical.axis_apply
+#print axioms SquarePeg.Cubical.axis_off
+#print axioms SquarePeg.Cubical.axis_zero
+#print axioms SquarePeg.Cubical.axis_add
+#print axioms SquarePeg.Cubical.diff_comm
+#print axioms SquarePeg.Cubical.cob_cob
+#print axioms SquarePeg.Cubical.charge_closed
+#print axioms SquarePeg.Cubical.Corner.base
+#print axioms SquarePeg.Cubical.Corner.top
+#print axioms SquarePeg.Cubical.Corner.of_bot
+#print axioms SquarePeg.Cubical.Corner.of_top
+#print axioms SquarePeg.Cubical.charge_zero
+
+#print axioms SquarePeg.Cubical.box_perm
+#print axioms SquarePeg.Cubical.box_shift
+#print axioms SquarePeg.Cubical.box_sub
+#print axioms SquarePeg.Cubical.box_sum
+#print axioms SquarePeg.Cubical.box_slice
+#print axioms SquarePeg.Cubical.box_zero
+#print axioms SquarePeg.Cubical.box_diff
+#print axioms SquarePeg.Cubical.stokes
+
+#print axioms SquarePeg.Cubical.total_charge
+#print axioms SquarePeg.Cubical.box_witness
+#print axioms SquarePeg.Cubical.colored_cell
+
+#print axioms SquarePeg.Cubical.Faces.sides
+#print axioms SquarePeg.Cubical.Faces.of_color_change
+#print axioms SquarePeg.Cubical.sample_dist
+#print axioms SquarePeg.Cubical.approximate
+#print axioms SquarePeg.Cubical.miranda
+
+#print axioms SquarePeg.Cubical.continuous_split
+#print axioms SquarePeg.Cubical.extra_equation
+#print axioms SquarePeg.Cubical.miranda_family
+#print axioms SquarePeg.Cubical.cube_fixed_point
+
+#print axioms SquarePeg.Cubical.Quiet.zero
+#print axioms SquarePeg.Cubical.marked_closed
+#print axioms SquarePeg.Cubical.charge_shift
+#print axioms SquarePeg.Cubical.marked_slice
+#print axioms SquarePeg.Cubical.ends_eq
+
+#print axioms SquarePeg.Cubical.inner_open
+#print axioms SquarePeg.Cubical.fine_faces
+#print axioms SquarePeg.Cubical.marked_ends
+
+#print axioms SquarePeg.Cubical.mem_axes
+#print axioms SquarePeg.Cubical.time_off
+#print axioms SquarePeg.Cubical.axes_nodup
+#print axioms SquarePeg.Cubical.continuous_space
+#print axioms SquarePeg.Cubical.Strict.interior
+#print axioms SquarePeg.Cubical.index_zero
+#print axioms SquarePeg.Cubical.index_one
+#print axioms SquarePeg.Cubical.index_homotopy
+
+#print axioms SquarePeg.Cubical.index_sub
+#print axioms SquarePeg.Cubical.index_add
+#print axioms SquarePeg.Cubical.index_empty
+#print axioms SquarePeg.Cubical.index_local
+#print axioms SquarePeg.Cubical.index_eq
+#print axioms SquarePeg.Cubical.selected_compact
+#print axioms SquarePeg.Cubical.index_crossing
+
+#print axioms SquarePeg.Cubical.sum_cells
+#print axioms SquarePeg.Cubical.different_cell
+#print axioms SquarePeg.Cubical.Family.locally_positive
+#print axioms SquarePeg.Cubical.Family.minus_eq
+#print axioms SquarePeg.Cubical.Family.interior
+#print axioms SquarePeg.Cubical.Family.end_value
+#print axioms SquarePeg.Cubical.Family.plus_crossing
+#print axioms SquarePeg.Cubical.Family.minus_crossing
+#print axioms SquarePeg.Cubical.Family.paired_by_sums
+#print axioms SquarePeg.Cubical.Family.paired_signs
+
+#print axioms SquarePeg.Cubical.continuous_blend
+#print axioms SquarePeg.Cubical.Strict.blend
+#print axioms SquarePeg.Cubical.Family.shared_total
+#print axioms SquarePeg.Cubical.Family.shared_signs
+#print axioms SquarePeg.Cubical.Family.remote_value
+#print axioms SquarePeg.Cubical.Family.remote_signs
+
+#print axioms SquarePeg.RadialPhase.corridor_of_crossings
+#print axioms SquarePeg.RadialPhase.remote_corridor
+
+#print axioms SquarePeg.RadialPhase.component_nhds
+#print axioms SquarePeg.RadialPhase.component_finite
+#print axioms SquarePeg.RadialPhase.component_path
+#print axioms SquarePeg.RadialPhase.componentTag_stable
+#print axioms SquarePeg.RadialPhase.tagPart_componentTag
+
+#print axioms SquarePeg.RadialPhase.component_passage
+
+#print axioms SquarePeg.Hollow.one_le_height
+#print axioms SquarePeg.Hollow.height_pos
+#print axioms SquarePeg.Hollow.height_anti
+#print axioms SquarePeg.Hollow.slower_twist
+#print axioms SquarePeg.Hollow.Slower.compose
+#print axioms SquarePeg.Hollow.Slower.short
+#print axioms SquarePeg.Hollow.Slower.long
+
+#print axioms SquarePeg.Hollow.Quad.next
+#print axioms SquarePeg.Hollow.Quad.sum
+#print axioms SquarePeg.Hollow.Quad.side_pos
+#print axioms SquarePeg.Hollow.Quad.lower
+#print axioms SquarePeg.Hollow.Quad.upper
+#print axioms SquarePeg.Hollow.level_point
+#print axioms SquarePeg.Hollow.cross_point
+
+#print axioms SquarePeg.Hollow.Slower.far_neighbor
+#print axioms SquarePeg.Hollow.Slower.near_neighbor
+#print axioms SquarePeg.Hollow.Slower.no_max
+#print axioms SquarePeg.Hollow.Slower.no_quad
+#print axioms SquarePeg.Hollow.twist_no_quad
+
+#print axioms SquarePeg.Hollow.square_on_iff
+#print axioms SquarePeg.Hollow.Slower.exclusion
+#print axioms SquarePeg.Hollow.balanced_closed
+#print axioms SquarePeg.Hollow.Quad.balanced_mem
+#print axioms SquarePeg.Hollow.localize
+#print axioms SquarePeg.Hollow.replacement
+#print axioms SquarePeg.Hollow.replacement_on
+
+#print axioms SquarePeg.Hollow.twist_at
+#print axioms SquarePeg.Hollow.earlier
+#print axioms SquarePeg.Hollow.continuous_twist
+#print axioms SquarePeg.Hollow.point_injective
+#print axioms SquarePeg.Hollow.continuous_point
+#print axioms SquarePeg.Hollow.slower_flat
+#print axioms SquarePeg.Hollow.straight_exit
+
+#print axioms SquarePeg.Hollow.Surgery.shrink
+#print axioms SquarePeg.Hollow.Surgery.bad_nonempty
+#print axioms SquarePeg.Hollow.Surgery.countable_square
+#print axioms SquarePeg.Hollow.Surgery.perfect_obstruction
+
+#print axioms SquarePeg.Hollow.Gap.flip
+#print axioms SquarePeg.Hollow.Gap.fan
+#print axioms SquarePeg.Hollow.Gap.no_corner
+#print axioms SquarePeg.Hollow.Gap.cut
+
+#print axioms SquarePeg.PegScale.Comparison.obstruction
+#print axioms SquarePeg.PegScale.Comparison.critical
+#print axioms SquarePeg.PegScale.Comparison.witness
+
+#print axioms SquarePeg.PegScale.jump_between
+#print axioms SquarePeg.PegScale.Comparison.band
+#print axioms SquarePeg.PegScale.Jump.contact
+#print axioms SquarePeg.PegScale.quadratic_comparison
+
+#print axioms SquarePeg.PegScale.sum_cross
+#print axioms SquarePeg.PegScale.level_le_dist
+#print axioms SquarePeg.PegScale.Gap.cost
+#print axioms SquarePeg.PegScale.Gap.large_arc
+#print axioms SquarePeg.PegScale.Gap.mesh
+#print axioms SquarePeg.PegScale.Gap.shrink
+
+#print axioms SquarePeg.PegScale.Frame.positive
+#print axioms SquarePeg.PegScale.collapse
+#print axioms SquarePeg.PegScale.Charged.floor
+#print axioms SquarePeg.PegScale.mesh_ratio
+
+#print axioms SquarePeg.PegScale.turn_dist
+#print axioms SquarePeg.PegScale.next_side
+#print axioms SquarePeg.PegScale.diagonal
+#print axioms SquarePeg.PegScale.distinct
+#print axioms SquarePeg.PegScale.Frame.landed
+#print axioms SquarePeg.PegScale.Frame.relative
+#print axioms SquarePeg.PegScale.relative_of_mesh
+
+#print axioms SquarePeg.PegScale.Window.detect
+#print axioms SquarePeg.PegScale.Test.charged
+#print axioms SquarePeg.PegScale.relative_of_windows
+
+#print axioms SquarePeg.Six.passage
+
+#print axioms SquarePeg.Six.NoRoot.block
+#print axioms SquarePeg.Six.Triple.blocked
+#print axioms SquarePeg.Six.Triple.passage
+
+#print axioms SquarePeg.Six.negative_of_phase
+#print axioms SquarePeg.Six.Negative.clear
+#print axioms SquarePeg.Six.Negative.sign
+#print axioms SquarePeg.Six.Negative.mix
+#print axioms SquarePeg.Six.Negative.pos
+#print axioms SquarePeg.Six.Negative.balanced
+
+#print axioms SquarePeg.Six.Safe.den
+#print axioms SquarePeg.Six.Safe.clear
+#print axioms SquarePeg.Six.Safe.face
+#print axioms SquarePeg.Six.Safe.negative
+
+#print axioms SquarePeg.Six.blend_lt
+#print axioms SquarePeg.Six.Same.ne
+#print axioms SquarePeg.Six.blend_const
+#print axioms SquarePeg.Six.Replace.safe
+#print axioms SquarePeg.Six.score_continuous
+#print axioms SquarePeg.Six.Replace.motion
+#print axioms SquarePeg.Six.Replace.merge
+#print axioms SquarePeg.Six.Replace.blocked
+#print axioms SquarePeg.Six.Replace.minus
+#print axioms SquarePeg.Six.Replace.hit
+
+#print axioms SquarePeg.Six.Cut.closed_region
+#print axioms SquarePeg.Six.Cut.closed_up
+#print axioms SquarePeg.Six.Cut.closed_down
+#print axioms SquarePeg.Six.Cut.orthogonal
+#print axioms SquarePeg.Six.tilt_nonneg
+#print axioms SquarePeg.Six.tilt_pos
+
+#print axioms SquarePeg.Six.tilt_cont
+#print axioms SquarePeg.Six.Signs.replace
+#print axioms SquarePeg.Six.Signs.zero
+
+#print axioms SquarePeg.Six.Cut.up_sub
+#print axioms SquarePeg.Six.Cut.down_sub
+#print axioms SquarePeg.Six.Cut.component
+
+#print axioms SquarePeg.Six.Chord.square
+#print axioms SquarePeg.Six.weight
+#print axioms SquarePeg.Six.unit_norm
+#print axioms SquarePeg.Six.Chord.single
+#print axioms SquarePeg.Six.Chord.safe
+
+#print axioms SquarePeg.Six.Centered.ln
+#print axioms SquarePeg.Six.Centered.rn
+#print axioms SquarePeg.Six.Centered.cl
+#print axioms SquarePeg.Six.Centered.cright
+#print axioms SquarePeg.Six.Centered.cut_full
+#print axioms SquarePeg.Six.Centered.alternative
+
+#print axioms SquarePeg.PegScale.Detector.give
+#print axioms SquarePeg.PegScale.Detector.cap
+#print axioms SquarePeg.PegScale.Detector.exists_active
+#print axioms SquarePeg.PegScale.Detector.bound
+#print axioms SquarePeg.PegScale.Detector.lower
+#print axioms SquarePeg.PegScale.Detector.upper
+#print axioms SquarePeg.PegScale.Detector.order
+#print axioms SquarePeg.PegScale.Detector.strict
+#print axioms SquarePeg.PegScale.Detector.stable
+
+#print axioms SquarePeg.PegScale.Detector.window
+#print axioms SquarePeg.PegScale.Detector.closer
+#print axioms SquarePeg.PegScale.Detector.jump
+#print axioms SquarePeg.PegScale.Detector.critical
+
+#print axioms SquarePeg.PegScale.Thin.constant
+#print axioms SquarePeg.PegScale.Inner.cont
+#print axioms SquarePeg.PegScale.Inner.pin
+#print axioms SquarePeg.PegScale.Inner.separate
+#print axioms SquarePeg.PegScale.Inner.separate'
+
+#print axioms SquarePeg.PegScale.cut_margin
+#print axioms SquarePeg.PegScale.cut_stable
+#print axioms SquarePeg.PegScale.Profiles.lower
+#print axioms SquarePeg.PegScale.Profiles.upper
+
+#print axioms SquarePeg.PegScale.RisesOff.covers
+#print axioms SquarePeg.PegScale.RisesOff.volume_bound
+#print axioms SquarePeg.PegScale.RisesOff.positive
+
+#print axioms SquarePeg.PegScale.AngularLimit.adj_lip
+#print axioms SquarePeg.PegScale.AngularLimit.rises
+#print axioms SquarePeg.PegScale.AngularLimit.measure
+
+#print axioms SquarePeg.PegScale.Witnesses.slow
+#print axioms SquarePeg.PegScale.Witnesses.positive
+
+#print axioms SquarePeg.PegScale.Witnesses.rectangle
+#print axioms SquarePeg.PegScale.AtRadius.four
+#print axioms SquarePeg.PegScale.Witnesses.four_positive
+
+#print axioms SquarePeg.PegScale.Ends.reaches_low
+#print axioms SquarePeg.PegScale.Ends.lost
+#print axioms SquarePeg.PegScale.Ends.two_costs
+#print axioms SquarePeg.PegScale.Ends.period_le
+
+#print axioms SquarePeg.PegScale.Angular.contains
+#print axioms SquarePeg.PegScale.Angular.blocked
+#print axioms SquarePeg.PegScale.Angular.cost_floor
+#print axioms SquarePeg.PegScale.Angular.radius_floor
+
+#print axioms SquarePeg.PegScale.barrier_bound
+
+#print axioms SquarePeg.PegScale.Angular.escape
+#print axioms SquarePeg.PegScale.LongFlow.floor
+
+#print axioms SquarePeg.PegScale.Node.den_pos
+#print axioms SquarePeg.PegScale.Node.formula
+#print axioms SquarePeg.PegScale.Node.density_pos
+#print axioms SquarePeg.PegScale.Node.decay
+#print axioms SquarePeg.PegScale.Node.no_hit
+#print axioms SquarePeg.PegScale.Node.along_cone
+
+#print axioms SquarePeg.PegScale.Node.expand
+#print axioms SquarePeg.PegScale.Node.cover_bound
+#print axioms SquarePeg.PegScale.Node.incompatible
+#print axioms SquarePeg.PegScale.Node.obstruction
+
+#print axioms SquarePeg.PegScale.NodeWord.cons_word
+#print axioms SquarePeg.PegScale.NodeWord.step_projection
+#print axioms SquarePeg.PegScale.NodeWord.projection
+#print axioms SquarePeg.PegScale.NodeWord.trivial_projection
+
+#print axioms SquarePeg.PegScale.NodeWord.length_le
+#print axioms SquarePeg.PegScale.NodeWord.shorter
+#print axioms SquarePeg.PegScale.NodeWord.detection
+#print axioms SquarePeg.PegScale.NodeWord.fails_test
+#print axioms SquarePeg.PegScale.NodeWord.comm_first
+#print axioms SquarePeg.PegScale.NodeWord.comm_second
+
+#print axioms SquarePeg.PegScale.NodeWord.exit_formula
+#print axioms SquarePeg.PegScale.NodeWord.closes_of_zero
+#print axioms SquarePeg.PegScale.NodeWord.combined
+#print axioms SquarePeg.PegScale.NodeWord.one_sheet
+#print axioms SquarePeg.PegScale.NodeWord.uncharged_survives
+#print axioms SquarePeg.PegScale.NodeWord.winding_detection
+
+#print axioms SquarePeg.PegScale.NodeLift.factor
+#print axioms SquarePeg.PegScale.NodeLift.odd
+#print axioms SquarePeg.PegScale.NodeLift.complementary_ne
+#print axioms SquarePeg.PegScale.NodeLift.lift_pair
+#print axioms SquarePeg.PegScale.NodeLift.diagonal
+#print axioms SquarePeg.PegScale.NodeLift.no_odd_zeros
+
+#print axioms SquarePeg.PegScale.Node.nonneg_weight
+#print axioms SquarePeg.PegScale.Node.Rates.dot_rate
+#print axioms SquarePeg.PegScale.Node.Rates.cross_rate
+#print axioms SquarePeg.PegScale.Node.Rates.normal_rate
+#print axioms SquarePeg.PegScale.Node.Rates.lower_bound
+#print axioms SquarePeg.PegScale.Node.Rates.drift
+
+#print axioms SquarePeg.PegScale.Node.twice_decay
+#print axioms SquarePeg.PegScale.Node.final_zero
+#print axioms SquarePeg.PegScale.Node.forced_axis
+#print axioms SquarePeg.PegScale.Node.disk_exclusion
+
+#print axioms SquarePeg.PegScale.Node.Rates.test
+#print axioms SquarePeg.PegScale.Node.radial_deriv
+#print axioms SquarePeg.PegScale.Node.cylindrical
+#print axioms SquarePeg.PegScale.Node.angular_test
+#print axioms SquarePeg.PegScale.Node.linear_transition
+#print axioms SquarePeg.PegScale.Node.no_disk_limit
+
+#print axioms SquarePeg.PegScale.NodeGate.Travel.bound
+#print axioms SquarePeg.PegScale.NodeGate.Potential.consistent
+#print axioms SquarePeg.PegScale.NodeGate.Consistent.potential
+#print axioms SquarePeg.PegScale.NodeGate.two_step
+
+#print axioms SquarePeg.PegScale.NodeGate.jump_self
+#print axioms SquarePeg.PegScale.NodeGate.jump_le
+#print axioms SquarePeg.PegScale.NodeGate.triangle
+#print axioms SquarePeg.PegScale.NodeGate.mass_iff
+#print axioms SquarePeg.PegScale.NodeGate.Diagram.necessary
+#print axioms SquarePeg.PegScale.NodeGate.Diagram.sufficient
+#print axioms SquarePeg.PegScale.NodeGate.Diagram.strict_iff
+
+#print axioms SquarePeg.PegScale.NodeGate.gap_bound
+#print axioms SquarePeg.PegScale.NodeGate.blocked_pocket
+#print axioms SquarePeg.PegScale.NodeGate.linked
+#print axioms SquarePeg.PegScale.NodeGate.linked_failure
+#print axioms SquarePeg.PegScale.NodeGate.separate_pass
+
+#print axioms SquarePeg.PegScale.Node.Cluster.cross_rate
+#print axioms SquarePeg.PegScale.Node.Cluster.radius_rate
+#print axioms SquarePeg.PegScale.Node.Cluster.balanced
+#print axioms SquarePeg.PegScale.Node.Cluster.radius_bound
+#print axioms SquarePeg.PegScale.Node.balanced_exclusion
+
+#print axioms SquarePeg.PegScale.Node.cross_time
+#print axioms SquarePeg.PegScale.Node.no_exit
+
+#print axioms SquarePeg.PegScale.Node.no_crossing
+#print axioms SquarePeg.PegScale.Node.small_no_crossing
+#print axioms SquarePeg.PegScale.Node.many_no_crossing
+
+#print axioms SquarePeg.PegScale.Node.late_obstruction
+#print axioms SquarePeg.PegScale.Node.finite_alternative
